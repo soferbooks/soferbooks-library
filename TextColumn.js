@@ -33,7 +33,7 @@ import { editionNotesFor, editionNotesKey, sectionsAreChapters } from './reader/
 import isMac from './isMac';
 import MacTextColumn from './reader/MacTextColumn';
 const ViewPort  = Dimensions.get('window');
-const COMMENTARY_LINE_THRESHOLD = 100;
+import { followedSegment } from './reader/followedSegment';
 
 import {
   LoadingView,
@@ -635,11 +635,14 @@ class TextColumn extends React.PureComponent {
 
   updateHighlightedSegment = secData => {
     if (secData.sections.length > 0 && secData.sections[0].length > 0) {
-        const topSeg = secData.sections[0][0];
-        const nextSeg = secData.sections[0].length > 1 ? secData.sections[0][1] : (secData.sections.length > 1 ? secData.sections[1][0] : null);
-        const { startY, endY } = this.getSegScrollPos(topSeg.ref);
-        const seg = (startY > 0 || endY > COMMENTARY_LINE_THRESHOLD || !nextSeg) ? topSeg : nextSeg;
-
+        // the passage the panel follows: the one under a reading line a third of the way down (reader/followedSegment.js)
+        const segs = [];
+        for (const section of secData.sections) {
+          // (a sheet's own text rows too, as before - the aliyah and parasha markers are left out already)
+          for (const item of section) { if (item && item.ref && item.data) { segs.push(item); } }
+        }
+        const seg = followedSegment(segs, s => this.getSegScrollPos(s.ref), this.state.scrollViewHeight);
+        if (!seg) { return; }
         this.setHighlight(seg.data.sectionIndex, seg.data.rowIndex, seg.ref);
     } else {
       console.log("secData is zero", secData);
