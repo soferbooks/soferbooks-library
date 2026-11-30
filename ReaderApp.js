@@ -109,6 +109,7 @@ import {
 } from "./tabs/tabShortcuts";
 import { updatePinnedTabsWidget } from "./widgets/pinnedTabsWidget";
 import { aliyahStarts } from "./reader/aliyot";
+import { launchAction, loadLastActive, saveLastActive } from "./reader/launchResume";
 import SplitTabPane from "./reader/SplitTabPane";
 import { makeScheduleSequence, sequenceAt, currentReading, hasSequence, isBounded, boundedNeighbours, readingIndexOf, isLastReading } from "./learningSchedules/scheduleSequence";
 import { HE_TITLE as CHOK_HE_TITLE } from "./extras/chok";
@@ -380,8 +381,15 @@ class ReaderApp extends React.PureComponent {
     // leaving the app: write the tabs' places now (the debounced save may never run if Android
     // then stops the app), so every tab - pinned ones above all - reopens at its latest place
     this._appStateSubscription = AppState.addEventListener?.('change', next => {
-      if (next !== 'active') { this._saveTabs.flush(); }
+      if (next !== 'active') {
+        this._saveTabs.flush();
+        // (when it was left: an icon tap soon after comes back here - reader/launchResume.js)
+        this._lastActiveAt = Date.now();
+        this._coldLaunch = false;
+        saveLastActive(this._lastActiveAt);
+      }
     });
+    loadLastActive().then(t => { if (!this._lastActiveAt) { this._lastActiveAt = t; } });
     // nikud by computer (Dicta): its settings, shared with the Settings page
     this._nakdanSubscription = subscribeNakdanPrefs(nakdanPrefs => this.setState({ nakdanPrefs }));
     loadNakdanPrefs().catch(() => {});
@@ -1814,6 +1822,20 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
         dictLookup: null,
       });
       this.openMenu("navigation", null, pushHistory !== false);
+  };
+
+  /**
+   * The app's icon tapped (DeepLinkRouter): the Home page, unless the app was left only a little while ago -
+   * then where the reader was (still open: as it is; opened afresh: the tab being read). reader/launchResume.js
+   */
+  onAppIconLaunch = () => {
+    const cold = this._coldLaunch !== false;
+    this._coldLaunch = false;
+    const active = getActiveTab(this.state.readerTabs);
+    const action = launchAction({ lastActiveAt: this._lastActiveAt || 0, cold, hasTab: !!active });
+    if (action === 'stay') { return; }
+    if (action === 'tab') { this.switchToTab(active.id); return; }
+    this.openNav(false);
   };
 
   openUri = uri => {
@@ -3759,6 +3781,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
           <DeepLinkRouter
             ref={this._getDeepLinkRouterRef}
             openNav={this.openNav}
+            onAppIconLaunch={this.onAppIconLaunch}
             openMenu={this.openMenu}
             openRef={this.openRef}
             openRefInNewTab={this.openRefInNewTab}

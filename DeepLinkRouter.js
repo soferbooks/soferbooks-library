@@ -25,6 +25,7 @@ export const isAppHomeUrl = url => typeof url === 'string' && /^soferbooks:\/\/h
 class DeepLinkRouter extends React.PureComponent {
   static propTypes = {
     openNav:                 PropTypes.func.isRequired,
+    onAppIconLaunch:         PropTypes.func,   // (the app's icon tapped: Home, or back to the reading)
     openMenu:                PropTypes.func.isRequired,
     openRef:                 PropTypes.func.isRequired,
     openUri:                 PropTypes.func.isRequired,
@@ -131,8 +132,9 @@ class DeepLinkRouter extends React.PureComponent {
   };
   route = (url, fromOutside=false) => {
     if (isAppHomeUrl(url)) {
-      // launched from the app's icon: the Home page (SplashActivity), never the browser
-      this.props.openNav(false);
+      // launched from the app's icon (SplashActivity), never the browser: the Home page, or back where the
+      // reader was when it was left only a little while ago (onAppIconLaunch: reader/launchResume.js)
+      if (this.props.onAppIconLaunch) { this.props.onAppIconLaunch(); } else { this.props.openNav(false); }
       return;
     }
     const tabShortcut = parseTabShortcutUrl(url);
