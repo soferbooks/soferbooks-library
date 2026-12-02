@@ -1857,7 +1857,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     Linking.openURL(uri).catch(error => {
       Alert.alert(
         "Failed to open URL",
-        `Failed to open ${uri}. If your browser is updating, wait for it to finish and try again. Otherwise, your phone might not have a browser installed. For help, visit soferbooks.com.`,
+        `Failed to open ${uri}. If your browser is updating, wait for it to finish and try again. Otherwise, your device might not have a browser installed. For help, visit soferbooks.com.`,
         [
           {text: strings.common.ok}
         ]
