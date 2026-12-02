@@ -33,14 +33,6 @@ import { SCHEDULE_TITLE } from '../learningSchedules/chokDay';
 import { ANCHOR_TOP_INSET } from './scrollAnchor';
 import { VOCALIZATION } from '../VocalizationEnum';
 import { MAC_THEME_PALETTES, escapeHtml, loadFontFaceCSS, toJsLiteral } from './macWebFonts';
-import { splitFootnotes } from './footnotes';
-
-// A passage's footnotes: each number a link to tap, its note hidden after the passage until tapped
-// (reader/footnotes.js; the page's click handler opens it)
-const withTapNotes = html => {
-  const {html: text, notes} = splitFootnotes(html);
-  return notes.length ? text + notes.map(n => `<span class="footnote-text" data-note="${n.id}" hidden><b>${n.label}</b> ${n.html}</span>`).join('') : text;
-};
 
 const LRM = String.fromCharCode(0x200E);
 const plainShvaDagesh = s => (typeof s === 'string' ? s.replace(/\u05c8/g, '\u05b0').replace(/\u05c9/g, '\u05bc') : s);
@@ -223,7 +215,7 @@ export function buildMacSectionsPayload({
         const dictaHe = resolveNakdan(heRaw, !!nakdan, nakdanQueue);
         const heVocalized = Sefaria.util.applyVocalizationSettings(dictaHe || heRaw, vocalization, vowelToggleAvailable) || '';
         const heHtml = Sefaria.util.getDisplayableHTML(heVocalized, 'hebrew', false, false);
-        const enHtml = withTapNotes(Sefaria.util.getDisplayableHTML(enRaw, 'english', false, false));
+        const enHtml = Sefaria.util.getDisplayableHTML(enRaw, 'english', false, false);
         const segLang = Sefaria.util.getTextLanguageWithContent(textLanguage, enHtml, heHtml);
         const numLabel = showSegmentNumbers
           ? (segLang === 'hebrew' ? Sefaria.hebrew.encodeHebrewNumeral(seg.segmentNumber) : String(seg.segmentNumber))
@@ -266,7 +258,7 @@ export function buildMacSectionsPayload({
         if (isCommentary && !sectionHasExplicitBold) { heProcessed = withBoldDibbur(heProcessed); }
         // Dictionary word wrapping disabled on Mac (`clickableWords = false`) so mouse drag selects freely.
         const heHtml = Sefaria.util.getDisplayableHTML(heProcessed, 'hebrew', false, false);
-        const enHtml = withTapNotes(Sefaria.util.getDisplayableHTML(seg.text || '', 'english', false, false));
+        const enHtml = Sefaria.util.getDisplayableHTML(seg.text || '', 'english', false, false);
         const segLang = Sefaria.util.getTextLanguageWithContent(textLanguage, enHtml, heHtml);
         const showHe = segLang === 'hebrew' || segLang === 'bilingual';
         const showEn = segLang === 'english' || segLang === 'bilingual';
@@ -535,9 +527,6 @@ const MAC_READER_SHELL_HTML = `<!DOCTYPE html>
   sup, sub { font-size: 0.6em; }
   .info-text { font-family: 'MiriamLibre-Regular', sans-serif; font-size: 0.9em; }
   a { color: var(--link); text-decoration: underline; cursor: pointer; }
-  .footnote-marker a { text-decoration: none; font-weight: bold; padding: 0 0.15em; }
-  .footnote-text { display: block; font-size: 0.85em; margin-top: 0.4em; direction: ltr; text-align: left; }
-  .footnote-text[hidden] { display: none; }
   .continuous-section {
     padding: 10px 30px;
     line-height: 1.5;
@@ -799,13 +788,6 @@ const MAC_READER_SHELL_HTML = `<!DOCTYPE html>
     var moved = Math.hypot(e.clientX - downX, e.clientY - downY) > 5;
     if (hasSel || hadSel || moved || e.detail > 1) {
       if (linkEl) { e.preventDefault(); }
-      return;
-    }
-    if (linkEl && (linkEl.getAttribute('href') || '').indexOf('sofer-note:') === 0) {
-      // (a footnote's number: its note opens under the passage, or closes)
-      e.preventDefault();
-      var note = segEl.querySelector('[data-note="' + linkEl.getAttribute('href').slice(11) + '"]');
-      if (note) { note.hidden = !note.hidden; }
       return;
     }
     if (linkEl) {

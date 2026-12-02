@@ -2,7 +2,7 @@
 
 import PropTypes from 'prop-types';
 
-import React, { useState, useEffect, useCallback, useRef, useContext, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useContext } from 'react';
 import {
   Platform,
   Share,
@@ -20,7 +20,6 @@ import { SYSTEM_FONTS } from './Misc';
 import { useHTMLViewStyles } from './useHTMLViewStyles';
 import { useGlobalState, useRenderersProps } from './Hooks';
 import { getTheme } from './StateManager';
-import { splitFootnotes, noteOfUrl, openNotesHtml, NOTE_SCHEME } from './reader/footnotes';
 
 const useSource = (data) => {
   const [ source, setSource ] = useState({html: data});
@@ -47,31 +46,10 @@ const TextSegment = React.memo(({
   setHighlightedWord,
   highlightedWordID,
 }) => {
-  // (footnotes: the note's text taken out, its number a link to tap - reader/footnotes.js; the
-  //  notes tapped are shown under the passage until tapped again)
-  const split = useMemo(() => splitFootnotes(data), [data]);
-  const [openNotes, setOpenNotes] = useState(() => new Set());
-  useEffect(() => { setOpenNotes(new Set()); }, [data]);
-  const source = useSource(split.html);
-  const onLink = useCallback((url) => {
-    const n = noteOfUrl(url);
-    if (n === null) { handleOpenURL(url); return; }
-    setOpenNotes(prev => {
-      const next = new Set(prev);
-      if (next.has(n)) { next.delete(n); } else { next.add(n); }
-      return next;
-    });
-  }, [handleOpenURL]);
-  const renderersProps = useRenderersProps(onLink);
+  const source = useSource(data);
+  const renderersProps = useRenderersProps(handleOpenURL);
   const { width } = useWindowDimensions();
   const { textStyle, classesStyles, tagsStyles } = useHTMLViewStyles(bilingual, textType);
-  const notesHtml = openNotesHtml(split.notes, openNotes);
-  // (in the passage's own language's style: its font, its direction)
-  const notesSource = useMemo(() => ({html: `<div class="${textType}">${notesHtml}</div>`}), [notesHtml, textType]);
-  const notesClasses = useMemo(() => ({
-    ...classesStyles,
-    'footnote-text': {fontSize: Math.round(((textStyle && textStyle.fontSize) || 16) * 0.8), marginTop: 6},
-  }), [classesStyles, textStyle]);
   const getTextWithUrl = useCallback((text, withUrl) => {
     return withUrl ? `${text}\n\n${Sefaria.refToFullUrl(segmentRef)}` : text;
   }, [segmentRef]);
@@ -146,18 +124,6 @@ const TextSegment = React.memo(({
           );
         }, a: LinkRenderer}}
       />
-      {notesHtml ? (
-        <RenderHTML
-          source={notesSource}
-          contentWidth={width}
-          defaultTextProps={textStyle}
-          classesStyles={notesClasses}
-          tagsStyles={tagsStyles}
-          systemFonts={SYSTEM_FONTS}
-          renderersProps={renderersProps}
-          renderers={NOTE_RENDERERS}
-        />
-      ) : null}
     </TouchableOpacity>
   );
 });
@@ -180,8 +146,7 @@ const LinkRenderer = (props) => {
   const { Renderer, rendererProps } = useInternalRenderer('a', props);
   const { openURLInNewTab } = useContext(ReaderAppContext);
   const href = props.tnode?.attributes?.href;
-  // (a footnote's number: a tap opens the note, a long press does nothing more)
-  if (!openURLInNewTab || !href || href.startsWith(NOTE_SCHEME)) {
+  if (!openURLInNewTab || !href) {
     return <Renderer {...rendererProps} />;
   }
   const onLongPress = () => {
@@ -190,9 +155,6 @@ const LinkRenderer = (props) => {
   };
   return <Renderer {...rendererProps} textProps={{ ...(rendererProps.textProps || {}), onLongPress }} />;
 };
-
-// (a footnote's text may hold links too: its RenderHTML's renderers, made once)
-const NOTE_RENDERERS = {a: LinkRenderer};
 
 const ClickableWord = ({ onPress, setDictionaryLookup, setHighlightedWord, highlightedWordID, segmentRef, TDefaultRenderer, ...props }) => {
   const { themeStr } = useGlobalState();
