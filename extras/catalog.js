@@ -26,6 +26,15 @@ const TOP_HE = {
   Responsa: 'שו״ת', 'Second Temple': 'בית שני', Reference: 'מקורות ונספחים',
 };
 
+// The description under a section the other libraries bring (Sefaria's own come with its toc), as the others have
+// (owner, 2026-12-02: "can the app get a description matching the others' by the shira upiyyut section")
+const TOP_DESC = {
+  'Poetry and Piyyut': {
+    he: 'שירי קודש וחול ופיוטים של גדולי המשוררים בישראל, ובהם חכמי ספרד: רבי שמואל הנגיד, רבי שלמה אבן גבירול, רבי יהודה הלוי ובני אבן עזרא.',
+    en: 'Sacred and secular poems and piyyutim by the great poets of Israel, among them the sages of Spain: Rabbi Shmuel HaNagid, Rabbi Shlomo ibn Gabirol, Rabbi Yehudah HaLevi and the Ibn Ezras.',
+  },
+};
+
 function walkBooks(toc, fn) {
   for (const item of toc || []) {
     if (item.contents) { walkBooks(item.contents, fn); } else if (item.title) { fn(item); }
@@ -236,7 +245,9 @@ export function addToToc(toc, books, firstSections = {}, replaced = {}) {
       list.push({
         category: name,
         heCategory: heCats[depth] || (depth === 0 ? TOP_HE[name] : null) || name,
-        enShortDesc: '', heShortDesc: '', contents: [],
+        enShortDesc: (depth === 0 && TOP_DESC[name] && TOP_DESC[name].en) || '',
+        heShortDesc: (depth === 0 && TOP_DESC[name] && TOP_DESC[name].he) || '',
+        contents: [],
       });
       i = list.length - 1;
     } else {
