@@ -30,8 +30,9 @@ const TOP_HE = {
 // (owner, 2026-12-02: "can the app get a description matching the others' by the shira upiyyut section")
 const TOP_DESC = {
   'Poetry and Piyyut': {
-    he: 'שירי קודש וחול ופיוטים של גדולי המשוררים בישראל, ובהם חכמי ספרד: רבי שמואל הנגיד, רבי שלמה אבן גבירול, רבי יהודה הלוי ובני אבן עזרא.',
-    en: 'Sacred and secular poems and piyyutim by the great poets of Israel, among them the sages of Spain: Rabbi Shmuel HaNagid, Rabbi Shlomo ibn Gabirol, Rabbi Yehudah HaLevi and the Ibn Ezras.',
+    // (no poets' names: owner, 2026-12-02)
+    he: 'שירי קודש וחול ופיוטים של גדולי המשוררים בישראל לדורותיהם.',
+    en: 'Sacred and secular poems and piyyutim by the great poets of Israel through the generations.',
   },
 };
 

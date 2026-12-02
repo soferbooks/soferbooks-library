@@ -320,7 +320,7 @@ describe('the Poetry and Piyyut section (owner, 2026-12-02: a description like t
     const book = {title: 'Shirei R. Yehudah HaLevi', heTitle: 'שירי רבי יהודה הלוי', categories: ['Poetry and Piyyut'], heCategories: ['שירה ופיוט']};
     const toc = addToToc([], {[book.title]: book});
     expect(toc[0]).toMatchObject({category: 'Poetry and Piyyut', heCategory: 'שירה ופיוט'});
-    expect(toc[0].heShortDesc).toMatch(/רבי יהודה הלוי/);
+    expect(toc[0].heShortDesc).toMatch(/שירי קודש וחול ופיוטים/);
     expect(toc[0].enShortDesc).toMatch(/piyyutim/);
     const kept = addToToc([{category: 'Poetry and Piyyut', heCategory: 'שירה ופיוט', enShortDesc: 'theirs', heShortDesc: 'שלהם', contents: []}], {[book.title]: book});
     expect(kept[0]).toMatchObject({enShortDesc: 'theirs', heShortDesc: 'שלהם'});
