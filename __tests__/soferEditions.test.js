@@ -60,6 +60,34 @@ describe('our editions in the library', () => {
     expect(index.commentaries.has(NOTES)).toBe(true);
   });
 
+  // Moreh Nevuchim (owner, 2026-12-02: "moreh nevukhim part 2 is completed and should be in app with footnotes"): ours
+  // under Sefaria's own title, its notes and insights a commentary whose chapter files hold their sections
+  test('Moreh Nevuchim: ours is used instead of Sefaria\'s Guide for the Perplexed', () => {
+    const MOREH = 'Guide for the Perplexed';
+    const e = entryFor(SAMPLE.books.find(b => b.title === MOREH));
+    expect(e.preferred).toBe(true);
+    expect(e.replaces).toEqual(expect.arrayContaining([MOREH, 'מורה נבוכים']));
+    const toc = [{category: 'Jewish Thought', contents: [{title: MOREH, heTitle: 'מורה נבוכים'}]}];
+    const {books, replaced} = chooseBooks(toc, {sofer_library: SAMPLE.books.map(entryFor).filter(Boolean)});
+    expect(books[MOREH].source).toBe('sofer_library');
+    expect(replaced[MOREH]).toBe(MOREH);
+  });
+
+  test('Moreh Nevuchim: each note and insight is listed among its passage\'s commentaries', () => {
+    const MNOTES = 'Notes and Insights on Moreh Nevuchim';
+    const docs = SAMPLE.commentaryMeta[MNOTES];
+    expect(docs.some(d => d.sections)).toBe(true);
+    const files = Object.fromEntries(docs.map(d => [`${d.ref}.metadata.json`, d]));
+    const where = linksOf(entryFor(SAMPLE.books.find(b => b.title === MNOTES)), {book: {files}});
+    expect(where.ownLinks.length).toBeGreaterThan(0);
+    expect(where.ownLinks.every(l => l.r === 'base' && l.t.startsWith('Guide for the Perplexed, '))).toBe(true);
+    const index = buildIndex([{title: MNOTES, links: where.ownLinks}]);
+    const first = where.ownLinks[0];
+    const section = first.t.slice(0, first.t.lastIndexOf(':'));
+    expect(index.get(section).filter(r => r.anchor === first.t))
+      .toEqual(expect.arrayContaining([expect.objectContaining({other: first.a, commentary: true})]));
+  });
+
   test('the English has no notes or note numbers in it', () => {
     expect(SAMPLE.passages[PINOT].length).toBeGreaterThan(0);
     for (const p of SAMPLE.passages[PINOT]) {

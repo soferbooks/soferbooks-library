@@ -1,6 +1,114 @@
 {
  "books": [
   {
+   "title": "Guide for the Perplexed",
+   "heTitle": "מורה נבוכים",
+   "enTitle": "Guide for the Perplexed",
+   "titleVariants": [
+    "More Nevuchim",
+    "Moreh Nebuchim",
+    "Moreh Nevukhim",
+    "Guide of the Perplexed"
+   ],
+   "heTitleVariants": [
+    "ספר המורה"
+   ],
+   "kind": "edition",
+   "categories": [
+    "Jewish Thought",
+    "Rishonim"
+   ],
+   "heCategories": [
+    "מחשבת ישראל",
+    "ראשונים"
+   ],
+   "license": [
+    "CC-BY",
+    "CC-BY-SA",
+    "CC0",
+    "Public Domain",
+    "Unknown"
+   ],
+   "versions": [
+    {
+     "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two)",
+     "language": "en",
+     "license": "CC-BY-SA"
+    },
+    {
+     "versionTitle": "Friedlander (1903), revised",
+     "language": "en",
+     "license": "Public Domain"
+    },
+    {
+     "versionTitle": "Guide des égarés, trans. by Salomon Munk, Paris, 1856 [fr]",
+     "language": "en",
+     "license": "Public Domain"
+    },
+    {
+     "versionTitle": "Guide for the Perplexed, English Translation, Friedlander (1903)",
+     "language": "en",
+     "license": "Public Domain"
+    },
+    {
+     "versionTitle": "Rabbi Mike Feuer, Jerusalem Anthology",
+     "language": "en",
+     "license": "CC-BY"
+    },
+    {
+     "versionTitle": "Sefaria Community Translation",
+     "language": "en",
+     "license": "CC0"
+    },
+    {
+     "versionTitle": "Guide for the Perplexed temp",
+     "language": "he",
+     "license": "Unknown"
+    },
+    {
+     "versionTitle": "Judeo Arabic, Paris, 1856 [jrb]",
+     "language": "he",
+     "license": "Unknown"
+    },
+    {
+     "versionTitle": "Makbili Edition, Mif'al Mishneh Torah, 2024",
+     "language": "he",
+     "license": "Unknown"
+    },
+    {
+     "versionTitle": "Moreh Nevuchim, Ibn Tibon Introduction",
+     "language": "he",
+     "license": "Unknown"
+    },
+    {
+     "versionTitle": "Moreh Nevuchim, translated by Ibn Tibbon, Part Two with nikud by Dicta's Nakdan, checked by Sofer",
+     "language": "he",
+     "license": "Public Domain"
+    },
+    {
+     "versionTitle": "Moreh Nevuchim, translated by Ibn Tibon",
+     "language": "he",
+     "license": "Public Domain"
+    }
+   ],
+   "droppedVersions": [],
+   "firstSection": "Guide for the Perplexed, Introduction of Ibn Tibon",
+   "preferred": true,
+   "replaces": [
+    "Guide for the Perplexed",
+    "מורה נבוכים",
+    "Moreh Nevuchim",
+    "Moreh Nevukhim",
+    "Moreh Nevukim",
+    "The Guide for the Perplexed",
+    "מורה הנבוכים",
+    "ספר מורה נבוכים",
+    "ספר מורה הנבוכים"
+   ],
+   "file": "Guide-for-the-Perplexed-c9fb5516.zip",
+   "size": 8836703
+  },
+  {
    "title": "Moreh BeEtzba",
    "heTitle": "מורה באצבע",
    "enTitle": "Moreh BeEtzba",
@@ -51,6 +159,38 @@
    ],
    "file": "Moreh-BeEtzba-6577ec05.zip",
    "size": 686485
+  },
+  {
+   "title": "Notes and Insights on Moreh Nevuchim",
+   "heTitle": "הערות ועיונים על מורה נבוכים",
+   "enTitle": "Notes and Insights on Moreh Nevuchim",
+   "kind": "edition",
+   "categories": [
+    "Jewish Thought",
+    "Rishonim"
+   ],
+   "heCategories": [
+    "מחשבת ישראל",
+    "ראשונים"
+   ],
+   "license": [
+    "CC-BY-SA"
+   ],
+   "versions": [
+    {
+     "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+     "language": "en",
+     "license": "CC-BY-SA"
+    }
+   ],
+   "droppedVersions": [],
+   "firstSection": "Notes and Insights on Moreh Nevuchim, Part 2, Introduction 1",
+   "dependence": "Commentary",
+   "base_text_titles": [
+    "Guide for the Perplexed"
+   ],
+   "file": "Notes-and-Insights-on-Moreh-Nevuchim-3d815056.zip",
+   "size": 338760
   },
   {
    "title": "Notes and Insights on Pinot HaMerkavah",
@@ -186,6 +326,20 @@
   }
  ],
  "passages": {
+  "Guide for the Perplexed": [
+   {
+    "ref": "Guide for the Perplexed, Part 2 1:1",
+    "en": "[Now the Rambam uses the premises to prove that Hashem exists, that He is not a body, and that He is One. He brings four proofs, and then some more. The first proof starts from motion. Everything that moves in the world was moved by something else; follow the chain back and you reach the turning of the heavens; and the One Who turns the heavens forever cannot be a body, or even a force inside a body:]<br><b>It follows from the twenty-fifth premise</b> — that every particular thing is made of matter and form, and needs something to prepare its matter — <b>that there is a mover</b> <b>which moved the matter of this thing that comes into being and passes away, until it received its form.</b> <b>And when we ask what moved that nearest mover,</b> <b>it follows of necessity that it has another mover,</b> <b>either of its own kind or of another kind</b> — a living thing moved by another living thing, or by something of a different kind, such as the heat of the sun. <b>For motion is found in four categories,</b> <b>and the word \"motion\" is said of all of them in a general sense,</b> <b>as we mentioned in the fourth premise.</b> <b>And this</b> chain of movers <b>cannot go back forever,</b> <b>as we mentioned in the third premise.</b> <b>And we find that every motion ends at the motion of the fifth body</b> — the heavens — <b>and stops there;</b> <b>from that motion branch out, and back to it are linked as in a chain,</b> <b>everything in the whole lower world</b> — everything below the heavens — <b>that moves things and prepares</b> their matter for a new form. <b>And the sphere</b> of the heavens <b>moves from place to place</b> — it turns around and around — <b>which is the first of the motions,</b> <b>as we mentioned in the fourteenth premise.</b> <b>Likewise, every motion from place to place leads back in the end to the motion of the sphere.</b><br><b>It is as if you were to say</b> <b>that this stone which moved was moved by the stick,</b> <b>and the stick was moved by the hand,</b> <b>and the hand was moved by the tendons,</b> <b>and the tendons were moved by the muscles,</b> <b>and the muscles were moved by the nerves,</b> <b>and the nerves were moved by the natural heat</b> of the body, the warmth of life, <b>and the natural heat was moved by the form</b> — the living soul — <b>that is in it,</b> <b>which is the first mover</b> of this chain inside the person, <b>without doubt.</b> <b>And that mover was made to move by a thought,</b> <b>for example</b> — the person decided to do something: <b>to push that stone with the stick into a hole</b> in the wall, <b>to block it up,</b> <b>so that the wind blowing in would not come in on him through it;</b> <b>and what moves that wind and makes it blow is the motion of the sphere.</b> <b>Likewise, you will find that the cause of everything that comes into being and passes away leads back, in the end, to the motion of the sphere.</b>"
+   },
+   {
+    "ref": "Guide for the Perplexed, Part 2 1:2",
+    "en": "[We have followed every motion back to the turning of the heavens. But what turns the heavens? The Rambam now lists every possibility there could be — and rules out all but one:]<br><b>And when at last we have reached this moving sphere,</b> <b>it follows that it must have a mover,</b> <b>as was set down in the seventeenth premise:</b> everything that moves has a mover. <b>Its mover must be either within it or outside it —</b> <b>and this division covers every case.</b> <b>If it is outside it,</b> <b>it must be either a body or something that is not a body;</b> <b>and in that case one would not say of it that it is \"outside\" the sphere,</b> <b>but rather that it is \"separate\"</b> <b>from it;</b> <b>for of what is not a body, one does not say that it is outside a body,</b> <b>except in a loose way of speaking</b> — for \"outside\" means in another place, and something with no body has no place. <b>And if its mover — I mean, the mover of the sphere — is within it,</b> <b>then its mover is either a force spread through its whole body,</b> <b>and divided when it is divided, as heat is in fire,</b> <b>or a force within it that is not divided, like the soul</b> in a person's body, <b>or the mind —</b> <b>as stated in the tenth premise.</b> <b>If so, it is necessarily impossible</b> <b>the mover of the sphere cannot be anything but one of these four:</b> <b>either another body outside it;</b> <b>or something separate;</b> <b>or a force spread through it;</b> <b>or a force that is not divided.</b>"
+   },
+   {
+    "ref": "Guide for the Perplexed, Part 2 1:3",
+    "en": "<b>Now, the first</b> possibility — <b>namely, that the mover of the sphere is another body outside it —</b> <b>is false, as I will show.</b> <b>For since it is a body, it must itself move while it moves the sphere,</b> as a hand moves when it pushes, <b>as mentioned in the ninth premise.</b> <b>And since this sixth body</b> <b>will also be moving while it moves</b> the sphere, <b>it will have to be moved by a seventh body,</b> <b>and that too will move;</b> <b>it will follow that there are bodies without end in number,</b> each one moving the next, <b>and only then would the sphere move —</b> <b>and that is false, as was set down in the second premise:</b> there cannot be an endless number of bodies."
+   }
+  ],
   "Moreh BeEtzba": [
    {
     "ref": "Moreh BeEtzba 1:1",
@@ -203,15 +357,15 @@
   "Sefer HaHiggayon": [
    {
     "ref": "Sefer HaHiggayon 1:1",
-    "en": "The whole order of logic, what it is and the need for it. The transition from the sensible to the sensible and the imagined, and from the imagined to the abstract and the imagined, and from the imagined to the abstract and the imagined. Here is the whole work of the intellect and its endeavor to attain the truth of things. Indeed, it may happen that it errs in them, and what it attains from them will be false; therefore it will need instruction to recognize the places where error may occur and know how to guard against them until its cognition becomes correct. And the whole of this instruction is what is called the discipline of logic."
+    "en": "<b>The craft of logic in general: what it is, and the need for it. The division of existing things into the perceived by the senses and the intelligible; and of the intelligible into the abstracted and the imagined; and of the imagined into the apprehended and the fictitious.</b><br>(1) <b>Now, all the labor of the mind and all its effort</b> <b>is to grasp things as they truly are.</b> <b>Yet there are times when it happens to err in them,</b> <b>and what it grasps of them is false;</b> <b>therefore it needs study,</b> <b>so as to know how to recognize the places of stumbling where it may stumble,</b> <b>and to know how to guard itself against them,</b> <b>until its grasping is true.</b> <b>And the whole of this study is what is called the craft of logic.</b>"
    },
    {
     "ref": "Sefer HaHiggayon 1:2",
-    "en": "The essential activity of the intellect in its pursuit of knowledge is examination, until it recognizes each thing as distinct in itself and distinguished from all else. However, since in all beings there are things that resemble one another and things that differ from one another, the intellect will not complete its task unless it is perfected in both operations, which are: comparison and distinction."
+    "en": "(2) <b>The chief work of the mind, in its seeking the knowledge of things,</b> <b>is discernment:</b> <b>until it recognizes each and every thing by itself,</b> <b>discerned and set apart from everything else.</b> <b>But since, among all existing things,</b> <b>there are respects in which one resembles another,</b> <b>and there are respects in which one is set apart from another,</b> <b>therefore the mind will not reach the end of its work</b> <b>until it is perfected in the two activities,</b> <b>which are likening and distinguishing</b> — seeing how things are alike, and seeing how they differ."
    },
    {
     "ref": "Sefer HaHiggayon 1:3",
-    "en": "In each of these two operations, error may occur: by treating as similar what is not similar, or by distinguishing what is not truly distinct. Therefore both require study, training, and ordered rules that will keep one on the correct path and prevent deviation, until the goal is properly achieved."
+    "en": "(3) <b>In each one of the two activities error can occur:</b> <b>if it likens what is not alike,</b> <b>or sets apart what is not set apart.</b> <b>Therefore both of them need study and training and orderly rules,</b> <b>which will keep it on the straight path,</b> <b>and it will not stray from it,</b> <b>until it attains its purpose properly.</b>"
    }
   ],
   "ספר פנות המרכבה": [
@@ -230,6 +384,1322 @@
   ]
  },
  "commentaryMeta": {
+  "Notes and Insights on Moreh Nevuchim": [
+   {
+    "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1",
+    "sections": {
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:1": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:1",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:א׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:1",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ א׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2, Introduction 37",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:2"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:2": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:2",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ב׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:2",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ב׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:1",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:3"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:3": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:3",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ג׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:3",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ג׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:2",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:4"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:4": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:4",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ד׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:4",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ד׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:3",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:5"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:5": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:5",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ה׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:5",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ה׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:4",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:6"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:6": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:6",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ו׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:6",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:6",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ו׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:5",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:7"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:7": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:7",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ז׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:7",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:7",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ז׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:6",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:8"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:8": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:8",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ח׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:8",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:8",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ח׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:7",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:9"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:9": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:9",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ט׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:9",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:9",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ט׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:8",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:10"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:10": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:10",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:10",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:10",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:10",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:10",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:10",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:10",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:10",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:9",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:11"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:11": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:11",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י״א",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:11",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:11",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״א"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:11",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״א"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:11",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״א"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:11",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״א"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:11",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״א"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:10",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:12"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:12": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:12",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י״ב",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:12",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:12",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ב"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:12",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ב"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:11",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:13"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:13": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:13",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י״ג",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:13",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:13",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ג"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:13",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ג"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:12",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:14"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:14": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:14",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י״ד",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:14",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:14",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ד"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:14",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ד"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:14",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ד"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:13",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:15"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:15": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:15",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ט״ו",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:15",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:15",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ט״ו"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:15",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ט״ו"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:15",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ט״ו"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:14",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:16"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:16": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:16",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:ט״ז",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:16",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:16",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ ט״ז"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:15",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:17"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:17": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:17",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י״ז",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:17",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:17",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ז"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:17",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ז"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:16",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:18"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:18": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:18",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י״ח",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:18",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:18",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ח"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:18",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ח"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:18",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ח"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:17",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:19"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:19": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:19",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:י״ט",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:19",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:19",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ט"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:19",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ י״ט"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:18",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 1:20"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 1:20": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 1:20",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' א׳:כ׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 1:20",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 1:20",
+         "sourceHeRef": "מורה נבוכים, חלק ב' א׳ כ׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 1:19",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 2:1"
+     }
+    }
+   },
+   {
+    "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10",
+    "sections": {
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:1": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:1",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:א׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:1",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ א׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 9:3",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 10:2"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:2": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:2",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:ב׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:2",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ב׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:1",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 10:3"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:3": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:3",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:ג׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:3",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ג׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ג׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ג׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ג׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:2",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 10:4"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:4": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:4",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:ד׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:4",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ד׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:3",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 10:5"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:5": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:5",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:ה׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:5",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ה׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:4",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 10:6"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:6": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:6",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:ו׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:6",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:6",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ו׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:6",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ו׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:5",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 10:7"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:7": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:7",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:ז׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:7",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:7",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ז׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:7",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ז׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:7",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ז׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:7",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ז׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:6",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 10:8"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 10:8": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 10:8",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י׳:ח׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 10:8",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 10:8",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י׳ ח׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:7",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 11:1"
+     }
+    }
+   },
+   {
+    "ref": "Notes and Insights on Moreh Nevuchim, Part 2 11",
+    "sections": {
+     "Notes and Insights on Moreh Nevuchim, Part 2 11:1": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 11:1",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י״א:א׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 11:1",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:1",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א א׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 10:8",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 11:2"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 11:2": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 11:2",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י״א:ב׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 11:2",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ב׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:2",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ב׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 11:1",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 11:3"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 11:3": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 11:3",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י״א:ג׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 11:3",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ג׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ג׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ג׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ג׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:3",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ג׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 11:2",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 11:4"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 11:4": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 11:4",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י״א:ד׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 11:4",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ד׳"
+        }
+       ],
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:4",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ד׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 11:3",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 11:5"
+     },
+     "Notes and Insights on Moreh Nevuchim, Part 2 11:5": {
+      "ref": "Notes and Insights on Moreh Nevuchim, Part 2 11:5",
+      "heRef": "הערות ועיונים על מורה נבוכים, חלק ב' י״א:ה׳",
+      "indexTitle": "Notes and Insights on Moreh Nevuchim",
+      "heTitle": "הערות ועיונים על מורה נבוכים",
+      "sectionRef": "Notes and Insights on Moreh Nevuchim, Part 2 11:5",
+      "versions": [
+       {
+        "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer (Part Two) - notes and insights",
+        "language": "en"
+       }
+      ],
+      "links": [
+       [
+        {
+         "sourceRef": "Guide for the Perplexed, Part 2 11:5",
+         "sourceHeRef": "מורה נבוכים, חלק ב' י״א ה׳"
+        }
+       ]
+      ],
+      "prev": "Notes and Insights on Moreh Nevuchim, Part 2 11:4",
+      "next": "Notes and Insights on Moreh Nevuchim, Part 2 12:1"
+     }
+    }
+   }
+  ],
   "Notes and Insights on Pinot HaMerkavah": [
    {
     "ref": "Notes and Insights on Pinot HaMerkavah, S1 1",
