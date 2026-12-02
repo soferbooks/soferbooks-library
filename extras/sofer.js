@@ -75,6 +75,14 @@ export function entryFor(b) {
     firstSection: b.firstSection || b.title,
   };
   if (b.dependence) { entry.dependence = b.dependence; }
+  // (a book with SoferBooks' own editions - its translation with notes, its checked Hebrew: Pinot
+  //  HaMerkavah, Moreh BeEtzba, Sefer HaHiggayon, owner 2026-12-02 - is shown instead of the other
+  //  sources' copies of it, Sefaria's too: extras/catalog.js chooseBooks)
+  if (b.preferred === true) {
+    entry.preferred = true;
+    const replaces = Array.isArray(b.replaces) ? b.replaces.filter(n => typeof n === 'string' && n) : [];
+    if (replaces.length) { entry.replaces = replaces; }
+  }
   // (an edition's notes its licence asks to keep with it: Pninim's notice, extras/pninim.js)
   if (typeof b.versionNotesInHebrew === 'string' && b.versionNotesInHebrew) { entry.versionNotesInHebrew = b.versionNotesInHebrew; }
   if (b.base_text_titles) { entry.base_text_titles = b.base_text_titles; }
@@ -469,6 +477,15 @@ export function ownLinks(entry, files) {
   return out;
 }
 
+/**
+ * A companion's own connections (extras/index.js: collected with its book's), as its files give them:
+ * our commentary that comes with its book (Insights on Pinot HaMerkavah), each comment on its passage
+ */
+export function companionLinksOf(companion) {
+  const links = companion && companion.files ? ownLinks(companion.entry || {}, companion.files) : [];
+  return links.length ? {ownLinks: links} : {};
+}
+
 /** Where the book's connections are (extras/index.js collectLinks): its own files */
 export function linksOf(entry, doc) {
   const links = doc && doc.book ? ownLinks(entry, doc.book.files) : [];
@@ -498,4 +515,5 @@ export default {
   isRestricted: () => false,
   versionOf,
   linksOf,
+  companionLinksOf,
 };

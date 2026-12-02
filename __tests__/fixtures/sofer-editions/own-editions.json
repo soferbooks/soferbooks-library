@@ -1,0 +1,284 @@
+{
+ "books": [
+  {
+   "title": "Moreh BeEtzba",
+   "heTitle": "מורה באצבע",
+   "enTitle": "Moreh BeEtzba",
+   "kind": "edition",
+   "categories": [
+    "Halakhah",
+    "Acharonim",
+    "Avodat HaKodesh (Chida)"
+   ],
+   "heCategories": [
+    "הלכה",
+    "אחרונים",
+    "עבודת הקודש - חיד“א"
+   ],
+   "license": [
+    "CC-BY-SA",
+    "CC0",
+    "Public Domain"
+   ],
+   "versions": [
+    {
+     "versionTitle": "Classic English, translated with AI by Sofer",
+     "language": "en",
+     "license": "CC-BY-SA"
+    },
+    {
+     "versionTitle": "Sefaria Community Translation",
+     "language": "en",
+     "license": "CC0"
+    },
+    {
+     "versionTitle": "Moreh BeEtzba, Livorno, 1842, nikud by Dicta's Nakdan, checked by Sofer",
+     "language": "he",
+     "license": "Public Domain"
+    },
+    {
+     "versionTitle": "Moreh BeEtzba, Livorno, 1842",
+     "language": "he",
+     "license": "Public Domain"
+    }
+   ],
+   "droppedVersions": [],
+   "firstSection": "Moreh BeEtzba 1",
+   "preferred": true,
+   "replaces": [
+    "Moreh BeEtzba",
+    "מורה באצבע"
+   ],
+   "file": "Moreh-BeEtzba-6577ec05.zip",
+   "size": 686485
+  },
+  {
+   "title": "Sefer HaHiggayon",
+   "heTitle": "ספר ההגיון",
+   "enTitle": "Sefer HaHiggayon",
+   "titleVariants": [
+    "The Book of Logic",
+    "Sefer HaHigayon"
+   ],
+   "kind": "edition",
+   "categories": [
+    "Jewish Thought",
+    "Acharonim"
+   ],
+   "heCategories": [
+    "מחשבת ישראל",
+    "אחרונים"
+   ],
+   "license": [
+    "CC-BY-SA",
+    "Public Domain",
+    "Unknown"
+   ],
+   "versions": [
+    {
+     "versionTitle": "Classic English, elucidated, translated with AI by Sofer",
+     "language": "en",
+     "license": "CC-BY-SA"
+    },
+    {
+     "versionTitle": "Sefaria Community Translation",
+     "language": "en",
+     "license": "Unknown"
+    },
+    {
+     "versionTitle": "Jerusalem, 1948",
+     "language": "he",
+     "license": "Public Domain"
+    },
+    {
+     "versionTitle": "Sefer HaHiggayon, Jerusalem, 1948, checked by Sofer",
+     "language": "he",
+     "license": "Public Domain"
+    }
+   ],
+   "droppedVersions": [],
+   "firstSection": "Sefer HaHiggayon, Introduction",
+   "preferred": true,
+   "replaces": [
+    "Sefer HaHiggayon",
+    "ספר ההגיון",
+    "ההגיון"
+   ],
+   "file": "Sefer-HaHiggayon-d419f84c.zip",
+   "size": 156271
+  },
+  {
+   "title": "ספר פנות המרכבה",
+   "heTitle": "ספר פנות המרכבה",
+   "kind": "edition",
+   "categories": [
+    "Kabbalah",
+    "Ramchal"
+   ],
+   "heCategories": [
+    "קבלה",
+    "רמח\"ל"
+   ],
+   "license": [
+    "CC-BY-SA",
+    "Public Domain"
+   ],
+   "versions": [
+    {
+     "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer",
+     "language": "en",
+     "license": "CC-BY-SA"
+    },
+    {
+     "versionTitle": "Otzaria (OnYourWay)",
+     "language": "he",
+     "license": "Public Domain"
+    },
+    {
+     "versionTitle": "Pinot HaMerkavah, nikud by Dicta's Nakdan, checked by Sofer",
+     "language": "he",
+     "license": "Public Domain"
+    }
+   ],
+   "droppedVersions": [],
+   "firstSection": "ספר פנות המרכבה, S1",
+   "preferred": true,
+   "replaces": [
+    "ספר פנות המרכבה",
+    "פנות המרכבה",
+    "Pinot HaMerkavah"
+   ],
+   "enTitle": "Pinot HaMerkavah",
+   "companions": [
+    {
+     "title": "Insights on Pinot HaMerkavah",
+     "heTitle": "עיונים על ספר פנות המרכבה",
+     "enTitle": "Insights on Pinot HaMerkavah",
+     "kind": "edition",
+     "categories": [
+      "Kabbalah",
+      "Ramchal"
+     ],
+     "heCategories": [
+      "קבלה",
+      "רמח\"ל"
+     ],
+     "license": [
+      "CC-BY-SA"
+     ],
+     "versions": [
+      {
+       "versionTitle": "Sofer's insights on the elucidation",
+       "language": "en",
+       "license": "CC-BY-SA"
+      }
+     ],
+     "droppedVersions": [],
+     "firstSection": "Insights on Pinot HaMerkavah, The First Corner 1",
+     "dependence": "Commentary",
+     "base_text_titles": [
+      "ספר פנות המרכבה"
+     ],
+     "companionOf": "ספר פנות המרכבה",
+     "file": "Insights-on-Pinot-HaMerkavah-4afaf912.zip",
+     "size": 40062,
+     "sha256": "189548617e363357a17c4bd7ae336601f22980afd80aa30f7f72f30a203eefa2",
+     "md5": "0896b0c4e43e4b3dadfe1a10e292bea3"
+    }
+   ],
+   "file": "book-c4418ff6.zip",
+   "size": 969152
+  }
+ ],
+ "passages": {
+  "Moreh BeEtzba": [],
+  "Sefer HaHiggayon": [],
+  "ספר פנות המרכבה": [
+   {
+    "ref": "ספר פנות המרכבה, S1:1",
+    "en": "[The first of the book's four \"corners\" (<em>pinot</em>; one is a <em>pinah</em>) is the corner of love. It opens with the holy Name <em>Kuzu</em>, whose number is that of \"Hashem is One,\" and which holds the power to open \"the graves\": seven impure levels that send out clouds of storm, ruled by a power called Teman, to cover the light that shines on the world. Against them stand the seven Clouds of Glory, and the going out of Mitzrayim shows the pattern: the evil clouds were split when Yisrael left Mitzrayim, and entirely at Matan Torah, by the upper shofar; at the end of days the shofar will remove them for good. These clouds are Yisrael's graves in galut. The graves have been opened, but Yisrael are still inside them, and since then a war goes on between the lights above and the clouds, growing fiercer the more Yisrael's voices rise. Then the Ramchal shows what the Name brings out: four flames of love that quiet the turmoil, and four things whose first letters spell <em>Kuzu</em>: <em>Kavod</em>, <em>Shevach</em>, <em>Zechut</em> and <em>Pe'er</em>. They are the Glory that shines on the tzaddikim; the praise, with the three hundred and ten worlds kept for those who love Hashem; a pure light that guides them on their way; and a threefold cord, the rope of Yaakov, that binds all of Yisrael's souls together. Around the Merkavah (the whole order of forces through which Hashem leads the world) stands a wall of fire with one gate, open to Yisrael, and over it the King's rule. The corner ends by reading the <em>mincha</em>, the meal-offering, in this light: its fine flour, its oil and its frankincense, Michael the Kohen Gadol above, and the fire of love in which it all rises. The Machon Ramchal edition draws from this corner one lesson: the geulah begins before the galut ends. The grave is already open, though Yisrael are still inside it, and so it has been from the going out of Mitzrayim until the final geulah.]<br><b>The Corners of the Merkavah</b><sup class=\"footnote-marker\">1</sup><i class=\"footnote\" data-sofer-note=\"1\"><em>Merkavah</em>, \"chariot,\" is the name Chazal give to the vision of Yechezkel (<em>Yechezkel</em> 1). The Ramchal uses it for the whole order of forces through which Hashem leads the world, as the prophets saw it. All of Hashem's ways of leading the world, he writes in <em>Kalach Pitchei Chochmah</em>, are \"one combination\" of His forces of kindness, judgment and mercy; \"and this whole combining and weaving is seen by the prophets or by the souls, and it is what is called the Merkavah.\" The forces themselves cannot be seen, \"but the Supreme Will wished that they be seen by way of lights, and in a prophetic likeness\"; and we know that the forces are not so, Heaven forbid, \"but are seen so in the prophetic likeness\" (<em>Kalach Pitchei Chochmah</em> 7). That is how to read the lights, clouds, flames and walls of this book.</i> (<em>Pinot HaMerkavah</em>) <b>The First Corner of the Merkavah</b><sup class=\"footnote-marker\">2</sup><i class=\"footnote\" data-sofer-note=\"2\">The book is in four <em>pinot</em>, \"corners,\" and this is the first. The Ramchal does not say here why he calls them corners. Later in this pinah he speaks of the Name with which it opens as standing \"at the first corner of the dividing of the ways, according to the ways of the Merkavah,\" and he calls this corner \"the place of love.\" An old work of kabbalah, <em>Sefer Berit Menuchah</em>, divides the ways of Hashem's Name into four: \"the part of love, the part of peace, the part of <em>gevurah</em> and the part of <em>yirah</em>\"; and \"the part of love is called by the name Kuzu, which covers over everything\" (<em>Berit Menuchah</em>, the introduction). In <em>Sod HaMerkavah</em> he says what a corner is: \"and so the Merkavah has corners, and they are the general kinds of all that exists\" (<em>Sod HaMerkavah, Demut Adam VeHaYichud</em> 7). Each corner, then, is one of the broad ways under which all of Hashem's creation is led.</i> <b>The Order of the Work of the Merkavah</b><sup class=\"footnote-marker\">3</sup><i class=\"footnote\" data-sofer-note=\"3\"><em>Maaseh HaMerkavah</em>, \"the work of the Merkavah,\" is the Mishnah's name for the secrets of Yechezkel's vision, which are not taught \"to one person, unless he is wise and understands on his own\" (Mishnah <em>Chagigah</em> 2:1).</i><br>The Name <b>Kuzu,</b><sup class=\"footnote-marker\">4</sup><i class=\"footnote\" data-sofer-note=\"4\"><em>Kuzu</em> (כוזו) is the Name <em>Havayah</em> (י־ה־ו־ה) with each letter changed for the letter after it in the alef-beit: yud becomes kaf, heh becomes vav, vav becomes zayin (Recanati, <em>Va'etchanan</em>); in the Gra's words, it is the Name's substitute \"in the letters that come after\" (the Gra on the introduction to <em>Tikkunei Zohar</em>). Its number is thirty-nine (20+6+7+6), the number of \"Hashem is One\" (26 and 13), as the Ramchal says further on. That this Name covers, <em>Berit Menuchah</em> (see note 2) says too: when Hashem hears Yisrael's prayer and the praise of the malachim, His Name \"is called Kuzu ... which covered over all the lights\" (<em>Berit Menuchah</em>, the introduction). The Ramchal writes elsewhere that Names made of exchanged letters, Kuzu among them, belong to the Merkavah of the malach Metatron, through whom the world is led; and through them the flow of good comes down without the forces of impurity being jealous of it, for their jealousy is only over Yisrael's bond with Hashem above (the Ramchal's commentary on the Zohar at the beginning of <em>Mishpatim</em>).</i> <b>resplendent and mighty,</b> <b>goes out first,</b> <b>and covers all the Glory.</b> <b>And in it stands the power to open all the graves.</b><sup class=\"footnote-marker\">5</sup><i class=\"footnote\" data-sofer-note=\"5\">The Ramchal explains this in <em>Adir BaMarom</em>. The number of the Name Kuzu, thirty-nine, is the number of <em>tal</em>, dew; and just as a person's body is buried below in the earth, he writes, so its root is held bound above, and when Hashem wishes to bring the body out, the dew of life reaches that root. Then the pasuk says, <em>\"Behold, I am opening your graves, My people\"</em> (<em>Yechezkel</em> 37:12), \"and this is with the Name Kuzu, which also adds up to <em>tal</em>; and then the graves below too will be opened.\" In the same place he writes that the geulah \"is also a matter of the dead coming to life, and this is done with the Name Kuzu\" (<em>Adir BaMarom</em>, on the Idra's words \"from this skull drips dew\"). Chazal speak of the dew \"with which the Holy One, blessed is He, will bring the dead to life\" (<em>Chagigah</em> 12b; see <em>Yeshayahu</em> 26:19). In the same place he finds two dews in the second blessing of the Amidah: two Names with the number of <em>tal</em>, the Name יה״ו spelled out in full, and Kuzu. The first is the flow of kindness, \"<em>mechalkel chayim bechesed</em>, He sustains the living with kindness\"; but Kuzu, \"with it <em>mechayeh metim berachamim rabim</em>, He revives the dead with great mercy.\" An older work of kabbalah has the same blessing close on Kuzu: some say that at \"<em>mechayeh hametim</em>\" one should have in mind the Name <em>Havayah</em> together with the Name Kuzu (<em>Sefer Shoshan Sodot</em>, on the blessing of <em>Gevurot</em>).</i> <b>And if you ask, \"What are these graves?\"</b> <b>Come and see:</b> <b>seven impure levels stand one above the other.</b><sup class=\"footnote-marker\">6</sup><i class=\"footnote\" data-sofer-note=\"6\">The Zohar teaches the same order: \"just as there are levels and chambers on the side of holiness, so too on the side of impurity,\" and \"they are seven chambers, opposite the seven names by which Gehinnom is called\" (<em>Zohar</em>, <em>Pekudei</em> 263a). Chazal count those names: \"Gehinnom has seven names: <em>She'ol</em>, <em>Avadon</em>, <em>Be'er Shachat</em>, <em>Bor Sha'on</em>, <em>Tit HaYaven</em>, <em>Tzalmavet</em> and <em>Eretz HaTachtit</em>\" (<em>Eruvin</em> 19a).</i> <b>The first of them all is the <em>avi avot hatumah</em>,</b> \"the father of fathers of impurity.\"<sup class=\"footnote-marker\">7</sup><i class=\"footnote\" data-sofer-note=\"7\">In the laws of tumah, <em>avi avot hatumah</em> is the name for a dead body, the source of every other tumah. The Ramchal does not explain here why he gives the first of the levels this name; the seven levels, he says further on, are seven graves.</i> <b>And in this way they rise, one above the other.</b> <b>In them stand all kinds of fury and darkness,</b> <b>and from them go out kinds of destruction</b> <b>to cover the light that goes out from the upper sun,</b> <b>and clothes itself in the lower sun,</b> <b>and shines for the whole world.</b><sup class=\"footnote-marker\">8</sup><i class=\"footnote\" data-sofer-note=\"8\">The Ramchal does not explain here what the upper sun and the lower sun are, or how the light of the one clothes itself in the other; it is a hint he leaves closed.</i> <b>These clouds</b> of destruction <b>go up and come down,</b> <b>and there is no rain in them and no flow of good,</b> <b>only every kind of storm;</b> <b>and they are called \"the storms of Teman,\"</b> <b>and they go out from these seven graves.</b> <b>And the one appointed over them all</b> <b>is called by the name Teman;</b><sup class=\"footnote-marker\">9</sup><i class=\"footnote\" data-sofer-note=\"9\">The Ramchal says a little further on that the evil power \"is Mitzrayim, and it is Teman\" (see note 16).</i> <b>and of him it says:</b> <b><em>\"Your mighty men will be shattered, O Teman\"</em></b> (<em>Ovadyah</em> 1:9).<sup class=\"footnote-marker\">10</sup><i class=\"footnote\" data-sofer-note=\"10\">In its plain meaning the pasuk is Ovadyah's prophecy against Edom: Teman, a land of Edom named after a grandson of Esav (<em>Bereshit</em> 36:11), will see its warriors broken. The Ramchal reads Teman as the name of the power appointed over the evil clouds.</i> <b>For many princes of fury and destruction stand under his hand,</b> <b>and do things with might,</b> <b>against the might of the sun.</b> <b>And when the Holy One, blessed is He, brings the sun out of its sheath,</b><sup class=\"footnote-marker\">11</sup><i class=\"footnote\" data-sofer-note=\"11\">Reish Lakish said: \"There is no Gehinnom in the World to Come; rather, the Holy One, blessed is He, takes the sun out of its sheath: the tzaddikim are healed by it and the wicked are judged by it\" (<em>Nedarim</em> 8b). The Ramchal explains this image elsewhere. While Hashem's eye is \"inside its sheath, which is the covering, everything goes on with patience\"; once it is opened, \"what is needed is done at once, whether for judgment, Heaven forbid, or for kindness\" (<em>Adir BaMarom</em>, on the Idra Rabba's words about the eyes).</i> <b>then that might will be seen,</b> <b>and many heads of Yisrael will grow strong at that time,</b> <b>of whom it says:</b> <b><em>\"And those who love Him are like the sun going out in its might\"</em></b> (<em>Shofetim</em> 5:31), <b>as we will explain later.</b><sup class=\"footnote-marker\">12</sup><i class=\"footnote\" data-sofer-note=\"12\">He explains it further on in this pinah, where he speaks of the three hundred and ten worlds kept for those who love Hashem.</i> <b>And then these mighty ones of the side of evil</b> <b>will be shattered before Him:</b> <b><em>\"Your mighty men will be shattered, O Teman\"</em></b> (<em>Ovadyah</em> 1:9); <b>this is certainly so.</b>"
+   },
+   {
+    "ref": "ספר פנות המרכבה, S1:2",
+    "en": "<b>Come and see:</b> <b>these clouds spread out in the world into seven clouds,</b> <b>and they have seven evil names:</b> <b>Ketzafiel, Sa'ariron, Chamatchiron, Va'alshalyah, Shasfiel, Yo'achtiron, Avadyah.</b><sup class=\"footnote-marker\">13</sup><i class=\"footnote\" data-sofer-note=\"13\">The seven names are printed as the Ramchal writes them. No tradition of their vowels is known to us, so the Hebrew leaves them without vowels; the English spelling is only a guide for reading them. The first of them has a source in the Zohar, which describes the other side as standing \"in seven great levels.\" The first stands in darkness, of the color of smoke, \"and this color of smoke is called <em>Ketzafiel</em> the great; and it is the anger of people\" (<em>Zohar</em>, <em>Pekudei</em> 243a). <em>Ketzef</em> is \"fury,\" the word with which the Ramchal opens this pinah.</i> <b>And each of them sends out a cloud of its own.</b> <b>Of them it says:</b> <b><em>\"You have covered Yourself with a cloud, so that prayer cannot pass through\"</em></b> (<em>Eichah</em> 3:44).<sup class=\"footnote-marker\">14</sup><i class=\"footnote\" data-sofer-note=\"14\">In its plain meaning, Yirmeyahu laments that Hashem has hidden Himself behind a cloud, so that Yisrael's prayer does not reach Him. The Ramchal reads it of these seven clouds: as he says further on, as long as the graves are sealed, Yisrael's voice is hardly heard.</i>"
+   },
+   {
+    "ref": "ספר פנות המרכבה, S1:4",
+    "en": "<b>Come and see:</b> <b>these seven clouds are seven graves</b><sup class=\"footnote-marker\">24</sup><i class=\"footnote\" data-sofer-note=\"24\">The Ramchal says in <em>Kinat Hashem Tzevaot</em> why the forces of impurity are called graves. The Zohar says, \"the evil maidservant is a grave, and in her the mistress is imprisoned\" (<em>Zohar</em>, <em>Ki Tetze</em>). \"The work of the <em>sitra achra</em>,\" he writes, \"is to cover the lights and darken them\"; so it is a grave for whatever is holy, \"for when the light reaches there it is sealed and buried, and is not revealed at all.\"</i> <b>in which Yisrael were buried in galut.</b> <b>And while they are there in this burial,</b> <b>no light at all reaches them,</b> <b>and their voice is hardly heard,</b> <b>and it seems as if it does not reach above.</b> <b>And of them it says:</b> <b><em>\"Like the slain who lie in the grave\"</em></b> (<em>Tehillim</em> 88:6), <b>and so on.</b><sup class=\"footnote-marker\">25</sup><i class=\"footnote\" data-sofer-note=\"25\">In its plain meaning, the psalmist says he is counted among the dead, \"like the slain who lie in the grave, whom You remember no more.\" Our printed text has <em>shochnei</em>, \"who dwell,\" a slip; the pasuk has <em>shochvei</em>, \"who lie,\" and so we print it.</i> <b>And how does the Holy One, blessed is He, bring Yisrael out of them?</b> <b>He stirs the power of His rule,</b><sup class=\"footnote-marker\">26</sup><i class=\"footnote\" data-sofer-note=\"26\">The printed text marks its corrections here too: <em>kemo</em>, \"like,\" and the letter heh, in round brackets, are to be left out, and <em>ko'ach</em>, \"power,\" in square brackets, is to be read in: <em>ko'ach memshalto</em>, \"the power of His rule.\" The English follows the correction.</i> <b>in the secret of His supreme Oneness,</b> <b><em>\"Hashem is One\"</em></b> (<em>Devarim</em> 6:4);<sup class=\"footnote-marker\">27</sup><i class=\"footnote\" data-sofer-note=\"27\">The Ramchal explains this Oneness in <em>Kalach Pitchei Chochmah</em>: \"The Oneness of the Ein Sof, blessed is He, is that only His will exists, and no other will exists except from Him; therefore He alone rules\" (<em>Kalach Pitchei Chochmah</em> 1). Evil was allowed to exist for this very reason, he writes in <em>Da'at Tevunot</em>: the root of evil in Hashem's leading of the world is \"for the sake of revealing His Oneness, for evil must be revealed and allowed to do all that is in its nature, to show afterward the Oneness of His rule, when He turns it back to good\" (<em>Da'at Tevunot</em> 166). That rule is the power that opens the graves.</i> <b>and it,</b> \"Hashem is One,\" <b>has the number of this Name, Kuzu.</b> <b>And with this Name He opens the graves</b> <b>and brings them out of there.</b> <b>And this is the hope of Yisrael's geulah;</b> <b>and the secret of the <em>chevlei Mashiach</em> comes out of these graves.</b><sup class=\"footnote-marker\">28</sup><i class=\"footnote\" data-sofer-note=\"28\">The Ramchal speaks of this time in <em>Da'at Tevunot</em>: in the days just before Mashiach \"we should not be troubled if the tzaddikim are brought very low, and if people cry out and are not answered.\" All this comes about, he explains, \"because the tzaddikim cannot repair those breaches even by their merit, for the time causes it so, in order to bring out of it the complete <em>tikkun</em> that will come afterward, when His Oneness is revealed\" (<em>Da'at Tevunot</em> 170). In <em>Adir BaMarom</em> he says why the pangs come at all: \"the <em>chevlei Mashiach</em> were needed only like the <em>chibbut hakever</em>, the beating in the grave, which is needed to separate from a person the filth that clung to him; so the pangs were needed to separate the filth\" (<em>Adir BaMarom</em>, the first section).</i>"
+   }
+  ]
+ },
+ "commentaryMeta": {
+  "Insights on Pinot HaMerkavah": [
+   {
+    "ref": "Insights on Pinot HaMerkavah, The First Corner 10",
+    "heRef": "עיונים על ספר פנות המרכבה, פנה ראשונה י׳",
+    "indexTitle": "Insights on Pinot HaMerkavah",
+    "heTitle": "עיונים על ספר פנות המרכבה",
+    "sectionRef": "Insights on Pinot HaMerkavah, The First Corner 10",
+    "versions": [
+     {
+      "versionTitle": "Sofer's insights on the elucidation",
+      "language": "en"
+     }
+    ],
+    "prev": "Insights on Pinot HaMerkavah, The First Corner 5",
+    "next": "Insights on Pinot HaMerkavah, The Second Corner 17",
+    "links": [
+     [
+      {
+       "sourceRef": "ספר פנות המרכבה, S1:10",
+       "sourceHeRef": "ספר פנות המרכבה, פנה ראשונה י׳"
+      }
+     ]
+    ]
+   },
+   {
+    "ref": "Insights on Pinot HaMerkavah, The First Corner 5",
+    "heRef": "עיונים על ספר פנות המרכבה, פנה ראשונה ה׳",
+    "indexTitle": "Insights on Pinot HaMerkavah",
+    "heTitle": "עיונים על ספר פנות המרכבה",
+    "sectionRef": "Insights on Pinot HaMerkavah, The First Corner 5",
+    "versions": [
+     {
+      "versionTitle": "Sofer's insights on the elucidation",
+      "language": "en"
+     }
+    ],
+    "prev": null,
+    "next": "Insights on Pinot HaMerkavah, The First Corner 10",
+    "links": [
+     [
+      {
+       "sourceRef": "ספר פנות המרכבה, S1:5",
+       "sourceHeRef": "ספר פנות המרכבה, פנה ראשונה ה׳"
+      }
+     ]
+    ]
+   },
+   {
+    "ref": "Insights on Pinot HaMerkavah, The Fourth Corner 1",
+    "heRef": "עיונים על ספר פנות המרכבה, פנה רביעית של המרכבה א׳",
+    "indexTitle": "Insights on Pinot HaMerkavah",
+    "heTitle": "עיונים על ספר פנות המרכבה",
+    "sectionRef": "Insights on Pinot HaMerkavah, The Fourth Corner 1",
+    "versions": [
+     {
+      "versionTitle": "Sofer's insights on the elucidation",
+      "language": "en"
+     }
+    ],
+    "prev": "Insights on Pinot HaMerkavah, The Third Corner 19",
+    "next": "Insights on Pinot HaMerkavah, The Fourth Corner 3",
+    "links": [
+     [
+      {
+       "sourceRef": "ספר פנות המרכבה, S4:1",
+       "sourceHeRef": "ספר פנות המרכבה, פנה רביעית של המרכבה א׳"
+      }
+     ]
+    ]
+   }
+  ]
+ }
+}

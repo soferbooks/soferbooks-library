@@ -693,6 +693,12 @@ async function installConverted(title, entry, source, text, job, { triggerInferr
   let {files, firstSection, companions, tree} = converted;
   converted = null;
   activeJob.check();                   // (the last moment to cancel before writing)
+  // (a companion's own connections - our commentary's comments on their passages - read before its
+  //  files are let go: extras/sofer.js companionLinksOf)
+  const companionWhere = source.companionLinksOf
+    ? (companions || []).map(c => ({title: c.entry.title, heTitle: c.entry.heTitle, where: source.companionLinksOf(c)}))
+      .filter(x => x.where && x.where.ownLinks)
+    : [];
   try {
     await writeBook(title, files, activeJob);
     files = null;
@@ -724,6 +730,13 @@ async function installConverted(title, entry, source, text, job, { triggerInferr
   }
   await saveState();
   await collectLinks(title, entry, source, text, tree, at, activeJob);
+  for (const c of companionWhere) {
+    try {
+      await links.collect({title: c.title, heTitle: c.heTitle, tree: null, where: c.where});
+    } catch (e) {
+      console.log('extras: the links of', c.title, e);
+    }
+  }
   tree = null;
   text = null;
   if (activeJob.cancelled) {
