@@ -26,6 +26,7 @@ import { useHTMLViewStyles } from './useHTMLViewStyles';
 import isMac from './isMac';
 import MacTextList from './reader/MacTextList';
 import { useNakdan } from './reader/nakdan';
+import { imageRenderers } from './reader/htmlImages';
 
 
 /*
@@ -397,6 +398,7 @@ const ListItem = ({
       tagsStyles={heTags}
       systemFonts={SYSTEM_FONTS}
       bypassAnonymousTPhrasingNodes={false}
+      renderers={imageRenderers}
     />
   );
   const englishElem = (
@@ -409,6 +411,7 @@ const ListItem = ({
       tagsStyles={enTags}
       systemFonts={SYSTEM_FONTS}
       bypassAnonymousTPhrasingNodes={false}
+      renderers={imageRenderers}
     />
   );
 

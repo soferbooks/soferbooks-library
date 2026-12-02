@@ -18,6 +18,7 @@ import ReactNativeHapticFeedback from "react-native-haptic-feedback";
 import strings from './LocalizedStrings';
 import { SYSTEM_FONTS } from './Misc';
 import { useHTMLViewStyles } from './useHTMLViewStyles';
+import { ImgRenderer } from './reader/htmlImages';
 import { useGlobalState, useRenderersProps } from './Hooks';
 import { getTheme } from './StateManager';
 
@@ -122,7 +123,7 @@ const TextSegment = React.memo(({
           return (
             <TDefaultRenderer {...props} />
           );
-        }, a: LinkRenderer}}
+        }, a: LinkRenderer, img: ImgRenderer}}
       />
     </TouchableOpacity>
   );
