@@ -1,32 +1,35 @@
 /**
- * SoferBooks' own editions in the Sofer Library (owner, 2026-12-02): Pinot HaMerkavah with its
- * translator's notes and the Insights on it, each a commentary of its own linked to its passages
- * (the English keeps only each note's number); Moreh BeEtzba and
- * Sefer HaHiggayon with our translations. The sample is real: __tests__/fixtures/sofer-editions/
- * own-editions.json, written by Sofer's scripts/library_app/build_sofer_library.py --app-fixture and
- * taken in by scripts/sync-shared.js.
+ * SoferBooks' own editions in the Sofer Library (owner, 2026-12-02): Pinot HaMerkavah with our English
+ * and checked Hebrew, and its translator's notes and the Insights on it as ONE commentary of its own
+ * ("Notes and Insights on Pinot HaMerkavah"), a book of the catalogue linked to each passage - read as
+ * every Sofer Library book's own links are (extras/sofer.js linksOf), so apps from before this change
+ * show it too; Moreh BeEtzba and Sefer HaHiggayon with our translations. The sample is real:
+ * __tests__/fixtures/sofer-editions/own-editions.json, written by Sofer's
+ * scripts/library_app/build_sofer_library.py --app-fixture and taken in by scripts/sync-shared.js.
  */
-import { entryFor, companionLinksOf } from '../extras/sofer';
+import { entryFor, linksOf } from '../extras/sofer';
 import { chooseBooks } from '../extras/catalog';
 import { buildIndex } from '../extras/links';
 
 const SAMPLE = require('./fixtures/sofer-editions/own-editions.json');
 const PINOT = 'ספר פנות המרכבה';
-const INSIGHTS = 'Insights on Pinot HaMerkavah';
-const NOTES = 'Notes on Pinot HaMerkavah';
+const NOTES = 'Notes and Insights on Pinot HaMerkavah';
 const pinot = SAMPLE.books.find(b => b.title === PINOT);
+const notes = SAMPLE.books.find(b => b.title === NOTES);
 
 describe('our editions in the library', () => {
-  test('the catalogue entry: shown instead of the other copies, the notes and the Insights with it', () => {
+  test('the catalogue entry: shown instead of the other copies', () => {
     const e = entryFor(pinot);
     expect(e.preferred).toBe(true);
     expect(e.replaces).toEqual(expect.arrayContaining([PINOT, 'פנות המרכבה', 'Pinot HaMerkavah']));
     expect(e.enTitle).toBe('Pinot HaMerkavah');
-    expect(e.companions.map(c => c.title)).toEqual([NOTES, INSIGHTS]);
-    for (const c of e.companions) {
-      expect(c.base_text_titles).toEqual([PINOT]);
-      expect(c.dependence).toBe('Commentary');
-    }
+  });
+
+  test('the notes and insights: one commentary of its own on the book', () => {
+    const e = entryFor(notes);
+    expect(e.base_text_titles).toEqual([PINOT]);
+    expect(e.dependence).toBe('Commentary');
+    expect(e.categories).toEqual(entryFor(pinot).categories);
   });
 
   test('ours is used instead of Sefaria\'s and Otzaria\'s copies', () => {
@@ -37,30 +40,30 @@ describe('our editions in the library', () => {
     };
     const {books, replaced} = chooseBooks(toc, catalogs);
     expect(books[PINOT].source).toBe('sofer_library');
+    expect(books[NOTES].source).toBe('sofer_library');
     expect(books['Moreh BeEtzba'].source).toBe('sofer_library');
     expect(replaced['Moreh BeEtzba']).toBe('Moreh BeEtzba');
     expect(Object.values(books).filter(b => b.heTitle === PINOT)).toHaveLength(1);
   });
 
-  test.each([NOTES, INSIGHTS])('each piece of %s is listed among its passage\'s commentaries', title => {
-    const metas = SAMPLE.commentaryMeta[title];
+  test('each note and insight is listed among its passage\'s commentaries', () => {
+    const metas = SAMPLE.commentaryMeta[NOTES];
     const files = Object.fromEntries(metas.map(m => [`${m.ref}.metadata.json`, m]));
-    const entry = entryFor(pinot).companions.find(c => c.title === title);
-    const where = companionLinksOf({entry, files});
+    const where = linksOf(entryFor(notes), {book: {files}});
     expect(where.ownLinks.length).toBeGreaterThan(0);
     expect(where.ownLinks.every(l => l.r === 'base' && l.t.startsWith(`${PINOT}, `))).toBe(true);
-    const index = buildIndex([{title, links: where.ownLinks}]);
+    const index = buildIndex([{title: NOTES, links: where.ownLinks}]);
     const first = where.ownLinks[0];
     const section = first.t.slice(0, first.t.lastIndexOf(':'));
-    const onPassage = index.get(section).filter(r => r.anchor === first.t);
-    expect(onPassage).toEqual(expect.arrayContaining([expect.objectContaining({other: first.a, commentary: true})]));
-    expect(index.commentaries.has(title)).toBe(true);
+    expect(index.get(section).filter(r => r.anchor === first.t))
+      .toEqual(expect.arrayContaining([expect.objectContaining({other: first.a, commentary: true})]));
+    expect(index.commentaries.has(NOTES)).toBe(true);
   });
 
-  test('the English keeps only each note\'s number', () => {
+  test('the English has no notes or note numbers in it', () => {
+    expect(SAMPLE.passages[PINOT].length).toBeGreaterThan(0);
     for (const p of SAMPLE.passages[PINOT]) {
-      expect(p.en).toMatch(/<sup>\d+<\/sup>/);
-      expect(p.en).not.toMatch(/class="footnote"/);
+      expect(p.en).not.toMatch(/<sup|class="footnote"|data-sofer-note/);
     }
   });
 });

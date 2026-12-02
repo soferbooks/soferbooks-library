@@ -53,6 +53,38 @@
    "size": 686485
   },
   {
+   "title": "Notes and Insights on Pinot HaMerkavah",
+   "heTitle": "הערות ועיונים על ספר פנות המרכבה",
+   "enTitle": "Notes and Insights on Pinot HaMerkavah",
+   "kind": "edition",
+   "categories": [
+    "Kabbalah",
+    "Ramchal"
+   ],
+   "heCategories": [
+    "קבלה",
+    "רמח\"ל"
+   ],
+   "license": [
+    "CC-BY-SA"
+   ],
+   "versions": [
+    {
+     "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes and insights",
+     "language": "en",
+     "license": "CC-BY-SA"
+    }
+   ],
+   "droppedVersions": [],
+   "firstSection": "Notes and Insights on Pinot HaMerkavah, S1 1",
+   "dependence": "Commentary",
+   "base_text_titles": [
+    "ספר פנות המרכבה"
+   ],
+   "file": "Notes-and-Insights-on-Pinot-HaMerkavah-36b5c7a9.zip",
+   "size": 139238
+  },
+  {
    "title": "Sefer HaHiggayon",
    "heTitle": "ספר ההגיון",
    "enTitle": "Sefer HaHiggayon",
@@ -149,116 +181,70 @@
     "Pinot HaMerkavah"
    ],
    "enTitle": "Pinot HaMerkavah",
-   "companions": [
-    {
-     "title": "Notes on Pinot HaMerkavah",
-     "heTitle": "הערות המתרגם על ספר פנות המרכבה",
-     "enTitle": "Notes on Pinot HaMerkavah",
-     "kind": "edition",
-     "categories": [
-      "Kabbalah",
-      "Ramchal"
-     ],
-     "heCategories": [
-      "קבלה",
-      "רמח\"ל"
-     ],
-     "license": [
-      "CC-BY-SA"
-     ],
-     "versions": [
-      {
-       "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes",
-       "language": "en",
-       "license": "CC-BY-SA"
-      }
-     ],
-     "droppedVersions": [],
-     "firstSection": "Notes on Pinot HaMerkavah, S1 1",
-     "dependence": "Commentary",
-     "base_text_titles": [
-      "ספר פנות המרכבה"
-     ],
-     "companionOf": "ספר פנות המרכבה",
-     "file": "Notes-on-Pinot-HaMerkavah-f671bd78.zip",
-     "size": 131685,
-     "sha256": "d22c8dca03a1f24802d556a74cca76478b3a59db1966d2c24965b63e99163b1d",
-     "md5": "c250270451d178dd49e5187f5eef5067"
-    },
-    {
-     "title": "Insights on Pinot HaMerkavah",
-     "heTitle": "עיונים על ספר פנות המרכבה",
-     "enTitle": "Insights on Pinot HaMerkavah",
-     "kind": "edition",
-     "categories": [
-      "Kabbalah",
-      "Ramchal"
-     ],
-     "heCategories": [
-      "קבלה",
-      "רמח\"ל"
-     ],
-     "license": [
-      "CC-BY-SA"
-     ],
-     "versions": [
-      {
-       "versionTitle": "Sofer's insights on the elucidation",
-       "language": "en",
-       "license": "CC-BY-SA"
-      }
-     ],
-     "droppedVersions": [],
-     "firstSection": "Insights on Pinot HaMerkavah, The First Corner 1",
-     "dependence": "Commentary",
-     "base_text_titles": [
-      "ספר פנות המרכבה"
-     ],
-     "companionOf": "ספר פנות המרכבה",
-     "file": "Insights-on-Pinot-HaMerkavah-4afaf912.zip",
-     "size": 39898,
-     "sha256": "f1b2a25816af08351ec87c8f1e14e275747c1473b09e80b6517abba0af77bfe7",
-     "md5": "123fae5c638d681d673a9fb769efc1ca"
-    }
-   ],
    "file": "book-c4418ff6.zip",
-   "size": 906559
+   "size": 904525
   }
  ],
  "passages": {
-  "Moreh BeEtzba": [],
-  "Sefer HaHiggayon": [],
+  "Moreh BeEtzba": [
+   {
+    "ref": "Moreh BeEtzba 1:1",
+    "en": "<big><strong>Siman 1</strong></big>"
+   },
+   {
+    "ref": "Moreh BeEtzba 1:2",
+    "en": "<b>Personal practices. “Declare the signs” (Isaiah 41:23):</b>"
+   },
+   {
+    "ref": "Moreh BeEtzba 1:3",
+    "en": "Before any study and before any mitzvah (commandment), and especially when giving charity, it is good to have thoughts of repentance, and afterward let Israel say: “For the sake of the unification of the Holy One, blessed be He, and His Divine Presence, in fear and love and in love and fear, to unite the Name י״ה with ו״ה in complete unity, in the name of all Israel. May the pleasantness of Hashem our God be upon us,” and so on (Psalms 90:17). Pay no attention to anyone who makes light of this, as I wrote in the booklet Simchat HaRegel, with Heaven's help."
+   }
+  ],
+  "Sefer HaHiggayon": [
+   {
+    "ref": "Sefer HaHiggayon 1:1",
+    "en": "The whole order of logic, what it is and the need for it. The transition from the sensible to the sensible and the imagined, and from the imagined to the abstract and the imagined, and from the imagined to the abstract and the imagined. Here is the whole work of the intellect and its endeavor to attain the truth of things. Indeed, it may happen that it errs in them, and what it attains from them will be false; therefore it will need instruction to recognize the places where error may occur and know how to guard against them until its cognition becomes correct. And the whole of this instruction is what is called the discipline of logic."
+   },
+   {
+    "ref": "Sefer HaHiggayon 1:2",
+    "en": "The essential activity of the intellect in its pursuit of knowledge is examination, until it recognizes each thing as distinct in itself and distinguished from all else. However, since in all beings there are things that resemble one another and things that differ from one another, the intellect will not complete its task unless it is perfected in both operations, which are: comparison and distinction."
+   },
+   {
+    "ref": "Sefer HaHiggayon 1:3",
+    "en": "In each of these two operations, error may occur: by treating as similar what is not similar, or by distinguishing what is not truly distinct. Therefore both require study, training, and ordered rules that will keep one on the correct path and prevent deviation, until the goal is properly achieved."
+   }
+  ],
   "ספר פנות המרכבה": [
    {
     "ref": "ספר פנות המרכבה, S1:1",
-    "en": "[The first of the book's four \"corners\" (<em>pinot</em>; one is a <em>pinah</em>) is the corner of love. It opens with the holy Name <em>Kuzu</em>, whose number is that of \"Hashem is One,\" and which holds the power to open \"the graves\": seven impure levels that send out clouds of storm, ruled by a power called Teman, to cover the light that shines on the world. Against them stand the seven Clouds of Glory, and the going out of Mitzrayim shows the pattern: the evil clouds were split when Yisrael left Mitzrayim, and entirely at Matan Torah, by the upper shofar; at the end of days the shofar will remove them for good. These clouds are Yisrael's graves in galut. The graves have been opened, but Yisrael are still inside them, and since then a war goes on between the lights above and the clouds, growing fiercer the more Yisrael's voices rise. Then the Ramchal shows what the Name brings out: four flames of love that quiet the turmoil, and four things whose first letters spell <em>Kuzu</em>: <em>Kavod</em>, <em>Shevach</em>, <em>Zechut</em> and <em>Pe'er</em>. They are the Glory that shines on the tzaddikim; the praise, with the three hundred and ten worlds kept for those who love Hashem; a pure light that guides them on their way; and a threefold cord, the rope of Yaakov, that binds all of Yisrael's souls together. Around the Merkavah (the whole order of forces through which Hashem leads the world) stands a wall of fire with one gate, open to Yisrael, and over it the King's rule. The corner ends by reading the <em>mincha</em>, the meal-offering, in this light: its fine flour, its oil and its frankincense, Michael the Kohen Gadol above, and the fire of love in which it all rises. The Machon Ramchal edition draws from this corner one lesson: the geulah begins before the galut ends. The grave is already open, though Yisrael are still inside it, and so it has been from the going out of Mitzrayim until the final geulah.]<br><b>The Corners of the Merkavah</b><sup>1</sup> (<em>Pinot HaMerkavah</em>) <b>The First Corner of the Merkavah</b><sup>2</sup> <b>The Order of the Work of the Merkavah</b><sup>3</sup><br>The Name <b>Kuzu,</b><sup>4</sup> <b>resplendent and mighty,</b> <b>goes out first,</b> <b>and covers all the Glory.</b> <b>And in it stands the power to open all the graves.</b><sup>5</sup> <b>And if you ask, \"What are these graves?\"</b> <b>Come and see:</b> <b>seven impure levels stand one above the other.</b><sup>6</sup> <b>The first of them all is the <em>avi avot hatumah</em>,</b> \"the father of fathers of impurity.\"<sup>7</sup> <b>And in this way they rise, one above the other.</b> <b>In them stand all kinds of fury and darkness,</b> <b>and from them go out kinds of destruction</b> <b>to cover the light that goes out from the upper sun,</b> <b>and clothes itself in the lower sun,</b> <b>and shines for the whole world.</b><sup>8</sup> <b>These clouds</b> of destruction <b>go up and come down,</b> <b>and there is no rain in them and no flow of good,</b> <b>only every kind of storm;</b> <b>and they are called \"the storms of Teman,\"</b> <b>and they go out from these seven graves.</b> <b>And the one appointed over them all</b> <b>is called by the name Teman;</b><sup>9</sup> <b>and of him it says:</b> <b><em>\"Your mighty men will be shattered, O Teman\"</em></b> (<em>Ovadyah</em> 1:9).<sup>10</sup> <b>For many princes of fury and destruction stand under his hand,</b> <b>and do things with might,</b> <b>against the might of the sun.</b> <b>And when the Holy One, blessed is He, brings the sun out of its sheath,</b><sup>11</sup> <b>then that might will be seen,</b> <b>and many heads of Yisrael will grow strong at that time,</b> <b>of whom it says:</b> <b><em>\"And those who love Him are like the sun going out in its might\"</em></b> (<em>Shofetim</em> 5:31), <b>as we will explain later.</b><sup>12</sup> <b>And then these mighty ones of the side of evil</b> <b>will be shattered before Him:</b> <b><em>\"Your mighty men will be shattered, O Teman\"</em></b> (<em>Ovadyah</em> 1:9); <b>this is certainly so.</b>"
+    "en": "[The first of the book's four \"corners\" (<em>pinot</em>; one is a <em>pinah</em>) is the corner of love. It opens with the holy Name <em>Kuzu</em>, whose number is that of \"Hashem is One,\" and which holds the power to open \"the graves\": seven impure levels that send out clouds of storm, ruled by a power called Teman, to cover the light that shines on the world. Against them stand the seven Clouds of Glory, and the going out of Mitzrayim shows the pattern: the evil clouds were split when Yisrael left Mitzrayim, and entirely at Matan Torah, by the upper shofar; at the end of days the shofar will remove them for good. These clouds are Yisrael's graves in galut. The graves have been opened, but Yisrael are still inside them, and since then a war goes on between the lights above and the clouds, growing fiercer the more Yisrael's voices rise. Then the Ramchal shows what the Name brings out: four flames of love that quiet the turmoil, and four things whose first letters spell <em>Kuzu</em>: <em>Kavod</em>, <em>Shevach</em>, <em>Zechut</em> and <em>Pe'er</em>. They are the Glory that shines on the tzaddikim; the praise, with the three hundred and ten worlds kept for those who love Hashem; a pure light that guides them on their way; and a threefold cord, the rope of Yaakov, that binds all of Yisrael's souls together. Around the Merkavah (the whole order of forces through which Hashem leads the world) stands a wall of fire with one gate, open to Yisrael, and over it the King's rule. The corner ends by reading the <em>mincha</em>, the meal-offering, in this light: its fine flour, its oil and its frankincense, Michael the Kohen Gadol above, and the fire of love in which it all rises. The Machon Ramchal edition draws from this corner one lesson: the geulah begins before the galut ends. The grave is already open, though Yisrael are still inside it, and so it has been from the going out of Mitzrayim until the final geulah.]<br><b>The Corners of the Merkavah</b> (<em>Pinot HaMerkavah</em>) <b>The First Corner of the Merkavah</b> <b>The Order of the Work of the Merkavah</b><br>The Name <b>Kuzu,</b> <b>resplendent and mighty,</b> <b>goes out first,</b> <b>and covers all the Glory.</b> <b>And in it stands the power to open all the graves.</b> <b>And if you ask, \"What are these graves?\"</b> <b>Come and see:</b> <b>seven impure levels stand one above the other.</b> <b>The first of them all is the <em>avi avot hatumah</em>,</b> \"the father of fathers of impurity.\" <b>And in this way they rise, one above the other.</b> <b>In them stand all kinds of fury and darkness,</b> <b>and from them go out kinds of destruction</b> <b>to cover the light that goes out from the upper sun,</b> <b>and clothes itself in the lower sun,</b> <b>and shines for the whole world.</b> <b>These clouds</b> of destruction <b>go up and come down,</b> <b>and there is no rain in them and no flow of good,</b> <b>only every kind of storm;</b> <b>and they are called \"the storms of Teman,\"</b> <b>and they go out from these seven graves.</b> <b>And the one appointed over them all</b> <b>is called by the name Teman;</b> <b>and of him it says:</b> <b><em>\"Your mighty men will be shattered, O Teman\"</em></b> (<em>Ovadyah</em> 1:9). <b>For many princes of fury and destruction stand under his hand,</b> <b>and do things with might,</b> <b>against the might of the sun.</b> <b>And when the Holy One, blessed is He, brings the sun out of its sheath,</b> <b>then that might will be seen,</b> <b>and many heads of Yisrael will grow strong at that time,</b> <b>of whom it says:</b> <b><em>\"And those who love Him are like the sun going out in its might\"</em></b> (<em>Shofetim</em> 5:31), <b>as we will explain later.</b> <b>And then these mighty ones of the side of evil</b> <b>will be shattered before Him:</b> <b><em>\"Your mighty men will be shattered, O Teman\"</em></b> (<em>Ovadyah</em> 1:9); <b>this is certainly so.</b>"
    },
    {
     "ref": "ספר פנות המרכבה, S1:2",
-    "en": "<b>Come and see:</b> <b>these clouds spread out in the world into seven clouds,</b> <b>and they have seven evil names:</b> <b>Ketzafiel, Sa'ariron, Chamatchiron, Va'alshalyah, Shasfiel, Yo'achtiron, Avadyah.</b><sup>13</sup> <b>And each of them sends out a cloud of its own.</b> <b>Of them it says:</b> <b><em>\"You have covered Yourself with a cloud, so that prayer cannot pass through\"</em></b> (<em>Eichah</em> 3:44).<sup>14</sup>"
+    "en": "<b>Come and see:</b> <b>these clouds spread out in the world into seven clouds,</b> <b>and they have seven evil names:</b> <b>Ketzafiel, Sa'ariron, Chamatchiron, Va'alshalyah, Shasfiel, Yo'achtiron, Avadyah.</b> <b>And each of them sends out a cloud of its own.</b> <b>Of them it says:</b> <b><em>\"You have covered Yourself with a cloud, so that prayer cannot pass through\"</em></b> (<em>Eichah</em> 3:44)."
    },
    {
     "ref": "ספר פנות המרכבה, S1:4",
-    "en": "<b>Come and see:</b> <b>these seven clouds are seven graves</b><sup>24</sup> <b>in which Yisrael were buried in galut.</b> <b>And while they are there in this burial,</b> <b>no light at all reaches them,</b> <b>and their voice is hardly heard,</b> <b>and it seems as if it does not reach above.</b> <b>And of them it says:</b> <b><em>\"Like the slain who lie in the grave\"</em></b> (<em>Tehillim</em> 88:6), <b>and so on.</b><sup>25</sup> <b>And how does the Holy One, blessed is He, bring Yisrael out of them?</b> <b>He stirs the power of His rule,</b><sup>26</sup> <b>in the secret of His supreme Oneness,</b> <b><em>\"Hashem is One\"</em></b> (<em>Devarim</em> 6:4);<sup>27</sup> <b>and it,</b> \"Hashem is One,\" <b>has the number of this Name, Kuzu.</b> <b>And with this Name He opens the graves</b> <b>and brings them out of there.</b> <b>And this is the hope of Yisrael's geulah;</b> <b>and the secret of the <em>chevlei Mashiach</em> comes out of these graves.</b><sup>28</sup>"
+    "en": "<b>Come and see:</b> <b>these seven clouds are seven graves</b> <b>in which Yisrael were buried in galut.</b> <b>And while they are there in this burial,</b> <b>no light at all reaches them,</b> <b>and their voice is hardly heard,</b> <b>and it seems as if it does not reach above.</b> <b>And of them it says:</b> <b><em>\"Like the slain who lie in the grave\"</em></b> (<em>Tehillim</em> 88:6), <b>and so on.</b> <b>And how does the Holy One, blessed is He, bring Yisrael out of them?</b> <b>He stirs the power of His rule,</b> <b>in the secret of His supreme Oneness,</b> <b><em>\"Hashem is One\"</em></b> (<em>Devarim</em> 6:4); <b>and it,</b> \"Hashem is One,\" <b>has the number of this Name, Kuzu.</b> <b>And with this Name He opens the graves</b> <b>and brings them out of there.</b> <b>And this is the hope of Yisrael's geulah;</b> <b>and the secret of the <em>chevlei Mashiach</em> comes out of these graves.</b>"
    }
   ]
  },
  "commentaryMeta": {
-  "Notes on Pinot HaMerkavah": [
+  "Notes and Insights on Pinot HaMerkavah": [
    {
-    "ref": "Notes on Pinot HaMerkavah, S1 1",
-    "heRef": "הערות המתרגם על ספר פנות המרכבה, פנה ראשונה א׳",
-    "indexTitle": "Notes on Pinot HaMerkavah",
-    "heTitle": "הערות המתרגם על ספר פנות המרכבה",
-    "sectionRef": "Notes on Pinot HaMerkavah, S1 1",
+    "ref": "Notes and Insights on Pinot HaMerkavah, S1 1",
+    "heRef": "הערות ועיונים על ספר פנות המרכבה, פנה ראשונה א׳",
+    "indexTitle": "Notes and Insights on Pinot HaMerkavah",
+    "heTitle": "הערות ועיונים על ספר פנות המרכבה",
+    "sectionRef": "Notes and Insights on Pinot HaMerkavah, S1 1",
     "versions": [
      {
-      "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes",
+      "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes and insights",
       "language": "en"
      }
     ],
     "prev": null,
-    "next": "Notes on Pinot HaMerkavah, S1 2",
+    "next": "Notes and Insights on Pinot HaMerkavah, S1 2",
     "links": [
      [
       {
@@ -335,20 +321,26 @@
     ]
    },
    {
-    "ref": "Notes on Pinot HaMerkavah, S1 10",
-    "heRef": "הערות המתרגם על ספר פנות המרכבה, פנה ראשונה י׳",
-    "indexTitle": "Notes on Pinot HaMerkavah",
-    "heTitle": "הערות המתרגם על ספר פנות המרכבה",
-    "sectionRef": "Notes on Pinot HaMerkavah, S1 10",
+    "ref": "Notes and Insights on Pinot HaMerkavah, S1 10",
+    "heRef": "הערות ועיונים על ספר פנות המרכבה, פנה ראשונה י׳",
+    "indexTitle": "Notes and Insights on Pinot HaMerkavah",
+    "heTitle": "הערות ועיונים על ספר פנות המרכבה",
+    "sectionRef": "Notes and Insights on Pinot HaMerkavah, S1 10",
     "versions": [
      {
-      "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes",
+      "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes and insights",
       "language": "en"
      }
     ],
-    "prev": "Notes on Pinot HaMerkavah, S1 9",
-    "next": "Notes on Pinot HaMerkavah, S1 11",
+    "prev": "Notes and Insights on Pinot HaMerkavah, S1 9",
+    "next": "Notes and Insights on Pinot HaMerkavah, S1 11",
     "links": [
+     [
+      {
+       "sourceRef": "ספר פנות המרכבה, S1:10",
+       "sourceHeRef": "ספר פנות המרכבה, פנה ראשונה י׳"
+      }
+     ],
      [
       {
        "sourceRef": "ספר פנות המרכבה, S1:10",
@@ -382,19 +374,19 @@
     ]
    },
    {
-    "ref": "Notes on Pinot HaMerkavah, S1 11",
-    "heRef": "הערות המתרגם על ספר פנות המרכבה, פנה ראשונה י״א",
-    "indexTitle": "Notes on Pinot HaMerkavah",
-    "heTitle": "הערות המתרגם על ספר פנות המרכבה",
-    "sectionRef": "Notes on Pinot HaMerkavah, S1 11",
+    "ref": "Notes and Insights on Pinot HaMerkavah, S1 11",
+    "heRef": "הערות ועיונים על ספר פנות המרכבה, פנה ראשונה י״א",
+    "indexTitle": "Notes and Insights on Pinot HaMerkavah",
+    "heTitle": "הערות ועיונים על ספר פנות המרכבה",
+    "sectionRef": "Notes and Insights on Pinot HaMerkavah, S1 11",
     "versions": [
      {
-      "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes",
+      "versionTitle": "Classic English, elucidated with notes, translated with AI by Sofer - notes and insights",
       "language": "en"
      }
     ],
-    "prev": "Notes on Pinot HaMerkavah, S1 10",
-    "next": "Notes on Pinot HaMerkavah, S1 12",
+    "prev": "Notes and Insights on Pinot HaMerkavah, S1 10",
+    "next": "Notes and Insights on Pinot HaMerkavah, S1 12",
     "links": [
      [
       {
@@ -418,77 +410,6 @@
       {
        "sourceRef": "ספר פנות המרכבה, S1:11",
        "sourceHeRef": "ספר פנות המרכבה, פנה ראשונה י״א"
-      }
-     ]
-    ]
-   }
-  ],
-  "Insights on Pinot HaMerkavah": [
-   {
-    "ref": "Insights on Pinot HaMerkavah, The First Corner 10",
-    "heRef": "עיונים על ספר פנות המרכבה, פנה ראשונה י׳",
-    "indexTitle": "Insights on Pinot HaMerkavah",
-    "heTitle": "עיונים על ספר פנות המרכבה",
-    "sectionRef": "Insights on Pinot HaMerkavah, The First Corner 10",
-    "versions": [
-     {
-      "versionTitle": "Sofer's insights on the elucidation",
-      "language": "en"
-     }
-    ],
-    "prev": "Insights on Pinot HaMerkavah, The First Corner 5",
-    "next": "Insights on Pinot HaMerkavah, The Second Corner 17",
-    "links": [
-     [
-      {
-       "sourceRef": "ספר פנות המרכבה, S1:10",
-       "sourceHeRef": "ספר פנות המרכבה, פנה ראשונה י׳"
-      }
-     ]
-    ]
-   },
-   {
-    "ref": "Insights on Pinot HaMerkavah, The First Corner 5",
-    "heRef": "עיונים על ספר פנות המרכבה, פנה ראשונה ה׳",
-    "indexTitle": "Insights on Pinot HaMerkavah",
-    "heTitle": "עיונים על ספר פנות המרכבה",
-    "sectionRef": "Insights on Pinot HaMerkavah, The First Corner 5",
-    "versions": [
-     {
-      "versionTitle": "Sofer's insights on the elucidation",
-      "language": "en"
-     }
-    ],
-    "prev": null,
-    "next": "Insights on Pinot HaMerkavah, The First Corner 10",
-    "links": [
-     [
-      {
-       "sourceRef": "ספר פנות המרכבה, S1:5",
-       "sourceHeRef": "ספר פנות המרכבה, פנה ראשונה ה׳"
-      }
-     ]
-    ]
-   },
-   {
-    "ref": "Insights on Pinot HaMerkavah, The Fourth Corner 1",
-    "heRef": "עיונים על ספר פנות המרכבה, פנה רביעית של המרכבה א׳",
-    "indexTitle": "Insights on Pinot HaMerkavah",
-    "heTitle": "עיונים על ספר פנות המרכבה",
-    "sectionRef": "Insights on Pinot HaMerkavah, The Fourth Corner 1",
-    "versions": [
-     {
-      "versionTitle": "Sofer's insights on the elucidation",
-      "language": "en"
-     }
-    ],
-    "prev": "Insights on Pinot HaMerkavah, The Third Corner 19",
-    "next": "Insights on Pinot HaMerkavah, The Fourth Corner 3",
-    "links": [
-     [
-      {
-       "sourceRef": "ספר פנות המרכבה, S4:1",
-       "sourceHeRef": "ספר פנות המרכבה, פנה רביעית של המרכבה א׳"
       }
      ]
     ]
