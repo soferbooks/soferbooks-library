@@ -161,9 +161,11 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     }
     // (a commentary's comment: its dibbur hamaschil in bold, as SoferBooks prints it)
     if (he) { parts.push(<InlineCommentaryHe key={`he${i}`} t={activeT} he={he} dibbur={dibbur || ownBold} nakdan={nakdan} style={[localStyles.he, { fontFamily: hebFont }, color, { fontSize: size * 1.1 * hebScale, lineHeight: size * 1.6 }]} />); }
+    // (shown as text, its English in the translation's lighter colour - owner, 2026-12-04: "the english on
+    //  commentaries seems darker than english on translation")
     // (LRM first: English Rashi opens with the Hebrew words it explains, and Android then laid the
     // whole paragraph out right to left - its closing period at the start of the line, ".daytime")
-    if (en) { parts.push(<Text selectable={Platform.OS !== 'android'} key={`en${i}`} style={[localStyles.en, color, { fontSize: size, lineHeight: size * 1.45 }]}>{LRM + en}</Text>); }
+    if (en) { parts.push(<Text selectable={Platform.OS !== 'android'} key={`en${i}`} style={[localStyles.en, color, asText ? theme.bilingualEnglishText : null, { fontSize: size, lineHeight: size * 1.45 }]}>{LRM + en}</Text>); }
     // (a comment tapped: Copy and Report Error on that comment - owner, 2026-11-27: "have a report
     //  error on commentary button when someone has commentary showing inline")
     const ref = items[i] && items[i].ref;
