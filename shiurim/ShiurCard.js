@@ -30,7 +30,7 @@ export const useShiurimOpinion = () => {
   return opinion;
 };
 
-export const ShiurCard = ({ id, amount = 1, text, onOpenConverter, testID }) => {
+export const ShiurCard = ({ id, amount = 1, text, onOpenConverter, testID, wholeCardOpens = false }) => {
   const { theme, interfaceLanguage } = useGlobalState();
   const opinion = useShiurimOpinion();
   const u = UNITS[id];
@@ -40,9 +40,17 @@ export const ShiurCard = ({ id, amount = 1, text, onOpenConverter, testID }) => 
   const title = isHeb ? (text || unitLabel(id, amount, 'he')) : `${unitLabel(id, amount, 'en')}${text ? ` · ${text}` : ''}`;
   const dir = isHeb ? local.rtl : null;
   const align = isHeb ? local.right : null;
+  // (in the Measurements list the whole card opens the converter on its measure, a › by its title -
+  //  not an "Open converter" under every card: owner, 2026-12-04)
+  const tapCard = wholeCardOpens && onOpenConverter;
+  const Card = tapCard ? TouchableOpacity : View;
+  const cardProps = tapCard ? { onPress: () => onOpenConverter(id, amount), accessibilityRole: 'button', accessibilityHint: strings.shiurim.open_converter } : {};
   return (
-    <View style={[local.card, theme.lighterGreyBorder]} testID={testID || `shiur-card-${id}`}>
-      <Text style={[local.title, theme.text, align]}>{title}</Text>
+    <Card style={[local.card, theme.lighterGreyBorder]} testID={testID || `shiur-card-${id}`} {...cardProps}>
+      <View style={[local.titleRow, dir]}>
+        <Text style={[local.title, theme.text, align, { flexShrink: 1 }]}>{title}</Text>
+        {tapCard ? <Text style={[local.chevron, theme.secondaryText]}>{isHeb ? '‹' : '›'}</Text> : null}
+      </View>
       <Text style={[local.kind, theme.secondaryText, align]}>{kindLabel(u.kind)}</Text>
       {rows.map(r => (
         <View key={r.id} style={[local.row, theme.lighterGreyBorder, dir]}>
@@ -53,12 +61,12 @@ export const ShiurCard = ({ id, amount = 1, text, onOpenConverter, testID }) => 
           </View>
         </View>
       ))}
-      {onOpenConverter ? (
+      {onOpenConverter && !tapCard ? (
         <TouchableOpacity onPress={() => onOpenConverter(id, amount)} accessibilityRole="button" style={[local.open, dir]}>
           <Text style={[local.openText, theme.brandColorText]}>{strings.shiurim.open_converter}</Text>
         </TouchableOpacity>
       ) : null}
-    </View>
+    </Card>
   );
 };
 ShiurCard.propTypes = {
@@ -66,6 +74,7 @@ ShiurCard.propTypes = {
   amount: PropTypes.number,
   text: PropTypes.string,
   onOpenConverter: PropTypes.func,
+  wholeCardOpens: PropTypes.bool,
 };
 
 /** The connections panel's Measurements: every measure in the passage on screen */
@@ -75,7 +84,7 @@ export const MeasurementsBox = ({ measurements, onOpenConverter }) => {
   return (
     <ScrollView contentContainerStyle={local.box}>
       {(measurements || []).map((m, i) => (
-        <ShiurCard key={`${m.id}|${m.amount}|${i}`} id={m.id} amount={m.amount} text={m.text} onOpenConverter={onOpenConverter} />
+        <ShiurCard key={`${m.id}|${m.amount}|${i}`} id={m.id} amount={m.amount} text={m.text} onOpenConverter={onOpenConverter} wholeCardOpens />
       ))}
       <Text style={[local.note, theme.secondaryText, isHeb ? local.right : null]}>{strings.shiurim.note}</Text>
     </ScrollView>
@@ -89,7 +98,9 @@ MeasurementsBox.propTypes = {
 const local = StyleSheet.create({
   box: { padding: 12, paddingBottom: 80 },
   card: { borderWidth: 1, borderRadius: 8, padding: 12, marginBottom: 10 },
+  titleRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { fontSize: 16, fontWeight: '500' },
+  chevron: { fontSize: 22, marginStart: 8 },
   kind: { fontSize: 13, marginBottom: 4 },
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 7, borderTopWidth: StyleSheet.hairlineWidth },
   rtl: { flexDirection: 'row-reverse' },

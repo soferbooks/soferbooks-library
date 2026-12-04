@@ -38,6 +38,7 @@ const TextRange = React.memo(({
   inlineCommentary,
   commentaryNakdan,
   reportCommentaryError,
+  renderBelow,
 }) => {
   const { themeStr, textLanguage, biLayout, fontSize, vocalization } = useContext(GlobalStateContext);
 
@@ -169,6 +170,7 @@ const TextRange = React.memo(({
         </View>
         {inlineCommentary ?
           <InlineCommentary links={rowData.related?.links} sourceKey={inlineCommentary} nakdan={!!commentaryNakdan} inside onReport={reportCommentaryError} /> : null}
+        {renderBelow ? renderBelow({ data: rowData }) : null}
         </View>
         { bulletMargin }
       </View>
@@ -192,6 +194,7 @@ TextRange.propTypes = {
   inlineCommentary:   PropTypes.string, // the source shown under the passage (reader/InlineCommentary.js)
   commentaryNakdan:   PropTypes.bool,   // ... with Dicta's nikud where it has none
   reportCommentaryError: PropTypes.func, // (ref, text): "Report Error" on a comment under the passage
+  renderBelow:        PropTypes.func,   // ({data}) => a sheet's targum under its verse, inside the highlight
 };
 
 export default TextRange;

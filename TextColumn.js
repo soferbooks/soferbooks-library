@@ -820,9 +820,11 @@ class TextColumn extends React.PureComponent {
           inlineCommentary={this.props.inlineCommentary && item.type === ROW_TYPES.SEGMENT && !this.props.isSheet ? this.props.inlineCommentary : null}
           commentaryNakdan={!!this.props.commentaryNakdan}
           reportCommentaryError={this.props.reportCommentaryError}
+          // (a sheet's targum under its verse - the Chok's Onkelos - inside the verse's highlight, as the
+          //  reader's commentary under a passage is: owner, 2026-12-04)
+          renderBelow={this.props.isSheet && this.props.sheetInlineFor && item.type === ROW_TYPES.SEGMENT && item.data.related?.links ?
+            this.renderSheetInline : null}
         />
-        {this.props.isSheet && this.props.sheetInlineFor && item.type === ROW_TYPES.SEGMENT && item.data.related?.links ?
-          this.renderSheetInline(item) : null}
       </View>
     );
   };
@@ -840,7 +842,7 @@ class TextColumn extends React.PureComponent {
     }
     // (the targum as the printed Chok sets it: under its verse, smaller, in the text's own colour,
     //  no line between them - owner, 2026-11-22)
-    return key ? <InlineCommentary links={links} sourceKey={key} nakdan={false} asText /> : null;
+    return key ? <InlineCommentary links={links} sourceKey={key} nakdan={false} asText inside /> : null;
   };
 
   renderSheetMedia = ({ item }) => {

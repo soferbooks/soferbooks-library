@@ -1311,6 +1311,29 @@ describe('Mac default freeform text selection (replacing Dictionary on Mac only)
     expect(isMac()).toBe(false);
   });
 
+  test("a sheet's targum under its verse (the Chok's Onkelos) is inside the verse's highlight (owner, 2026-12-04)", () => {
+    const { getTheme } = require('../StateManager');
+    const TextRange = require('../TextRange').default;
+    const { Text } = require('react-native');
+    const theme = getTheme('white');
+    const below = jest.fn(() => <Text>ואמר מה משכונא</Text>);
+    let inst;
+    act(() => { inst = renderer.create(
+      <GlobalStateContext.Provider value={{ ...DEFAULT_STATE, theme, textLanguage: 'hebrew' }}>
+        <TextRange
+          showToast={jest.fn()}
+          rowData={{ content: { segmentNumber: 18, he: 'ויאמר מה הערבון', text: '' }, sectionIndex: 0, rowIndex: 0, highlight: true }}
+          segmentRef="Genesis 38:18" showSegmentNumbers={true} textSegmentPressed={jest.fn()} setRowRef={jest.fn()}
+          setRowRefInitY={jest.fn()} shareCurrentSegment={jest.fn()} getDisplayedText={jest.fn()} isSheet renderBelow={below}
+        />
+      </GlobalStateContext.Provider>); });
+    const box = inst.root.findAll(n => n.type === 'View' && [].concat(n.props.style).includes(theme.segmentHighlight))[0];
+    expect(box).toBeTruthy();
+    expect(box.findAll(n => n.type === 'Text' && [].concat(n.props.children).join('') === 'ואמר מה משכונא').length).toBe(1);
+    expect(below.mock.calls[0][0].data.content.segmentNumber).toBe(18);
+    act(() => { inst.unmount(); });
+  });
+
   test('TextRange makes no word a dictionary tap target, anywhere (owner, 2026-11-22: the dictionary has its own search box)', () => {
     const { getTheme } = require('../StateManager');
     const TextRange = require('../TextRange').default;

@@ -185,7 +185,8 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     // (asText: within the verse's own margins - the number column either side - so it starts where
     //  the verse's line does: owner, 2026-11-22)
     // (inside: in the passage's own box, between its number and bullet, so the passage's highlight covers it - TextRange)
-    <View style={asText ? [readerStyles.readerSideMargin, localStyles.textBox]
+    //  (asText and inside: already within the verse's box - TextRange - so no margins of its own)
+    <View style={asText ? (inside ? [localStyles.textBox, { marginTop: 12 }] : [readerStyles.readerSideMargin, localStyles.textBox])
       : [inside ? localStyles.insideBox : localStyles.box, theme.lighterGreyBorder]}>
       {parts}
     </View>
@@ -211,9 +212,12 @@ const localStyles = StyleSheet.create({
   box: { marginHorizontal: 32, marginBottom: 10, paddingTop: 4, borderTopWidth: 1 },
   insideBox: { marginTop: 6, marginBottom: 6, paddingTop: 4, borderTopWidth: 1 },
   textBox: { marginBottom: 10 },
-  he: { writingDirection: 'rtl', textAlign: 'right', fontFamily: CSS_CLASS_STYLES.hebrew.fontFamily },
+  // (justified, as the verse above it is - owner, 2026-12-04: "the commentary text (onkelos) is not fully justified")
+  // (direction: Android lays a justified paragraph's last line out from the left without it, as the reader's own text does - useHTMLViewStyles.js)
+  //  (on Android only, as the reader's text: iOS justifies Hebrew to the left since RN 0.77)
+  he: { writingDirection: 'rtl', ...(Platform.OS === 'android' ? { direction: 'rtl', textAlign: 'justify' } : { textAlign: 'right' }), fontFamily: CSS_CLASS_STYLES.hebrew.fontFamily },
   // the reader's own English text font (serif, as in the main text), not the system sans
-  en: { textAlign: 'left', marginTop: 2, fontFamily: CSS_CLASS_STYLES.english.fontFamily },
+  en: { textAlign: Platform.OS === 'android' ? 'justify' : 'left', marginTop: 2, fontFamily: CSS_CLASS_STYLES.english.fontFamily },
   nameHe: { writingDirection: 'rtl', textAlign: 'right', fontWeight: 'bold', marginTop: 4 },
   nameEn: { textAlign: 'left', fontWeight: 'bold', marginTop: 4 },
 });

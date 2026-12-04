@@ -12,7 +12,7 @@ import ReaderApp from '../ReaderApp';
 import AutocompletePage from '../search/AutocompletePage';
 import { TextsPage } from '../TextsPage';
 import Sefaria from '../sefaria';
-import { ShiurCard } from '../shiurim/ShiurCard';
+import { ShiurCard, MeasurementsBox } from '../shiurim/ShiurCard';
 import { measureForWord, findMeasures } from '../shiurim/shiurim';
 import { setShiurimOpinion } from '../shiurim/shiurimPrefs';
 import ConnectionsPanel from '../ConnectionsPanel';
@@ -41,6 +41,19 @@ describe('the card', () => {
     const button = inst.root.findAll(n => n.props.accessibilityRole === 'button' && n.props.onPress)[0];
     act(() => button.props.onPress());
     expect(open).toHaveBeenCalledWith('amah', 20);
+    act(() => inst.unmount());
+  });
+});
+
+describe("the panel's Measurements", () => {
+  test('each card opens the converter on its own measure when tapped; no "Open converter" under each', () => {
+    const open = jest.fn();
+    const inst = mount(MeasurementsBox, { measurements: findMeasures('מבוי שהוא גבוה למעלה מעשרים אמה. והרחב מעשר אמות'), onOpenConverter: open });
+    expect(texts(inst)).not.toContain(strings.shiurim.open_converter);
+    const cards = inst.root.findAll(n => typeof n.type !== 'string' && n.props.accessibilityRole === 'button' && n.props.onPress && n.props.testID, { deep: false });
+    expect(cards.length).toBe(2);
+    act(() => cards[1].props.onPress());
+    expect(open).toHaveBeenCalledWith('amah', 10);
     act(() => inst.unmount());
   });
 });
