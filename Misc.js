@@ -992,7 +992,8 @@ const ButtonToggleSet= ({ options, active }) => {
           const isActive = active === (typeof option.value == 'undefined' ? option.name : option.value);
           return (
             <TouchableOpacity key={option.name} onPress={option.onPress} style={[styles.buttonToggle, isActive ? styles.buttonToggleActive : null]}>
-              <Text  style={[theme.text, isActive ? styles.buttonToggleActiveText : null, isHeb? styles.heInt : styles.enInt]}>
+              {/* (centred also when it wraps: "R' Moshe Feinstein" took two lines, its lines on the left - owner, 2026-12-04) */}
+              <Text  style={[theme.text, isActive ? styles.buttonToggleActiveText : null, isHeb? styles.heInt : styles.enInt, { textAlign: 'center' }]}>
                 { option.text }
               </Text>
             </TouchableOpacity>
