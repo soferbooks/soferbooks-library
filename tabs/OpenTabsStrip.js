@@ -8,17 +8,19 @@ import { CategoryColorLine } from '../Misc';
 import styles from '../Styles';
 import strings from '../LocalizedStrings';
 import Sefaria from '../sefaria';
-import { PinnedTabBar, tabLabel } from './ReaderTabBar';
+import { PinnedTabBar, tabLabel, tabMenuOptions, showOptions } from './ReaderTabBar';
 import { isPinned, pinnedFirst } from './tabState';
 
 /**
  * Home page strip of the reader's open tabs, in the tab bar's order (pinned ones first).
- * Tapping one opens the reader on that tab at its place. Renders nothing when no tabs are open.
+ * Tapping one opens the reader on that tab at its place; long-pressing one gives the tab bar's menu
+ * (Pin/Unpin, Add to home screen, Close, Close other tabs - owner, 2026-12-04: pin tabs from the home
+ * screen). Renders nothing when no tabs are open.
  * Data and the open handler come from ReaderApp through ReaderAppContext.
  * `Header`: the heading component (the home page passes its own section heading, in Cinzel).
  */
 const OpenTabsStrip = ({ Header = null }) => {
-  const { readerTabs, openReaderTab } = useContext(ReaderAppContext);
+  const { readerTabs, openReaderTab, tabMenu } = useContext(ReaderAppContext);
   const { theme, menuLanguage } = useGlobalState();
   const scrollRef = useRef(null);
   const tabs = readerTabs?.tabs || [];
@@ -35,7 +37,9 @@ const OpenTabsStrip = ({ Header = null }) => {
       <ScrollView ref={scrollRef} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={isHeb ? localStyles.rtl : null}
         onContentSizeChange={() => { if (isHeb && scrollRef.current) { scrollRef.current.scrollToEnd({ animated: false }); } }}>
         {ordered.map(tab => (
-          <TouchableOpacity key={tab.id} onPress={() => openReaderTab(tab.id)} style={[localStyles.card, theme.lighterGreyBorder, theme.mainTextPanel, isPinned(tab) ? localStyles.cardPinned : null]}>
+          <TouchableOpacity key={tab.id} onPress={() => openReaderTab(tab.id)}
+            onLongPress={tabMenu ? () => showOptions(tabMenuOptions(tab, tabMenu)) : undefined}
+            accessibilityHint={tabMenu ? strings.tabs.long_press_hint : undefined} style={[localStyles.card, theme.lighterGreyBorder, theme.mainTextPanel, isPinned(tab) ? localStyles.cardPinned : null]}>
             {/* a pinned tab: the gold bar along the top, as in the tab bar */}
             {isPinned(tab) ? <View style={localStyles.pinSpace}><PinnedTabBar /></View> : null}
             <CategoryColorLine category={Sefaria.primaryCategoryForTitle(tab.title)} thickness={3} />

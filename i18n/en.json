@@ -389,6 +389,7 @@
     "tabs.opened_new_tab_pinned": "Opened in a new tab — your pinned place is kept",
     "tabs.go_to_pinned": "Go to pinned tab",
     "tabs.pin_limit": "You can pin up to {count} tabs. Unpin one first.",
+    "tabs.long_press_hint": "Long-press to pin, add to the home screen or close",
     "tabs.pin_tab": "Pin tab",
     "tabs.pinned_tab": "Pinned tab",
     "tabs.recently_closed": "Recently closed",

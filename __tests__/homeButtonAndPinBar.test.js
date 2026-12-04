@@ -221,4 +221,27 @@ describe('a pinned tab is marked by a gold bar along its top', () => {
     expect(allText(inst)).not.toContain('📌');
     act(() => { inst.unmount(); });
   });
+
+  // owner, 2026-12-04: "can u allow pin tabs from the home screen?"
+  test("a home page card's long-press gives the tab bar's menu: pin, home screen, close", () => {
+    const ActionSheet = require('react-native-action-sheet').default;
+    const spy = jest.spyOn(ActionSheet, 'showActionSheetWithOptions').mockImplementation(() => {});
+    const tabMenu = { onClose: jest.fn(), onCloseOthers: jest.fn(), onPin: jest.fn(), onUnpin: jest.fn(), onAddToHomeScreen: jest.fn() };
+    let inst;
+    act(() => {
+      inst = renderer.create(
+        <ReaderAppContext.Provider value={{ readerTabs: { tabs, activeTabId: 'a', archived: [] }, openReaderTab: jest.fn(), tabMenu }}>
+          <TestContextWrapper child={OpenTabsStrip} childProps={{}} />
+        </ReaderAppContext.Provider>);
+    });
+    const cards = inst.root.findAll(n => typeof n.props.onLongPress === 'function' && n.props.accessibilityHint);
+    const unpinned = cards.find(c => !c.findAll(n => n.props.testID === 'pinned-tab-bar').length);
+    act(() => { unpinned.props.onLongPress(); });
+    const [opts, choose] = spy.mock.calls[0];
+    expect(opts.options).toContain(strings.tabs.pin_tab);
+    act(() => { choose(opts.options.indexOf(strings.tabs.pin_tab)); });
+    expect(tabMenu.onPin).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
+    act(() => { inst.unmount(); });
+  });
 });

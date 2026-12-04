@@ -3324,6 +3324,11 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
         readerTabs: this.state.readerTabs,
         openReaderTab: this.openReaderTabFromHome,
         openScheduleItem: this.openScheduleItem,
+        // the home page's Open Tabs cards: long-press gives the tab bar's menu (pin, home screen, close)
+        tabMenu: {
+          onClose: this.closeReaderTab, onCloseOthers: this.closeOtherReaderTabs,
+          onPin: this.pinReaderTab, onUnpin: this.unpinReaderTab, onAddToHomeScreen: this.addReaderTabToHomeScreen,
+        },
       };
     }
     return this._contextValue;

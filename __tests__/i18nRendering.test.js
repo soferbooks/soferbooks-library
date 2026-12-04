@@ -140,6 +140,9 @@ const renderedText = (inst) => [
   // usually a TouchableOpacity.
   ...inst.root.findAll(node => typeof node.props?.accessibilityLabel === 'string')
     .map(node => node.props.accessibilityLabel),
+  // and their hints (what a long-press does, as on the home page's Open Tabs cards)
+  ...inst.root.findAll(node => typeof node.props?.accessibilityHint === 'string')
+    .map(node => node.props.accessibilityHint),
 ];
 
 /**
@@ -1808,11 +1811,12 @@ describe('Reader tabs', () => {
 
   test('the home page strip of open tabs renders in both languages', () => {
     const strip = () => (
-      <ReaderAppContext.Provider value={{ readerTabs: { tabs, activeTabId: 'a', archived: [] }, openReaderTab: noop }}>
+      <ReaderAppContext.Provider value={{ readerTabs: { tabs, activeTabId: 'a', archived: [] }, openReaderTab: noop,
+        tabMenu: { onClose: noop, onCloseOthers: noop, onPin: noop, onUnpin: noop } }}>
         {wrap(OpenTabsStrip, {})()}
       </ReaderAppContext.Provider>
     );
-    expectScreenLocalizes(strip, ['tabs.open_tabs']);
+    expectScreenLocalizes(strip, ['tabs.open_tabs', 'tabs.long_press_hint']);
   });
 
   test('the split view pane renders in both languages', () => {

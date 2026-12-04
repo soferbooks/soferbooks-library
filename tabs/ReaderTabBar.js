@@ -189,7 +189,7 @@ export const tabLabel = (tab, isHeb, { passage = false } = {}) => {
   return passage ? raw : compactEnTabRef(raw);
 };
 
-const showOptions = (options, onChoose) => {
+export const showOptions = (options, onChoose) => {
   ActionSheet.showActionSheetWithOptions({
     options: [...options.map(o => o.label), strings.common.cancel],
     cancelButtonIndex: options.length,
