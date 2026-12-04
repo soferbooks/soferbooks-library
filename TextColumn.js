@@ -34,6 +34,7 @@ import isMac from './isMac';
 import MacTextColumn from './reader/MacTextColumn';
 const ViewPort  = Dimensions.get('window');
 import { followedSegment } from './reader/followedSegment';
+import { tapScrollBy } from './reader/panelLayout';
 
 import {
   LoadingView,
@@ -81,6 +82,7 @@ class TextColumn extends React.PureComponent {
     updateTitle:        PropTypes.func,
     textSegmentPressed: PropTypes.func,
     textListVisible:    PropTypes.bool,
+    panelOpenFlex:      PropTypes.number,   // the panel's share of the reader once open (tapScrollBy)
     next:               PropTypes.string,
     scheduleEnd:        PropTypes.object,   /* the day's schedule, when its last reading is loaded */
     prev:               PropTypes.string,
@@ -506,15 +508,11 @@ class TextColumn extends React.PureComponent {
           console.log("target Y is no good :(", segmentRef);
         }
       } else {
-        const loc = this.sectionItemMap && this.sectionItemMap.get(segmentRef);
-        const { startY, endY } = this.getSegScrollPos(segmentRef);
-        if (startY > 0 && loc && this.sectionListRef) {  // only scroll when segment top is visible on screen
-          this.sectionListRef.scrollToLocation({
-              animated: false,
-              sectionIndex: loc.sectionIndex,
-              itemIndex: loc.itemIndex,
-              viewPosition: 0,
-          });
+        // (moved only when the opening panel would cover it, and then to right under the top bar -
+        //  by its measured place, not scrollToLocation, which on the phone left it lower down)
+        const by = this.rowYHash[segmentRef] ? tapScrollBy(this.getSegScrollPos(segmentRef), this.state.scrollViewHeight, this.props.panelOpenFlex) : null;
+        if (by != null && this.sectionListRef) {
+          this.sectionListRef._wrapperListRef._listRef.scrollToOffset({ animated: false, offset: this.currentY + by });
         }
 
       }

@@ -3570,6 +3570,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                   heRef={this.state.heRef}
                   textSegmentPressed={ this.textSegmentPressed }
                   textListVisible={this.state.textListVisible}
+                  panelOpenFlex={this.state.textListFlexPreference}
                   next={this.state.next}
                   prev={this.state.prev}
                   scheduleEnd={activeSchedule && isLastReading(activeSchedule, this.state.sectionArray[this.state.sectionArray.length - 1]) ? activeSchedule : null}

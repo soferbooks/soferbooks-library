@@ -374,7 +374,9 @@ describe('TextColumn Next Daf selection, scroll tracking, and explicit bold dete
   test('maps Next Daf segments to real sectionIndex/itemIndex, handles large scroll jumps, and marks noAutoDibbur', () => {
     const props = makeProps();
     const tc = new TextColumn(props);
-    tc.sectionListRef = { scrollToLocation: jest.fn(), scrollToOffset: jest.fn() };
+    const listScroll = jest.fn();
+    tc.sectionListRef = { scrollToLocation: jest.fn(), _wrapperListRef: { _listRef: { scrollToOffset: listScroll } } };
+    tc.state.scrollViewHeight = 1000;
     tc.rowYHash['Niddah 32a:2'] = { y: 1200, height: 80 };
     tc.currentY = 100;
 
@@ -382,13 +384,9 @@ describe('TextColumn Next Daf selection, scroll tracking, and explicit bold dete
     expect(tc.state.dataSource[0].data[0].data.noAutoDibbur).toBe(false);
     expect(tc.state.dataSource[1].data[0].data.noAutoDibbur).toBe(true);
 
+    // (below where the opening panel will reach: brought up right under the top bar, by its own place)
     tc.textSegmentPressed(1, 1, 'Niddah 32a:2', true);
-    expect(tc.sectionListRef.scrollToLocation).toHaveBeenCalledWith({
-      animated: false,
-      sectionIndex: 1,
-      itemIndex: 1,
-      viewPosition: 0,
-    });
+    expect(listScroll).toHaveBeenCalledWith({ animated: false, offset: 1200 });
     expect(props.textSegmentPressed).toHaveBeenCalledWith(1, 1, 'Niddah 32a:2', true, true);
 
     props.textSegmentPressed.mockClear();

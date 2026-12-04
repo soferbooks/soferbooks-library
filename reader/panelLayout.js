@@ -52,3 +52,17 @@ export const displayMenuTop = (tabBarHeight = 0, scheduleBarHeight = 0) => {
   const extra = (tabBarHeight || 0) + (scheduleBarHeight || 0);
   return extra > 0 ? READER_HEADER_HEIGHT + extra : undefined;
 };
+
+/**
+ * A passage tapped with the panel closed (owner, 2026-12-04: "if clicked segment will be under the
+ * commentary bar, it should jump to right under the top bar but if it won't be covered at all, then
+ * stay put"): how far to scroll so it is right under the top bar - or null, to leave the page still.
+ * startY/endY: the passage's top and bottom on screen; viewHeight: the text's height now (panel closed);
+ * panelFlex: the panel's share of it once open. A passage whose top is already above the screen is
+ * left as it is (one tapped while reading its middle).
+ */
+export const tapScrollBy = ({ startY, endY }, viewHeight, panelFlex = DEFAULT_PANEL_FLEX) => {
+  if (!(startY > 0) || !(viewHeight > 0)) { return null; }
+  const textBottom = viewHeight * (1 - panelFlex);
+  return endY > textBottom ? startY : null;
+};

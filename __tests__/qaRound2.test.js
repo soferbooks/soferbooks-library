@@ -170,3 +170,20 @@ describe('a Hebrew title inside an English sentence', () => {
     expect(isolate('זמרת הארץ')).toBe('⁨זמרת הארץ⁩');
   });
 });
+
+describe('a passage tapped with the panel closed (tapScrollBy)', () => {
+  const { tapScrollBy } = require('../reader/panelLayout');
+  // a 1000-high page; the panel, once open, takes its lower 60%: text left 0..400
+  test('not covered by the opening panel: the page stays still', () => {
+    expect(tapScrollBy({ startY: 100, endY: 380 }, 1000, 0.6)).toBeNull();
+  });
+  test('covered (even its end): brought up right under the top bar', () => {
+    expect(tapScrollBy({ startY: 300, endY: 500 }, 1000, 0.6)).toBe(300);
+    expect(tapScrollBy({ startY: 700, endY: 900 }, 1000, 0.6)).toBe(700);
+    expect(tapScrollBy({ startY: 100, endY: 380 }, 1000, 0.8)).toBe(100);  // a taller panel
+  });
+  test('its top already above the screen, or nothing measured: left as it is', () => {
+    expect(tapScrollBy({ startY: -50, endY: 900 }, 1000, 0.6)).toBeNull();
+    expect(tapScrollBy({ startY: 100, endY: 900 }, 0, 0.6)).toBeNull();
+  });
+});
