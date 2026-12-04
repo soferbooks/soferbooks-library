@@ -182,7 +182,7 @@ const HomePageHeader = ({ openRef, openHistory }) => (
     </View>
 );
 
-const HomePageFooter = ({ openAbout, openRef, openLearningSchedules }) => {
+const HomePageFooter = ({ openAbout, openRef, openLearningSchedules, openShiurim }) => {
     const { theme } = useGlobalState();
     return (
         <View>
@@ -191,6 +191,12 @@ const HomePageFooter = ({ openAbout, openRef, openLearningSchedules }) => {
                 <TodaysLearning openRef={openRef} openLearningSchedules={openLearningSchedules} />
             </View>
             <View style={styles.homeFooter}>
+                {/* the shiurim converter (owner, 2026-12-04), beside About */}
+                {openShiurim ? (
+                    <SefariaPressable onPress={() => openShiurim()} extraStyles={[{marginBottom: 14}]}>
+                        <InterfaceText stringKey={"shiurim.title"} extraStyles={[styles.fontSize16, theme.secondaryText]}/>
+                    </SefariaPressable>
+                ) : null}
                 <SefariaPressable onPress={openAbout}>
                     <InterfaceText stringKey={"about.about_soferbooks"} extraStyles={[styles.fontSize16, theme.secondaryText]}/>
                 </SefariaPressable>
@@ -199,7 +205,7 @@ const HomePageFooter = ({ openAbout, openRef, openLearningSchedules }) => {
     );
 };
 
-export const TextsPage = ({categories, setCategories, openRef, openLearningSchedules, onBack, openAbout, openHistory}) => {
+export const TextsPage = ({categories, setCategories, openRef, openLearningSchedules, onBack, openAbout, openHistory, openShiurim}) => {
     const { theme, menuLanguage } = useGlobalState();
     const { width } = useWindowDimensions();
     const isTablet = width >= 600;
@@ -232,7 +238,7 @@ export const TextsPage = ({categories, setCategories, openRef, openLearningSched
                         openHistory={openHistory}
                     />
                 }
-                ListFooterComponent={<HomePageFooter openAbout={openAbout} openRef={openRef} openLearningSchedules={openLearningSchedules} />}
+                ListFooterComponent={<HomePageFooter openAbout={openAbout} openRef={openRef} openLearningSchedules={openLearningSchedules} openShiurim={openShiurim} />}
                 keyExtractor={item => item.category}
                 renderItem={({ item }) => (
                     <View style={isTablet ? { width: '48.5%' } : undefined}>

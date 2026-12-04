@@ -16,6 +16,8 @@ import AutocompleteList from './AutocompleteList';
 import SearchBar from './SearchBar';
 import styles from '../Styles';
 import strings from '../LocalizedStrings';
+import { parseMeasureQuery } from '../shiurim/shiurim';
+import { ShiurCard } from '../shiurim/ShiurCard';
 
 class AutocompletePage extends React.Component {
   static propTypes = {
@@ -81,6 +83,8 @@ class AutocompletePage extends React.Component {
   }
 
   render() {
+    // a measure typed ("4 amos", "revi'is", "כזית"): its size by the poskim above the results (owner, 2026-12-04)
+    const measure = parseMeasureQuery(this.props.query);
     return (
       <View style={[styles.menu, {paddingHorizontal: 15}, this.props.theme.mainTextPanel]}>
         <PageHeader><Header titleKey={"common.search"}/></PageHeader>
@@ -95,6 +99,11 @@ class AutocompletePage extends React.Component {
           onChange={this.props.onChange}
           hideSearchButton={true}
         />
+        {measure ? (
+          <View style={{marginTop: 10}}>
+            <ShiurCard id={measure.id} amount={measure.amount} onOpenConverter={this.props.openShiurim} testID="search-shiur" />
+          </View>
+        ) : null}
         <AutocompleteList
           openUri={this.props.openUri}
           interfaceLanguage={this.props.interfaceLanguage}

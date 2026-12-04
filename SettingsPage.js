@@ -30,6 +30,9 @@ import {
 import { GlobalStateContext, DispatchContext, STATE_ACTIONS, getTheme } from './StateManager';
 import styles from './Styles';
 import strings from './LocalizedStrings';
+import { OPINIONS as SHIURIM_OPINIONS } from './shiurim/shiurim';
+import { setShiurimOpinion } from './shiurim/shiurimPrefs';
+import { useShiurimOpinion } from './shiurim/ShiurCard';
 import {
   PackagesState,
   Tracker as DownloadTracker,
@@ -392,6 +395,31 @@ export const KeepScreenOnSetting = ({ langStyle }) => {
   );
 };
 
+/**
+ * Shiurim: the opinion shown first wherever measures are shown (shiurim/shiurim.js), and the
+ * converter itself (owner, 2026-12-04).
+ */
+export const ShiurimSetting = ({ langStyle, openShiurim }) => {
+  const globalState = useContext(GlobalStateContext);
+  const theme = getTheme(globalState.themeStr);
+  const opinion = useShiurimOpinion();
+  const isHeb = globalState.interfaceLanguage === 'hebrew';
+  return (
+    <View style={styles.settingsSection} testID="shiurim-setting">
+      <Text style={[langStyle, styles.settingsSectionHeader, theme.tertiaryText]}>{strings.shiurim.settings_header}</Text>
+      <ButtonToggleSet
+        options={SHIURIM_OPINIONS.map(o => ({ name: o.id, text: isHeb ? o.he : o.en, onPress: () => setShiurimOpinion(o.id) }))}
+        lang={globalState.interfaceLanguage}
+        active={opinion} />
+      {openShiurim ? (
+        <TouchableOpacity onPress={() => openShiurim()} accessibilityRole="button" style={{ marginTop: 8, marginHorizontal: 4 }}>
+          <Text style={[langStyle, theme.brandColorText, { fontSize: 15 }]}>{strings.shiurim.title}</Text>
+        </TouchableOpacity>
+      ) : null}
+    </View>
+  );
+};
+
 export const SefariaLinksSetting = ({ langStyle }) => {
   const globalState = useContext(GlobalStateContext);
   const theme = getTheme(globalState.themeStr);
@@ -454,7 +482,7 @@ const AppVersionSection = ({ versionNumber, langStyle, headerStyle }) => {
   );
 }
 
-const SettingsPage = ({ close, openUri }) => {
+const SettingsPage = ({ close, openUri, openShiurim }) => {
   const [numPressesDebug, setNumPressesDebug] = useState(0);
   const globalState = useContext(GlobalStateContext);
   const { themeStr, interfaceLanguage, downloadNetworkSetting } = globalState;
@@ -529,6 +557,7 @@ const SettingsPage = ({ close, openUri }) => {
           </TouchableWithoutFeedback>
           <OfflineSearchSetting langStyle={langStyle} />
           <KeepScreenOnSetting langStyle={langStyle} />
+          <ShiurimSetting langStyle={langStyle} openShiurim={openShiurim} />
           <SefariaLinksSetting langStyle={langStyle} />
           <AppVersionSection
             versionNumber={VersionNumber.appVersion}

@@ -26,6 +26,7 @@ import { iconData } from '../IconData';
 import SettingsPage, { SefariaLinksSetting, OfflineSearchSetting, KeepScreenOnSetting } from '../SettingsPage';
 import { _setOfflineSearchForTests } from '../searchPrefs';
 import ConnectionsPanel from '../ConnectionsPanel';
+import ShiurimPage from '../shiurim/ShiurimPage';
 import ConnectionsPanelHeader from '../ConnectionsPanelHeader';
 import TextList from '../TextList';
 import LexiconBox from '../LexiconBox';
@@ -444,9 +445,10 @@ describe('Settings screen', () => {
   test('renders its labels in both languages', () => {
     Sefaria.isGettinToBePurimTime = jest.fn(() => false);
     expectScreenLocalizes(
-      wrap(SettingsPage, { close: noop, openUri: noop }),
+      wrap(SettingsPage, { close: noop, openUri: noop, openShiurim: noop }),
       [
         'common.settings',
+        'shiurim.settings_header', 'shiurim.title',
         'settings.text_language', 'languages.english', 'languages.hebrew', 'settings.bilingual',
         'settings.interface_language',
         'settings.reading_history', 'common.on_fem', 'common.off_fem',
@@ -617,6 +619,15 @@ describe('Connections panel on Ezra 1:1', () => {
       'connections.resources', 'connections.related_texts', 'connections.tools',
       'versions.about_this_text', 'versions.translations', 'connections.dictionary',
       'common.more', 'common.copy', 'common.share', 'connections.report_error', 'connections.view_on_site',
+    ]);
+  });
+
+  // the measures in the passage (shiurim, owner 2026-12-04): the button, its list, the card over the dictionary
+  const ERUVIN = [{ id: 'amah', amount: 20, text: 'מעשרים אמה' }, { id: 'reviis', amount: 1, text: 'רביעית' }];
+  test("the passage's measurements render in both languages", () => {
+    expectScreenLocalizes(wrap(ConnectionsPanel, { ...ezraProps(null), measurements: ERUVIN }), ['shiurim.measurements']);
+    expectScreenLocalizes(wrap(ConnectionsPanel, { ...ezraProps('measurements'), measurements: ERUVIN, openShiurim: noop }), [
+      'shiurim.kind_length', 'shiurim.kind_volume', 'shiurim.strict', 'shiurim.open_converter', 'shiurim.note',
     ]);
   });
 
@@ -1807,6 +1818,16 @@ describe('Reader tabs', () => {
       tabLabel: { en: 'Chok LeYisrael — Tuesday, 10 Nov', he: 'חק לישראל — יום שלישי, ל׳ חשון' }, items: [], bounded: true,
     };
     expectScreenLocalizes(wrap(ScheduleEndMarker, { schedule }), ['learning_schedules.day_done']);
+  });
+
+  test('the shiurim converter renders in both languages', () => {
+    expectScreenLocalizes(wrap(ShiurimPage, { close: noop, start: { id: 'amah', amount: 4 } }), [
+      'shiurim.title', 'shiurim.kind_length', 'shiurim.kind_volume', 'shiurim.kind_weight', 'shiurim.kind_time',
+      'shiurim.your_opinion', 'shiurim.amount', 'shiurim.in_other_units', 'shiurim.note', 'shiurim.sources',
+    ]);
+    expectScreenLocalizes(wrap(ShiurimPage, { close: noop, start: { id: 'amah', amount: 4 } }), ['shiurim.enter_amount'], {
+      interact: inst => inst.root.findByProps({ testID: 'shiurim-amount' }).props.onChangeText(''),
+    });
   });
 
   test('the home page strip of open tabs renders in both languages', () => {

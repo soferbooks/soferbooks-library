@@ -154,6 +154,8 @@ import {
   displayMenuTop,
 } from "./reader/panelLayout";
 import { ERRORS } from "./errors";
+import { findMeasures } from "./shiurim/shiurim";
+import ShiurimPage from "./shiurim/ShiurimPage";
 
 const ViewPort = Dimensions.get('window');
 // Chok LeYisrael's page: Onkelos under each pasuk of the Torah, as the sefer prints it
@@ -2493,6 +2495,28 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     this.setConnectionsMode('dictionary');
   }
 
+  /**
+   * The measures written in the passage the panel is open on (its Hebrew), for the panel's
+   * Measurements and the card above the dictionary (shiurim/shiurim.js). Worked out once per passage.
+   */
+  _measurementsOnScreen = () => {
+    const { sectionIndexRef, segmentIndexRef, data, segmentRef } = this.state;
+    if (this._measuresFor && this._measuresFor.ref === segmentRef && this._measuresFor.data === data) { return this._measuresFor.found; }
+    let found = [];
+    try {
+      const seg = data && data[sectionIndexRef] && data[sectionIndexRef][segmentIndexRef];
+      if (seg && !this.state.sheet) { found = findMeasures(typeof seg.he === 'string' ? seg.he : ''); }
+    } catch (e) { found = []; }
+    this._measuresFor = { ref: segmentRef, data, found };
+    return found;
+  };
+
+  /** The shiurim converter, on a measure when one is given (from the text, Search, Settings, home) */
+  openShiurim = (id, amount) => {
+    this.setState({ shiurimStart: id ? { id, amount: amount || 1 } : null });
+    this.openMenu('shiurim');
+  };
+
   getDisplayedText = (withUrl, sectionIndex, segmentIndex, segmentRef) => {
     // need to be careful because sectionIndex and segmentIndex can be 0
     if (typeof sectionIndex == 'undefined') { sectionIndex = this.state.sectionIndexRef; }
@@ -3350,6 +3374,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
               onBack={this.manageBackMain}
               openLearningSchedules={this.openMenu.bind(null, "learning schedules")}
               openAbout={this.openMenu.bind(null, "about")}
+              openShiurim={this.openShiurim}
               openHistory={this.openMenu.bind(null, "history")}
               openUri={this.openUri}
             />)
@@ -3418,16 +3443,19 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
             openTextTocDirectly={this.openTextTocDirectly}
             setCategories={cats => { /* first need to go to nav page */ this.openNav(); this.setNavigationCategories(cats);} }
             openUri={this.openUri}
+            openShiurim={this.openShiurim}
           />);
         break;
       case ("settings"):
-        return(<SettingsPage close={this.manageBackMain} openUri={this.openUri} />);
+        return(<SettingsPage close={this.manageBackMain} openUri={this.openUri} openShiurim={this.openShiurim} />);
       case ("history"):
         return(<HistorySavedPage openRef={this.openRef} openMenu={this.openMenu} hasInternet={this.state.hasInternet}/>);  
         break;
 
       case ("about"):
         return <AboutPage close={this.manageBackMain} openUri={this.openUri} />;
+      case ("shiurim"):
+        return <ShiurimPage key={JSON.stringify(this.state.shiurimStart || null)} close={this.manageBackMain} start={this.state.shiurimStart} />;
     }
     const isSheet = !!this.state.sheet;
     let textColumnFlex = this.state.textListVisible ? 1.0 - this.state.textListFlex : 1.0;
@@ -3596,6 +3624,8 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                 commentaryNakdan={commentaryNakdanOn}
                 reportCommentaryError={this.reportCommentaryError}
                 inlineCommentary={inlineCommentary}
+                measurements={this._measurementsOnScreen()}
+                openShiurim={this.openShiurim}
                 setConnectionsMode={this.setConnectionsMode}
                 openFilter={this.openFilter}
                 closeCat={this.closeLinkCat}

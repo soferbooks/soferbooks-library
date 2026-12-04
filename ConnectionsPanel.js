@@ -15,6 +15,8 @@ import { LinkFilter } from './Filter';
 import TranslationsBox from './TranslationsBox';
 import AboutBox from './AboutBox';
 import LexiconBox from './LexiconBox';
+import { ShiurCard, MeasurementsBox } from './shiurim/ShiurCard';
+import { measureForWord } from './shiurim/shiurim';
 import {iconData} from "./IconData";
 import {useGlobalState} from "./Hooks";
 
@@ -92,6 +94,8 @@ class ConnectionsPanel extends React.PureComponent {
     reportError:          PropTypes.func.isRequired,
     loadRelated:          PropTypes.func.isRequired,
     translations:         PropTypes.object,
+    measurements:         PropTypes.array,   // the measures in the passage (shiurim/shiurim.js findMeasures)
+    openShiurim:          PropTypes.func,
   };
 
   reloadRelated = () => this.props.loadRelated(this.props.sectionRef);
@@ -170,12 +174,26 @@ class ConnectionsPanel extends React.PureComponent {
             />
           </View>
         );
-      case 'dictionary':
-        const ref = (this.props.sheet && this.props.segmentRefOnSheet) ? this.props.segmentRefOnSheet : this.props.segmentRef;
-        const categories = Sefaria.categoriesForTitle(Sefaria.textTitleForRef(ref));
+      case 'measurements':
         return (
           <View style={[styles.mainTextPanel, styles.textColumn, this.props.theme.textListContentOuter, {maxWidth: null, flex: this.props.textListFlex}]}>
             {connectionsPanelHeader}
+            <MeasurementsBox measurements={this.props.measurements} onOpenConverter={this.props.openShiurim} />
+          </View>
+        );
+      case 'dictionary':
+        const ref = (this.props.sheet && this.props.segmentRefOnSheet) ? this.props.segmentRefOnSheet : this.props.segmentRef;
+        const categories = Sefaria.categoriesForTitle(Sefaria.textTitleForRef(ref));
+        // a measure word long-pressed: its size by the poskim, above the dictionary (owner, 2026-12-04)
+        const measure = this.props.dictLookup ? measureForWord(this.props.dictLookup, this.props.measurements) : null;
+        return (
+          <View style={[styles.mainTextPanel, styles.textColumn, this.props.theme.textListContentOuter, {maxWidth: null, flex: this.props.textListFlex}]}>
+            {connectionsPanelHeader}
+            {measure ? (
+              <View style={{paddingHorizontal: 12, paddingTop: 10}}>
+                <ShiurCard id={measure.id} amount={measure.amount} text={measure.text} onOpenConverter={this.props.openShiurim} testID="dictionary-shiur" />
+              </View>
+            ) : null}
             <LexiconBox
               openRef={this.props.openRef}
               handleOpenURL={this.props.handleOpenURL}
@@ -234,6 +252,7 @@ class ConnectionsPanel extends React.PureComponent {
                 shareCurrentSegment={this.props.shareCurrentSegment}
                 viewOnSite={this.props.viewOnSite}
                 reportError={this.props.reportError}
+                measurementsCount={(this.props.measurements || []).length}
                 linkSummary={this.props.linkSummary}
                 connectionsMode={this.props.connectionsMode}
                 openFilter={this.props.openFilter}
@@ -363,7 +382,8 @@ const MainMenuButtons = ({linkSummary,
                            copyCurrentSegment,
                            shareCurrentSegment,
                            viewOnSite,
-                           reportError}) => {
+                           reportError,
+                           measurementsCount}) => {
   const [showAllRelated, setShowAllRelated] = useState(false);
   const toggleShowAllRelated = () => setShowAllRelated(!showAllRelated);
   let navButtonPropsList = getLibraryNavButtonPropsList(linkSummary, connectionsMode, openFilter, setConnectionsMode, showAllRelated);
@@ -393,6 +413,7 @@ const MainMenuButtons = ({linkSummary,
       versionsCount={translations.versions.length}
       setConnectionsMode={setConnectionsMode}
       reloadRelated={reloadRelated}
+      measurementsCount={measurementsCount}
     />
     <ConnectionsPanelSection title={strings.connections.related_texts}>{navButtons}</ConnectionsPanelSection>
     <ToolsList
@@ -470,7 +491,7 @@ ConnectionsPanelSection.propTypes = {
   children: PropTypes.node.isRequired,
 };
 
-const TopButtons = ({relatedHasError, reloadRelated, themeStr, setConnectionsMode, sheet, versionsCount}) => {
+const TopButtons = ({relatedHasError, reloadRelated, themeStr, setConnectionsMode, sheet, versionsCount, measurementsCount}) => {
   return (
     <ConnectionsPanelSection>
       {relatedHasError && <ToolsButton
@@ -493,6 +514,13 @@ const TopButtons = ({relatedHasError, reloadRelated, themeStr, setConnectionsMod
         icon={iconData.get('search', themeStr)}
         onPress={()=> {setConnectionsMode("dictionary"); }}
       />
+      {/* the measures written in this passage, in modern units by the poskim (owner, 2026-12-04) */}
+      {measurementsCount ? <ToolsButton
+        text={strings.shiurim.measurements}
+        icon={iconData.get('hashtag', themeStr)}
+        count={measurementsCount}
+        onPress={()=> {setConnectionsMode("measurements"); }}
+      /> : null}
     </ConnectionsPanelSection>
   )
 };
