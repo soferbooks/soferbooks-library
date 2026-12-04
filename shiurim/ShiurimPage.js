@@ -3,7 +3,7 @@
  * The shiurim converter (owner, 2026-12-04: "a spot on the app that will auto convert shiurim for u to
  * modern ones"): a kind (length, volume, weight, time), an amount and a unit; the answer in modern
  * units under every opinion, the reader's own first, and the amount in the other Torah units.
- * Opened from a measure in the text (its "Open converter", with that measure filled in), from Settings,
+ * Opened from a measure in the text (its "Open converter", with that measure filled in),
  * from Search and from the home page.
  */
 import PropTypes from 'prop-types';

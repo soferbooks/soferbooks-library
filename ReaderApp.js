@@ -3447,7 +3447,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
           />);
         break;
       case ("settings"):
-        return(<SettingsPage close={this.manageBackMain} openUri={this.openUri} openShiurim={this.openShiurim} />);
+        return(<SettingsPage close={this.manageBackMain} openUri={this.openUri} />);
       case ("history"):
         return(<HistorySavedPage openRef={this.openRef} openMenu={this.openMenu} hasInternet={this.state.hasInternet}/>);  
         break;

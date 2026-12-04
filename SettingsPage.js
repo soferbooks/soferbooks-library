@@ -396,10 +396,10 @@ export const KeepScreenOnSetting = ({ langStyle }) => {
 };
 
 /**
- * Shiurim: the opinion shown first wherever measures are shown (shiurim/shiurim.js), and the
- * converter itself (owner, 2026-12-04).
+ * Shiurim: the opinion shown first wherever measures are shown (shiurim/shiurim.js) (owner, 2026-12-04;
+ * no link to the converter here - owner, 2026-12-04: "no need for shiurim converter button on the settings page").
  */
-export const ShiurimSetting = ({ langStyle, openShiurim }) => {
+export const ShiurimSetting = ({ langStyle }) => {
   const globalState = useContext(GlobalStateContext);
   const theme = getTheme(globalState.themeStr);
   const opinion = useShiurimOpinion();
@@ -411,11 +411,6 @@ export const ShiurimSetting = ({ langStyle, openShiurim }) => {
         options={SHIURIM_OPINIONS.map(o => ({ name: o.id, text: isHeb ? o.he : o.en, onPress: () => setShiurimOpinion(o.id) }))}
         lang={globalState.interfaceLanguage}
         active={opinion} />
-      {openShiurim ? (
-        <TouchableOpacity onPress={() => openShiurim()} accessibilityRole="button" style={{ marginTop: 8, marginHorizontal: 4 }}>
-          <Text style={[langStyle, theme.brandColorText, { fontSize: 15 }]}>{strings.shiurim.title}</Text>
-        </TouchableOpacity>
-      ) : null}
     </View>
   );
 };
@@ -482,7 +477,7 @@ const AppVersionSection = ({ versionNumber, langStyle, headerStyle }) => {
   );
 }
 
-const SettingsPage = ({ close, openUri, openShiurim }) => {
+const SettingsPage = ({ close, openUri }) => {
   const [numPressesDebug, setNumPressesDebug] = useState(0);
   const globalState = useContext(GlobalStateContext);
   const { themeStr, interfaceLanguage, downloadNetworkSetting } = globalState;
@@ -557,7 +552,7 @@ const SettingsPage = ({ close, openUri, openShiurim }) => {
           </TouchableWithoutFeedback>
           <OfflineSearchSetting langStyle={langStyle} />
           <KeepScreenOnSetting langStyle={langStyle} />
-          <ShiurimSetting langStyle={langStyle} openShiurim={openShiurim} />
+          <ShiurimSetting langStyle={langStyle} />
           <SefariaLinksSetting langStyle={langStyle} />
           <AppVersionSection
             versionNumber={VersionNumber.appVersion}

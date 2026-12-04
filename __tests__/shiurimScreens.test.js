@@ -1,7 +1,7 @@
 /**
  * Shiurim on screen (owner, 2026-12-04: "i would want b and c", the converter in "all four places"):
  * the card (its opinions, the reader's first; "Open converter"), the measure of a word looked up in the dictionary,
- * the reader's measures of the passage and opening the converter, Search, Settings and the home page.
+ * the reader's measures of the passage and opening the converter, Search and the home page.
  */
 import React from 'react';
 import { Text } from 'react-native';

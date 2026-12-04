@@ -445,10 +445,10 @@ describe('Settings screen', () => {
   test('renders its labels in both languages', () => {
     Sefaria.isGettinToBePurimTime = jest.fn(() => false);
     expectScreenLocalizes(
-      wrap(SettingsPage, { close: noop, openUri: noop, openShiurim: noop }),
+      wrap(SettingsPage, { close: noop, openUri: noop }),
       [
         'common.settings',
-        'shiurim.settings_header', 'shiurim.title',
+        'shiurim.settings_header',
         'settings.text_language', 'languages.english', 'languages.hebrew', 'settings.bilingual',
         'settings.interface_language',
         'settings.reading_history', 'common.on_fem', 'common.off_fem',
