@@ -1,7 +1,7 @@
 'use strict';
 /**
  * A measure in modern units under every opinion, the reader's own first (shiurim/shiurim.js): in the
- * connections panel's Measurements, above the dictionary when a measure word is long-pressed, and at
+ * connections panel's Measurements, above the definitions when a measure is looked up in the dictionary, and at
  * the top of Search for a measure typed there. "Open converter" opens the converter page on it.
  */
 import PropTypes from 'prop-types';

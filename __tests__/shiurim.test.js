@@ -1,6 +1,6 @@
 /**
  * Shiurim (owner, 2026-12-04): Torah measures in modern units by the poskim, found in the passage on
- * screen, from a long-pressed word, on the converter page and from Search. shiurim/shiurim.js.
+ * screen, from a word looked up in the dictionary, on the converter page and from Search. shiurim/shiurim.js.
  */
 import { findMeasures, sizeOf, opinionRows, parseMeasureQuery, modern, inOtherUnits, unitLabel, fmtAmount } from '../shiurim/shiurim';
 
@@ -47,6 +47,9 @@ describe('the figures, by the sefarim', () => {
     expect(other.mil).toBeCloseTo(1 / 2000);
     expect(unitLabel('amah', 4)).toBe('4 amos');
     expect(fmtAmount(2.5)).toBe('2½');
+    expect(fmtAmount(1 / 8000)).toBe('0.00013');            // an amah in parsaos: not 0
+    expect(fmtAmount(1 / 1000)).toBe('0.001');
+    expect(fmtAmount(12000)).toBe('12,000');
   });
 });
 

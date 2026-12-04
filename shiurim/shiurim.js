@@ -3,7 +3,7 @@
  * Shiurim: Torah measures in modern units, by the opinion of the poskim (owner, 2026-12-04: "a spot on the
  * app that will auto convert shiurim for u to modern ones"). Three ways in, one set of figures here:
  * the measures found in the passage on screen (connections panel, "Measurements"), a measure word
- * long-pressed in the text (the dictionary panel), the converter page (shiurim/ShiurimPage.js) and a
+ * looked up in the dictionary, the converter page (shiurim/ShiurimPage.js) and a
  * query typed in Search.
  *
  * The figures. The units' relations (6 tefachim to the amah, 2000 amos to the mil, 1.5 beitzim to the
@@ -173,7 +173,10 @@ export const fmtAmount = n => {
   if (frac[rest] && whole < 1000) { return `${whole || ''}${frac[rest]}`; }
   if (Math.abs(n - 1 / 3) < 1e-6) { return '⅓'; }
   if (Math.abs(n - 2 / 3) < 1e-6) { return '⅔'; }
-  return `${sig(n)}`.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  // (a small part keeps its first figures - 1 amah is 0.000125 of a parsah, not 0)
+  if (n > 0 && n < 0.01) { return `${Number(n.toPrecision(2))}`; }
+  const [int, dec] = `${sig(n)}`.split('.');
+  return int.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + (dec ? `.${dec}` : '');
 };
 
 /** "4 amos" / "ד' אמות" — the amount and the unit's name in the language asked */
@@ -347,7 +350,7 @@ export const parseMeasureQuery = query => {
 };
 
 /**
- * The measure a long-pressed word belongs to: among the passage's measures, the one written with that
+ * The measure a word looked up in the dictionary belongs to: among the passage's measures, the one written with that
  * word ("אמה" in "עשרים אמה": twenty amos); else the word's own unit when it means only a measure
  * ("כזית"); else null (the dictionary alone).
  */

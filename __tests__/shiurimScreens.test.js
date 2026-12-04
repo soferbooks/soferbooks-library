@@ -1,6 +1,6 @@
 /**
  * Shiurim on screen (owner, 2026-12-04: "i would want b and c", the converter in "all four places"):
- * the card (its opinions, the reader's first; "Open converter"), the measure of a long-pressed word,
+ * the card (its opinions, the reader's first; "Open converter"), the measure of a word looked up in the dictionary,
  * the reader's measures of the passage and opening the converter, Search, Settings and the home page.
  */
 import React from 'react';
@@ -15,6 +15,7 @@ import Sefaria from '../sefaria';
 import { ShiurCard } from '../shiurim/ShiurCard';
 import { measureForWord, findMeasures } from '../shiurim/shiurim';
 import { setShiurimOpinion } from '../shiurim/shiurimPrefs';
+import ConnectionsPanel from '../ConnectionsPanel';
 
 const texts = inst => inst.root.findAllByType(Text).map(t => [].concat(t.props.children).join(''));
 const mount = (child, props) => {
@@ -44,7 +45,7 @@ describe('the card', () => {
   });
 });
 
-describe('a long-pressed word', () => {
+describe('a word looked up in the dictionary', () => {
   const passage = findMeasures('מבוי שהוא גבוה למעלה מעשרים אמה ימעט. והרחב מעשר אמות ימעט');
   test('the measure written with it in the passage', () => {
     expect(measureForWord('אַמָּה', passage)).toMatchObject({ id: 'amah', amount: 20 });
@@ -54,6 +55,31 @@ describe('a long-pressed word', () => {
     expect(measureForWord('כזית', [])).toMatchObject({ id: 'kezayis', amount: 1 });
     expect(measureForWord('מבוי', passage)).toBeNull();
     expect(measureForWord('אמה', [])).toBeNull();  // (a maidservant, without a number)
+  });
+});
+
+describe('the dictionary', () => {
+  // (no word in the text is long-pressed for the dictionary since 2026-11-22: a word is typed in its
+  //  search box; a measure typed there shows its card above the definitions)
+  const panel = (words, measurements) => mount(ConnectionsPanel, {
+    connectionsMode: 'dictionary', dictLookup: words, measurements, openShiurim: jest.fn(),
+    segmentRef: 'Mishnah Eruvin 1:1', textListFlex: 0.5, theme: {}, themeStr: 'white', interfaceLanguage: 'english',
+    setConnectionsMode: jest.fn(), closeCat: jest.fn(), openRef: jest.fn(), handleOpenURL: jest.fn(),
+    linkSummary: [], linkContents: [], versionContents: [], recentFilters: [], versionRecentFilters: [],
+    filterIndex: 0, versionFilterIndex: 0, translations: {}, currVersionObjects: {},
+  });
+  beforeEach(() => { Sefaria.api.lexicon = jest.fn(async () => []); Sefaria.categoriesForTitle = () => ['Mishnah']; });
+  test("a measure word of the passage, or one typed with its number: its card", () => {
+    let inst = panel('אמה', findMeasures('מבוי שהוא גבוה למעלה מעשרים אמה'));
+    expect(inst.root.findAll(n => n.props.testID === 'dictionary-shiur').length).toBeGreaterThan(0);
+    expect(texts(inst)).toContain('9.6 m · 31.5 ft');
+    act(() => inst.unmount());
+    inst = panel("ד' אמות", []);
+    expect(texts(inst)).toContain('1.92 m · 6.3 ft');
+    act(() => inst.unmount());
+    inst = panel('מבוי', []);
+    expect(inst.root.findAll(n => n.props.testID === 'dictionary-shiur').length).toBe(0);
+    act(() => inst.unmount());
   });
 });
 

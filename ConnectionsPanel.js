@@ -16,7 +16,7 @@ import TranslationsBox from './TranslationsBox';
 import AboutBox from './AboutBox';
 import LexiconBox from './LexiconBox';
 import { ShiurCard, MeasurementsBox } from './shiurim/ShiurCard';
-import { measureForWord } from './shiurim/shiurim';
+import { measureForWord, parseMeasureQuery } from './shiurim/shiurim';
 import {iconData} from "./IconData";
 import {useGlobalState} from "./Hooks";
 
@@ -184,20 +184,24 @@ class ConnectionsPanel extends React.PureComponent {
       case 'dictionary':
         const ref = (this.props.sheet && this.props.segmentRefOnSheet) ? this.props.segmentRefOnSheet : this.props.segmentRef;
         const categories = Sefaria.categoriesForTitle(Sefaria.textTitleForRef(ref));
-        // a measure word long-pressed: its size by the poskim, above the dictionary (owner, 2026-12-04)
-        const measure = this.props.dictLookup ? measureForWord(this.props.dictLookup, this.props.measurements) : null;
+        // a measure looked up in the dictionary (a word of the passage, or typed: "ד' אמות"): its size
+        // by the poskim above the definitions (owner, 2026-12-04)
+        const measureCard = words => {
+          const measure = measureForWord(words, this.props.measurements) || parseMeasureQuery(words);
+          return measure ? (
+            <View style={{paddingTop: 10}}>
+              <ShiurCard id={measure.id} amount={measure.amount} text={measure.text} onOpenConverter={this.props.openShiurim} testID="dictionary-shiur" />
+            </View>
+          ) : null;
+        };
         return (
           <View style={[styles.mainTextPanel, styles.textColumn, this.props.theme.textListContentOuter, {maxWidth: null, flex: this.props.textListFlex}]}>
             {connectionsPanelHeader}
-            {measure ? (
-              <View style={{paddingHorizontal: 12, paddingTop: 10}}>
-                <ShiurCard id={measure.id} amount={measure.amount} text={measure.text} onOpenConverter={this.props.openShiurim} testID="dictionary-shiur" />
-              </View>
-            ) : null}
             <LexiconBox
               openRef={this.props.openRef}
               handleOpenURL={this.props.handleOpenURL}
               selectedWords={this.props.dictLookup}
+              renderAbove={measureCard}
               oref={{ref, categories}}
             />
           </View>

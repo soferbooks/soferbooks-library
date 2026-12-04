@@ -35,7 +35,7 @@ const getLookups = (words, oref) => {
   return Sefaria.api.lexicon(words, ref);
 };
 
-const LexiconBox = ({ selectedWords: givenWords, oref, handleOpenURL }) => {
+const LexiconBox = ({ selectedWords: givenWords, oref, handleOpenURL, renderAbove }) => {
   const [loaded, setLoaded] = useState(false);
   const [entries, setEntries] = useState([]);
   // (its own search box: the dictionary is reached from the connections panel's "Dictionary", a
@@ -102,6 +102,7 @@ const LexiconBox = ({ selectedWords: givenWords, oref, handleOpenURL }) => {
           testID="dictionary-search"
         />
       </View>
+      { selectedWords && renderAbove ? renderAbove(selectedWords) : null }
       { selectedWords ? content : null }
     </ScrollView>
   );
@@ -110,6 +111,7 @@ LexiconBox.propTypes = {
   selectedWords: PropTypes.string,
   oref:          PropTypes.object,
   handleOpenURL:  PropTypes.func.isRequired,
+  renderAbove:    PropTypes.func,   // (words looked up => what goes above their definitions: a measure's card)
 };
 
 /*
