@@ -449,6 +449,7 @@ describe('Settings screen', () => {
       [
         'common.settings',
         'shiurim.settings_header',
+        'settings.quotes_bold', 'settings.quotes_bold_on', 'settings.quotes_bold_off', 'settings.quotes_bold_note',
         'settings.text_language', 'languages.english', 'languages.hebrew', 'settings.bilingual',
         'settings.interface_language',
         'settings.reading_history', 'common.on_fem', 'common.off_fem',

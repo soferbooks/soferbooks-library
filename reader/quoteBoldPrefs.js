@@ -1,0 +1,48 @@
+'use strict';
+/**
+ * Settings > "Words quoted from the text": Bold (the default) or Plain - the words a commentary quotes
+ * from the main text in bold (reader/quoteBold.js), as on the website. Kept on the device.
+ */
+import { useEffect, useState } from 'react';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
+export const QUOTES_BOLD_KEY = 'quotesBold.v1';
+
+let bold = true;
+let loaded = null;
+const listeners = new Set();
+
+export const getQuotesBold = () => bold;
+
+export const loadQuotesBold = () => {
+  if (!loaded) {
+    loaded = AsyncStorage.getItem(QUOTES_BOLD_KEY)
+      .then(v => { if (v === 'plain') { bold = false; } else if (v === 'bold') { bold = true; } })
+      .catch(() => {})
+      .then(() => bold);
+  }
+  return loaded;
+};
+
+export const setQuotesBold = on => {
+  bold = !!on;
+  AsyncStorage.setItem(QUOTES_BOLD_KEY, bold ? 'bold' : 'plain').catch(() => {});
+  listeners.forEach(fn => fn(bold));
+};
+
+export const subscribeQuotesBold = fn => {
+  listeners.add(fn);
+  return () => listeners.delete(fn);
+};
+
+/** The setting, kept current when it changes */
+export const useQuotesBold = () => {
+  const [on, setOn] = useState(getQuotesBold());
+  useEffect(() => {
+    let alive = true;
+    loadQuotesBold().then(v => { if (alive) { setOn(v); } });
+    const off = subscribeQuotesBold(setOn);
+    return () => { alive = false; off(); };
+  }, []);
+  return on;
+};

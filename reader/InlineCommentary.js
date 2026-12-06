@@ -15,6 +15,8 @@ import { NakdanText } from './NakdanNotices';
 import { useNakdan } from './nakdan';
 import { commentaryFontSize } from '../StateManager';
 import { boldDibbur, stripLeadingVerseMarker, plainWithBold, boldRuns, isCommentaryBook, isCommentaryCategory } from './dibbur';
+import { withQuotesBold } from './quoteBold';
+import { useQuotesBold } from './quoteBoldPrefs';
 import { commentaryTitles } from '../extras/links';
 
 // ref -> {he, en}; shared by every segment so scrolling back does not reload.
@@ -45,8 +47,12 @@ export const loadCommentText = (ref, load = loadText) => {
       const cleanedHe = typeof heHtml === 'string' ? stripLeadingVerseMarker(heHtml) : '';
       const hasExplicitBold = /<(?:b|strong)\b[^>]*>[^<\s]/i.test(cleanedHe);
       const plainBold = plainWithBold(cleanedHe);
-      const withDibbur = plainWithBold(cleanedHe ? boldDibbur(cleanedHe) : '');
+      const dibburHtml = cleanedHe ? boldDibbur(cleanedHe) : '';
+      const withDibbur = plainWithBold(dibburHtml);
       return {
+        // (the HTML each bold is made from: the quotes of the passage are looked for in it when shown)
+        heDibburHtml: dibburHtml,
+        heCleanHtml: cleanedHe,
         he: plain(cleanedHe || heHtml),
         en: plain(flatten(result?.en)),
         heText: withDibbur.text,
@@ -118,6 +124,7 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
   const hebFont = commentaryFont || CSS_CLASS_STYLES.hebrew.fontFamily;
   const hebScale = hebFont === 'MekorotRashi' ? 1.03 : 1;
   const items = useMemo(() => itemsForSource(links, sourceKey), [links, sourceKey]);
+  const quotesBold = useQuotesBold();
   const refs = useMemo(() => items.map(x => x.ref), [items]);
   const refsKey = refs.join('|');
   const [texts, setTexts] = useState(() => refs.map(r => _cache.get(r) || null));
@@ -148,9 +155,18 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     // (the edition's own bold kept where it has some - Onkelos in the Sifsei Chachomim Chumash bolds
     //  the words it adds to the verse's: owner, 2026-11-22; a commentary's comment as before)
     const ownBold = !dibbur && t.hasExplicitBold && t.hePlainText != null;
-    const activeT = ((sourceUsesExplicitBold && !t.hasExplicitBold) || ownBold) && t.hePlainText != null
-      ? { ...t, heText: t.hePlainText, heDibburBold: t.hePlainBold }
-      : t;
+    const plainBold = ((sourceUsesExplicitBold && !t.hasExplicitBold) || ownBold) && t.hePlainText != null;
+    let activeT = plainBold ? { ...t, heText: t.hePlainText, heDibburBold: t.hePlainBold } : t;
+    // (a commentary's comment: the words it quotes from the passage in bold too - Settings' "Words quoted
+    //  from the text", bold until changed; reader/quoteBold.js, from the text the reader has now)
+    if (dibbur && quotesBold) {
+      const html = plainBold ? t.heCleanHtml : t.heDibburHtml;
+      const link = (links || []).find(l => l && l.sourceRef === (items[i] && items[i].ref));
+      if (html && link && link.anchorRef) {
+        const q = plainWithBold(withQuotesBold(html, link.anchorRef));
+        if (q.text === activeT.heText) { activeT = { ...activeT, heDibburBold: q.bold }; }
+      }
+    }
     const he = (showHe || !t.en) ? (activeT.heText != null ? activeT.heText : activeT.he) : '';
     const en = (showEn || !t.he) ? t.en : '';
     const name = items[i] && items[i].he;

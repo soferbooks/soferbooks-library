@@ -33,6 +33,7 @@ import strings from './LocalizedStrings';
 import { OPINIONS as SHIURIM_OPINIONS } from './shiurim/shiurim';
 import { setShiurimOpinion } from './shiurim/shiurimPrefs';
 import { useShiurimOpinion } from './shiurim/ShiurCard';
+import { useQuotesBold, setQuotesBold } from './reader/quoteBoldPrefs';
 import {
   PackagesState,
   Tracker as DownloadTracker,
@@ -372,6 +373,31 @@ const keepScreenOnLabels = () => ({
   30: strings.settings.keep_screen_on_30,
   always: strings.settings.keep_screen_on_always,
 });
+/**
+ * "Words quoted from the text: Bold / Plain" - a commentary's quotes of the main text in bold
+ * (reader/quoteBold.js; owner, 2026-12-06), as on the website. Bold until changed.
+ */
+export const QuoteBoldSetting = ({ langStyle }) => {
+  const globalState = useContext(GlobalStateContext);
+  const theme = getTheme(globalState.themeStr);
+  const on = useQuotesBold();
+  return (
+    <View style={styles.settingsSection} testID="quotes-bold-setting">
+      <Text style={[langStyle, styles.settingsSectionHeader, theme.tertiaryText]}>{strings.settings.quotes_bold}</Text>
+      <ButtonToggleSet
+        options={[
+          { name: 'bold', text: strings.settings.quotes_bold_on, onPress: () => setQuotesBold(true) },
+          { name: 'plain', text: strings.settings.quotes_bold_off, onPress: () => setQuotesBold(false) },
+        ]}
+        lang={globalState.interfaceLanguage}
+        active={on ? 'bold' : 'plain'} />
+      <Text style={[langStyle, theme.secondaryText, { fontSize: 13, marginTop: 6, marginHorizontal: 4 }]}>
+        {strings.settings.quotes_bold_note}
+      </Text>
+    </View>
+  );
+};
+
 export const KeepScreenOnSetting = ({ langStyle }) => {
   const globalState = useContext(GlobalStateContext);
   const theme = getTheme(globalState.themeStr);
@@ -519,6 +545,7 @@ const SettingsPage = ({ close, openUri }) => {
           <View style={[styles.readerDisplayOptionsMenuDivider, styles.settingsDivider, theme.readerDisplayOptionsMenuDivider]}/>
           <ContentFilterSettings langStyle={langStyle} />
           <NakdanSettings langStyle={langStyle} />
+          <QuoteBoldSetting langStyle={langStyle} />
           <AppIconShortcutsSettings langStyle={langStyle} />
 
           <View style={[styles.readerDisplayOptionsMenuDivider, styles.settingsDivider, theme.readerDisplayOptionsMenuDivider]}/>

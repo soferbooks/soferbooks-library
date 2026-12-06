@@ -18,6 +18,8 @@ import {
 } from './Misc.js';
 import { GlobalStateContext, getTheme, commentaryFontSize } from './StateManager';
 import { boldDibbur, stripLeadingVerseMarker, isCommentaryBook, isCommentaryCategory } from './reader/dibbur';
+import { withQuotesBold } from './reader/quoteBold';
+import { useQuotesBold } from './reader/quoteBoldPrefs';
 import { commentaryTitles } from './extras/links';
 import { RenderHTML } from 'react-native-render-html';
 import strings from './LocalizedStrings';
@@ -185,6 +187,7 @@ class TextList extends React.Component {
         loading={loading}
         displayRef={item.displayRef}
         noAutoDibbur={item.noAutoDibbur}
+        anchorRef={this.props.segmentRef}
         nakdan={!!this.props.nakdan}
         reportError={this.props.reportError}
       />
@@ -325,6 +328,7 @@ const ListItem = ({
   loading,
   displayRef,
   noAutoDibbur,
+  anchorRef,
   nakdan,
   reportError,
 }) => {
@@ -333,6 +337,7 @@ const ListItem = ({
   const fontSize = commentaryFontSize(readerFontSize, commentaryFontScale);
   const theme = getTheme(themeStr);
   const { width } = useWindowDimensions();
+  const quotesBold = useQuotesBold();
   const lco = linkContentObj;
   const lang = Sefaria.util.getTextLanguageWithContent(textLanguage,lco.en,lco.he);
   const bilingual = lang === 'bilingual';
@@ -371,6 +376,10 @@ const ListItem = ({
   if (!loading && isCommentaryItem(category, refStr)) {
     const cleaned = stripLeadingVerseMarker(lco.he);
     heHtml = noAutoDibbur ? cleaned : boldDibbur(cleaned);
+    // (and the words it quotes from the passage: Settings' "Words quoted from the text", bold until
+    //  changed - reader/quoteBold.js, worked out now from the text the reader has; after the dibbur,
+    //  which is then left as it is)
+    if (quotesBold && anchorRef) { heHtml = withQuotesBold(heHtml, anchorRef); }
   }
   // (the Aa menu's "Commentary Vowels (Dicta)": nikud by computer for a source without its own)
   const vowelledHe = useNakdan(typeof heHtml === 'string' ? heHtml : '', !!nakdan && !loading);
@@ -436,6 +445,7 @@ ListItem.propTypes = {
   openRef:           PropTypes.func.isRequired,
   openRefHere:       PropTypes.func,
   openRefInNewTab:   PropTypes.func,
+  anchorRef:         PropTypes.string,   // the passage the comment is on: its quotes made bold (reader/quoteBold.js)
   showInline:        PropTypes.func,
   inlineCommentary:  PropTypes.string,
   inlineKeyFor:      PropTypes.func,
