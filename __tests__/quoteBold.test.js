@@ -5,6 +5,7 @@
  */
 import { boldQuotes, plainWords, strictWords, registerSections, baseFor, withQuotesBold, _resetQuoteBoldForTests, setNoteSources, subscribeQuoteBases } from '../reader/quoteBold';
 import { boldDibbur } from '../reader/dibbur';
+import { same } from '../extras/wordmatch';
 import React from 'react';
 import { Text } from 'react-native';
 import renderer, { act } from 'react-test-renderer';
@@ -153,6 +154,17 @@ test('quotation marks stay outside the bold, and a quote never runs past them', 
   expect(show('פירוש. כמו שכתוב "וירא אלהים את האור" כי טוב.', words(TEXT))).toContain('"<b>וירא אלהים את האור</b>"');
   // (nor past one word changed, when a quotation mark is between)
   expect(show('פירוש. כמו שכתוב "וירא אלהים" אות האור כי טוב.', words(TEXT))).toContain('"וירא אלהים" <b>אות האור כי טוב</b>');
+});
+
+test('a quote ends at a stop even when the text goes on (Sofer 69a1728e)', () => {
+  expect(show('פירוש. ויאמר אלהים יהי. אור ויהי אור.', words(TEXT))).not.toMatch(/<b>[^<]*\.[^<]*<\/b>/);
+});
+
+test('one word match for everything (extras/wordmatch.js, Sofer wordmatch.py): a prefix before ו / י, the Name', () => {
+  expect(same('ויש', 'יש') && same('יש', 'ויש') && same('ויאמר', 'יאמר')).toBe(true);
+  expect(same('ויש', 'אש')).toBe(false);
+  expect(same('יְהוָה', "ה'") && same('אלוקים', 'אלהים') && same("ר'", 'רבי')).toBe(true);
+  expect(same("ד'", 'יהוה')).toBe(false);   // (ד' is no longer the Name: the pieces of ד"ה)
 });
 
 test('a supercommentary bolds what it quotes from its commentary', () => {

@@ -24,7 +24,9 @@
  *     places by itself (structure, a verse's number, the quoted words), 'likely' for the rest
  *     (a comment placed beside its neighbours, a name found only by its spelling or among two).
  * Pure functions only (tested in __tests__/extrasInferred.test.js); extras/index.js does the I/O.
+ * Words are compared as everywhere in the app and in Sofer: extras/wordmatch.js (Sofer's wordmatch.py).
  */
+import { NIKUD as WM_NIKUD, key, same } from './wordmatch';
 
 // ---------------------------------------------------------------- Hebrew numbers (hebrew.gematria)
 
@@ -132,10 +134,10 @@ const MAX_WORDS = 4;                  // QuotePlacer.MAX_WORDS
 export const hebrewWords = html => String(html || '').replace(NIKUD, '').replace(/<[^>]+>/g, ' ')
   .replace(/\u05BE/g, ' ').match(HEBREW_WORD) || [];
 
-/** mg_books._same_word: the same word, allowing a letter of prefix on either */
-export const sameWord = (a, b) => a === b
-  || (b.length > 2 && PREFIX_LETTERS.includes(b[0]) && b.slice(1) === a)
-  || (a.length > 2 && PREFIX_LETTERS.includes(a[0]) && a.slice(1) === b);
+/** mg_books._same_word: the same word - a letter of prefix on either, full or short spelling, final
+ *  letters, Hashem's Name however written - as every match of the app and Sofer (extras/wordmatch.js,
+ *  Sofer 69a1728e) */
+export const sameWord = same;
 
 /**
  * What a commentary's paragraph says of its place, kept with the book (a short string):
@@ -174,10 +176,10 @@ export function placeComments(comm, units) {
     }
   });
   const words = units.map(u => u.words || []);
-  const first = new Map();           // a word (and without its prefix) -> units having it
+  const first = new Map();           // a word's key (and without its prefix) -> units having it
   words.forEach((ws, i) => {
-    const set = new Set(ws);
-    ws.forEach(x => { if (x.length > 2 && PREFIX_LETTERS.includes(x[0])) { set.add(x.slice(1)); } });
+    const set = new Set(ws.map(key));
+    [...set].forEach(x => { if (x.length > 2 && PREFIX_LETTERS.includes(x[0])) { set.add(x.slice(1)); } });
     for (const w of set) {
       if (!first.has(w)) { first.set(w, []); }
       first.get(w).push(i);
@@ -203,8 +205,9 @@ export function placeComments(comm, units) {
     const s = span.get(chapter);
     if (!dibbur.length || !s) { return null; }
     const start = Math.max(cursor.has(chapter) ? cursor.get(chapter) : s[0], s[0]);
-    const cands = [...new Set([...(first.get(dibbur[0]) || []),
-      ...(dibbur[0].length > 2 ? first.get(dibbur[0].slice(1)) || [] : [])])].sort((a, b) => a - b);
+    const k0 = key(dibbur[0]);
+    const cands = [...new Set([...(first.get(k0) || []),
+      ...(k0.length > 2 && PREFIX_LETTERS.includes(k0[0]) ? first.get(k0.slice(1)) || [] : [])])].sort((a, b) => a - b);
     for (const i of cands) {
       if (i < start) { continue; }
       if (i >= s[1]) { break; }
@@ -398,7 +401,8 @@ function* inferredSteps(comm, base, likelyBook = false) {
 //   - essays on the daf, too few of whose comments quote the Gemara, are placed siman by siman at the
 //     daf each names ("סימן יח - לדף ט", "דף כג", "שם" / "עוד בענין" continuing): bySiman.
 
-const NIKUD_ALL = /[֑-ׇ]/g;
+// (the Tanach's shva na / dagesh chazak and CGJ too - extras/wordmatch.js, Sofer 69a1728e)
+const NIKUD_ALL = WM_NIKUD;
 /** A paragraph's opening, as kept for loose matching (no tags or nikud, 80 letters) */
 export const paraOpening = html => String(html || '').replace(NIKUD_ALL, '').replace(/<[^>]+>/g, ' ')
   .replace(/\s+/g, ' ').trim().slice(0, 80);

@@ -4,7 +4,7 @@
  * hamatchil"; "I don't mind if a third of the comment is bold if that's what it really is"; Rashi
  * sometimes goes back to the last few pesukim; "in pesukim many times its just 1"; "things written out
  * and abbreviation don't confuse it"). A port of Sofer's quote_bold.py
- * (C:\Users\morde\Sofer\src\sofer\quote_bold.py, commit d4694a18; its tests are in
+ * (C:\Users\morde\Sofer\src\sofer\quote_bold.py, commit 69a1728e - its words compared by extras/wordmatch.js, Sofer's wordmatch.py; its tests are in
  * __tests__/quoteBold.test.js).
  *
  * A comment is compared only with the text it belongs to: its own passage, the three before it and the
@@ -37,14 +37,11 @@ const AFTER = 1;
 export const RARE_MAX = 40;
 const RARE_MIN_LETTERS = 3;
 
-// (the shva na / dagesh chazak U+05C8-9 and the CGJ inside the Tanach's words: part of the word)
-const MARKS = '\u0591-\u05C7\u05C8\u05C9\u034F';
-const NIKUD = new RegExp(`[${MARKS}]`, 'g');
-const WORD = new RegExp(`[\u05D0-\u05EA${MARKS}"'\u05F3\u05F4]+`, 'g');
-const WORD_CHAR = new RegExp(`[\u05D0-\u05EA${MARKS}"'\u05F3\u05F4]`);
-const FINALS = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
-const unfinal = s => s.replace(/[ךםןףץ]/g, c => FINALS[c]);
-const PREFIX = 'והבכלמש';
+import { MARKS, NIKUD, WORD, unfinal, PREFIX, ABBR, NAME, ABBREVIATED as ABBR_INSIDE, key, sameKey, alike, spell } from '../extras/wordmatch';
+
+// (the words compared as every part of the app compares them, and Sofer: extras/wordmatch.js)
+export { ABBR, NAME, alike, spell };
+const WORD_CHAR = new RegExp(`[א-ת${MARKS}"'׳״]`);
 const ETC = ['וגו', 'וכו', 'וגומר', 'וכולי', "וכו'", "וגו'"];
 // little words found in any text: a run of only these (and one other) is no quote (Sofer's COMMON)
 export const COMMON = [
@@ -59,75 +56,13 @@ export const COMMON = [
   'דף', 'פרק', 'סימן', 'סעיף', 'הלכה', 'עמוד', 'משנה', 'פסוק',
 ];
 
-export const ABBR = '~';
-const ABBR_PREFIX = 'והבכלמשד';      // (Aramaic's ד too: דא"ר)
-export const NAME = '#name';
-const NAME_FORMS = new Set(['יהה', 'ה', 'יי', 'ד']);
-// gershayim between letters: an abbreviation, not a quotation mark
-const ABBR_INSIDE = /[\u05D0-\u05EA]["\u05F4][\u05D0-\u05EA]/;
 
 /** A word as the Tanach's word counts know it: no nikud or marks, no final letters (spelling kept). */
-export const formOf = w => unfinal(w.replace(NIKUD, '').replace(/["'\u05F3\u05F4]/g, ''));
+export const formOf = w => unfinal(w.replace(NIKUD, '').replace(/["'׳״]/g, ''));
 
-/** A word as compared: no nikud or marks, no final letters, no ו / י inside it. An abbreviation
- *  (א"ר, הקב"ה, רשב"ג) is "~" and its letters: matched to the words it stands for (spell). Hashem's Name
- *  however written - יהוה, ה', יי, ד' - is NAME, so "תורת ה'" quotes "תורת יהוה"; אלקים is אלהים; ר' is רב. */
-export const keyOf = w => {
-  const bare = w.replace(NIKUD, '');
-  if (ABBR_INSIDE.test(bare)) { return ABBR + unfinal(bare.replace(/[^\u05D0-\u05EA]/g, '')); }
-  const f = unfinal(bare.replace(/["'\u05F3\u05F4]/g, ''));
-  const k = f.length > 2 ? f[0] + f.slice(1).replace(/[וי]/g, '') : f;
-  if (NAME_FORMS.has(k)) { return NAME; }
-  if (k === 'ר') { return 'רב'; }
-  return k.startsWith('אלק') ? 'אלה' + k.slice(3) : k;
-};
-
-/**
- * How many words of `seq` from `s` an abbreviation's `letters` stand for (0: none): each word gives its
- * first letter, or its first two when the first is a prefix (ה-קדוש ברוך הוא: הקב"ה); a prefix letter of
- * the abbreviation itself (וא"ר) may be on the first word or not. At least two words.
- */
-export const spell = (letters, seq, s, blocked = null) => {
-  const go = (p, t) => {
-    if (p === letters.length) { return t - s >= 2 ? t - s : 0; }
-    if (t >= seq.length || (blocked && blocked.has(t)) || !seq[t] || seq[t][0] === ABBR || seq[t][0] === '#') { return 0; }
-    const w = seq[t];
-    if (w[0] === letters[p]) {
-      const got = go(p + 1, t + 1);
-      if (got) { return got; }
-      if (w.length > 1 && ABBR_PREFIX.includes(w[0]) && w.slice(1, 2) === letters.slice(p + 1, p + 2)) {
-        return go(p + 2, t + 1);
-      }
-    }
-    // (the first word with a prefix the abbreviation leaves out: שאמר רבי for א"ר)
-    if (t === s && w.length > 2 && ABBR_PREFIX.includes(w[0]) && w[1] === letters[p]) { return go(p + 1, t + 1); }
-    return 0;
-  };
-  // (the abbreviation's own prefix letters - ד, ו, ש: דא"ר, ושהקב"ה - on the first word or not)
-  for (let skip = 0; skip < 3; skip++) {
-    if (skip && (letters.length - skip < 2 || !ABBR_PREFIX.includes(letters[skip - 1]))) { break; }
-    const got = go(skip, s);
-    if (got) { return got; }
-  }
-  return 0;
-};
-
-const same = (a, b) => a === b
-  || (b.length > 2 && PREFIX.includes(b[0]) && b.slice(1) === a)
-  || (a.length > 2 && PREFIX.includes(a[0]) && a.slice(1) === b);
-
-/** A word written otherwise in a quote (האורה for האור, ויאמרו for ויאמר): one holds the other, a prefix
- *  letter aside, or they open with the same three letters. */
-export const alike = (a, b) => {
-  const forms = x => [x, x.length > 2 && PREFIX.includes(x[0]) ? x.slice(1) : x];
-  for (const a2 of forms(a)) {
-    for (const b2 of forms(b)) {
-      if (Math.min(a2.length, b2.length) >= 2
-          && (b2.includes(a2) || a2.includes(b2) || (a2.length >= 3 && a2.slice(0, 3) === b2.slice(0, 3)))) { return true; }
-    }
-  }
-  return false;
-};
+/** A word as compared (extras/wordmatch.js key) */
+export const keyOf = key;
+const same = sameKey;
 
 const COMMON_KEYS = new Set(COMMON.map(keyOf));
 const ETC_KEYS = new Set(ETC.map(keyOf));
