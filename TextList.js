@@ -19,7 +19,7 @@ import {
 import { GlobalStateContext, getTheme, commentaryFontSize } from './StateManager';
 import { boldDibbur, stripLeadingVerseMarker, isCommentaryBook, isCommentaryCategory } from './reader/dibbur';
 import { withQuotesBold } from './reader/quoteBold';
-import { useQuotesBold } from './reader/quoteBoldPrefs';
+import { useQuotesBold, useQuoteBasesVersion } from './reader/quoteBoldPrefs';
 import { commentaryTitles } from './extras/links';
 import { RenderHTML } from 'react-native-render-html';
 import strings from './LocalizedStrings';
@@ -338,6 +338,7 @@ const ListItem = ({
   const theme = getTheme(themeStr);
   const { width } = useWindowDimensions();
   const quotesBold = useQuotesBold();
+  useQuoteBasesVersion();   // (a supercommentary's: drawn again when its commentary has come)
   const lco = linkContentObj;
   const lang = Sefaria.util.getTextLanguageWithContent(textLanguage,lco.en,lco.he);
   const bilingual = lang === 'bilingual';
@@ -379,7 +380,7 @@ const ListItem = ({
     // (and the words it quotes from the passage: Settings' "Words quoted from the text", bold until
     //  changed - reader/quoteBold.js, worked out now from the text the reader has; after the dibbur,
     //  which is then left as it is)
-    if (quotesBold && anchorRef) { heHtml = withQuotesBold(heHtml, anchorRef); }
+    if (quotesBold && anchorRef) { heHtml = withQuotesBold(heHtml, anchorRef, refStr); }
   }
   // (the Aa menu's "Commentary Vowels (Dicta)": nikud by computer for a source without its own)
   const vowelledHe = useNakdan(typeof heHtml === 'string' ? heHtml : '', !!nakdan && !loading);

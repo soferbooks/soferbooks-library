@@ -16,7 +16,7 @@ import { useNakdan } from './nakdan';
 import { commentaryFontSize } from '../StateManager';
 import { boldDibbur, stripLeadingVerseMarker, plainWithBold, boldRuns, isCommentaryBook, isCommentaryCategory } from './dibbur';
 import { withQuotesBold } from './quoteBold';
-import { useQuotesBold } from './quoteBoldPrefs';
+import { useQuotesBold, useQuoteBasesVersion } from './quoteBoldPrefs';
 import { commentaryTitles } from '../extras/links';
 
 // ref -> {he, en}; shared by every segment so scrolling back does not reload.
@@ -125,6 +125,7 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
   const hebScale = hebFont === 'MekorotRashi' ? 1.03 : 1;
   const items = useMemo(() => itemsForSource(links, sourceKey), [links, sourceKey]);
   const quotesBold = useQuotesBold();
+  useQuoteBasesVersion();
   const refs = useMemo(() => items.map(x => x.ref), [items]);
   const refsKey = refs.join('|');
   const [texts, setTexts] = useState(() => refs.map(r => _cache.get(r) || null));
@@ -163,7 +164,7 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
       const html = plainBold ? t.heCleanHtml : t.heDibburHtml;
       const link = (links || []).find(l => l && l.sourceRef === (items[i] && items[i].ref));
       if (html && link && link.anchorRef) {
-        const q = plainWithBold(withQuotesBold(html, link.anchorRef));
+        const q = plainWithBold(withQuotesBold(html, link.anchorRef, link.sourceRef));
         if (q.text === activeT.heText) { activeT = { ...activeT, heDibburBold: q.bold }; }
       }
     }

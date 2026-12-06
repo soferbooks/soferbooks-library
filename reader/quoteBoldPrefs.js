@@ -5,6 +5,7 @@
  */
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { subscribeQuoteBases } from './quoteBold';
 
 export const QUOTES_BOLD_KEY = 'quotesBold.v1';
 
@@ -45,4 +46,12 @@ export const useQuotesBold = () => {
     return () => { alive = false; off(); };
   }, []);
   return on;
+};
+
+/** A number that changes when a supercommentary's commentary has loaded (reader/quoteBold.js noteBaseFor):
+ *  its notes are drawn again with their quotes in bold */
+export const useQuoteBasesVersion = () => {
+  const [v, setV] = useState(0);
+  useEffect(() => subscribeQuoteBases(() => setV(x => x + 1)), []);
+  return v;
 };

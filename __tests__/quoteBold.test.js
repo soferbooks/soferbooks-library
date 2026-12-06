@@ -3,7 +3,7 @@
  * tests (C:\Users\morde\Sofer\tests\test_quote_bold.py) and the app's reading of the main text.
  * SYNTHETIC TEST FIXTURE - not a real text (short made-up passages).
  */
-import { boldQuotes, plainWords, strictWords, registerSections, baseFor, withQuotesBold, _resetQuoteBoldForTests } from '../reader/quoteBold';
+import { boldQuotes, plainWords, strictWords, registerSections, baseFor, withQuotesBold, _resetQuoteBoldForTests, setNoteSources, subscribeQuoteBases } from '../reader/quoteBold';
 import { boldDibbur } from '../reader/dibbur';
 import React from 'react';
 import { Text } from 'react-native';
@@ -118,6 +118,72 @@ test("Tanach from the reader: a book whose categories start with Tanakh", () => 
   _resetQuoteBoldForTests();
   registerSections(['Avot 1'], [PASUK.map((he, i) => ({ he, segmentNumber: i + 1 }))]);
   expect(withQuotesBold('נקראת תורתו', 'Avot 1:1')).toBe('נקראת תורתו');
+});
+
+// ---- Sofer d4694a18 (owner, 2026-12-06): the Name, abbreviations, a word left out or changed ----
+
+test('the Name however written is part of a quote', () => {
+  expect(showTanach("אשרי. בתחלה נקראת תורת ה' ואחר כך תורתו.", PASUK)).toContain("<b>תורת ה'</b>");
+});
+
+test('a quote goes on past one word left out or changed, but never past a stop', () => {
+  expect(show('וירא. ועוד וירא אלהים האור כי טוב שהוא טוב.', words(TEXT))).toContain('<b>וירא אלהים האור כי טוב</b>');
+  expect(show('וירא. ועוד וירא אלהים את האורה כי טוב שהוא טוב.', words(TEXT))).toContain('<b>וירא אלהים את האורה כי טוב</b>');
+  expect(show('וירא. ועוד וירא אלהים: האור כי טוב.', words(TEXT))).not.toContain('<b>וירא אלהים האור');
+});
+
+const GEMARA = ['אמר רבי יוחנן משום רבי שמעון בן יוחי כל העוסק בתורה בלילה הקדוש ברוך הוא מושך עליו חוט של חסד'];
+
+test('an abbreviation quotes the words it stands for', () => {
+  const html = show('פירוש. והא דא"ר יוחנן משום רשב"י כל העוסק בתורה, ושהקב"ה מושך עליו.', words(GEMARA));
+  expect(html).toContain('<b>דא"ר יוחנן משום רשב"י כל העוסק בתורה</b>');
+  expect(html).toContain('<b>ושהקב"ה מושך עליו</b>');
+});
+
+test("words written out quote the text's abbreviation", () => {
+  expect(show('פירוש. מה שאמר רבי יוחנן כל העוסק בתורה בלילה.', words(['א"ר יוחנן כל העוסק בתורה בלילה'])))
+    .toContain('<b>שאמר רבי יוחנן כל העוסק בתורה בלילה</b>');
+});
+
+test("ר' with a geresh is רבי", () => {
+  expect(show("פירוש. כדאמר ר' יוחנן משום ר' שמעון בן יוחי.", words(GEMARA))).toContain("<b>ר' יוחנן משום ר' שמעון בן יוחי</b>");
+});
+
+test('quotation marks stay outside the bold, and a quote never runs past them', () => {
+  expect(show('פירוש. כמו שכתוב "וירא אלהים את האור" כי טוב.', words(TEXT))).toContain('"<b>וירא אלהים את האור</b>"');
+  // (nor past one word changed, when a quotation mark is between)
+  expect(show('פירוש. כמו שכתוב "וירא אלהים" אות האור כי טוב.', words(TEXT))).toContain('"וירא אלהים" <b>אות האור כי טוב</b>');
+});
+
+test('a supercommentary bolds what it quotes from its commentary', () => {
+  const rashi = words(['ויאמר. אמר הקדוש ברוך הוא שיהיה אור גדול בעולם.']);
+  expect(show('ויאמר. קשה לו למה כתב שיהיה אור גדול ולא אור סתם.', rashi)).toContain('<b>שיהיה אור גדול</b>');
+});
+
+test("a supercommentary under the pasuk: compared with its commentary's comments there, once they have come", async () => {
+  const INDEX = {
+    'Siftei Chakhamim': { base_text_titles: [{ en: 'Rashi on Genesis' }] },
+    'Rashi on Genesis': { base_text_titles: ['Genesis'] },
+    Mizrachi: { base_text_titles: ['Genesis'] },
+  };
+  const asked = [];
+  setNoteSources({
+    indexOf: t => INDEX[t],
+    titleForRef: r => [...Object.keys(INDEX), 'Genesis'].find(t => r.startsWith(t)),
+    loadComments: async ref => { asked.push(ref); return ref === 'Rashi on Genesis 1:3' ? ['ויאמר. אמר הקדוש ברוך הוא שיהיה אור גדול בעולם.'] : []; },
+  });
+  registerSections(['Genesis 1'], [TEXT.map((he, i) => ({ he, segmentNumber: i + 1 }))]);
+  const note = 'ויאמר. קשה לו למה כתב שיהיה אור גדול ולא אור סתם.';
+  let drawn = 0;
+  const off = subscribeQuoteBases(() => { drawn += 1; });
+  expect(withQuotesBold(note, 'Genesis 1:3', 'Siftei Chakhamim, Genesis 1:3:1')).toBe(note);   // (loading)
+  await new Promise(r => setTimeout(r, 0));
+  expect(drawn).toBe(1);
+  expect(asked).toEqual(['Rashi on Genesis 1:2', 'Rashi on Genesis 1:3', 'Rashi on Genesis 1:4']);
+  expect(withQuotesBold(note, 'Genesis 1:3', 'Siftei Chakhamim, Genesis 1:3:1')).toContain('<b>שיהיה אור גדול</b>');
+  // (a commentary on the pasuk itself: compared with the pasuk, as before)
+  expect(withQuotesBold('פירוש לאור יום ולחשך', 'Genesis 1:3', 'Mizrachi, Genesis 1:3:1')).toBe('פירוש <b>לאור יום ולחשך</b>');
+  off();
 });
 
 describe('shown under the passage, and Settings\' Bold / Plain', () => {
