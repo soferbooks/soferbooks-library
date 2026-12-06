@@ -39,6 +39,9 @@ describe('the figures, by the sefarim', () => {
     expect(rows.map(r => r.id)).toEqual(['chazon_ish', 'naeh', 'feinstein']);
     expect(rows[1].text).toBe('9.6 m · 31.5 ft');
     expect(rows.find(r => r.id === 'feinstein').strict).toBeTruthy();
+    // (R' Moshe always after R' Chaim Naeh - owner, 2026-12-06)
+    expect(opinionRows('amah', 1, 'naeh').map(r => r.id)).toEqual(['naeh', 'feinstein', 'chazon_ish']);
+    expect(opinionRows('amah', 1, 'feinstein').map(r => r.id)).toEqual(['feinstein', 'naeh', 'chazon_ish']);
   });
   test('in the other units of its kind', () => {
     const other = Object.fromEntries(inOtherUnits('amah', 1).map(o => [o.id, o.amount]));

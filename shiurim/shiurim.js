@@ -152,7 +152,8 @@ export const opinionRows = (id, amount = 1, mine = DEFAULT_OPINION) => {
   if (u.kind === 'weight') {
     return [{ id: 'rambam', en: 'Rambam (in silver)', he: 'רמב"ם (בכסף)', text: modern('weight', sizeOf(id, amount).v).join(' · ') }];
   }
-  const ordered = [...OPINIONS].sort((a, b) => (a.id === mine ? -1 : b.id === mine ? 1 : 0));
+  // (not a sort: the phone's engine may not keep the others' order - R' Moshe after R' Chaim Naeh, owner 2026-12-06)
+  const ordered = [...OPINIONS.filter(o => o.id === mine), ...OPINIONS.filter(o => o.id !== mine)];
   return ordered.map(o => {
     const s = sizeOf(id, amount, o.id);
     return { id: o.id, en: o.en, he: o.he, text: modern(u.kind, s.v).join(' · '), strict: s.strict ? modern(u.kind, s.strict).join(' · ') : null };
