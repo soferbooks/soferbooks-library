@@ -45,6 +45,7 @@ import TextColumn from './TextColumn';
 import ConnectionsPanel from './ConnectionsPanel';
 import SettingsPage from './SettingsPage';
 import { registerSections as registerQuoteBase } from './reader/quoteBold';
+import { isTanakhText } from './translationLanguage';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-root-toast';
 import { TabHistory, TabMetadata } from './PageHistory';
@@ -3778,7 +3779,12 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
 
   render() {
     // (the passages loaded: the text a commentary's quotes are looked for in - reader/quoteBold.js)
-    if (!this.state.sheet) { registerQuoteBase(this.state.sectionArray, this.state.data); }
+    if (!this.state.sheet) {
+      // (on Tanach one rare word may be a quote too: the book's categories start with "Tanakh", as Sofer's)
+      let cats = [];
+      try { cats = Sefaria.categoriesForTitle(this.state.textTitle) || []; } catch (e) { cats = []; }
+      registerQuoteBase(this.state.sectionArray, this.state.data, { tanach: isTanakhText(cats) });
+    }
     // StatuBar comment: can't figure out how to get barStyle = light-content to be respected on Android
     const { safeViewStyle, statusBarBackgroundColor, statusBarStyle } = getSafeViewStyleAndStatusBarBackground(this.state, this.props.theme.mainTextPanel, this.props.themeStr !== "black");
     const readerAppContextData = this._getContextValue();

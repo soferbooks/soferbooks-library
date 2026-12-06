@@ -3,7 +3,7 @@
  * tests (C:\Users\morde\Sofer\tests\test_quote_bold.py) and the app's reading of the main text.
  * SYNTHETIC TEST FIXTURE - not a real text (short made-up passages).
  */
-import { boldQuotes, plainWords, registerSections, baseFor, withQuotesBold, _resetQuoteBoldForTests } from '../reader/quoteBold';
+import { boldQuotes, plainWords, strictWords, registerSections, baseFor, withQuotesBold, _resetQuoteBoldForTests } from '../reader/quoteBold';
 import { boldDibbur } from '../reader/dibbur';
 import React from 'react';
 import { Text } from 'react-native';
@@ -67,13 +67,57 @@ test('the main text: three passages before (from the chapter before too) and one
   const ch1 = [{ he: 'בראשית ברא אלהים את השמים', segmentNumber: 1 }, { he: 'והארץ היתה תהו ובהו', segmentNumber: 2 }];
   const ch2 = [{ he: 'ויכלו השמים והארץ וכל צבאם', segmentNumber: 1 }, { he: 'ויכל אלהים ביום השביעי', segmentNumber: 2 }];
   registerSections(['Gen 1', 'Gen 2'], [ch1, ch2]);
-  expect(baseFor('Gen 2:1')).toEqual(words([ch1[0].he, ch1[1].he, ch2[0].he, ch2[1].he]));
+  expect(baseFor('Gen 2:1').words).toEqual(words([ch1[0].he, ch1[1].he, ch2[0].he, ch2[1].he]));
   expect(withQuotesBold('פירוש והארץ היתה תהו', 'Gen 2:1')).toBe('פירוש <b>והארץ היתה תהו</b>');
   expect(baseFor('Gen 3:1')).toBeNull();
   expect(withQuotesBold('והארץ היתה תהו', 'Gen 3:1')).toBe('והארץ היתה תהו');   // (not loaded: as it is)
   // (a library update fixes a word of the text: the comment is worked out again from the new text)
-  registerSections(['Gen 1', 'Gen 2'], [[ch1[0], { he: 'והארץ היתה שממה', segmentNumber: 2 }], ch2]);
+  registerSections(['Gen 1', 'Gen 2'], [[ch1[0], { he: 'והים היה שממה', segmentNumber: 2 }], ch2]);
   expect(withQuotesBold('פירוש והארץ היתה תהו', 'Gen 2:1')).toBe('פירוש והארץ היתה תהו');
+});
+
+// ---- Sofer 377d1656 (owner, 2026-12-06): two words, one rare word on Tanach, another pasuk's words ----
+
+const PASUK = ['אַשְׁרֵי הָאִישׁ אֲשֶׁר כִּי אִם בְּתוֹרַת יְהוָה חֶפְצוֹ וּבְתוֹרָתוֹ יֶהְגֶּה יוֹמָם'];
+const showTanach = (comment, list) => boldQuotes(boldDibbur(comment), words(list), { tanach: true, baseStrict: new Set(list.flatMap(strictWords)) }).html;
+
+test('two words are a quote', () => {
+  expect(show('ויקרא. כלומר ולחשך קרא כך.', words(TEXT))).toContain('<b>ולחשך קרא</b>');
+});
+
+test('on Tanach one rare word is a quote, but an everyday word is not', () => {
+  const html = showTanach('אשרי. ומשעמל בה היא נקראת תורתו וכל יומם.', PASUK);
+  expect(html).toContain('<b>תורתו</b>');
+  expect(html).not.toContain('<b>יומם</b>');
+});
+
+test('one word alone needs Tanach and the same ending', () => {
+  expect(show('אשרי. נקראת תורתו.', words(PASUK))).not.toContain('<b>תורתו');   // (not Tanach)
+  expect(showTanach('אשרי. זה החפץ.', PASUK)).toBe('<b>אשרי.</b> זה החפץ.');       // (חפצו is not החפץ)
+});
+
+test("the words quoting another pasuk after its reference are not bold", () => {
+  const html = showTanach('אשרי. כמו שנאמר (ישעיהו לג יח) לבך יהגה אימה: ועוד יהגה בה.', PASUK);
+  expect(html).toContain('לבך יהגה אימה');
+  expect(html).toContain('ועוד <b>יהגה</b>');
+});
+
+test('a word cut by a tag is never bolded in half', () => {
+  expect(show('וירא. כמו ויבדל אל<i>ה</i>ים בין.', words(TEXT))).not.toContain('<b>אל</b>');
+});
+
+test("the Tanach's shva na and dagesh chazak marks are part of the word", () => {
+  // (U+05C8 / U+05C9 inside the Masorah's words: the word was cut in two at them, its quote missed)
+  const pasuk = ['וַיִּקְרָא אֱלֹהִים לָאוֹר יוֹם וְ׈לַחֹשֶׁךְ קָרָא לָיְלָה'];
+  expect(show('פירוש ולחשך קרא לילה', words(pasuk))).toBe('פירוש <b>ולחשך קרא לילה</b>');
+});
+
+test("Tanach from the reader: a book whose categories start with Tanakh", () => {
+  registerSections(['Psalms 1'], [PASUK.map((he, i) => ({ he, segmentNumber: i + 1 }))], { tanach: true });
+  expect(withQuotesBold('נקראת תורתו', 'Psalms 1:1')).toBe('נקראת <b>תורתו</b>');
+  _resetQuoteBoldForTests();
+  registerSections(['Avot 1'], [PASUK.map((he, i) => ({ he, segmentNumber: i + 1 }))]);
+  expect(withQuotesBold('נקראת תורתו', 'Avot 1:1')).toBe('נקראת תורתו');
 });
 
 describe('shown under the passage, and Settings\' Bold / Plain', () => {
