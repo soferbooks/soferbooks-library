@@ -15,6 +15,7 @@ import { getShiurimOpinion, loadShiurimOpinion, subscribeShiurimOpinion } from '
 /** A kind's name (written out, so the string checks see each id) */
 export const kindLabel = kind => ({
   length: strings.shiurim.kind_length,
+  area: strings.shiurim.kind_area,
   volume: strings.shiurim.kind_volume,
   weight: strings.shiurim.kind_weight,
   time: strings.shiurim.kind_time,

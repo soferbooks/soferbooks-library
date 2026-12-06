@@ -113,3 +113,65 @@ describe('a measure typed in Search', () => {
     expect(parseMeasureQuery('ארבע אמות של הלכה')).toBeNull();
   });
 });
+
+describe('what Torah Units Converter has, but its Rambam opinion (owner, 2026-12-06)', () => {
+  const { UNITS, MODERN, convertAll, unitsOfKind, KINDS } = require('../shiurim/shiurim');
+  const { NOTES } = require('../shiurim/notes');
+  test("area: a beis se'ah 50 by 50 amos (Eruvin 23b) - 576 m² by R' Chaim Naeh, 841 by the Chazon Ish", () => {
+    expect(KINDS).toEqual(['length', 'area', 'volume', 'weight', 'time']);
+    expect(sizeOf('beis_seah', 1, 'naeh').v / 1e4).toBeCloseTo(576);
+    expect(sizeOf('beis_seah', 1, 'chazon_ish').v / 1e4).toBeCloseTo(841);
+    expect(sizeOf('beis_sasayim', 1, 'naeh').v).toBeCloseTo(2 * sizeOf('beis_seah', 1, 'naeh').v);
+    expect(modern('area', 576e4)).toEqual(['576 m²', '6200 ft²']);
+  });
+  test('a modern unit in Torah measures, by the opinion: a meter is 2.08 amos by R\' Chaim Naeh, 1.72 by the Chazon Ish', () => {
+    const amos = op => convertAll('m', 1, op).torah.find(t => t.id === 'amah').amount;
+    expect(amos('naeh')).toBeCloseTo(100 / 48);
+    expect(amos('chazon_ish')).toBeCloseTo(100 / 58);
+    expect(convertAll('amah', 1, 'naeh').modern.find(t => t.id === 'in').amount).toBeCloseTo(48 / 2.54);
+    expect(convertAll('l', 1, 'naeh').torah.find(t => t.id === 'reviis').amount).toBeCloseTo(1000 / 86.4);
+    expect(convertAll('g', 1).torah.find(t => t.id === 'perutah').amount).toBeCloseTo(40);
+    expect(convertAll('hiluch_mil', 1)).toEqual({ torah: [], modern: [] });
+  });
+  test('the measures, by their sources', () => {
+    const r = (a, b) => UNITS[a].size / UNITS[b].size;
+    expect(r('seah_yerushalmi', 'beitzah')).toBeCloseTo(172.8);          // Eruvin 83a
+    expect(r('seah_tzippori', 'beitzah')).toBeCloseTo(207.36);
+    expect(r('isar', 'perutah')).toBe(8);                                 // Kiddushin 12a
+    expect(r('mesimas', 'kontrank')).toBe(2);
+    expect(r('kontrank', 'perutah')).toBe(2);
+    expect(r('pundyon', 'isar')).toBe(2);
+    expect(r('maah', 'pundyon')).toBe(2);
+    expect(r('sela', 'gerah')).toBeCloseTo(20);                           // Shemos 30:13
+    expect(r('kikar_kodesh', 'sela')).toBe(3000);                         // Shemos 38:25-26
+    expect(r('maneh_kodesh', 'maneh')).toBe(2);                           // Bechoros 5a
+    expect(r('derech_yom', 'parsah')).toBe(5);
+    expect(r('beis_kor', 'beis_seah')).toBe(30);
+    expect(r('kor', 'lesech')).toBe(2);
+    expect(r('log', 'mesurah')).toBe(36);
+    expect(r('log', 'kortov')).toBe(64);
+  });
+  test('every Torah measure has a note, in English and Hebrew; the units smallest first', () => {
+    for (const id of Object.keys(UNITS)) {
+      expect([id, !!(NOTES[id] && NOTES[id].en && NOTES[id].he)]).toEqual([id, true]);
+    }
+    const sizes = unitsOfKind('volume').map(id => UNITS[id].size);
+    expect(sizes).toEqual([...sizes].sort((a, b) => a - b));
+    expect(Object.values(MODERN).every(m => m.per > 0 && m.en && m.he)).toBe(true);
+  });
+  test('new measures found in a text, and typed in Search', () => {
+    expect(ids('קרפף יותר מבית סאתים')).toEqual([['beis_sasayim', 1]]);
+    expect(ids('נגע כגריס')).toEqual([['gris', 1]]);
+    expect(ids('שני פונדיונים')).toEqual([['pundyon', 2]]);
+    expect(ids('ככר לחם')).toEqual([]);
+    expect(parseMeasureQuery("beis se'ah")).toEqual({ id: 'beis_seah', amount: 1 });
+    expect(parseMeasureQuery('3 isarim')).toEqual({ id: 'isar', amount: 3 });
+  });
+});
+
+test('a small figure written out; one modern unit by its singular name', () => {
+  const { plainNumber, modernOne } = require('../shiurim/shiurim');
+  expect(fmtAmount(3.9e-7)).toBe('0.00000039');
+  expect(plainNumber(1.234e-8, 6)).toBe('0.00000001234');
+  expect(['m2', 'ft', 'in', 'floz', 'ml'].map(id => modernOne(id))).toEqual(['square meter', 'foot', 'inch', 'fluid ounce (US)', 'milliliter (cc)']);
+});

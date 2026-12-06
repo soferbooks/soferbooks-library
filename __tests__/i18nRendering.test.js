@@ -1286,6 +1286,7 @@ describe('Strings with placeholders', () => {
     'versions.merged_from': { sources: 'two editions' },
     'tabs.archived_tabs_count': { count: 4 },
     'tabs.pin_limit': { count: 10 },
+    'shiurim.by_opinion': { name: "R' Chaim Naeh" },
     'learning_schedules.reading_n_of_m': { n: 2, m: 7 },
     'learning_schedules.day_done': { title: 'Chok LeYisrael' },
     'extras.download_size': { download: 8, stored: 26 },
@@ -1826,6 +1827,18 @@ describe('Reader tabs', () => {
       'shiurim.title', 'shiurim.kind_length', 'shiurim.kind_volume', 'shiurim.kind_weight', 'shiurim.kind_time',
       'shiurim.your_opinion', 'shiurim.amount', 'shiurim.in_other_units', 'shiurim.note', 'shiurim.sources',
     ]);
+    // (area, the modern units, save and share; once saved, the Saved list; a conversion looked at, Recent - owner, 2026-12-06)
+    require('../shiurim/shiurimSaved').addRecent('beis_seah', 2);
+    expectScreenLocalizes(wrap(ShiurimPage, { close: noop, start: { id: 'amah', amount: 4 } }), [
+      'shiurim.kind_area', 'shiurim.torah_units', 'shiurim.modern_units', 'shiurim.in_modern_units', 'shiurim.share',
+      'shiurim.saved', 'shiurim.saved_list', 'shiurim.recent', 'shiurim.clear_recent',
+    ], {
+      interact: inst => {
+        if (!require('../shiurim/shiurimSaved').isSaved('amah', 4)) { inst.root.findByProps({ testID: 'shiurim-save' }).props.onPress(); }
+      },
+    });
+    require('../shiurim/shiurimSaved')._resetShiurimSavedForTests();
+    expectScreenLocalizes(wrap(ShiurimPage, { close: noop, start: { id: 'm', amount: 2 } }), ['shiurim.save', 'shiurim.in_other_units']);
     expectScreenLocalizes(wrap(ShiurimPage, { close: noop, start: { id: 'amah', amount: 4 } }), ['shiurim.enter_amount'], {
       interact: inst => inst.root.findByProps({ testID: 'shiurim-amount' }).props.onChangeText(''),
     });
