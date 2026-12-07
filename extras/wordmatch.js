@@ -31,6 +31,7 @@ export const ABBR_PREFIX = 'והבכלמשד';      // (Aramaic's ד too: דא"�
 export const NAME = '#name';
 // (ד' is not one: it was taken for the pieces of ד"ה - Sofer 69a1728e)
 const NAME_FORMS = new Set(['יהה', 'ה', 'יי']);
+const NAME_WRITTEN = new Set(['יהה', 'יהוה', 'יי', 'ה']);
 // gershayim between letters: an abbreviation, not a quotation mark
 export const ABBREVIATED = /[א-ת]["״][א-ת]/;
 
@@ -48,7 +49,8 @@ export const key = w => {
   } else {
     const f = unfinal(bare.replace(/["'׳״]/g, ''));
     k = f.length > 2 ? f[0] + f.slice(1).replace(/[וי]/g, '') : f;
-    if (NAME_FORMS.has(k)) { k = NAME; } else if (k === 'ר') { k = 'רב'; } else if (k.startsWith('אלק')) { k = 'אלה' + k.slice(3); }
+    // (only as written so: היו and הוי are not ה' - their ו / י taken out leave "ה" too; Sofer, 2026-12-06)
+    if (NAME_FORMS.has(k) && NAME_WRITTEN.has(f)) { k = NAME; } else if (k === 'ר') { k = 'רב'; } else if (k.startsWith('אלק')) { k = 'אלה' + k.slice(3); }
   }
   if (_keys.size > 200000) { _keys.clear(); }
   _keys.set(w, k);
