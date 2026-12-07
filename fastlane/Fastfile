@@ -262,10 +262,23 @@ platform :ios do
         UI.message("Apple's messages could not be read: #{e.message}")
       end
     end
-    begin
-      sub.add_app_store_version_to_review_items(app_store_version_id: version.id)
-    rescue StandardError => e
-      UI.message("Version #{version.version_string} is in the submission already (#{e.message.lines.first&.strip})")
+    # (sent here, not by fastlane's add_app_store_version_to_review_items: its error drops Apple's
+    #  "associatedErrors" - what is missing before the version can be reviewed; 2026-12-06)
+    in_sub = items.any?
+    unless in_sub
+      u = URI("https://api.appstoreconnect.apple.com/v1/reviewSubmissionItems")
+      req = Net::HTTP::Post.new(u, "Content-Type" => "application/json", "Authorization" => "Bearer #{Spaceship::ConnectAPI.token.text}")
+      req.body = { data: { type: "reviewSubmissionItems", relationships: {
+        reviewSubmission: { data: { type: "reviewSubmissions", id: sub.id } },
+        appStoreVersion:  { data: { type: "appStoreVersions", id: version.id } },
+      } } }.to_json
+      r = Net::HTTP.start(u.host, u.port, use_ssl: true) { |h| h.request(req) }
+      unless r.is_a?(Net::HTTPSuccess)
+        UI.error("Apple refused to add version #{version.version_string} to the submission (#{r.code}):")
+        puts(JSON.pretty_generate(JSON.parse(r.body))) rescue puts(r.body)
+        UI.user_error!("not submitted: see Apple's answer above")
+      end
+      UI.message("Version #{version.version_string} added to the submission")
     end
     # (sent here, not by sub.submit_for_review: fastlane's error drops Apple's list of what blocks it - "associatedErrors")
     res = asc.call(:patch, "/v1/reviewSubmissions/#{sub.id}", { data: { type: "reviewSubmissions", id: sub.id, attributes: { submitted: true } } })
