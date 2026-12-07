@@ -11,12 +11,18 @@
  * letters are the ordinary ones; ו and י inside a word never count; one prefix letter (ו ה ב כ ל מ ש) on
  * either word, also before a word opening with ו / י (ויש = יש); Hashem's Name however written - יהוה,
  * ה', יי - is one word (NAME); אלקים / אלוקים are אלהים; ר' is רבי; an abbreviation (א"ר, הקב"ה) keeps its
- * letters (ABBR + letters) and matches the words it stands for (spell).
+ * letters (ABBR + letters) and matches the words it stands for (spell); a final א and ה are the same
+ * (מילתא = מילתה); the Tanach's ktiv and kri are one word, either spelling (ALT between them: tokens).
+ * Kept to Sofer's own answers by __tests__/wordmatchPairs.test.js (Sofer's tests/fixtures/wordmatch_pairs.json).
  */
 
 export const MARKS = '֑-ׇ׈׉͏';
 export const NIKUD = new RegExp(`[${MARKS}]`, 'g');
 export const WORD = new RegExp(`[א-ת${MARKS}"'׳״]+`, 'g');
+export const ALT = '\uE010';               // (between a ktiv and its kri: one word of the text, either spelling)
+const WORD_ALT = new RegExp(`[א-ת${MARKS}"'׳״${ALT}]+`, 'g');
+// the Tanach's ktiv and kri, each one word: "(וירדתי) [וירדת]"
+const KQ = /<span class="mam-kq"><span class="mam-kq-k">\(([^()<\s]+)\)<\/span>\s*<span class="mam-kq-q">\[([^[\]<\s]+)\]<\/span><\/span>/g;
 const FINALS = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
 export const unfinal = s => s.replace(/[ךםןףץ]/g, c => FINALS[c]);
 export const PREFIX = 'והבכלמש';
@@ -35,7 +41,9 @@ export const key = w => {
   let k = _keys.get(w);
   if (k !== undefined) { return k; }
   const bare = w.replace(NIKUD, '');
-  if (ABBREVIATED.test(bare)) {
+  if (w.includes(ALT)) {
+    k = w.split(ALT).map(key).join(ALT);
+  } else if (ABBREVIATED.test(bare)) {
     k = ABBR + unfinal(bare.replace(/[^א-ת]/g, ''));
   } else {
     const f = unfinal(bare.replace(/["'׳״]/g, ''));
@@ -47,13 +55,21 @@ export const key = w => {
   return k;
 };
 
+/** Two keys the same, a final א / ה aside (מילתא = מילתה) */
+const eq = (a, b) => a === b || (a.length >= 3 && a.length === b.length && a.slice(0, -1) === b.slice(0, -1)
+  && 'אה'.includes(a[a.length - 1]) && 'אה'.includes(b[b.length - 1]));
+
 /** Two keys the same word, a prefix letter on either aside */
 export const sameKey = (a, b) => {
   if (a === b) { return true; }
-  if ((b.length > 2 && PREFIX.includes(b[0]) && b.slice(1) === a) || (a.length > 2 && PREFIX.includes(a[0]) && a.slice(1) === b)) { return true; }
+  if (a.includes(ALT) || b.includes(ALT)) {          // (a ktiv and its kri: either)
+    return a.split(ALT).some(x => b.split(ALT).some(y => sameKey(x, y)));
+  }
+  if (eq(a, b)) { return true; }
+  if ((b.length > 2 && PREFIX.includes(b[0]) && eq(b.slice(1), a)) || (a.length > 2 && PREFIX.includes(a[0]) && eq(a.slice(1), b))) { return true; }
   // (a word opening with ו / י after a prefix lost that letter in its key: ויש -> וש, יש; ויאמר -> ואמר, יאמר)
-  return (a.length >= 2 && 'וי'.includes(a[0]) && b.length === a.length && PREFIX.includes(b[0]) && b.slice(1) === a.slice(1))
-    || (b.length >= 2 && 'וי'.includes(b[0]) && a.length === b.length && PREFIX.includes(a[0]) && a.slice(1) === b.slice(1));
+  return (a.length >= 2 && 'וי'.includes(a[0]) && b.length === a.length && PREFIX.includes(b[0]) && eq(b.slice(1), a.slice(1)))
+    || (b.length >= 2 && 'וי'.includes(b[0]) && a.length === b.length && PREFIX.includes(a[0]) && eq(a.slice(1), b.slice(1)));
 };
 
 /** Two words (as written) the same word */
@@ -62,6 +78,7 @@ export const same = (a, b) => a === b || sameKey(key(a), key(b));
 /** Two keys of a word written otherwise in a quote (האורה for האור, ויאמרו for ויאמר): one holds the
  *  other, a prefix letter aside, or they open with the same three letters. */
 export const alike = (a, b) => {
+  if (a.includes(ALT) || b.includes(ALT)) { return a.split(ALT).some(x => b.split(ALT).some(y => alike(x, y))); }
   const forms = x => [x, x.length > 2 && PREFIX.includes(x[0]) ? x.slice(1) : x];
   for (const a2 of forms(a)) {
     for (const b2 of forms(b)) {
@@ -81,7 +98,8 @@ export const spell = (letters, seq, s, blocked = null) => {
   const go = (p, t) => {
     if (p === letters.length) { return t - s >= 2 ? t - s : 0; }
     if (t >= seq.length || (blocked && blocked.has(t)) || !seq[t] || seq[t][0] === ABBR || seq[t][0] === '#') { return 0; }
-    const w = seq[t];
+    const w = seq[t].split(ALT).pop();          // (a ktiv and its kri: as read)
+    if (!w) { return 0; }
     if (w[0] === letters[p]) {
       const got = go(p + 1, t + 1);
       if (got) { return got; }
@@ -100,4 +118,28 @@ export const spell = (letters, seq, s, blocked = null) => {
     if (got) { return got; }
   }
   return 0;
+};
+
+/** A text's words as written, an abbreviation one word, a ktiv and its kri one word (ALT between them;
+ *  no tags; a maqaf is a space) */
+export const tokens = html => {
+  const text = (html || '').replace(KQ, (m, k, q) => k + ALT + q).replace(/<[^>]+>/g, ' ').replace(/־/g, ' ');
+  const strip = w => w.replace(new RegExp(`^${ALT}+|${ALT}+$`, 'g'), '');
+  return (text.match(WORD_ALT) || []).map(strip).filter(Boolean);
+};
+
+/** Where `quote` (keys) ends in `text` (keys) when it starts at word `p` - the index after its last
+ *  word - or null: word for word, or an abbreviation on either side for the words it stands for. */
+export const matchAt = (quote, text, p) => {
+  let q = 0, t = p;
+  while (q < quote.length) {
+    if (t >= text.length) { return null; }
+    const a = quote[q], b = text[t];
+    let c;
+    if (sameKey(a, b)) { q++; t++; }
+    else if (a.startsWith(ABBR) && (c = spell(a.slice(1), text, t))) { q++; t += c; }
+    else if (b.startsWith(ABBR) && (c = spell(b.slice(1), quote, q))) { q += c; t++; }
+    else { return null; }
+  }
+  return t;
 };

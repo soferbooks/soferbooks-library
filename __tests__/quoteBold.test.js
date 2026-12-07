@@ -3,7 +3,7 @@
  * tests (C:\Users\morde\Sofer\tests\test_quote_bold.py) and the app's reading of the main text.
  * SYNTHETIC TEST FIXTURE - not a real text (short made-up passages).
  */
-import { boldQuotes, plainWords, strictWords, registerSections, baseFor, withQuotesBold, _resetQuoteBoldForTests, setNoteSources, subscribeQuoteBases } from '../reader/quoteBold';
+import { boldQuotes, plainWords, strictWords, strictOf, rare, isGrammarian, registerSections, baseFor, withQuotesBold, _resetQuoteBoldForTests, setNoteSources, subscribeQuoteBases } from '../reader/quoteBold';
 import { boldDibbur } from '../reader/dibbur';
 import { same } from '../extras/wordmatch';
 import React from 'react';
@@ -196,6 +196,92 @@ test("a supercommentary under the pasuk: compared with its commentary's comments
   // (a commentary on the pasuk itself: compared with the pasuk, as before)
   expect(withQuotesBold('פירוש לאור יום ולחשך', 'Genesis 1:3', 'Mizrachi, Genesis 1:3:1')).toBe('פירוש <b>לאור יום ולחשך</b>');
   off();
+});
+
+/* ---- Sofer's tests since 69a1728e (tests/test_quote_bold.py, to 52cf8406) ---- */
+
+test('a comment opening with its verse number and bold words keeps its quote', () => {
+  const html = '<sofer-verse>(יד)</sofer-verse><b>ויאמר אל יודע.</b> מוסב על ותקם בטרם יכיר הוא זרז לקום';
+  expect(boldQuotes(html, plainWords('וַתָּקׇם בְּטֶרֶם יַכִּיר אִישׁ')).html).toContain('<b>ותקם בטרם יכיר</b>');
+});
+
+test('a frequent word in full spelling is not rare', () => {
+  expect(rare('נותן')).toBe(false);
+  expect(rare('למלוך')).toBe(false);
+  expect(rare('מפנינים')).toBe(true);
+});
+
+const count = (html, s) => html.split(s).length - 1;
+
+test('the same quote bold once in a comment', () => {
+  const html = boldQuotes('<b>ויהי.</b> ואלקנה אהב את חנה ועוד אמרה חנה לפני המקום', plainWords('וּלְחַנָּה יִתֵּן מָנָה'),
+    { tanach: true, baseStrict: new Set([strictOf('לחנה'), strictOf('חנה')]) }).html;
+  expect(count(html, '<b>')).toBeLessThanOrEqual(2);
+});
+
+const VAYIKRA = plainWords('וַיִּקְרָא אֶל מֹשֶׁה וַיְדַבֵּר יְהוָה אֵלָיו מֵאֹהֶל מוֹעֵד');
+
+test('a second explanation quotes the words again, and they are bold again', () => {
+  expect(count(boldQuotes("<b>ויקרא.</b> לכל דברות קדמה קריאה. וידבר ה' אליו מאהל מועד, שהקול נפסק. "
+    + "ד\"א וידבר ה' אליו מאהל מועד, למעט את המזבח", VAYIKRA, { tanach: true }).html, '<b>וידבר')).toBe(2);
+  expect(count(boldQuotes("<b>ויקרא.</b> וידבר ה' אליו מאהל מועד, שהקול נפסק. ושוב וידבר ה' אליו מאהל מועד",
+    VAYIKRA, { tanach: true }).html, '<b>וידבר')).toBe(1);
+});
+
+test('ואפשר is no second explanation', () => {
+  expect(count(boldQuotes("<b>ויקרא.</b> וידבר ה' אליו מאהל מועד, שהקול נפסק. ואפשר כי וידבר ה' אליו מאהל מועד",
+    VAYIKRA, { tanach: true }).html, '<b>וידבר')).toBe(1);
+});
+
+test("a midrash's reference blocks nothing, and a reference is never bold", () => {
+  const base = plainWords('וְהִנֵּה שְׁלֹשָׁה אֲנָשִׁים נִצָּבִים עָלָיו');
+  expect(boldQuotes('<b>וירא.</b> אמרו (ב"ר מח ו) והנה שלשה אנשים באו', base, { tanach: true }).html)
+    .toContain('<b>והנה שלשה אנשים</b>');
+  const html = boldQuotes('<b>וירא.</b> כמו (ישעיה לא ה) שלשה אנשים', base, { tanach: true }).html;
+  expect(html.split('</b>').slice(1).join('</b>')).not.toContain('<b>');
+});
+
+test('a name and a joining word at the end are no quote', () => {
+  const base = plainWords('בֶּן זוֹמָא אוֹמֵר אֵיזֶהוּ חָכָם הַלּוֹמֵד מִכָּל אָדָם');
+  expect(count(boldQuotes('<b>איזהו.</b> והלכה כבן זומא', base).html, '<b>')).toBe(1);
+  expect(boldQuotes('<b>איזהו.</b> הלומד מכל אדם ולא מאחד', base).html).toContain('<b>הלומד מכל אדם</b>');
+});
+
+test('a quote of another pasuk before or after its reference is not bold', () => {
+  const base = plainWords('וְאָבִיו שָׁמַר אֶת הַדָּבָר וַתְּדַבֵּר לִבְנֵי יִשְׂרָאֵל');
+  expect(boldQuotes('<b>ועלי.</b> כמו (בראשית לז יא): שמר את הדבר', base, { tanach: true }).html).not.toContain('<b>שמר');
+  const html = boldQuotes('<b>ועלי.</b> וכן ותגיד לבני ישראל (שמות יט ג) עיין שם', base, { tanach: true }).html;
+  expect(html).not.toContain('<b>לבני');
+  expect(html).not.toContain('<b>ותגיד');
+});
+
+test("an editor's note and a joining word at the end are never bold", () => {
+  const html = boldQuotes('<b>ב"ה.</b> [*בית הלל אומרים מפסוק] והשאור ולא כלום', plainWords('בית הלל אומרים שאור ולא חמץ')).html;
+  expect((html.match(/<b>(.*?)<\/b>/g) || []).slice(1).join('')).not.toContain('בית הלל');
+});
+
+test("a grammarian's comparison: fewer than three words of the text after it are another pasuk", () => {
+  const base = plainWords('וַיְהִי אִישׁ אֶחָד מִן הָרָמָתַיִם צוֹפִים מֵהַר אֶפְרָיִם וּשְׁמוֹ אֶלְקָנָה בֶּן יְרֹחָם');
+  expect(isGrammarian('Radak on I Samuel 1:1:1')).toBe(true);
+  expect(isGrammarian('Rashi on I Samuel 1:1:1')).toBe(false);
+  expect(boldQuotes('<b>צופים.</b> כמו מהר אפרים. ושם הוא', base, { tanach: true }).html).not.toContain('<b>מהר אפרים');
+  expect(boldQuotes('<b>צופים.</b> מגזרת מהר אפרים. ושם', base, { tanach: true, grammarian: true }).html).not.toContain('<b>מהר');
+  expect(boldQuotes('<b>צופים.</b> מגזרת מהר אפרים. ושם', base, { tanach: true }).html).toContain('<b>מהר אפרים</b>');
+});
+
+test('a ktiv and its kri in the text: a quote of either', () => {
+  const base = plainWords('כי <span class="mam-kq"><span class="mam-kq-k">(וירדתי)</span> <span class="mam-kq-q">[וְיָרַדְתְּ]</span></span> הַגֹּרֶן שמה');
+  expect(boldQuotes('<b>ושמת.</b> וירדתי הגורן שמה', base).html).toContain('<b>וירדתי הגורן שמה</b>');
+  expect(boldQuotes('<b>ושמת.</b> וירדת הגורן שמה', base).html).toContain('<b>וירדת הגורן שמה</b>');
+});
+
+test('Tanach: one word alone only from its own pasuk and the one beside it', () => {
+  const vs = ['וַיְהִי אִישׁ אֶחָד', 'א', 'ב', 'ג', 'בְּתוֹרָתוֹ יֶהְגֶּה יוֹמָם', 'ה', 'ו'];
+  registerSections(['I Samuel 1'], [vs.map((he, i) => ({ he, segmentNumber: i + 1 }))], { tanach: true });
+  expect(withQuotesBold('<b>ולחנה.</b> הם תורתו', 'I Samuel 1:5')).toContain('<b>תורתו</b>');
+  expect(withQuotesBold('<b>ולחנה.</b> הם תורתו', 'I Samuel 1:4')).toContain('<b>תורתו</b>');
+  // (two pesukim before it - in the text looked at, but not beside the comment's own)
+  expect(withQuotesBold('<b>ולחנה.</b> הם תורתו', 'I Samuel 1:7')).not.toContain('<b>תורתו</b>');
 });
 
 describe('shown under the passage, and Settings\' Bold / Plain', () => {

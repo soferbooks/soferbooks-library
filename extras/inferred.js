@@ -441,6 +441,16 @@ const unfinal = w => w.replace(/[ךםןףץ]/g, c => FINALS[c]);
 /** supercommentary.skeleton / loose_placement._skel: without ו and י, final letters as others */
 const skel = w => unfinal(w).replace(/[וי]/g, '') || w;
 const near = (q, w) => sameWord(q, w) || sameWord(skel(q), skel(w));
+/** loose_placement._forms: the forms of a word `near` can match by (for finding the passages to look at;
+ *  the shared key too - the Name, ר' - also of the skeleton, so ור finds ורבי) */
+const formsOf = w => {
+  const out = new Set();
+  for (const x of [w, skel(w), key(w), key(skel(w))]) {
+    out.add(x);
+    if (x.length > 2 && PREFIX_LETTERS.includes(x[0])) { out.add(x.slice(1)); }
+  }
+  return out;
+};
 
 const AMUD = new RegExp(`^(?:[([]\\s*)?דף\\s+([א-ת]{1,3}${Q}?[א-ת]?)\\s*(?:([.:])|ע${Q}?\\s*([אב]))?`);
 const SIDE = new RegExp(`^ע${Q}\\s*([אב])`);
@@ -854,6 +864,22 @@ function* looseSteps(comm, units, {dibburim = null, perakim = [], unread = null}
   const dib = dibburim && dibburim.size ? dibburim : null;
   const skels = words.map(ws => ws.map(skel));
   const lettersOf = new Map();
+  // a word's form -> the units having it (loose_placement's index): only those are looked at for a quote,
+  // as Sofer does (a word near the quote's first by a final א / ה alone is not in it - Sofer neither)
+  let index = null;
+  const candidates = (q0, list) => {
+    if (!index) {
+      index = new Map();
+      words.forEach((ws, i) => {
+        const got = new Set();
+        ws.forEach(w => formsOf(w).forEach(f => got.add(f)));
+        got.forEach(f => { if (!index.has(f)) { index.set(f, new Set()); } index.get(f).add(i); });
+      });
+    }
+    const have = new Set();
+    formsOf(q0).forEach(f => (index.get(f) || []).forEach(i => have.add(i)));
+    return list.filter(i => have.has(i));
+  };
   const range = (a, b) => { const out = []; for (let i = a; i < b; i++) { out.push(i); } return out; };
 
   /** The longest run of the quote found at word p of unit i, a word of the text missed or misread at most once */
@@ -885,7 +911,7 @@ function* looseSteps(comm, units, {dibburim = null, perakim = [], unread = null}
     let best = null;
     let count = 0;
     const s0 = skel(q[0]);
-    for (const i of list) {
+    for (const i of candidates(q[0], list)) {
       const ws = words[i];
       let here = null;
       for (let p = 0; p < ws.length; p++) {
@@ -903,7 +929,7 @@ function* looseSteps(comm, units, {dibburim = null, perakim = [], unread = null}
   const countIn = (q, list) => {
     let c = 0;
     const need = Math.min(3, real(q));
-    for (const i of list) {
+    for (const i of candidates(q[0], list)) {
       const ws = words[i];
       for (let p = 0; p < ws.length; p++) {
         if (near(q[0], ws[p]) && run(q, i, p).n >= need) { c += 1; break; }

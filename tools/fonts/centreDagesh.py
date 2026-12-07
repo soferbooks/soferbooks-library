@@ -48,7 +48,9 @@ ZAYIN = {"FrankSofer": (125, 149), "FrankSofer_bold": (125, 139), "VilnaSofer": 
 # (a move further than this is a measuring mistake - the left leg of Frank Sofer's ה does not reach
 #  the dot's height - and is left out)
 MOST = 150
-FONTS = ("FrankSofer", "VilnaSofer", "Hadassah")
+# Not Vilna Sofer since its v11 (2026-12-01) and Antigravity's delivery of 2026-12-06: its dagesh in
+# ב כ מ ל is placed by hand in the font itself (Mordy's approvals), and moving it here undid that.
+FONTS = ("FrankSofer", "Hadassah")
 SCALE = 0.5          # pixels per font unit while measuring
 ORIGIN = (300, 1500)  # where (0, 0) of the glyph is drawn, in font units from the image's top left
 

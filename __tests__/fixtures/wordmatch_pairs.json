@@ -1,0 +1,2348 @@
+{
+ "_comment": "Reference answers of Sofer's src/sofer/wordmatch.py (key, same_key, same, alike, spell), made by a one-off script from real Hebrew words; tests/test_wordmatch_pairs.py keeps Python to them; Soferia's extras/wordmatch.js is compared against them with node (report only). 'same' is wordmatch.same(a, b); 'spell' counts the words an abbreviation stands for in the key sequence of 'words'.",
+ "pairs": [
+  {
+   "a": "בראשית",
+   "b": "בְּרֵאשִׁית",
+   "why": "nikud",
+   "key_a": "בראשת",
+   "key_b": "בראשת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ברא",
+   "b": "בָּרָא",
+   "why": "nikud",
+   "key_a": "ברא",
+   "key_b": "ברא",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אלהים",
+   "b": "אֱלֹהִים",
+   "why": "nikud",
+   "key_a": "אלהמ",
+   "key_b": "אלהמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "השמים",
+   "b": "הַשָּׁמַיִם",
+   "why": "nikud",
+   "key_a": "השממ",
+   "key_b": "השממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "הארץ",
+   "b": "הָאָרֶץ",
+   "why": "nikud",
+   "key_a": "הארצ",
+   "key_b": "הארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ויאמר",
+   "b": "וַיֹּאמֶר",
+   "why": "nikud",
+   "key_a": "ואמר",
+   "key_b": "ואמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אור",
+   "b": "אוֹר",
+   "why": "nikud",
+   "key_a": "אר",
+   "key_b": "אר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ויהי",
+   "b": "וַיְהִי",
+   "why": "nikud",
+   "key_a": "וה",
+   "key_b": "וה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "טוב",
+   "b": "טוֹב",
+   "why": "nikud",
+   "key_a": "טב",
+   "key_b": "טב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "משה",
+   "b": "מֹשֶׁה",
+   "why": "nikud",
+   "key_a": "משה",
+   "key_b": "משה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ישראל",
+   "b": "יִשְׂרָאֵל",
+   "why": "nikud",
+   "key_a": "ישראל",
+   "key_b": "ישראל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מצרים",
+   "b": "מִצְרַיִם",
+   "why": "nikud",
+   "key_a": "מצרמ",
+   "key_b": "מצרמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "תורה",
+   "b": "תּוֹרָה",
+   "why": "nikud",
+   "key_a": "תרה",
+   "key_b": "תרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שלום",
+   "b": "שָׁלוֹם",
+   "why": "nikud",
+   "key_a": "שלמ",
+   "key_b": "שלמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לבני",
+   "b": "לִבְנֵי",
+   "why": "nikud",
+   "key_a": "לבנ",
+   "key_b": "לבנ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עולם",
+   "b": "עוֹלָם",
+   "why": "nikud",
+   "key_a": "עלמ",
+   "key_b": "עלמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מלך",
+   "b": "מֶלֶךְ",
+   "why": "nikud",
+   "key_a": "מלכ",
+   "key_b": "מלכ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אברהם",
+   "b": "אַבְרָהָם",
+   "why": "nikud",
+   "key_a": "אברהמ",
+   "key_b": "אברהמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ירושלם",
+   "b": "יְרוּשָׁלִַ֖ם",
+   "why": "nikud",
+   "key_a": "ירשלמ",
+   "key_b": "ירשלמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "הוא",
+   "b": "הוּא",
+   "why": "nikud",
+   "key_a": "הא",
+   "key_b": "הא",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "וַיֹּאמֶר",
+   "b": "וַיֹּאמֶר",
+   "why": "identical",
+   "key_a": "ואמר",
+   "key_b": "ואמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "וַיֹּ֣אמֶר",
+   "b": "ויאמר",
+   "why": "ta'am",
+   "key_a": "ואמר",
+   "key_b": "ואמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בְּ͏רֵאשִׁית",
+   "b": "בראשית",
+   "why": "CGJ",
+   "key_a": "בראשת",
+   "key_b": "בראשת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שְׁ׈מע",
+   "b": "שמע",
+   "why": "shva na mark U+05C8",
+   "key_a": "שמע",
+   "key_b": "שמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "חַ׉ג",
+   "b": "חג",
+   "why": "dagesh chazak mark U+05C9",
+   "key_a": "חג",
+   "key_b": "חג",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מלך",
+   "b": "מלכ",
+   "why": "final letters",
+   "key_a": "מלכ",
+   "key_b": "מלכ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דרך",
+   "b": "דרכ",
+   "why": "final letters",
+   "key_a": "דרכ",
+   "key_b": "דרכ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שלום",
+   "b": "שלומ",
+   "why": "final letters",
+   "key_a": "שלמ",
+   "key_b": "שלמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בן",
+   "b": "בנ",
+   "why": "final letters",
+   "key_a": "בנ",
+   "key_b": "בנ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עין",
+   "b": "עינ",
+   "why": "final letters",
+   "key_a": "ענ",
+   "key_b": "ענ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אף",
+   "b": "אפ",
+   "why": "final letters",
+   "key_a": "אפ",
+   "key_b": "אפ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עץ",
+   "b": "עצ",
+   "why": "final letters",
+   "key_a": "עצ",
+   "key_b": "עצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ארץ",
+   "b": "ארצ",
+   "why": "final letters",
+   "key_a": "ארצ",
+   "key_b": "ארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אתם",
+   "b": "אתמ",
+   "why": "final letters",
+   "key_a": "אתמ",
+   "key_b": "אתמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "והם",
+   "b": "והמ",
+   "why": "final letters",
+   "key_a": "והמ",
+   "key_b": "והמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "יעקוב",
+   "b": "יעקב",
+   "why": "full/short spelling",
+   "key_a": "יעקב",
+   "key_b": "יעקב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מצוות",
+   "b": "מצות",
+   "why": "full/short spelling",
+   "key_a": "מצת",
+   "key_b": "מצת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "תוכחות",
+   "b": "תכחת",
+   "why": "full/short spelling",
+   "key_a": "תכחת",
+   "key_b": "תכחת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "חיים",
+   "b": "חים",
+   "why": "full/short spelling",
+   "key_a": "חמ",
+   "key_b": "חמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ישראל",
+   "b": "שראל",
+   "why": "full/short spelling",
+   "key_a": "ישראל",
+   "key_b": "שראל",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "מלכים",
+   "b": "מלכם",
+   "why": "full/short spelling",
+   "key_a": "מלכמ",
+   "key_b": "מלכמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "צדיק",
+   "b": "צדק",
+   "why": "full/short spelling",
+   "key_a": "צדק",
+   "key_b": "צדק",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עולם",
+   "b": "עלם",
+   "why": "full/short spelling",
+   "key_a": "עלמ",
+   "key_b": "עלמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "גדול",
+   "b": "גדל",
+   "why": "full/short spelling",
+   "key_a": "גדל",
+   "key_b": "גדל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "כתובים",
+   "b": "כתבם",
+   "why": "full/short spelling",
+   "key_a": "כתבמ",
+   "key_b": "כתבמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אלוקים",
+   "b": "אלהים",
+   "why": "full/short spelling",
+   "key_a": "אלהמ",
+   "key_b": "אלהמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דוד",
+   "b": "דד",
+   "why": "full/short spelling",
+   "key_a": "דד",
+   "key_b": "דד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בית",
+   "b": "בת",
+   "why": "full/short spelling",
+   "key_a": "בת",
+   "key_b": "בת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "הלכות",
+   "b": "הלכת",
+   "why": "full/short spelling",
+   "key_a": "הלכת",
+   "key_b": "הלכת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "פירוש",
+   "b": "פרש",
+   "why": "full/short spelling",
+   "key_a": "פרש",
+   "key_b": "פרש",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דוד",
+   "b": "דויד",
+   "why": "full/short, david",
+   "key_a": "דד",
+   "key_b": "דד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ירושלים",
+   "b": "ירושלם",
+   "why": "full/short, yerushalayim",
+   "key_a": "ירשלמ",
+   "key_b": "ירשלמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אמר",
+   "b": "ואמר",
+   "why": "prefix ו",
+   "key_a": "אמר",
+   "key_b": "ואמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "האמר",
+   "b": "אמר",
+   "why": "prefix ה (reversed)",
+   "key_a": "האמר",
+   "key_b": "אמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אמר",
+   "b": "באמר",
+   "why": "prefix ב",
+   "key_a": "אמר",
+   "key_b": "באמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "כאמר",
+   "b": "אמר",
+   "why": "prefix כ (reversed)",
+   "key_a": "כאמר",
+   "key_b": "אמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אמר",
+   "b": "לאמר",
+   "why": "prefix ל",
+   "key_a": "אמר",
+   "key_b": "לאמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מאמר",
+   "b": "אמר",
+   "why": "prefix מ (reversed)",
+   "key_a": "מאמר",
+   "key_b": "אמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אמר",
+   "b": "שאמר",
+   "why": "prefix ש",
+   "key_a": "אמר",
+   "key_b": "שאמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ובית",
+   "b": "בית",
+   "why": "prefix ו (reversed)",
+   "key_a": "ובת",
+   "key_b": "בת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בית",
+   "b": "הבית",
+   "why": "prefix ה",
+   "key_a": "בת",
+   "key_b": "הבת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בבית",
+   "b": "בית",
+   "why": "prefix ב (reversed)",
+   "key_a": "בבת",
+   "key_b": "בת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בית",
+   "b": "כבית",
+   "why": "prefix כ",
+   "key_a": "בת",
+   "key_b": "כבת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לבית",
+   "b": "בית",
+   "why": "prefix ל (reversed)",
+   "key_a": "לבת",
+   "key_b": "בת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בית",
+   "b": "מבית",
+   "why": "prefix מ",
+   "key_a": "בת",
+   "key_b": "מבת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שבית",
+   "b": "בית",
+   "why": "prefix ש (reversed)",
+   "key_a": "שבת",
+   "key_b": "בת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דבר",
+   "b": "ודבר",
+   "why": "prefix ו",
+   "key_a": "דבר",
+   "key_b": "ודבר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "הדבר",
+   "b": "דבר",
+   "why": "prefix ה (reversed)",
+   "key_a": "הדבר",
+   "key_b": "דבר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דבר",
+   "b": "בדבר",
+   "why": "prefix ב",
+   "key_a": "דבר",
+   "key_b": "בדבר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "כדבר",
+   "b": "דבר",
+   "why": "prefix כ (reversed)",
+   "key_a": "כדבר",
+   "key_b": "דבר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דבר",
+   "b": "לדבר",
+   "why": "prefix ל",
+   "key_a": "דבר",
+   "key_b": "לדבר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מדבר",
+   "b": "דבר",
+   "why": "prefix מ (reversed)",
+   "key_a": "מדבר",
+   "key_b": "דבר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דבר",
+   "b": "שדבר",
+   "why": "prefix ש",
+   "key_a": "דבר",
+   "key_b": "שדבר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "וארץ",
+   "b": "ארץ",
+   "why": "prefix ו (reversed)",
+   "key_a": "וארצ",
+   "key_b": "ארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ארץ",
+   "b": "הארץ",
+   "why": "prefix ה",
+   "key_a": "ארצ",
+   "key_b": "הארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בארץ",
+   "b": "ארץ",
+   "why": "prefix ב (reversed)",
+   "key_a": "בארצ",
+   "key_b": "ארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ארץ",
+   "b": "כארץ",
+   "why": "prefix כ",
+   "key_a": "ארצ",
+   "key_b": "כארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לארץ",
+   "b": "ארץ",
+   "why": "prefix ל (reversed)",
+   "key_a": "לארצ",
+   "key_b": "ארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ארץ",
+   "b": "מארץ",
+   "why": "prefix מ",
+   "key_a": "ארצ",
+   "key_b": "מארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שארץ",
+   "b": "ארץ",
+   "why": "prefix ש (reversed)",
+   "key_a": "שארצ",
+   "key_b": "ארצ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מים",
+   "b": "ומים",
+   "why": "prefix ו",
+   "key_a": "ממ",
+   "key_b": "וממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "המים",
+   "b": "מים",
+   "why": "prefix ה (reversed)",
+   "key_a": "הממ",
+   "key_b": "ממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מים",
+   "b": "במים",
+   "why": "prefix ב",
+   "key_a": "ממ",
+   "key_b": "בממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "כמים",
+   "b": "מים",
+   "why": "prefix כ (reversed)",
+   "key_a": "כממ",
+   "key_b": "ממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מים",
+   "b": "למים",
+   "why": "prefix ל",
+   "key_a": "ממ",
+   "key_b": "לממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ממים",
+   "b": "מים",
+   "why": "prefix מ (reversed)",
+   "key_a": "מממ",
+   "key_b": "ממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מים",
+   "b": "שמים",
+   "why": "prefix ש",
+   "key_a": "ממ",
+   "key_b": "שממ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ותורה",
+   "b": "תורה",
+   "why": "prefix ו (reversed)",
+   "key_a": "ותרה",
+   "key_b": "תרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "תורה",
+   "b": "התורה",
+   "why": "prefix ה",
+   "key_a": "תרה",
+   "key_b": "התרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בתורה",
+   "b": "תורה",
+   "why": "prefix ב (reversed)",
+   "key_a": "בתרה",
+   "key_b": "תרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "תורה",
+   "b": "כתורה",
+   "why": "prefix כ",
+   "key_a": "תרה",
+   "key_b": "כתרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לתורה",
+   "b": "תורה",
+   "why": "prefix ל (reversed)",
+   "key_a": "לתרה",
+   "key_b": "תרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "תורה",
+   "b": "מתורה",
+   "why": "prefix מ",
+   "key_a": "תרה",
+   "key_b": "מתרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שתורה",
+   "b": "תורה",
+   "why": "prefix ש (reversed)",
+   "key_a": "שתרה",
+   "key_b": "תרה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ספר",
+   "b": "וספר",
+   "why": "prefix ו",
+   "key_a": "ספר",
+   "key_b": "וספר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "הספר",
+   "b": "ספר",
+   "why": "prefix ה (reversed)",
+   "key_a": "הספר",
+   "key_b": "ספר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ספר",
+   "b": "בספר",
+   "why": "prefix ב",
+   "key_a": "ספר",
+   "key_b": "בספר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "כספר",
+   "b": "ספר",
+   "why": "prefix כ (reversed)",
+   "key_a": "כספר",
+   "key_b": "ספר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ספר",
+   "b": "לספר",
+   "why": "prefix ל",
+   "key_a": "ספר",
+   "key_b": "לספר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מספר",
+   "b": "ספר",
+   "why": "prefix מ (reversed)",
+   "key_a": "מספר",
+   "key_b": "ספר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ספר",
+   "b": "שספר",
+   "why": "prefix ש",
+   "key_a": "ספר",
+   "key_b": "שספר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ועם",
+   "b": "עם",
+   "why": "prefix ו (reversed)",
+   "key_a": "ועמ",
+   "key_b": "עמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עם",
+   "b": "העם",
+   "why": "prefix ה",
+   "key_a": "עמ",
+   "key_b": "העמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בעם",
+   "b": "עם",
+   "why": "prefix ב (reversed)",
+   "key_a": "בעמ",
+   "key_b": "עמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עם",
+   "b": "כעם",
+   "why": "prefix כ",
+   "key_a": "עמ",
+   "key_b": "כעמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לעם",
+   "b": "עם",
+   "why": "prefix ל (reversed)",
+   "key_a": "לעמ",
+   "key_b": "עמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עם",
+   "b": "מעם",
+   "why": "prefix מ",
+   "key_a": "עמ",
+   "key_b": "מעמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שעם",
+   "b": "עם",
+   "why": "prefix ש (reversed)",
+   "key_a": "שעמ",
+   "key_b": "עמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "יום",
+   "b": "ויום",
+   "why": "prefix ו",
+   "key_a": "ימ",
+   "key_b": "ומ",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "היום",
+   "b": "יום",
+   "why": "prefix ה (reversed)",
+   "key_a": "המ",
+   "key_b": "ימ",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "יום",
+   "b": "ביום",
+   "why": "prefix ב",
+   "key_a": "ימ",
+   "key_b": "במ",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "כיום",
+   "b": "יום",
+   "why": "prefix כ (reversed)",
+   "key_a": "כמ",
+   "key_b": "ימ",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "יום",
+   "b": "ליום",
+   "why": "prefix ל",
+   "key_a": "ימ",
+   "key_b": "למ",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "מיום",
+   "b": "יום",
+   "why": "prefix מ (reversed)",
+   "key_a": "ממ",
+   "key_b": "ימ",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "יום",
+   "b": "שיום",
+   "why": "prefix ש",
+   "key_a": "ימ",
+   "key_b": "שמ",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "וקול",
+   "b": "קול",
+   "why": "prefix ו (reversed)",
+   "key_a": "וקל",
+   "key_b": "קל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "קול",
+   "b": "הקול",
+   "why": "prefix ה",
+   "key_a": "קל",
+   "key_b": "הקל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בקול",
+   "b": "קול",
+   "why": "prefix ב (reversed)",
+   "key_a": "בקל",
+   "key_b": "קל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "קול",
+   "b": "כקול",
+   "why": "prefix כ",
+   "key_a": "קל",
+   "key_b": "כקל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לקול",
+   "b": "קול",
+   "why": "prefix ל (reversed)",
+   "key_a": "לקל",
+   "key_b": "קל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "קול",
+   "b": "מקול",
+   "why": "prefix מ",
+   "key_a": "קל",
+   "key_b": "מקל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שקול",
+   "b": "קול",
+   "why": "prefix ש (reversed)",
+   "key_a": "שקל",
+   "key_b": "קל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שמע",
+   "b": "ושמע",
+   "why": "prefix ו",
+   "key_a": "שמע",
+   "key_b": "ושמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "השמע",
+   "b": "שמע",
+   "why": "prefix ה (reversed)",
+   "key_a": "השמע",
+   "key_b": "שמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שמע",
+   "b": "בשמע",
+   "why": "prefix ב",
+   "key_a": "שמע",
+   "key_b": "בשמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "כשמע",
+   "b": "שמע",
+   "why": "prefix כ (reversed)",
+   "key_a": "כשמע",
+   "key_b": "שמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שמע",
+   "b": "לשמע",
+   "why": "prefix ל",
+   "key_a": "שמע",
+   "key_b": "לשמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "משמע",
+   "b": "שמע",
+   "why": "prefix מ (reversed)",
+   "key_a": "משמע",
+   "key_b": "שמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שמע",
+   "b": "ששמע",
+   "why": "prefix ש",
+   "key_a": "שמע",
+   "key_b": "ששמע",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "וחסד",
+   "b": "חסד",
+   "why": "prefix ו (reversed)",
+   "key_a": "וחסד",
+   "key_b": "חסד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "חסד",
+   "b": "החסד",
+   "why": "prefix ה",
+   "key_a": "חסד",
+   "key_b": "החסד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בחסד",
+   "b": "חסד",
+   "why": "prefix ב (reversed)",
+   "key_a": "בחסד",
+   "key_b": "חסד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "חסד",
+   "b": "כחסד",
+   "why": "prefix כ",
+   "key_a": "חסד",
+   "key_b": "כחסד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לחסד",
+   "b": "חסד",
+   "why": "prefix ל (reversed)",
+   "key_a": "לחסד",
+   "key_b": "חסד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "חסד",
+   "b": "מחסד",
+   "why": "prefix מ",
+   "key_a": "חסד",
+   "key_b": "מחסד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שחסד",
+   "b": "חסד",
+   "why": "prefix ש (reversed)",
+   "key_a": "שחסד",
+   "key_b": "חסד",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ובבית",
+   "b": "בית",
+   "why": "two prefixes: not one",
+   "key_a": "ובבת",
+   "key_b": "בת",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "לבית",
+   "b": "מבית",
+   "why": "two different prefixes: different words",
+   "key_a": "לבת",
+   "key_b": "מבת",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "הבית",
+   "b": "ובית",
+   "why": "two different prefixes on one stem",
+   "key_a": "הבת",
+   "key_b": "ובת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ויש",
+   "b": "יש",
+   "why": "vav before yod-initial",
+   "key_a": "וש",
+   "key_b": "יש",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "ואמר",
+   "b": "יאמר",
+   "why": "vav / yod",
+   "key_a": "ואמר",
+   "key_b": "יאמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ויאמר",
+   "b": "יאמר",
+   "why": "vav + yod-initial",
+   "key_a": "ואמר",
+   "key_b": "יאמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ויאמר",
+   "b": "ואמר",
+   "why": "yod-initial vs vav",
+   "key_a": "ואמר",
+   "key_b": "ואמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "והיה",
+   "b": "היה",
+   "why": "prefix vav before heh",
+   "key_a": "והה",
+   "key_b": "הה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אב",
+   "b": "אם",
+   "why": "different",
+   "key_a": "אב",
+   "key_b": "אמ",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "שמע",
+   "b": "שמעון",
+   "why": "different",
+   "key_a": "שמע",
+   "key_b": "שמענ",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "אור",
+   "b": "אורה",
+   "why": "different, ends in heh",
+   "key_a": "אר",
+   "key_b": "ארה",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "בראשית",
+   "b": "ראשית",
+   "why": "prefix bet",
+   "key_a": "בראשת",
+   "key_b": "ראשת",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שמים",
+   "b": "שם",
+   "why": "different",
+   "key_a": "שממ",
+   "key_b": "שמ",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "דן",
+   "b": "מדן",
+   "why": "short word with prefix",
+   "key_a": "דנ",
+   "key_b": "מדנ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "בא",
+   "b": "לא",
+   "why": "two-letter words",
+   "key_a": "בא",
+   "key_b": "לא",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "ב",
+   "b": "בב",
+   "why": "one letter",
+   "key_a": "ב",
+   "key_b": "בב",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "יהוה",
+   "b": "ה'",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "יהוה",
+   "b": "יי",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ה'",
+   "b": "יי",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ה׳",
+   "b": "ה'",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "יְהֹוָה",
+   "b": "ה'",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "יְיָ",
+   "b": "יי",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "יי",
+   "b": "יהוה",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ה'",
+   "b": "ה",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "#name",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "יהוה",
+   "b": "אדני",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "אדנ",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "יהוה",
+   "b": "יה",
+   "why": "the Name / ר'",
+   "key_a": "#name",
+   "key_b": "יה",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "ד'",
+   "b": "ה'",
+   "why": "the Name / ר'",
+   "key_a": "ד",
+   "key_b": "#name",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "ד׳",
+   "b": "יהוה",
+   "why": "the Name / ר'",
+   "key_a": "ד",
+   "key_b": "#name",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "אלהים",
+   "b": "אלקים",
+   "why": "the Name / ר'",
+   "key_a": "אלהמ",
+   "key_b": "אלהמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אלוקים",
+   "b": "אלקים",
+   "why": "the Name / ר'",
+   "key_a": "אלהמ",
+   "key_b": "אלהמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אֱלֹהִים",
+   "b": "אלקים",
+   "why": "the Name / ר'",
+   "key_a": "אלהמ",
+   "key_b": "אלהמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אלהינו",
+   "b": "אלקינו",
+   "why": "the Name / ר'",
+   "key_a": "אלהנ",
+   "key_b": "אלהנ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אלהי",
+   "b": "אלוקי",
+   "why": "the Name / ר'",
+   "key_a": "אלה",
+   "key_b": "אלה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לאלהים",
+   "b": "אלקים",
+   "why": "the Name / ר'",
+   "key_a": "לאלהמ",
+   "key_b": "אלהמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "אלה",
+   "b": "אלק",
+   "why": "the Name / ר'",
+   "key_a": "אלה",
+   "key_b": "אלה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ר'",
+   "b": "רבי",
+   "why": "the Name / ר'",
+   "key_a": "רב",
+   "key_b": "רב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ר׳",
+   "b": "רבי",
+   "why": "the Name / ר'",
+   "key_a": "רב",
+   "key_b": "רב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "רבי",
+   "b": "ר'",
+   "why": "the Name / ר'",
+   "key_a": "רב",
+   "key_b": "רב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ר'",
+   "b": "רב",
+   "why": "the Name / ר'",
+   "key_a": "רב",
+   "key_b": "רב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "ר'",
+   "b": "רבן",
+   "why": "the Name / ר'",
+   "key_a": "רב",
+   "key_b": "רבנ",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "ורבי",
+   "b": "ר'",
+   "why": "the Name / ר'",
+   "key_a": "ורב",
+   "key_b": "רב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "לה'",
+   "b": "יהוה",
+   "why": "the Name / ר'",
+   "key_a": "לה",
+   "key_b": "#name",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "בה'",
+   "b": "ה'",
+   "why": "the Name / ר'",
+   "key_a": "בה",
+   "key_b": "#name",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "תורת",
+   "b": "תורה",
+   "why": "the Name / ר'",
+   "key_a": "תרת",
+   "key_b": "תרה",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "תורת ה'",
+   "b": "תורת יהוה",
+   "why": "the Name / ר'",
+   "key_a": "תרת ה",
+   "key_b": "תרת הה",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "מילתא",
+   "b": "מילתה",
+   "why": "final alef/heh",
+   "key_a": "מלתא",
+   "key_b": "מלתה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עלמא",
+   "b": "עלמה",
+   "why": "final alef/heh",
+   "key_a": "עלמא",
+   "key_b": "עלמה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "דאמר",
+   "b": "דאמר",
+   "why": "final alef/heh",
+   "key_a": "דאמר",
+   "key_b": "דאמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "שמיא",
+   "b": "שמיה",
+   "why": "final alef/heh",
+   "key_a": "שמא",
+   "key_b": "שמה",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "קמא",
+   "b": "קמה",
+   "why": "final alef/heh",
+   "key_a": "קמא",
+   "key_b": "קמה",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "בבא",
+   "b": "בבה",
+   "why": "final alef/heh",
+   "key_a": "בבא",
+   "key_b": "בבה",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "אתא",
+   "b": "אתה",
+   "why": "final alef/heh",
+   "key_a": "אתא",
+   "key_b": "אתה",
+   "same": true,
+   "same_key": true,
+   "alike": false
+  },
+  {
+   "a": "מה",
+   "b": "מא",
+   "why": "final alef/heh",
+   "key_a": "מה",
+   "key_b": "מא",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "זה",
+   "b": "זא",
+   "why": "final alef/heh",
+   "key_a": "זה",
+   "key_b": "זא",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "א\"ר",
+   "b": "אמר",
+   "why": "abbreviation",
+   "key_a": "~אר",
+   "key_b": "אמר",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "א״ר",
+   "b": "א\"ר",
+   "why": "abbreviation",
+   "key_a": "~אר",
+   "key_b": "~אר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "הקב\"ה",
+   "b": "הקדוש",
+   "why": "abbreviation",
+   "key_a": "~הקבה",
+   "key_b": "הקדש",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "הקב״ה",
+   "b": "הקב\"ה",
+   "why": "abbreviation",
+   "key_a": "~הקבה",
+   "key_b": "~הקבה",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "רשב\"ג",
+   "b": "רשב\"ג",
+   "why": "abbreviation",
+   "key_a": "~רשבג",
+   "key_b": "~רשבג",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "רשב\"ג",
+   "b": "רשב\"י",
+   "why": "abbreviation",
+   "key_a": "~רשבג",
+   "key_b": "~רשבי",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "רש״י",
+   "b": "רש\"י",
+   "why": "abbreviation",
+   "key_a": "~רשי",
+   "key_b": "~רשי",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "רשי",
+   "b": "רש\"י",
+   "why": "abbreviation",
+   "key_a": "רש",
+   "key_b": "~רשי",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "מ\"ד",
+   "b": "מד",
+   "why": "abbreviation",
+   "key_a": "~מד",
+   "key_b": "מד",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "ע״ב",
+   "b": "ע\"ב",
+   "why": "abbreviation",
+   "key_a": "~עב",
+   "key_b": "~עב",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "וא\"ר",
+   "b": "א\"ר",
+   "why": "abbreviation",
+   "key_a": "~ואר",
+   "key_b": "~אר",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "דא\"ר",
+   "b": "א\"ר",
+   "why": "abbreviation",
+   "key_a": "~דאר",
+   "key_b": "~אר",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "ד\"ה",
+   "b": "דה",
+   "why": "abbreviation",
+   "key_a": "~דה",
+   "key_b": "דה",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "ה״ה",
+   "b": "הה",
+   "why": "abbreviation",
+   "key_a": "~הה",
+   "key_b": "הה",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "אברהם",
+   "b": "אבימלך",
+   "why": "different words",
+   "key_a": "אברהמ",
+   "key_b": "אבמלכ",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "שמע",
+   "b": "ישמע",
+   "why": "different words",
+   "key_a": "שמע",
+   "key_b": "ישמע",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "כל",
+   "b": "כלי",
+   "why": "different words",
+   "key_a": "כל",
+   "key_b": "כל",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "תורה",
+   "b": "תורות",
+   "why": "different words",
+   "key_a": "תרה",
+   "key_b": "תרת",
+   "same": false,
+   "same_key": false,
+   "alike": false
+  },
+  {
+   "a": "שלום",
+   "b": "שלומי",
+   "why": "different words",
+   "key_a": "שלמ",
+   "key_b": "שלמ",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "עשה",
+   "b": "עשו",
+   "why": "different words",
+   "key_a": "עשה",
+   "key_b": "עש",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "אמר",
+   "b": "אמרו",
+   "why": "different words",
+   "key_a": "אמר",
+   "key_b": "אמר",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  },
+  {
+   "a": "מצרים",
+   "b": "מצרה",
+   "why": "different words",
+   "key_a": "מצרמ",
+   "key_b": "מצרה",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "לחם",
+   "b": "לחי",
+   "why": "different words",
+   "key_a": "לחמ",
+   "key_b": "לח",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "דבר",
+   "b": "דברים",
+   "why": "different words",
+   "key_a": "דבר",
+   "key_b": "דברמ",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "הלכה",
+   "b": "הלכות",
+   "why": "different words",
+   "key_a": "הלכה",
+   "key_b": "הלכת",
+   "same": false,
+   "same_key": false,
+   "alike": true
+  },
+  {
+   "a": "פסוק",
+   "b": "פסק",
+   "why": "different words",
+   "key_a": "פסק",
+   "key_b": "פסק",
+   "same": true,
+   "same_key": true,
+   "alike": true
+  }
+ ],
+ "spell": [
+  {
+   "letters": "הקבה",
+   "words": [
+    "הקדוש",
+    "ברוך",
+    "הוא"
+   ],
+   "start": 0,
+   "count": 3
+  },
+  {
+   "letters": "הקבה",
+   "words": [
+    "ה",
+    "קדוש",
+    "ברוך",
+    "הוא"
+   ],
+   "start": 0,
+   "count": 0
+  },
+  {
+   "letters": "אר",
+   "words": [
+    "אמר",
+    "רבי"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "אר",
+   "words": [
+    "אמר",
+    "רבי",
+    "יוחנן"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "אר",
+   "words": [
+    "אמר",
+    "לו"
+   ],
+   "start": 0,
+   "count": 0
+  },
+  {
+   "letters": "ואר",
+   "words": [
+    "אמר",
+    "רבי"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "ואר",
+   "words": [
+    "ואמר",
+    "רבי"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "דאר",
+   "words": [
+    "שאמר",
+    "רבי"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "רשבג",
+   "words": [
+    "רבן",
+    "שמעון",
+    "בן",
+    "גמליאל"
+   ],
+   "start": 0,
+   "count": 4
+  },
+  {
+   "letters": "רשבי",
+   "words": [
+    "רבי",
+    "שמעון",
+    "בן",
+    "יוחאי"
+   ],
+   "start": 0,
+   "count": 4
+  },
+  {
+   "letters": "אב",
+   "words": [
+    "אב"
+   ],
+   "start": 0,
+   "count": 0
+  },
+  {
+   "letters": "בהקבה",
+   "words": [
+    "בהקדוש",
+    "ברוך",
+    "הוא"
+   ],
+   "start": 0,
+   "count": 0
+  },
+  {
+   "letters": "מד",
+   "words": [
+    "מאן",
+    "דאמר"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "שהקבה",
+   "words": [
+    "שהקדוש",
+    "ברוך",
+    "הוא"
+   ],
+   "start": 0,
+   "count": 0
+  },
+  {
+   "letters": "עב",
+   "words": [
+    "עמוד",
+    "ב"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "דה",
+   "words": [
+    "דיבור",
+    "המתחיל"
+   ],
+   "start": 0,
+   "count": 2
+  },
+  {
+   "letters": "דה",
+   "words": [
+    "דיבור",
+    "מתחיל"
+   ],
+   "start": 0,
+   "count": 0
+  },
+  {
+   "letters": "אר",
+   "words": [
+    "רבי",
+    "אמר"
+   ],
+   "start": 0,
+   "count": 0
+  },
+  {
+   "letters": "אר",
+   "words": [
+    "לא",
+    "אמר",
+    "רבי"
+   ],
+   "start": 1,
+   "count": 2
+  }
+ ]
+}
