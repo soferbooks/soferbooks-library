@@ -40,6 +40,12 @@ Everything Play Console asks for, in one place (prepared 2026-11-23):
   with a different key, so Play cannot update them, and installing from Play over them is refused. To move
   such a phone to Play, the app must be uninstalled first, which deletes its downloaded books, tabs and history.
   Your tablet can simply stay on the cable builds.
+- **The website's APKs** (the GitHub release soferbooks.com links to) are signed with the upload key from
+  2026-12-06 on (`sign-website-apks.ps1`; owner, 2026-12-06): until then they had Android's public debug key, so
+  anyone could have made an "update" that installs over them. A phone with an earlier website APK must
+  uninstall it once before installing a new one (Android refuses a different key); after that, website updates
+  install over each other as before. Play still cannot update a website copy (Google signs Play's copies with its
+  own key).
 - **Later releases:** raise `VERSION_BUILD` (the versionCode) and the version in `android/app/build.gradle`,
   build the bundle with all three phone types (`cd android; .\gradlew.bat bundleRelease
   -PreactNativeArchitectures=armeabi-v7a,arm64-v8a,x86_64` - without it the 32-bit phones get nothing), sign it
