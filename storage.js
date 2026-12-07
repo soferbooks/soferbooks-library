@@ -13,7 +13,7 @@
  *     until then, and put back if the new one cannot be moved in.
  */
 import * as FileSystem from 'expo-file-system/legacy';
-import {unzip, extractPrefix} from 'react-native-zip-archive';
+import {unzip, extractPrefix, getUncompressedSize} from 'react-native-zip-archive';
 
 export const WORK_DIR = `${FileSystem.documentDirectory}work/`;
 export const MB = 1e6;
@@ -86,11 +86,33 @@ export async function safeUnzip(zipPath, dest) {
   try { info = await FileSystem.getInfoAsync(zipPath); } catch (e) { info = null; }
   if (!info || !info.exists) { throw new UnzipError(`no zip at ${zipPath}`); }
   if (!info.size) { throw new UnzipError(`empty zip at ${zipPath}`); }
+  await checkUnpackedSize(zipPath, info.size);
   try {
     return await unzip(plainPath(zipPath), plainPath(dest));
   } catch (e) {
     throw new UnzipError(`could not unzip ${zipPath}: ${(e && e.message) || e}`);
   }
+}
+
+// (the books are text: they unzip to a few times the zip, never this many - a zip that would is refused)
+export const MAX_UNZIP_RATIO = 50;
+
+/**
+ * A zip that would unpack to more than MAX_UNZIP_RATIO times its size, or to more than the phone has
+ * free, is refused before anything is written (the security review, 2026-12-06: no limit on the size
+ * unzipped). When the size cannot be read (an older library) the unzip goes on as before.
+ */
+export async function checkUnpackedSize(zipPath, zipBytes) {
+  let total = null;
+  try {
+    if (typeof getUncompressedSize === 'function') { total = await getUncompressedSize(plainPath(zipPath)); }
+  } catch (e) { total = null; }
+  if (typeof total !== 'number' || !(total >= 0)) { return; }
+  if (total > zipBytes * MAX_UNZIP_RATIO) {
+    throw new UnzipError(`${zipPath} would unpack to ${Math.round(total / MB)} MB, too much for a ${Math.round(zipBytes / MB)} MB zip`);
+  }
+  const free = await freeBytes();
+  if (free !== null && total > free) { throw new LowSpaceError(total, free); }
 }
 
 /** Extract only entries matching `prefix` from `zipPath` into `dest`, or null if unsupported. */

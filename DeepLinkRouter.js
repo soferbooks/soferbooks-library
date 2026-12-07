@@ -145,7 +145,8 @@ class DeepLinkRouter extends React.PureComponent {
     }
     const u = new URL(url, Sefaria.api._baseHost, true);
     let { pathname, query, host, hostname } = u;
-    if (!hostname.match('(?:www\.)?sefaria\.org')) {
+    // (the whole host: "evil-sefaria.org.x" is not sefaria.org - the security review, 2026-12-06)
+    if (!/^(?:www\.)?sefaria\.org(?:\.il)?$/i.test(hostname || '')) {
       // this is not a sefaria URL. Route to browser
       this.catchAll({ url });
       return;

@@ -264,6 +264,9 @@ const SPLIT_VIEW_STORAGE_KEY = 'readerSplitView';
 const SPLIT_VIEW_MIN_WIDTH = 600;  // dp: tablets and large foldables
 
 
+/** An http(s) address: the only links the app opens in a browser */
+export const isWebUrl = uri => typeof uri === 'string' && /^https?:\/\//i.test(uri.trim());
+
 class ReaderApp extends React.PureComponent {
   static whyDidYouRender = true;
   static propTypes = {
@@ -1843,6 +1846,9 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
   };
 
   openUri = uri => {
+    // (only web pages: a link in a book's text never opens another app - the security review, 2026-12-06)
+    if (typeof uri === 'string' && !/^[a-z][a-z0-9+.-]*:/i.test(uri.trim())) { uri = `https://${uri.trim().replace(/^\/\//, '')}`; }   // (a site written without https://)
+    if (!isWebUrl(uri)) { return; }
     uri = encodeURI(uri);
     InAppBrowser.open(uri, {
       android: {
@@ -1858,6 +1864,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
   };
 
   openInDefaultBrowser = uri => {
+    if (!isWebUrl(uri)) { return; }
     Linking.openURL(uri).catch(error => {
       Alert.alert(
         "Failed to open URL",
