@@ -1,4 +1,4 @@
-SoferBooks Library for Android, version 1.0.2 (build e57f3fe+).
+SoferBooks Library for Android, version 1.0.2 (build e650e36).
 
 - **sofer-library-beta.apk**: most phones (64-bit).
 - **sofer-library-beta-32bit.apk**: older 32-bit phones.
