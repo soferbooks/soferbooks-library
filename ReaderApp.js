@@ -232,6 +232,18 @@ export const settledPanelState = state => {
  * Can the connections panel's open source list keep its loaded texts when its filter is worked out
  * again (updateLinkCat)? Only when it lists exactly the same sources and every one has its text.
  */
+/** The panel's open commentary with no sources (its passage's links not loaded yet); null when nothing is open */
+export const emptiedLinkFilters = (filters, index) => {
+  const f = Array.isArray(filters) && index != null ? filters[index] : null;
+  if (!f || !f.refList?.length || typeof f.clone !== 'function') { return null; }
+  const empty = f.clone();
+  empty.refList = [];
+  empty.heRefList = [];
+  const out = [...filters];
+  out[index] = empty;
+  return out;
+};
+
 export const keepLoadedLinkContents = (prevFilter, nextFilter, linkContents) => {
   if (!prevFilter || !nextFilter || !Array.isArray(linkContents)) { return false; }
   const prevRefs = prevFilter.refList || [];
@@ -996,7 +1008,8 @@ class ReaderApp extends React.PureComponent {
     const justOpened = shouldToggle && !visible;
     const justScrolling = !shouldToggle && !visible; // true when called while scrolling with text list closed
     const needsSummaryUpdate = ((segment !== this.state.segmentIndexRef || section !== this.state.sectionIndexRef) && !justScrolling) || justOpened;
-    const needsRelatedLoad = needsSummaryUpdate && !this.state.linksLoaded[section] && !!this.state.sectionArray?.[section] && !isSheet;
+    // (also after a failed load - 'error' - which used to leave the panel on the passage before for good)
+    const needsRelatedLoad = needsSummaryUpdate && this.state.linksLoaded[section] !== true && !!this.state.sectionArray?.[section] && !isSheet;
 
     this.setState(prevState => {
       let stateObj = {
@@ -1011,6 +1024,14 @@ class ReaderApp extends React.PureComponent {
       if (needsRelatedLoad) {
         stateObj.loadingLinks = true;
         stateObj.linkSummary = [];
+        // the open commentary is emptied until this passage's links arrive: it showed the passage
+        // before's comments meanwhile (owner, 2026-12-07: "sometimes showing commentary from the
+        // previous segment instead of updating to the new one")
+        const emptied = emptiedLinkFilters(prevState.linkRecentFilters, prevState.filterIndex);
+        if (emptied) {
+          stateObj.linkRecentFilters = emptied;
+          stateObj.linkContents = [];
+        }
       }
 
       if (isSheet) {

@@ -15,12 +15,16 @@ const MIN_LINE = 100;   // (the old threshold, for a very short text area)
 export const readingLineY = height => Math.max(MIN_LINE, (height || 0) / 3);
 
 /**
- * Of the rows on screen (in order), the one the panel follows: the first unless it starts above the top - then
- * the first reaching below the reading line. posOf(row) -> {startY, endY} from the top of the text.
+ * Of the rows on screen (in order), the one the panel follows: the first still half on screen - a tall one only
+ * while it still reaches below the reading line. posOf(row) -> {startY, endY} from the top of the text.
+ * (Owner, 2026-12-07, Sanhedrin 97b: scrolling went from passage 1 to 4. Once the first row's top left the
+ * screen, the row on the reading line was taken, so the short passages above the line were never followed.)
  */
 export const followedSegment = (segs, posOf, height) => {
   if (!segs || !segs.length) { return null; }
-  if (posOf(segs[0]).startY > 0) { return segs[0]; }
   const line = readingLineY(height);
-  return segs.find(s => posOf(s).endY > line) || segs[segs.length - 1];
+  return segs.find(s => {
+    const { startY, endY } = posOf(s);
+    return endY > Math.min(line, (endY - startY) / 2);
+  }) || segs[segs.length - 1];
 };
