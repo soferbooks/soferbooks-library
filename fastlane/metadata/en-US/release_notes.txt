@@ -1,0 +1,4 @@
+- Shiurim: area measures (beis se'ah, beis kor and more), about 40 more Torah measures, every modern unit both ways, a note with sources on each measure, and saved and recent conversions.
+- The words a commentary quotes from the text are shown in bold.
+- Updated fonts: Vilna Sofer's dagesh, spacing and letter tops; vowels under resh, dalet and vav clear of kuf.
+- Safer links and downloads.
