@@ -501,9 +501,26 @@ export function versionOf(entry) {
     license: entry.license, librarySource: ID};
 }
 
+/**
+ * Sofer's books made from another source's flat copy, shown instead of that copy (the names of the
+ * copies they replace). Dicta's "Aderet Eliyahu (nevi'im ketuvim)" is one running text; Sofer made a
+ * book of it by sefer and pasuk, linked to the pesukim (owner via Sofer, 2026-12-08: hide Dicta's
+ * flat one, "it would show beside ours as a duplicate"). Only when ours is in the catalogue: until
+ * then Dicta's stays, and a phone that has Dicta's drops it once ours is downloaded
+ * (extras/catalog.js chooseBooks: superseded).
+ */
+export const BETTER_THAN = {
+  'Aderet Eliyahu on Nach': ["Aderet Eliyahu (nevi'im ketuvim)", 'אדרת אליהו על נביאים כתובים'],
+};
+
+/** An entry with this version's preference (the catalogue kept on the phone has the one it was fetched with) */
+export const currentEntry = e => (e && BETTER_THAN[e.title]
+  ? {...e, preferred: true, replaces: [...new Set([...(e.replaces || []), ...BETTER_THAN[e.title]])]} : e);
+
 export default {
   id: ID,
   APP_BOOKS,
+  currentEntry,
   converterVersion: CONVERTER_VERSION,
   catalogUrl: CATALOG_URL,
   parseCatalog,
