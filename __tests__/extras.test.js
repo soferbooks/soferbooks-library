@@ -326,6 +326,57 @@ describe('downloading and deleting a book', () => {
     expect(extras.booksToUpdate('otzaria')).toEqual(['ספר בדיקה מקונן']);
   });
 
+  // (owner, 2026-12-08: "it said there are updates so i clicked download. now it just buffers")
+  const T = 'ספר בדיקה מקונן';
+  const updatable = async () => {
+    serve({[encodeURIComponent(T) + '.txt']: BOOK_TEXT});
+    await extras.downloadBook(T);
+    const state = JSON.parse(await FileSystem.readAsStringAsync('library/_extras/state.json'));
+    state.installed[T].converter = 2;                 // (converted before Otzaria's converter 3)
+    extras._reset({enabled: {otzaria: true}, state, catalogs: {otzaria: {fetchedAt: Date.now(), entries: CATALOG}}});
+    extras.applyToToc(SEFARIA_TOC);
+    expect(extras.booksToUpdate('otzaria')).toEqual([T]);
+    global.fetch.mockClear();
+  };
+
+  test('updates: a few books come one by one, with how far it is told', async () => {
+    await updatable();
+    const seen = [];
+    expect(await extras.updateBooks('otzaria', [T], {onProgress: (d, t) => seen.push([d, t])})).toBe(1);
+    expect(seen).toEqual([[0, 1], [1, 1]]);
+    expect(global.fetch.mock.calls[0][0]).toMatch(/raw\.githubusercontent\.com\/Otzaria/);
+    expect(extras.booksToUpdate('otzaria')).toEqual([]);
+  });
+
+  test("updates: many books come from the source's one-zip release, not one by one", async () => {
+    await updatable();
+    const otzaria = require('../extras/otzaria').default;
+    const had = otzaria.fetchBundleDocs;
+    otzaria.fetchBundleDocs = jest.fn(async (entries, {onBook}) => {
+      for (const e of entries) { await onBook(e, {text: BOOK_TEXT, links: null}); }
+      return true;
+    });
+    try {
+      const seen = [];
+      await extras.updateBooks('otzaria', [T], {bundleFrom: 1, onProgress: (d, t) => seen.push([d, t])});
+      expect(otzaria.fetchBundleDocs).toHaveBeenCalledTimes(1);
+      expect(global.fetch).not.toHaveBeenCalled();
+      expect(seen).toEqual([[0, 1], [1, 1]]);
+      expect(extras.booksToUpdate('otzaria')).toEqual([]);
+    } finally { otzaria.fetchBundleDocs = had; }
+  });
+
+  test("updates: a book the release did not have comes one by one; one failing does not stop the rest", async () => {
+    await updatable();
+    const otzaria = require('../extras/otzaria').default;
+    const had = otzaria.fetchBundleDocs;
+    otzaria.fetchBundleDocs = jest.fn(async () => false);
+    try {
+      await expect(extras.updateBooks('otzaria', ['no such book', T], {bundleFrom: 1})).rejects.toThrow(/not an extra book/);
+      expect(extras.booksToUpdate('otzaria')).toEqual([]);      // (T updated all the same)
+    } finally { otzaria.fetchBundleDocs = had; }
+  });
+
   test('a book whose own notice forbids it is refused and leaves the library', async () => {
     serve({[encodeURIComponent('ספר שמור') + '.txt']: '<h1>ספר שמור</h1>\nכל הזכויות שמורות\nטקסט'});
     await expect(extras.downloadBook('ספר שמור')).rejects.toBeInstanceOf(extras.RestrictedBookError);

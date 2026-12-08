@@ -141,6 +141,7 @@
     "extras.progress_percent": "{percent}% downloaded",
     "extras.turn_off_message": "Do you want to keep the {count} books already downloaded from this source on your device, or delete them?",
     "extras.turn_off_message_one": "Do you want to keep the book already downloaded from this source on your device, or delete it?",
+    "extras.updating": "Updating: {done} of {total} books",
     "extras.up_to_date": "The downloaded books are up to date.",
     "extras.updates_message": "Updates are available for {count} downloaded books. Download them now?",
     "extras.updates_message_one": "An update is available for 1 downloaded book. Download it now?",

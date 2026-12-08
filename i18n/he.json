@@ -141,6 +141,7 @@
     "extras.progress_percent": "הורדו {percent}%",
     "extras.turn_off_message": "האם להשאיר במכשיר את {count} הספרים שכבר ירדו ממקור זה, או למחוק אותם?",
     "extras.turn_off_message_one": "האם להשאיר במכשיר את הספר שכבר ירד ממקור זה, או למחוק אותו?",
+    "extras.updating": "מעדכן: {done} מתוך {total} ספרים",
     "extras.up_to_date": "הספרים שהורדו מעודכנים.",
     "extras.updates_message": "יש עדכונים ל־{count} ספרים שהורדו. להוריד אותם כעת?",
     "extras.updates_message_one": "יש עדכון לספר אחד שהורד. להוריד אותו כעת?",

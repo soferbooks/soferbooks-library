@@ -140,6 +140,7 @@ const ExtraLibrary = ({ source, langStyle, theme, isHebrew, open, onToggle }) =>
   const [picked, setPicked] = useState(() => queue.chosenCategories(id)
     || (complete ? queue.categoriesOf(id).map(c => c.key) : []));
   const [busy, setBusy] = useState(false);
+  const [updating, setUpdating] = useState(null);       // ({done, total} while the updates download)
   const downloaded = extras.downloadedBooks(id).length;
   const shown = some || choice === 'some' ? 'some' : choice;
   const all = estimate(id);
@@ -187,7 +188,13 @@ const ExtraLibrary = ({ source, langStyle, theme, isHebrew, open, onToggle }) =>
     if (!changed.length) { Alert.alert(name, strings.extras.up_to_date, [{ text: strings.common.ok }]); return; }
     Alert.alert(name, countString(strings.extras.updates_message, strings.extras.updates_message_one, changed.length), [
       { text: strings.common.not_now, style: 'cancel' },
-      { text: strings.download.download, onPress: () => run(async () => { for (const t of changed) { await extras.downloadBook(t); } }) },
+      // (owner, 2026-12-08: "now it just buffers and doesnt actually download them" - thousands of
+      //  books when a converter is new: from the release's zip, with how far it is shown)
+      { text: strings.download.download, onPress: () => run(async () => {
+        try {
+          await extras.updateBooks(id, changed, {onProgress: (done, total) => setUpdating({done, total})});
+        } finally { setUpdating(null); }
+      }) },
     ]);
   });
   return (
@@ -212,6 +219,9 @@ const ExtraLibrary = ({ source, langStyle, theme, isHebrew, open, onToggle }) =>
         {shownInLibrary ? <Link text={strings.libraries.hide} onPress={hide} disabled={busy}
           langStyle={langStyle} theme={theme} testID={`library-${id}-hide`} /> : null}
         {busy ? <ActivityIndicator /> : null}
+        {updating ? <Text style={[langStyle, theme.text, local.detail]} testID={`library-${id}-updating`}>
+          {strings.formatString(strings.extras.updating, {done: updating.done.toLocaleString(), total: updating.total.toLocaleString()})}
+        </Text> : null}
       </View>
     </LibraryRow>
   );

@@ -332,6 +332,80 @@ export async function checkUpdates(id) {
   return booksToUpdate(id);
 }
 
+// (more changed books than this come from the source's one-zip release, when it has one)
+export const UPDATE_BUNDLE_FROM = 20;
+
+/**
+ * "Check for updates", then Download: the books that changed. Owner, 2026-12-08: "it said there are
+ * updates so i clicked download. now it just buffers and doesnt actually download them" - a new
+ * converter (Otzaria's 3) makes every book of the source an update, thousands, and they were fetched
+ * one by one from the source's own server with nothing shown but a spinner. Now many come from the
+ * source's one-zip release (as its All books does: installHostedBundle), the rest one by one, and
+ * onProgress(done, total) says how far it is. One book failing does not stop the others; the error
+ * is thrown at the end, with the rest done. Throws DownloadCancelledError once isCancelled().
+ */
+export async function updateBooks(id, titles, {onProgress = null, isCancelled = () => false, bundleFrom = UPDATE_BUNDLE_FROM} = {}) {
+  await loadExtras();
+  const source = EXTRA_SOURCES[id];
+  const total = titles.length;
+  const left = new Set(titles);
+  let done = 0;
+  const tell = () => { if (onProgress) { try { onProgress(done, total); } catch (e) { /* (the screen's) */ } } };
+  tell();
+  if (source && typeof source.fetchBundleDocs === 'function' && total >= bundleFrom) {
+    const entries = titles.map(t => books[t]).filter(e => e && !(state.installed[e.title] || {}).companionOf);
+    const job = {
+      get cancelled() { return isCancelled(); },
+      check() { if (isCancelled()) { throw new DownloadCancelledError(id); } },
+      progress() {},
+      onCancel() {},
+    };
+    let installedAny = false;
+    let anyCompanions = false;
+    try {
+      await source.fetchBundleDocs(entries, {
+        isCancelled,
+        onBook: async (entry, doc) => {
+          if (isCancelled()) { return; }
+          try {
+            const res = await installConverted(entry.title, entry, source, doc, job, {triggerInferred: false, skipReloadToc: true});
+            installedAny = true;
+            if (res && res.hadCompanions) { anyCompanions = true; }
+          } catch (e) {
+            if (!(e instanceof RestrictedBookError)) { throw e; }
+          }
+          left.delete(entry.title);
+          done += 1;
+          tell();
+        },
+      });
+    } catch (e) {
+      if (e && e.name === 'LowSpaceError') { throw e; }
+      console.log('extras: update from the release failed for', id, e && e.message);
+    }
+    if (installedAny) {
+      if (anyCompanions) { await reloadToc(); }
+      forgetCaches();
+      refreshInferred(null);
+    }
+  }
+  let failed = null;
+  for (const title of titles) {
+    if (!left.has(title)) { continue; }
+    if (isCancelled()) { throw new DownloadCancelledError(id); }
+    try {
+      await downloadBook(title);
+    } catch (e) {
+      if (e instanceof DownloadCancelledError || (e && e.name === 'LowSpaceError')) { throw e; }
+      if (!(e instanceof RestrictedBookError)) { failed = failed || e; console.log('extras: update of', title, e && e.message); }
+    }
+    done += 1;
+    tell();
+  }
+  if (failed) { throw failed; }
+  return done;
+}
+
 async function removeFiles(title, {keepZip = false} = {}) {
   await links.removeLinks(title);
   for (const path of [keepZip ? null : `${LIBRARY_DIR}${title}.zip`, `${LIBRARY_DIR}${title}_search.txt`,
