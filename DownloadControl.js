@@ -89,6 +89,9 @@ class DownloadTracker {
     this.resumeArgs = null;      // {networkSetting, downloadBuffer} of the download under way
     this.pendingNext = null;     // the next bundle, when paused between two
     this._spaceCheckAt = 0;
+    // (keepSefariaGoing: when the download last moved, and whether a bundle is being unzipped)
+    this.lastActivityAt = 0;
+    this._postDownloading = false;
   }
   /** Pause the download (Settings' full library, or the phone running low on space) */
   pause(reason = 'user') {
@@ -724,6 +727,7 @@ async function downloadBundle(bundleName, networkSetting, downloadBuffer, recove
 
   // const downloadState = downloadFilePromise(url, filename, downloadFrom);
   const callback = progress => {
+    Tracker.lastActivityAt = Date.now();
     Tracker.progressTracker(progress.totalBytesWritten, progress.totalBytesExpectedToWrite);
     watchSpace(progress.totalBytesExpectedToWrite - progress.totalBytesWritten);
   };
@@ -744,9 +748,14 @@ async function downloadBundle(bundleName, networkSetting, downloadBuffer, recove
   }
   let downloadResult;
   Tracker.addEventListener(networkSetting, downloadBuffer);
+  Tracker.lastActivityAt = Date.now();
   try {
     downloadResult = await downloadState.downloadAsync();
     if (!downloadResult) { return }  // paused (Tracker.pause, or the network changed): resumed from downloadSavable
+    // (done: what was kept to resume it is of no more use - a network change while it unzips had
+    //  started this finished bundle again)
+    Tracker.downloadSavable = null;
+    Tracker.lastActivityAt = Date.now();
   }  catch (e) {
     // don't start again if download "failed" due to user request. Download Removal is handled by the cancel method
     if (e.message === 'stream was reset: CANCEL') { return }
@@ -784,6 +793,7 @@ async function downloadBundle(bundleName, networkSetting, downloadBuffer, recove
     }, 60*1000);
     return
   }
+  Tracker._postDownloading = true;
   try {
     await postDownload(downloadResult.uri, !recoveryMode);
   } catch (e) {
@@ -793,6 +803,9 @@ async function downloadBundle(bundleName, networkSetting, downloadBuffer, recove
       strings.download.download_error_message,
       [{text: strings.common.ok}]
     )
+  } finally {
+    Tracker._postDownloading = false;
+    Tracker.lastActivityAt = Date.now();
   }
 
   const nextDownload = downloadBuffer.next();
@@ -840,6 +853,65 @@ const downloadRecover = async (networkMode, downloadBuffer) => {
     Tracker.recoverLock = false;
   }
 };
+
+/**
+ * Keeps Sefaria's download going (owner, 2026-12-08: "when the download pauses for some reason, it
+ * doesnt automatically restart"). Called now and then, when the app comes back to the screen and when
+ * the network comes back (downloadWatchdog.js). Not while the reader paused it or it paused for space.
+ *  - a download with no progress for STALL_MS (Android had suspended it): paused and resumed from where it was
+ *  - a download that failed and waits to be resumed: resumed (if the network allows)
+ *  - a download session with nothing happening for STALL_MS: ended, and what is missing downloaded again
+ *  - no download, but books chosen and not on the phone: downloaded (at most every RESTART_EVERY_MS)
+ * Returns what it did ('' for nothing).
+ */
+const STALL_MS = 2 * 60 * 1000;
+const RESTART_EVERY_MS = 5 * 60 * 1000;
+let lastRestartAt = 0;
+function missingBooks() {
+  return Object.entries(BooksState).filter(([, b]) => b.desired && !b.localLastUpdated).map(([t]) => t);
+}
+async function keepSefariaGoing(networkSetting = 'wifiOnly', reason = '', now = Date.now()) {
+  if (Tracker.pausedBy || Tracker.recoverLock || Tracker._postDownloading) { return '' }
+  const quiet = now - (Tracker.lastActivityAt || 0);
+  const args = Tracker.resumeArgs;
+  if (Tracker.downloadInProgress()) {
+    if (quiet < STALL_MS) { return '' }
+    console.log(`download: no progress for ${Math.round(quiet / 1000)} s, going on (${reason})`);
+    const current = Tracker.currentDownload;
+    Tracker.currentDownload = null;
+    try { Tracker.downloadSavable = await current.pauseAsync(); } catch (e) { console.log('download: stalled', e); }
+    Tracker.lastActivityAt = now;
+    if (Tracker.downloadSavable && args) {
+      await downloadRecover(args.networkSetting, args.downloadBuffer);
+      return 'resumed';
+    }
+  } else if (Tracker._downloadSession) {
+    if (Tracker.downloadSavable && args) {
+      Tracker.lastActivityAt = now;
+      await downloadRecover(args.networkSetting, args.downloadBuffer);
+      return 'resumed';
+    }
+    if (quiet < STALL_MS) { return '' }
+  } else {
+    if (!wereBooksDownloaded() || now - lastRestartAt < RESTART_EVERY_MS) { return '' }
+    const missing = missingBooks();
+    if (!missing.length) { return '' }
+    lastRestartAt = now;
+    console.log(`download: ${missing.length} books chosen are not on the phone, downloading them (${reason})`);
+    Tracker.lastActivityAt = now;
+    await downloadUpdate(networkSetting, false, missing);
+    return 'restarted';
+  }
+  // (a session stuck with nothing to resume: ended, and the books still missing downloaded again)
+  console.log(`download: stuck, starting again (${reason})`);
+  Tracker.cancelDownload(true);
+  await Tracker.removeDownloadSession();
+  const missing = missingBooks();
+  lastRestartAt = now;
+  Tracker.lastActivityAt = now;
+  if (missing.length) { await downloadUpdate(networkSetting, false, missing); }
+  return 'restarted';
+}
 
 async function calculateBooksToDownload(booksState) {
   // Test with Jest
@@ -1434,4 +1506,5 @@ export {
   lastUpdated,
   simpleDelete,
   syncSoferBooksPacks,
+  keepSefariaGoing,
 };

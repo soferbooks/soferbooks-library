@@ -10,6 +10,7 @@ jest.mock('../offline', () => ({
   loadTextOffline: jest.fn(() => Promise.reject('Missing offline data')),
 }));
 
+jest.mock('../libraryDownload', () => ({ __esModule: true, downloadWholeLibrary: jest.fn(async () => true) }));
 import Sefaria from '../sefaria';
 import * as shomer from '../shomer';
 import { configForPreset } from '../shomer/presets';
@@ -160,11 +161,24 @@ describe('first launch: the offer to download books for offline use', () => {
     expect(Alert.alert).toHaveBeenCalledTimes(1);
   });
 
+  // (owner, 2026-12-08: "an option to just download all instead of open settings")
+  test('"Download all" downloads the whole library from the welcome prompt itself', async () => {
+    const { downloadWholeLibrary } = require('../libraryDownload');
+    const app = makeApp(configForPreset('rwmo'));
+    app.props.downloadNetworkSetting = 'wifiOnly';
+    await app.promptLibraryDownload();
+    const [, message, buttons] = Alert.alert.mock.calls[0];
+    expect(buttons.map(b => b.text)).toEqual([strings.common.not_now, strings.download.open_settings, strings.download.download_all]);
+    buttons[2].onPress();
+    expect(downloadWholeLibrary).toHaveBeenCalledWith('wifiOnly');
+    expect(app.openMenu).not.toHaveBeenCalled();
+  });
+
   test('"Not now" closes the welcome prompt without a second alert', async () => {
     await makeApp(configForPreset('rwmo')).promptLibraryDownload();
     expect(Alert.alert).toHaveBeenCalledTimes(1);
     const [, message, buttons] = Alert.alert.mock.calls[0];
-    expect(message).toContain(strings.download.how_to_download_library_message);
+    expect(message).toContain(strings.download.download_library_recommended_message);
     const notNow = buttons.find(b => b.text === strings.common.not_now);
     if (notNow.onPress) { notNow.onPress(); }
     expect(Alert.alert).toHaveBeenCalledTimes(1);

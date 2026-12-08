@@ -68,6 +68,8 @@ import * as extras from "./extras";
 import {ExtraDownloadModal} from "./ExtraDownloadProgress";
 import {SOURCES} from "./sources";
 import {partLines} from "./FullLibraryPanel";
+import {downloadWholeLibrary} from "./libraryDownload";
+import {startDownloadWatchdog} from "./downloadWatchdog";
 import {fullLibraryParts, formatSize, knownBookSize, bookSizeText} from "./fullLibrary";
 import {downloadNeedsConnection} from "./connectivity";
 import ActionToast from "./tabs/ActionToast";
@@ -552,10 +554,18 @@ class ReaderApp extends React.PureComponent {
           } catch (e) { console.log('full library sizes', e); }
           Alert.alert(
             strings.common.welcome,
-            `${strings.download.download_library_recommended_message}${parts}\n\n${strings.download.how_to_download_library_message}`,
+            // (no last line on finding it in Settings: the message says so, and the dialog was too tall
+            //  for three buttons - "Download all" was cut off on a phone)
+            `${strings.download.download_library_recommended_message}${parts}`,
+            // (owner, 2026-12-08: "an option to just download all instead of open settings": Sefaria's
+            //  complete library and every other library's books, as Settings' All books - libraryDownload.js.
+            //  Last, so Android shows it first)
             [
+              {text: strings.common.not_now, style: 'cancel'},
               {text: strings.download.open_settings, onPress: onDownload},
-              {text: strings.common.not_now, style: 'cancel'}
+              {text: strings.download.download_all, onPress: () => {
+                downloadWholeLibrary(this.props.downloadNetworkSetting).catch(e => console.log('download all', e));
+              }},
             ]
           );
         };
@@ -584,6 +594,8 @@ class ReaderApp extends React.PureComponent {
         });
         // (the full library's books of the other libraries: go on downloading after a restart)
         extrasQueue.resumeIfRunning().catch(e => console.log('full library: resume', e));
+        // (a download that stalls or stops goes on by itself: downloadWatchdog.js)
+        startDownloadWatchdog(() => this.props.downloadNetworkSetting);
         if (!this._initDeepLinkURL) {
 
           this.getInitialPromise()

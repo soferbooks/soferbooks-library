@@ -58,6 +58,7 @@ import { ContentFilterSettings } from './shomer/ContentFilterSettings';
 import { NakdanSettings } from './reader/NakdanNotices';
 import { onPackageChosen, FULL_LIBRARY } from './fullLibrary';
 import { LibrariesSettings } from './LibrariesSettings';
+import { startPackageDownload } from './libraryDownload';
 import ReaderAppContext from './context';
 import { loadTabs } from './tabs/tabStorage';
 import { shownTitle,
@@ -134,7 +135,6 @@ const onPressDisabled = (child, parent) => {
   );
 };
 
-let packageDownloadLock = {locked: false};
 
 const usePkgState = () => {
   const { interfaceLanguage, downloadNetworkSetting } = useContext(GlobalStateContext);
@@ -150,33 +150,6 @@ const usePkgState = () => {
         setIsDisabledObj(getIsDisabledObj());
         await deleteBooks(booksToDelete);
       };
-      const addPackage = async () => {
-        const netState = await NetInfo.fetch();
-        if (!isDownloadAllowed(netState, downloadNetworkSetting)) {
-          Alert.alert(
-            strings.download.blocked_by_network,
-            strings.download.blocked_by_network_settings_message,
-            [{text: strings.common.ok}]
-          );
-          return
-        }
-        // (never start a download the phone has no room for: QA round 14)
-        const room = await packageFits(pkgName);
-        if (!room.fits) {
-          lowSpaceNotification(room.needed);
-          return
-        }
-        await PackagesState[pkgName].markAsClicked();
-        // (the whole library brings every extra source's books too, downloaded in the background)
-        if (withExtras) { onPackageChosen(pkgName).catch(e => console.log('full library: extra sources', e)); }
-        await DownloadTracker.startDownloadSession(pkgName);
-        setIsDisabledObj(getIsDisabledObj());
-        try {
-          await downloadPackage(pkgName, downloadNetworkSetting);
-        } catch (e) {
-          console.log(e)
-        }
-      };
       if (PackagesState[pkgName].clicked) {
         Alert.alert(
           strings.common.delete,
@@ -185,16 +158,9 @@ const usePkgState = () => {
         )
       }
       else {
-        if (packageDownloadLock.locked || DownloadTracker.downloadInProgress()) {
-          doubleDownload();
-          return
-        }
-        packageDownloadLock.locked = true;
-        try {
-          await addPackage();
-        } finally {
-          packageDownloadLock.locked = false;
-        }
+        // (libraryDownload.js: the welcome message's "Download all" starts it the same way)
+        await startPackageDownload(pkgName, {withExtras, downloadNetworkSetting,
+          onChosen: () => setIsDisabledObj(getIsDisabledObj())});
       }
     };
     const parent = pkgObj.parent;

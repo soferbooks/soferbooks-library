@@ -317,6 +317,82 @@ describe('the Settings panel', () => {
   });
 });
 
+// (owner, 2026-12-08: "when the download pauses for some reason, it doesnt automatically restart";
+//  "the books still seem to be downloading slowly")
+describe('the download goes on by itself', () => {
+  const run = async () => { await queue._loop(); };
+  const tick = () => new Promise(r => setTimeout(r, 0));
+
+  test('a book whose connection dropped under it is not counted as failed, and comes when the network is back', async () => {
+    let online = true;
+    NetInfo.fetch.mockImplementation(async () => (online ? { type: 'wifi', isConnected: true } : { type: 'none', isConnected: false }));
+    extras.downloadBook.mockImplementationOnce(async title => {
+      extras.downloads.push(title);
+      online = false;
+      setTimeout(() => { online = true; }, 5);
+      throw new Error('network request failed');
+    });
+    queue._reset({}, { polite: 0, retry: 10, books: 1 });
+    await queue.start(['otzaria']);
+    await run();
+    expect(queue.getState().failed).toEqual({});
+    expect(extras.isDownloaded('Otz A')).toBe(true);
+    expect(extras.isDownloaded('Otz B')).toBe(true);
+    expect(queue.getState()).toMatchObject({ running: false, status: 'done' });
+  });
+
+  test('books that failed are tried again a while later, FAILED_ROUNDS times, then left', async () => {
+    extras.fail.add('Otz A');
+    await queue.start(['otzaria']);
+    await run();
+    expect(queue.getState()).toMatchObject({ running: true, status: 'retry_failed' });
+    // (the server is fine again by the next round)
+    extras.fail.delete('Otz A');
+    await tick();
+    await run();
+    expect(extras.isDownloaded('Otz A')).toBe(true);
+    expect(queue.getState()).toMatchObject({ running: false, status: 'done' });
+  });
+
+  test('a book that always fails stops being tried after FAILED_ROUNDS rounds', async () => {
+    extras.fail.add('Otz A');
+    await queue.start(['otzaria']);
+    for (let i = 0; i <= queue.FAILED_ROUNDS + 1; i++) { await run(); await tick(); }
+    await run();
+    expect(extras.downloads.filter(t => t === 'Otz A')).toHaveLength(2 * (queue.FAILED_ROUNDS + 1));
+    expect(queue.getState()).toMatchObject({ running: false, status: 'done' });
+  });
+
+  test('ensureRunning starts a download that should be going but stopped; not one the reader paused', async () => {
+    await queue.start(['dicta']);
+    await queue.pause();
+    await run();
+    expect(await queue.ensureRunning('test')).toBe(false);
+    queue._reset({ sources: ['dicta'], running: true });
+    expect(await queue.ensureRunning('test')).toBe(true);
+    await run();
+    expect(extras.downloads).toEqual(['Dicta A']);
+    expect(await queue.ensureRunning('test')).toBe(false);   // (finished)
+  });
+
+  test('a ready-made bundle that fails is tried again before the slow book-by-book download', async () => {
+    let tries = 0;
+    extras.installHostedBundle = jest.fn(async id => {
+      tries += 1;
+      if (tries === 1) { throw new Error('connection reset'); }
+      for (const t of Object.keys(extras.books)) { if (extras.books[t].source === id && t !== 'Hidden') { extras.installed[t] = id; } }
+      return true;
+    });
+    try {
+      await queue.start(['otzaria']);
+      await run();
+      expect(extras.installHostedBundle).toHaveBeenCalledTimes(2);
+      expect(extras.downloads).toEqual([]);     // (no book downloaded one by one)
+      expect(queue.progressOf('otzaria')).toMatchObject({ done: 2, total: 2 });
+    } finally { delete extras.installHostedBundle; }
+  });
+});
+
 describe('space and speed', () => {
   const run = async () => { await queue._loop(); };
 

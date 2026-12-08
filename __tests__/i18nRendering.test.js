@@ -1149,7 +1149,7 @@ describe('Alerts', () => {
         },
         // one alert: it says how to download later itself ("Not now" opens nothing more)
         ['common.welcome', 'download.download_library_recommended_message',
-         'download.open_settings', 'common.not_now', 'download.how_to_download_library_message']
+         'download.download_all', 'download.open_settings', 'common.not_now']
       );
     });
   });

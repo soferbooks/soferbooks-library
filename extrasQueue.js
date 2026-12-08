@@ -27,8 +27,13 @@ export const STORAGE_KEY = 'extrasQueue';
 export const POLITE_MS = 1500;           // between two Wikisource books
 export const INTER_BOOK_DELAY_MS = 20;   // let the UI / reader go first
 export const NETWORK_RETRY_MS = 30000;   // waiting for Wi-Fi (or any network)
-let timing = {polite: POLITE_MS, retry: NETWORK_RETRY_MS, books: CONCURRENCY.queueBooks};
+export const FAILED_RETRY_MS = 2 * 60 * 1000;   // the books that failed: tried again after this
+export const FAILED_ROUNDS = 3;                 // ... this many times while the app is open
+export const BUNDLE_TRIES = 3;                  // a source's ready-made bundle: tries before book by book
+let timing = {polite: POLITE_MS, retry: NETWORK_RETRY_MS, books: CONCURRENCY.queueBooks, failedRetry: FAILED_RETRY_MS, bundleRetry: 5000};
 export const MAX_TRIES = 2;
+let failedRounds = 0;                    // (FAILED_ROUNDS)
+let failedRetryTimer = null;
 
 const politeDelayFor = sourceId => {
   if (!timing.polite || timing.polite <= 0) { return 0; }
@@ -203,7 +208,12 @@ async function worker() {
         await pauseForSpace(e.free);
         break;
       }
-      if (!(e instanceof extras.RestrictedBookError)) {               // (that one leaves the library)
+      // (the connection dropped under it: not the book's fault - it waits for the network and is
+      //  tried again, not counted as failed; two drops had left books undownloaded for good)
+      const dropped = !(e instanceof extras.RestrictedBookError) && !(await networkAllows());
+      if (dropped) {
+        console.log('full library: the connection dropped under', title);
+      } else if (!(e instanceof extras.RestrictedBookError)) {               // (that one leaves the library)
         state.failed = {...state.failed, [title]: (state.failed[title] || 0) + 1};
         console.log('full library: could not download', title, e);
       }
@@ -221,32 +231,60 @@ async function run() {
     if (!state.running || state.paused) { break; }
     if (!(await networkAllows())) { break; }
     // (a ready-made bundle is the whole source: only when all its books are wanted)
+    // (tried again when it fails - a dropped connection had sent the whole source to the slow
+    //  book-by-book download, owner 2026-12-08: "the books still seem to be downloading slowly")
     if (typeof extras.installHostedBundle === 'function' && !chosenCategories(id)) {
-      try {
-        status = 'downloading';
-        notify();
-        const t0 = Date.now();
-        console.log('full library: bundle of', id);
-        await extras.installHostedBundle(id, {
-          isCancelled: () => !state.running || state.paused || !(state.sources || []).includes(id),
-        });
-        console.log('full library: bundle of', id, 'done in', Date.now() - t0, 'ms');
-        // (a ready-made bundle brings its books' search lines: not kept while offline search is off)
-        await pruneSearchFilesIfOff();
-      } catch (e) {
-        if (e instanceof LowSpaceError || (e && e.name === 'LowSpaceError')) {
-          await pauseForSpace(e.free);
+      const stillWanted = () => state.running && !state.paused && (state.sources || []).includes(id);
+      for (let tryNo = 1; tryNo <= BUNDLE_TRIES && stillWanted(); tryNo++) {
+        try {
+          status = 'downloading';
+          notify();
+          const t0 = Date.now();
+          console.log('full library: bundle of', id, tryNo > 1 ? `(try ${tryNo})` : '');
+          await extras.installHostedBundle(id, {isCancelled: () => !stillWanted()});
+          console.log('full library: bundle of', id, 'done in', Date.now() - t0, 'ms');
+          // (a ready-made bundle brings its books' search lines: not kept while offline search is off)
+          await pruneSearchFilesIfOff();
           break;
+        } catch (e) {
+          if (e instanceof LowSpaceError || (e && e.name === 'LowSpaceError')) {
+            await pauseForSpace(e.free);
+            break;
+          }
+          if (e instanceof extras.DownloadCancelledError) { break; }
+          console.log('full library: bundle of', id, 'failed', e);
+          // (waits for the network to come back, then tries again)
+          while (stillWanted() && !(await networkAllows())) {
+            status = 'waiting_network';
+            notify();
+            await wait(timing.retry);
+          }
+          if (tryNo < BUNDLE_TRIES) { await wait(timing.bundleRetry * tryNo); }
         }
       }
+      if (state.paused) { break; }
     }
   }
   if (state.running && !state.paused) {
     await Promise.all(Array.from({length: Math.max(1, timing.books || 1)}, () => worker()));
   }
   if (state.running && !state.paused && !nextBook() && !inFlight.size) {
-    state = {...state, running: false};
-    status = 'done';
+    // (books that failed for a passing reason - a server's hiccup: tried again in a while, FAILED_ROUNDS
+    //  times while the app is open; the queue had stopped with them undownloaded until a restart)
+    const failedLeft = (state.sources || []).some(id => booksOf(id).some(b => !extras.isDownloaded(b.title)));
+    if (failedLeft && failedRounds < FAILED_ROUNDS) {
+      failedRounds += 1;
+      status = 'retry_failed';
+      console.log(`full library: some books failed, trying them again in ${Math.round(timing.failedRetry / 1000)} s`);
+      if (failedRetryTimer) { clearTimeout(failedRetryTimer); }
+      failedRetryTimer = setTimeout(() => {
+        failedRetryTimer = null;
+        if (state.running && !state.paused) { state = {...state, failed: {}}; startLoop(); }
+      }, timing.failedRetry);
+    } else {
+      state = {...state, running: false};
+      status = 'done';
+    }
     await save();
   } else if (state.paused) {
     status = 'paused';
@@ -399,6 +437,20 @@ export async function restoreSource(id) {
   return true;
 }
 
+/**
+ * The download should be going but is not (downloadWatchdog.js: the app came back to the screen, the
+ * network came back, or now and then): start it again. Not while paused (the reader's Pause, or for
+ * space). Returns whether it started it.
+ */
+export async function ensureRunning(reason = '') {
+  await load();
+  if (!state.running || state.paused || !state.sources.length || loop || failedRetryTimer) { return false; }
+  console.log('full library: going on with the download', reason ? `(${reason})` : '');
+  state = {...state, failed: {}};
+  startLoop();
+  return true;
+}
+
 /** At startup: go on with a download the app was closed during */
 export async function resumeIfRunning() {
   await load();
@@ -422,7 +474,9 @@ export async function resumeIfRunning() {
 
 // (tests)
 export function _reset(next = {}, t = {polite: 0, retry: 0, books: 1}) {
-  timing = {books: 1, ...t};
+  timing = {books: 1, failedRetry: 0, bundleRetry: 0, ...t};
+  failedRounds = 0;
+  if (failedRetryTimer) { clearTimeout(failedRetryTimer); failedRetryTimer = null; }
   state = {sources: [], pausedSources: [], running: false, paused: false, pausedBy: null, wifiOnly: true, failed: {}, ...next};
   status = 'idle';
   inFlight.clear();
