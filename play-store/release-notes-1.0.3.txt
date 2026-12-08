@@ -1,6 +1,7 @@
 • Home page Aa menu: app colors, menu language, sefer language and font.
-• Shiurim: area, about 40 more Torah measures, every modern unit both ways, sources, saved conversions.
+• Shiurim: area, about 40 more Torah measures, sources, saved conversions.
 • The words a commentary quotes are shown in bold.
 • Chavruta and other Otzaria Talmud commentaries open on the right Gemara line, with their footnotes.
 • Scrolling follows every passage, and the commentary always matches it.
-• Updated fonts; safer links and downloads.
+• Download all at first opening; stopped downloads restart by themselves.
+• Updated fonts; safer links.
