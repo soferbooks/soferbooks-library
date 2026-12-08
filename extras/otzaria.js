@@ -32,7 +32,9 @@ export const CATALOG_URL = `${RAW_BASE}/files_manifest.json`;
 export const HOME_URL = `https://github.com/${REPO}`;
 // The converter's own version: books converted by an older one are converted again (as an update)
 // (2: the book's links are downloaded with it - books converted by 1 are updated to get them)
-export const CONVERTER_VERSION = 2;
+// (3: the release's links have Sofer's placements of the comments of the Talmud commentaries with no links of
+//  their own (otzaria-2026-12-07) - books converted by 2 are updated to get them)
+export const CONVERTER_VERSION = 3;
 
 // Otzaria's credit line, as its README asks for every use of its content
 export const CREDIT_HE = "התכנים שלפניכם נאספו, מוינו, סוננו ונערכו בעמל רב ובמסירות על ידי צוות פרויקט 'אוצריא' (otzaria.org).";
@@ -253,7 +255,7 @@ export function versionOf(entry, text) {
 // while Otzaria's hash of it is the one there; otherwise (Otzaria changed it since) the book is
 // fetched from Otzaria's own server, as before.
 export const HOSTED_REPO = 'soferbooks/soferbooks-library-data';
-export const HOSTED_TAG = 'otzaria-2026-11-20';
+export const HOSTED_TAG = 'otzaria-2026-12-07';
 export const HOSTED_URL = `https://github.com/${HOSTED_REPO}/releases/download/${HOSTED_TAG}`;
 export const HOSTED_INDEX = 'otzaria-index.json';
 
