@@ -170,6 +170,26 @@ describe('the index: both ends of each link, by section', () => {
     ]);
   });
 
+  test('the note on a commentary comment is also among the quoting commentaries of the line the comment explains', () => {
+    // (owner, 2026-12-08: Chavruta's footnotes, tied to Chavruta's lines, on the Gemara line its comment is on)
+    const chavruta = {title: 'Chavruta Test', heTitle: 'חברותא בדיקה', links: [
+      {a: 'Chavruta Test, S1:1', ah: 'חברותא בדיקה, א 1', t: 'Mishneh Torah, Prayer 1:1', th: 'משנה תורה, הלכות תפילה א, א', r: 'base'},
+      {a: 'Chavruta Test, S1:1', ah: 'חברותא בדיקה, א 1', t: 'Notes Test, S0:2', th: 'הערות בדיקה 2', r: 'commentary'},
+      {a: 'Chavruta Test, S1:2', ah: 'חברותא בדיקה, א 2', t: 'Notes Test, S0:3', th: 'הערות בדיקה 3', r: 'commentary'},
+    ], pending: []};
+    const map = buildIndex([chavruta]);
+    const onLine = relatedFromIndex(map, 'Mishneh Torah, Prayer 1');
+    expect(onLine).toEqual(expect.arrayContaining([
+      expect.objectContaining({sourceRef: 'Notes Test, S0:2', category: 'Quoting Commentary', anchorRef: 'Mishneh Torah, Prayer 1:1'}),
+    ]));
+    // (a note on a comment tied to no line: on no line)
+    expect(onLine.some(l => l.sourceRef === 'Notes Test, S0:3')).toBe(false);
+    // (the note still on its comment, as before)
+    expect(relatedFromIndex(map, 'Chavruta Test, S1')).toEqual(expect.arrayContaining([
+      expect.objectContaining({sourceRef: 'Notes Test, S0:2', category: 'Commentary', anchorRef: 'Chavruta Test, S1:1'}),
+    ]));
+  });
+
   test('a book not in the library (the content filter hides it) gives no links', () => {
     const map = buildIndex([book]);
     Sefaria.textTitleForRef = ref => (ref.startsWith('Mishneh Torah, Prayer') ? 'Mishneh Torah, Prayer' : null);

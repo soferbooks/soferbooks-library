@@ -622,17 +622,25 @@ export function sectionOf(ref) {
 export function buildIndex(files) {
   const map = new Map();
   const seen = new Set();
-  const add = (anchor, other, otherHe, commentary, confidence) => {
+  const add = (anchor, other, otherHe, commentary, confidence, quoting = false) => {
     const section = sectionOf(anchor);
     const key = `${anchor}|${other}`;
     if (!section || seen.has(key)) { return; }
     seen.add(key);
     if (!map.has(section)) { map.set(section, []); }
-    map.get(section).push({anchor: rangeStart(anchor), other, otherHe, commentary, ...(confidence ? {confidence} : {})});
+    map.get(section).push({anchor: rangeStart(anchor), other, otherHe, commentary,
+      ...(confidence ? {confidence} : {}), ...(quoting ? {quoting: true} : {})});
   };
+  // (a passage -> the texts it explains; a passage -> what explains it: for the notes on a commentary,
+  //  shown on the text the commentary explains - below)
+  const explains = new Map();
+  const explainedBy = [];
+  const note = (m, k, v) => { if (!m.has(k)) { m.set(k, []); } m.get(k).push(v); };
   const both = l => {
     add(l.a, l.t, l.th, l.r === 'commentary', l.c);
     add(l.t, l.a, l.ah, l.r === 'base', l.c);
+    if (l.r === 'base') { note(explains, rangeStart(l.a), l.t); }
+    if (l.r === 'commentary') { explainedBy.push(l); }
   };
   const byName = new Map();
   for (const f of files) {
@@ -651,6 +659,14 @@ export function buildIndex(files) {
   }
   // the obvious connections last: a book's own link of the same two passages wins
   for (const f of files) { ((f && f.inferred) || []).forEach(both); }
+  // the notes on a commentary's comment also on the line the comment explains, among the quoting
+  // commentaries (owner, 2026-12-08: Chavruta's footnotes - tied to Chavruta's lines - on the Gemara's
+  // line its comment is on, "the stretching group under commentaries")
+  for (const l of explainedBy) {
+    for (const on of explains.get(rangeStart(l.a)) || []) {
+      add(on, l.t, l.th, false, l.c, true);
+    }
+  }
   // the books that are commentaries: their links tie them to the text they explain (their own,
   // or found by their name) - for the dibbur hamaschil in bold (reader/dibbur.js)
   map.commentaries = new Set(files.filter(f => f && f.title && (
@@ -1023,11 +1039,11 @@ export function relatedFromIndex(map, sectionRef) {
   for (const l of (map && map.get(sectionRef)) || []) {
     const title = typeof Sefaria !== 'undefined' ? Sefaria.textTitleForRef(l.other) : null;
     if (!title) { continue; }          // (not in the library: hidden by the content filter, or not there)
-    const category = l.commentary ? 'Commentary'
+    const category = l.quoting ? 'Quoting Commentary' : l.commentary ? 'Commentary'
       : ((typeof Sefaria !== 'undefined' && Sefaria.primaryCategoryForTitle(title)) || 'Other');
     let collectiveTitle;
     let heCollectiveTitle;
-    if (category === 'Commentary') {
+    if (category === 'Commentary' || category === 'Quoting Commentary') {
       const dict = typeof Sefaria !== 'undefined' && Sefaria.collectiveTitlesDict && Sefaria.collectiveTitlesDict[title];
       const idx = typeof Sefaria !== 'undefined' && Sefaria.index ? Sefaria.index(title) : null;
       const short = dict
