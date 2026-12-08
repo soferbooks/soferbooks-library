@@ -54,6 +54,13 @@ describe('the stretches made bold', () => {
     expect(applyStretches('שנים אוחזין', [['בטלית', 0], ['שנים', 1]])).toBe('שנים אוחזין');
   });
 
+  // (found comparing all 3031 of Rashi's and Tosafot's on Bava Metzia with Sofer's own bold, 2026-12-08:
+  //  now every one the same)
+  test("the stored part of the word, a geresh with it; two stretches side by side stay two", () => {
+    expect(applyStretches("וכתיב את ה' אלהיך תירא", [["את ה'", 0]])).toBe("וכתיב <b>את ה'</b> אלהיך תירא");
+    expect(applyStretches('על לאו של נשך. בכסף ועל', [['נשך', 0], ['בכסף', 0]])).toBe('על לאו של <b>נשך</b>. <b>בכסף</b> ועל');
+  });
+
   test('the n-th place counts overlapping ones', () => {
     expect(applyStretches('א א א ב', [['א א', 1]])).toBe('א <b>א א</b> ב');
   });
@@ -103,4 +110,29 @@ describe('withQuotesBold uses a stored entry only when it fits', () => {
     await flush();
     expect(withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw)).toBe(before);
   });
+});
+
+// The case Sofer's session gave (2026-12-08): Rashi on Bava Metzia 6a:13:1 as the phone has it and the
+// Gemara it is on (Sefaria's mobile zips of 2026-12-08). Sofer's entry, guard and all (its try-out build
+// of "Bava Metzia"): ["907268142f84", [["יוצאה", 1], ["מתחת יד האחד", 0]]] - not חבירו.
+test("Rashi on Bava Metzia 6a:13:1: the guard is Sofer's, and its two stretches are bold", async () => {
+  const { boldDibbur } = require('../reader/dibbur');
+  const comment = "יוצאה מתחת ידו של אחד מהם - יוצאה (לבדו) לפני בית דין מתחת יד האחד שהוא לבדו אחוז בה ולא חבירו:";
+  const gemara = ["אָמַר רַב נַחְמָן, תָּא שְׁמַע: בַּמֶּה דְּבָרִים אֲמוּרִים שֶׁשְּׁנֵיהֶם אֲדוּקִין בָּהּ, אֲבָל הָיְתָה טַלִּית יוֹצֵאת מִתַּחַת יָדוֹ שֶׁל אֶחָד מֵהֶן, הַמּוֹצִיא מֵחֲבֵירוֹ עָלָיו הָרְאָיָה. הֵיכִי דָמֵי? אִי נֵימָא כִּדְקָתָנֵי, פְּשִׁיטָא! אֶלָּא שֶׁתְּקָפָהּ אֶחָד בְּפָנֵינוּ.", "לָא, הָכָא בְּמַאי עָסְקִינַן – כְּגוֹן דְּאָתוּ לְקַמַּן כְּדִתְפִיסוּ לַהּ תַּרְוַיְיהוּ, וְאָמְרִינַן לְהוּ: זִילוּ פְּלוּגוּ, וּנְפַקוּ, וַהֲדַר אֲתוֹ כִּי תָּפֵיס לַהּ חַד מִינַּיְיהוּ, הַאי אֲמַר: אוֹדוֹיֵי אוֹדִי לִי. וְהַאי אֲמַר: בִּדְמֵי אֹגַרְתִּי נִיהֲלֵיהּ, דְּאָמְרִינַן לֵיהּ: עַד הַשְׁתָּא חָשְׁדַתְּ לֵיהּ בְּגַזְלָן, וְהַשְׁתָּא מוֹגְרַת לֵיהּ בְּלָא סָהֲדִי."];
+  expect(guardOf(comment, gemara)).toBe('907268142f84');
+  _resetQuoteBoldForTests();
+  const RASHI = 'Rashi on Bava Metzia';
+  setNoteSources({ indexOf: () => null, titleForRef: r => (r.startsWith(RASHI) ? RASHI : 'Bava Metzia'), loadComments: async () => [] });
+  registerSections(['Bava Metzia 6a'], [gemara.map((he, i) => ({ he, segmentNumber: 13 + i }))]);
+  await FileSystem.makeDirectoryAsync(QUOTEBOLD_DIR, { intermediates: true });
+  await FileSystem.writeAsStringAsync(`${QUOTEBOLD_DIR}/${RASHI}.json`, JSON.stringify({ title: RASHI, v: 1, code: '9c7a0222b415',
+    comments: { [`${RASHI} 6a:13:1`]: ['907268142f84', [['יוצאה', 1], ['מתחת יד האחד', 0]]] } }));
+  const shown = boldDibbur(comment);
+  withQuotesBold(shown, 'Bava Metzia 6a:13', `${RASHI} 6a:13:1`, comment);
+  await flush(); await flush();
+  const got = withQuotesBold(shown, 'Bava Metzia 6a:13', `${RASHI} 6a:13:1`, comment);
+  expect(got).toContain('- <b>יוצאה</b> (לבדו)');
+  expect(got).toContain('<b>מתחת יד האחד</b>');
+  expect(got).not.toContain('<b>חבירו');
+  expect(got.replace(/<\/?b>/g, '')).toBe(comment);
 });

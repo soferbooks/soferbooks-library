@@ -81,33 +81,44 @@ export function applyStretches(html, stretches) {
   const toks = tokensOf(html);
   const seq = toks.filter(t => compared(t.word));
   const keys = seq.map(t => compared(t.word));
-  const wrap = new Set();   // tokens to make bold
-  for (const s of stretches) {
-    if (!Array.isArray(s) || typeof s[0] !== 'string' || !Number.isInteger(s[1]) || s[1] < 0) { continue; }
-    const want = s[0].split(' ').map(compared).filter(Boolean);
-    if (!want.length) { continue; }
+  const wrap = new Map();   // token -> {stretch: its number, part: the words of it to be bold, as stored}
+  stretches.forEach((s, id) => {
+    if (!Array.isArray(s) || typeof s[0] !== 'string' || !Number.isInteger(s[1]) || s[1] < 0) { return; }
+    const parts = s[0].split(' ').filter(w => compared(w));
+    const want = parts.map(compared);
+    if (!want.length) { return; }
     let seen = -1;
     for (let p = 0; p + want.length <= keys.length; p++) {
       if (want.every((w, k) => keys[p + k] === w) && ++seen === s[1]) {
-        for (let k = 0; k < want.length; k++) { wrap.add(seq[p + k]); }
+        want.forEach((w, k) => { if (!wrap.has(seq[p + k])) { wrap.set(seq[p + k], { stretch: id, part: parts[k] }); } });
         break;
       }
     }
-  }
+  });
   if (!wrap.size) { return html; }
-  // (one <b> for each run of words to be bold in one piece of text between tags)
+  // (one <b> for each stretch's words in one piece of text between tags)
   const groups = [];
+  let last = null;
   for (const t of toks) {
-    const last = groups[groups.length - 1];
-    const on = wrap.has(t) && !t.bold;
-    if (!on) { if (last && !last.closed) { last.closed = true; } continue; }
-    let a = t.start;
-    while (a < t.end && !LETTER.test(html[a])) { a++; }
-    if (a >= t.end) { continue; }
-    let b = t.end;
-    while (b > a && !LETTER.test(html[b - 1])) { b--; }
-    while (b < t.end && MARK.test(html[b])) { b++; }   // (the last letter's nikud with it)
-    if (last && !last.closed && last.run === t.run) { last.end = b; } else { groups.push({ start: a, end: b, run: t.run }); }
+    const w = wrap.get(t);
+    if (!w || t.bold) { last = null; continue; }
+    // the part of the word Sofer made bold (a quotation mark outside, a geresh inside: ה'); else its letters
+    let a = t.word.indexOf(w.part);
+    let b = a + w.part.length;
+    if (a < 0) {
+      a = 0;
+      while (a < t.word.length && !LETTER.test(t.word[a])) { a++; }
+      b = t.word.length;
+      while (b > a && !LETTER.test(t.word[b - 1])) { b--; }
+      while (b < t.word.length && MARK.test(t.word[b])) { b++; }   // (the last letter's nikud with it)
+    }
+    if (b <= a) { last = null; continue; }
+    if (last && last.run === t.run && last.stretch === w.stretch) {
+      last.end = t.start + b;
+    } else {
+      last = { start: t.start + a, end: t.start + b, run: t.run, stretch: w.stretch };
+      groups.push(last);
+    }
   }
   let out = '';
   let pos = 0;
