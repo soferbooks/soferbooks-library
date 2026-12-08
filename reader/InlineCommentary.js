@@ -53,6 +53,8 @@ export const loadCommentText = (ref, load = loadText) => {
         // (the HTML each bold is made from: the quotes of the passage are looked for in it when shown)
         heDibburHtml: dibburHtml,
         heCleanHtml: cleanedHe,
+        // (as the book has it: Sofer's stored bold is used only for the comment it was made from)
+        heRawHtml: typeof heHtml === 'string' ? heHtml : null,
         he: plain(cleanedHe || heHtml),
         en: plain(flatten(result?.en)),
         heText: withDibbur.text,
@@ -164,7 +166,7 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
       const html = plainBold ? t.heCleanHtml : t.heDibburHtml;
       const link = (links || []).find(l => l && l.sourceRef === (items[i] && items[i].ref));
       if (html && link && link.anchorRef) {
-        const q = plainWithBold(withQuotesBold(html, link.anchorRef, link.sourceRef));
+        const q = plainWithBold(withQuotesBold(html, link.anchorRef, link.sourceRef, t.heRawHtml));
         if (q.text === activeT.heText) { activeT = { ...activeT, heDibburBold: q.bold }; }
       }
     }

@@ -380,7 +380,7 @@ const ListItem = ({
     // (and the words it quotes from the passage: Settings' "Words quoted from the text", bold until
     //  changed - reader/quoteBold.js, worked out now from the text the reader has; after the dibbur,
     //  which is then left as it is)
-    if (quotesBold && anchorRef) { heHtml = withQuotesBold(heHtml, anchorRef, refStr); }
+    if (quotesBold && anchorRef) { heHtml = withQuotesBold(heHtml, anchorRef, refStr, lco.he); }
   }
   // (the Aa menu's "Commentary Vowels (Dicta)": nikud by computer for a source without its own)
   const vowelledHe = useNakdan(typeof heHtml === 'string' ? heHtml : '', !!nakdan && !loading);

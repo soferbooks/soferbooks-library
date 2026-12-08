@@ -12,6 +12,10 @@
  *                                (index-<slug>.idx -> library/<name>_search.idx)
  *   search.local_titles          books with versions whose licence does not let us host
  *                                their text; localSearch.js makes those lines on the phone
+ *   quote_bold.shelves[shelf]    quote-bold-<shelf>.zip -> library/_quotebold/<Title>.json: the words
+ *                                of the text each comment explains, as Sofer worked them out
+ *                                (reader/storedQuoteBold.js); only the shelves of commentaries
+ *                                on the phone
  *
  * After a package download (or update) finishes, syncPacks() fetches the manifest and
  * downloads only what the chosen packages need and the phone does not have yet (assets
@@ -27,6 +31,7 @@ import {safeUnzip as unzip, WORK_DIR, hasRoom, LOW_SPACE_BYTES} from './storage'
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {releasesBaseUrl} from './sources';
 import {CORRECTIONS_DIR, clearCorrectionsCache} from './corrections';
+import {QUOTEBOLD_DIR, clearStoredQuoteBold} from './reader/storedQuoteBold';
 import {clearOfflineSearchCache} from './offlineSearch';
 import {syncLocalSearch} from './localSearch';
 import {loadOfflineSearch} from './searchPrefs';
@@ -61,14 +66,15 @@ const assetsKey = assets => (assets || []).map(a => a.sha256 || `${a.name}:${a.s
  *
  * selected: package names the reader chose (DownloadControl's selection)
  * state:    what was installed before ({shards: {id: key}, indexes: {pkg: {sha256, file}},
- *           corrections: sha256})
+ *           corrections: sha256, quoteBold: {shelf: {sha256, titles}}})
  * present:  what is really on disk ({probes: Set of titles with a search file,
- *           indexes: Set of index file names, corrections: bool, anyBooks: bool})
+ *           indexes: Set of index file names, corrections: bool, anyBooks: bool,
+ *           books: Set of the titles downloaded, quoteBold: Set of the _quotebold file names})
  */
 export function planPacks(manifest, selected, state = {}, present = {}) {
   const plan = {
-    shards: [], indexes: [], removeIndexes: [], corrections: null,
-    keep: {shards: {}, indexes: {}, corrections: null},
+    shards: [], indexes: [], removeIndexes: [], corrections: null, quoteBold: [], removeQuoteBold: [],
+    keep: {shards: {}, indexes: {}, corrections: null, quoteBold: {}},
   };
   if (!manifest || manifest.format !== MANIFEST_FORMAT) { return plan; }
   const probes = present.probes || new Set();
@@ -119,6 +125,28 @@ export function planPacks(manifest, selected, state = {}, present = {}) {
     }
   } else if (state.corrections && present.corrections) {
     plan.keep.corrections = state.corrections;
+  }
+
+  // Sofer's bold quotes: a shelf is wanted while one of its commentaries is on the phone
+  const shelves = (manifest.quote_bold && manifest.quote_bold.shelves) || {};
+  const books = present.books || new Set();
+  const qbFiles = present.quoteBold || new Set();
+  const hadQb = state.quoteBold || {};
+  for (const [shelf, asset] of Object.entries(shelves)) {
+    const titles = (asset && asset.titles) || [];
+    if (!asset || !asset.name || !titles.some(t => books.has(t))) { continue; }
+    const had = hadQb[shelf];
+    if (had && had.sha256 === asset.sha256 && titles.some(t => qbFiles.has(`${t}.json`))) {
+      plan.keep.quoteBold[shelf] = had;
+    } else {
+      plan.quoteBold.push({shelf, asset});
+    }
+  }
+  for (const [shelf, had] of Object.entries(hadQb)) {
+    if (!plan.keep.quoteBold[shelf] && had) {
+      // (no longer wanted, or replaced: its files go - the new one's come after)
+      plan.removeQuoteBold.push(...(had.titles || []));
+    }
   }
   return plan;
 }
@@ -219,7 +247,9 @@ async function presentOnDisk(manifest) {
   const indexes = new Set([...names].filter(n => n.endsWith('_search.idx')));
   const corrections = (await listDir(CORRECTIONS_DIR)).length > 0;
   const anyBooks = [...names].some(n => n.endsWith('.zip'));
-  return {probes, indexes, corrections, anyBooks};
+  const books = new Set([...names].filter(n => n.endsWith('.zip')).map(n => n.slice(0, -4)));
+  const quoteBold = new Set(await listDir(QUOTEBOLD_DIR));
+  return {probes, indexes, corrections, anyBooks, books, quoteBold};
 }
 
 let running = null;
@@ -249,6 +279,7 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl()} 
     shards: {...plan.keep.shards},
     indexes: {...plan.keep.indexes},
     corrections: plan.keep.corrections,
+    quoteBold: {...plan.keep.quoteBold},
   };
   const downloaded = [];
   const failed = [];
@@ -271,6 +302,25 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl()} 
     } else {
       failed.push(plan.corrections.name);
     }
+    await save();
+  }
+
+  // Sofer's bold quotes: small, and they matter for reading
+  if (plan.quoteBold.length || plan.removeQuoteBold.length) {
+    for (const title of plan.removeQuoteBold) { await remove(`${QUOTEBOLD_DIR}/${title}.json`); }
+    for (const {shelf, asset} of plan.quoteBold) {
+      const file = await downloadAsset(assetBase, asset);
+      if (!file) { failed.push(asset.name); continue; }
+      try {
+        await unzip(file, LIBRARY_DIR);
+        next.quoteBold[shelf] = {sha256: asset.sha256, titles: asset.titles || []};
+        downloaded.push(asset.name);
+      } catch (e) {
+        failed.push(asset.name);
+      }
+      await remove(file);
+    }
+    clearStoredQuoteBold();
     await save();
   }
 

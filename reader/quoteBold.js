@@ -32,6 +32,7 @@ export const BACK_TANACH = 2;      // pesukim a comment on Tanach may go back to
 export const RARE_MAX = 40;
 const RARE_MIN_LETTERS = 3;
 
+import * as stored from './storedQuoteBold';
 import { MARKS, NIKUD, WORD, ALT, unfinal, PREFIX, ABBR, ABBR_PREFIX, NAME, key, sameKey, alike, spell, tokens } from '../extras/wordmatch';
 
 // (the words compared as every part of the app compares them, and Sofer: extras/wordmatch.js)
@@ -1072,6 +1073,8 @@ export const baseFor = anchorRef => {
   const words = textWords([...before, he(entry.data[i]), ...after]);
   const base = {
     words,
+    // (the passages themselves: a stored entry's guard - reader/storedQuoteBold.js)
+    htmls: [...before, he(entry.data[i]), ...after],
     ix: new Base(words),
     own: [beforeWords.length, beforeWords.length + ownWords.length],
     tanach: entry.tanach,
@@ -1150,7 +1153,7 @@ export const noteBaseFor = (noteRef, anchorRef) => {
       const strs = l => (l || []).filter(h => typeof h === 'string');
       const ownWords = textWords(strs(mine));
       const words = textWords([...strs(mine), ...strs(nxt)]);
-      _noteBases.set(nk, { words, ix: new Base(words), own: [0, ownWords.length] });
+      _noteBases.set(nk, { words, htmls: [...strs(mine), ...strs(nxt)], ix: new Base(words), own: [0, ownWords.length] });
       _baseListeners.forEach(fn => fn());
     });
   return null;
@@ -1162,13 +1165,39 @@ const previousComment = sourceRef => {
   return m && Number(m[2]) > 1 ? `${m[1]}${Number(m[2]) - 1}` : null;
 };
 
+/** Sofer's own result for this comment on this text (reader/storedQuoteBold.js): `html` with its stretches
+ *  bold, or null when there is none that fits (then it is worked out here). rawHtml: the comment as the
+ *  book has it (before the app's changes), which the stored guard was made from. */
+let _stored = new WeakMap();   // base -> Map(sourceRef|raw|html -> html | null)
+const storedBold = (html, rawHtml, base, sourceRef) => {
+  if (!sourceRef || typeof rawHtml !== 'string' || !base || !base.htmls) { return null; }
+  let cache = _stored.get(base);
+  if (!cache) { cache = new Map(); _stored.set(base, cache); }
+  const ck = `${stored.storedGeneration()}\u0001${sourceRef}\u0001${rawHtml}\u0001${html}`;
+  if (cache.has(ck)) { return cache.get(ck); }
+  let title = null;
+  try { title = sources().titleForRef(sourceRef); } catch (e) { title = null; }
+  const value = stored.storedValue(title, sourceRef);
+  if (value === undefined) { return null; }   // (its file is being read: drawn again when it is)
+  const stretches = value ? stored.stretchesFor(value, stored.guardOf(rawHtml, base.htmls)) : null;
+  const got = stretches ? stored.applyStretches(html, stretches) : null;
+  if (cache.size > 500) { cache.delete(cache.keys().next().value); }
+  cache.set(ck, got);
+  return got;
+};
+// (a commentary's stored bold read from the phone: the comments shown are drawn again)
+stored.subscribeStoredQuoteBold(() => _baseListeners.forEach(fn => fn()));
+
 /** A comment on `anchorRef` with the words it explains in bold (cached for that text); as it is when not
  *  loaded. sourceRef: the comment's own ref - a supercommentary's note is compared with its commentary,
- *  and the comments on one passage start each after the one before (when that one has been shown). */
-export const withQuotesBold = (html, anchorRef, sourceRef = null) => {
+ *  and the comments on one passage start each after the one before (when that one has been shown).
+ *  rawHtml: the comment as the book has it, for Sofer's stored result (used first when it fits). */
+export const withQuotesBold = (html, anchorRef, sourceRef = null, rawHtml = null) => {
   const note = sourceRef ? noteBaseFor(sourceRef, anchorRef) : undefined;
   if (note !== undefined) {
     if (!note || !note.words.length || typeof html !== 'string') { return html; }
+    const kept = storedBold(html, rawHtml, note, sourceRef);
+    if (kept !== null) { return kept; }
     let cache = _results.get(note);
     if (!cache) { cache = new Map(); _results.set(note, cache); }
     if (!cache.has(html)) {
@@ -1179,6 +1208,8 @@ export const withQuotesBold = (html, anchorRef, sourceRef = null) => {
   }
   const base = baseFor(anchorRef);
   if (!base || typeof html !== 'string') { return html; }
+  const kept = storedBold(html, rawHtml, base, sourceRef);
+  if (kept !== null) { return kept; }
   let cache = _results.get(base);
   if (!cache) { cache = new Map(); _results.set(base, cache); }
   // (Radak, Ibn Ezra, Metzudas Tzion ...: their comparisons too - Sofer's is_grammarian, by the book)
@@ -1203,5 +1234,5 @@ export const withQuotesBold = (html, anchorRef, sourceRef = null) => {
 
 export const _resetQuoteBoldForTests = () => {
   _sections.clear(); _baseCache.clear(); _results = new WeakMap(); _noteBases.clear(); _parents.clear();
-  _places.clear(); _sources = null;
+  _places.clear(); _sources = null; _stored = new WeakMap(); stored.clearStoredQuoteBold();
 };

@@ -258,3 +258,65 @@ test('removeHiddenSearchFiles deletes only hidden books', async () => {
   expect(await exists('library/B_search.txt')).toBe(false);
   expect(await exists('library/B.zip')).toBe(true);
 });
+
+// Sofer's stored bold quotes (owner, 2026-12-08): one asset per shelf, only the shelves of the
+// commentaries on the phone (Sofer's docs/STORED_QUOTE_BOLD.md)
+describe('the stored bold quotes', () => {
+  const withQb = () => manifest({quote_bold: {code: 'abc', books: 2, comments: 3, shelves: {
+    tanakh: asset('quote-bold-tanakh.zip', 'q1', {titles: ['Rashi on Genesis', 'Ramban on Genesis']}),
+    talmud: asset('quote-bold-talmud.zip', 'q2', {titles: ['Rashi on Bava Metzia', 'Tosafot on Bava Metzia']}),
+  }}});
+  const serveQb = m => {
+    serveRelease(m);
+    FileSystem.setRemote(`${TAGGED}/quote-bold-tanakh.zip`, zipOf({
+      '_quotebold/Rashi on Genesis.json': JSON.stringify({title: 'Rashi on Genesis', v: 1, code: 'abc', comments: {}}),
+      '_quotebold/Ramban on Genesis.json': JSON.stringify({title: 'Ramban on Genesis', v: 1, code: 'abc', comments: {}}),
+    }));
+    FileSystem.setRemote(`${TAGGED}/quote-bold-talmud.zip`, zipOf({
+      '_quotebold/Rashi on Bava Metzia.json': JSON.stringify({title: 'Rashi on Bava Metzia', v: 1, code: 'abc', comments: {}}),
+    }));
+  };
+
+  test('planned: a shelf while one of its commentaries is on the phone; kept while unchanged', () => {
+    const none = {probes: new Set(), indexes: new Set(), corrections: false, anyBooks: true,
+      books: new Set(['Genesis', 'Rashi on Genesis']), quoteBold: new Set()};
+    let plan = planPacks(withQb(), [], {}, none);
+    expect(plan.quoteBold.map(q => q.shelf)).toEqual(['tanakh']);
+    const state = {quoteBold: {tanakh: {sha256: 'q1', titles: ['Rashi on Genesis', 'Ramban on Genesis']}}};
+    plan = planPacks(withQb(), [], state, {...none, quoteBold: new Set(['Rashi on Genesis.json'])});
+    expect(plan.quoteBold).toEqual([]);
+    expect(plan.keep.quoteBold).toEqual(state.quoteBold);
+    // (a new release's shelf: its old files go and the new come; the commentaries gone: it goes)
+    const m = withQb();
+    m.quote_bold.shelves.tanakh.sha256 = 'q3';
+    plan = planPacks(m, [], state, {...none, quoteBold: new Set(['Rashi on Genesis.json'])});
+    expect(plan.quoteBold.map(q => q.asset.sha256)).toEqual(['q3']);
+    expect(plan.removeQuoteBold).toEqual(['Rashi on Genesis', 'Ramban on Genesis']);
+    plan = planPacks(withQb(), [], state, {...none, books: new Set(['Genesis'])});
+    expect(plan.quoteBold).toEqual([]);
+    expect(plan.removeQuoteBold).toEqual(['Rashi on Genesis', 'Ramban on Genesis']);
+    // (a release without them: nothing to download, and what there was goes)
+    plan = planPacks(manifest({quote_bold: null}), [], state, none);
+    expect(plan.quoteBold).toEqual([]);
+    expect(plan.removeQuoteBold).toEqual(['Rashi on Genesis', 'Ramban on Genesis']);
+  });
+
+  test('installed into library/_quotebold, only the shelves wanted, and once', async () => {
+    serveQb(withQb());
+    await FileSystem.writeAsStringAsync('library/Rashi on Genesis.zip', 'zip');
+    let result = await syncPacks([], {base: BASE});
+    expect(result.downloaded).toContain('quote-bold-tanakh.zip');
+    expect(result.downloaded).not.toContain('quote-bold-talmud.zip');
+    expect(await exists('library/_quotebold/Rashi on Genesis.json')).toBe(true);
+    expect(await exists('library/_quotebold/Rashi on Bava Metzia.json')).toBe(false);
+    expect((await loadPackState()).quoteBold).toEqual(
+      {tanakh: {sha256: 'q1', titles: ['Rashi on Genesis', 'Ramban on Genesis']}});
+    result = await syncPacks([], {base: BASE});
+    expect(result.downloaded).not.toContain('quote-bold-tanakh.zip');
+    // (the commentary deleted: its shelf's files go)
+    await FileSystem.deleteAsync('library/Rashi on Genesis.zip');
+    await syncPacks([], {base: BASE});
+    expect(await exists('library/_quotebold/Rashi on Genesis.json')).toBe(false);
+    expect((await loadPackState()).quoteBold).toEqual({});
+  });
+});
