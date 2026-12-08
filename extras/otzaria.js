@@ -334,6 +334,7 @@ export default {
   versionOf: (entry, doc) => versionOf(entry, textOf(doc)),
   // where the book's connections come from (extras/links.js): Otzaria's links of this file
   // (from the release when the book came from it: no request)
-  linksOf: (entry, doc) => (entry.links === false ? {}
-    : {otzariaPath: entry.id, ...(doc && typeof doc === 'object' && doc.links ? {otzariaLinks: doc.links} : {})}),
+  // (a book Otzaria has no links for may have them in the release: Sofer's placements of its comments)
+  linksOf: (entry, doc) => (doc && typeof doc === 'object' && doc.links ? {otzariaPath: entry.id, otzariaLinks: doc.links}
+    : entry.links === false ? {} : {otzariaPath: entry.id}),
 };

@@ -31,8 +31,12 @@ if (!fs.existsSync(FROM)) {
   process.exit(1);
 }
 let changed = 0;
+// (read where it is by its own tool, not copied here: Sofer's placements for the Otzaria release, 73 MB -
+//  tools/library-export/build_otzaria_release.js)
+const NOT_COPIED = new Set(['otzaria-sofer-placed-links.json']);
 for (const src of files(FROM)) {
   const rel = path.relative(FROM, src);
+  if (NOT_COPIED.has(rel)) { continue; }
   const dest = path.join(TO, rel);
   const same = fs.existsSync(dest) && Buffer.compare(fs.readFileSync(src), fs.readFileSync(dest)) === 0;
   if (same) { continue; }
