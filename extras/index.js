@@ -60,7 +60,7 @@ import {chooseBooks, addToToc, categoryNames, replacementForRef, redirectNameRes
 import {bookLines} from '../localSearch';
 import {clearOfflineSearchCache} from '../offlineSearch';
 import * as shomer from '../shomer';
-import {WORK_DIR, ensureRoom, replaceFile, MB, safeUnzip} from '../storage';
+import {WORK_DIR, ensureRoom, replaceFile, MB, safeUnzip, safeExtractPrefix} from '../storage';
 import {loadOfflineSearch} from '../searchPrefs';
 
 // (chok: Chok LeYisrael, one book from Otzaria's library, turned on by its learning schedule - no
@@ -93,6 +93,67 @@ const notify = () => listeners.forEach(fn => { try { fn(); } catch (e) { console
 export const isExtraTitle = title => !!title && title in books;
 export const extraBook = title => books[title] || null;
 export const isDownloaded = title => !!title && title in state.installed;
+
+// ---------------------------------------------------------------- what a book is about
+// (owner, 2026-12-08: Kitzur Hadar Zekenim "does not show it's description"): the catalogue's, else the one
+// in the book's own index on the phone (recorded when it is installed: descriptionFromIndex)
+
+/** The book's index among its files (an object, or its text) */
+const indexOf = (files, title) => {
+  const index = files && files[`${title}_index.json`];
+  if (typeof index !== 'string') { return index || null; }
+  try { return JSON.parse(index); } catch (e) { return null; }
+};
+
+/** {en, he} short description of the book given in its index ({} when there is none) */
+export function descriptionFromIndex(index) {
+  if (!index || typeof index !== 'object') { return {}; }
+  const pick = (...xs) => xs.find(x => typeof x === 'string' && x.trim()) || '';
+  const en = pick(index.enShortDesc, index.enDesc);
+  const he = pick(index.heShortDesc, index.heDesc);
+  return {...(en ? {en} : {}), ...(he ? {he} : {})};
+}
+
+/** The book's short description {en, he} (either may be ''): its catalogue's, else its own index's */
+export function descriptionOf(title) {
+  const entry = books[title] || {};
+  const rec = state.installed[title] || {};
+  const own = rec.desc || {};
+  return {en: entry.enShortDesc || own.en || '', he: entry.heShortDesc || own.he || ''};
+}
+
+/**
+ * The descriptions of the ready-made books downloaded before they were recorded, from their indexes in
+ * their zips (only the index is taken out). Once a session, in the background; never throws.
+ */
+let describing = null;
+export function fillDescriptions() {
+  if (!describing) {
+    describing = (async () => {
+      await loadExtras();
+      const titles = installedTitles().filter(t => !('desc' in state.installed[t]) && READY_MADE.has(state.installed[t].source));
+      if (!titles.length) { return 0; }
+      const dir = `${TMP_DIR}desc/`;
+      let done = 0;
+      for (const title of titles) {
+        try {
+          await FileSystem.makeDirectoryAsync(dir, {intermediates: true}).catch(() => {});
+          await safeExtractPrefix(`${LIBRARY_DIR}${title}.zip`, dir, `${title}_index.json`);
+          const index = JSON.parse(await FileSystem.readAsStringAsync(`${dir}${title}_index.json`));
+          if (state.installed[title]) { state.installed[title].desc = descriptionFromIndex(index); done += 1; }
+        } catch (e) {
+          console.log('extras: the description of', title, 'could not be read', e && e.message);
+        } finally {
+          await FileSystem.deleteAsync(dir, {idempotent: true}).catch(() => {});
+        }
+        await yieldFrame();
+      }
+      if (done) { await saveState(); notify(); }
+      return done;
+    })().catch(e => { console.log('extras: descriptions', e); return 0; });
+  }
+  return describing;
+}
 /** {downloadMB, storedMB} of a book whose source knows it (source.approxSize), else null */
 export const approxSizeOf = title => {
   const book = books[title];
@@ -765,6 +826,7 @@ async function installConverted(title, entry, source, text, job, { triggerInferr
   }
   let converted = convertBook(entry, text);
   let {files, firstSection, companions, tree} = converted;
+  const desc = descriptionFromIndex(indexOf(files, title));      // (before the files are let go)
   converted = null;
   activeJob.check();                   // (the last moment to cancel before writing)
   // (a companion's own connections - our commentary's comments on their passages - read before its
@@ -793,6 +855,7 @@ async function installConverted(title, entry, source, text, job, { triggerInferr
   state.installed[title] = {
     source: entry.source, id: entry.id, hash: entry.hash || null, converter: source.converterVersion,
     firstSection, at, ...(source.installRecord ? source.installRecord(entry, text) : {}),
+    desc,
   };
   for (const old of companionsOf(title)) { await removeFiles(old); delete state.installed[old]; }
   for (const c of companions || []) {
@@ -1247,6 +1310,7 @@ shomer.subscribe(() => {
 
 // (tests)
 export function _reset(next = {}) {
+  describing = null;
   enabled = next.enabled || {};
   catalogs = next.catalogs || {};
   state = {installed: {}, blocked: {}, ...(next.state || {})};

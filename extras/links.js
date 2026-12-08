@@ -929,7 +929,10 @@ async function removedFiles() {
 
 /** The index on the phone for these books: made (or made again) when it is not theirs */
 export function readyOnDisk(titles) {
-  if (disk.building) { return disk.building; }
+  // (a build under way began with the books then on the phone: once it is done, the index is brought up
+  //  to these books - a book downloaded meanwhile was missing, and its section's links kept as none:
+  //  Kitzur Hadar Zekenim, downloaded during Download all, showed no verse, 2026-12-08)
+  if (disk.building) { return disk.building.catch(() => {}).then(() => readyOnDisk(titles)); }
   const key = titlesKey(titles);
   if (disk.manifest && disk.manifest.key === key && disk.checked === generation) { return Promise.resolve(disk.manifest); }
   const gen = generation;

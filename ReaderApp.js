@@ -596,6 +596,8 @@ class ReaderApp extends React.PureComponent {
         extrasQueue.resumeIfRunning().catch(e => console.log('full library: resume', e));
         // (a download that stalls or stops goes on by itself: downloadWatchdog.js)
         startDownloadWatchdog(() => this.props.downloadNetworkSetting);
+        // (the downloaded books' descriptions, for the library's lists: extras.descriptionOf)
+        extras.fillDescriptions();
         if (!this._initDeepLinkURL) {
 
           this.getInitialPromise()

@@ -124,17 +124,25 @@ class DisplayTocItem {
     };
 
     getDescriptionFromTocItem = tocItem => {
+        // (a description in one language only is shown in the other too, rather than none: Sefaria's
+        //  Hadar Zekenim has no Hebrew one, Kitzur Hadar Zekenim only an English one - 2026-12-08)
+        const either = ({en, he}) => ({ en: en || he || '', he: he || en || '' });
         if (!this.isCategory && extras.isExtraTitle(tocItem.title)) {
-            // a book of an extra source (Otzaria ...): whether it must be downloaded before it can be
-            // read (it has no online reader). Not which library it came from (owner, 2026-11-21: "why
-            // do we need to mark where it came from?" - the book's contents page says so)
-            if (extras.isDownloaded(tocItem.title)) { return { en: '', he: '' }; }
-            return { en: strings.getString('extras.download_to_read_badge', 'en'), he: strings.getString('extras.download_to_read_badge', 'he') };
+            // a book of an extra source (Otzaria ...): what it is about (owner, 2026-12-08: Kitzur Hadar
+            // Zekenim "does not show it's description"), and whether it must be downloaded before it
+            // can be read (it has no online reader). Not which library it came from (owner, 2026-11-21:
+            // "why do we need to mark where it came from?" - the book's contents page says so)
+            const own = extras.descriptionOf ? extras.descriptionOf(tocItem.title) : {};
+            const desc = either({ en: tocItem.enShortDesc || own.en, he: tocItem.heShortDesc || own.he });
+            if (extras.isDownloaded(tocItem.title)) { return desc; }
+            const badge = lang => strings.getString('extras.download_to_read_badge', lang);
+            const withBadge = (text, lang) => (text ? `${text} · ${badge(lang)}` : badge(lang));
+            return { en: withBadge(desc.en, 'en'), he: withBadge(desc.he, 'he') };
         }
-        return {
+        return either({
             en: tocItem.enShortDesc,
             he: tocItem.heShortDesc,
-        };
+        });
     };
 
     getOref = tocItem => {

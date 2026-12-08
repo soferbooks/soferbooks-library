@@ -54,6 +54,14 @@ describe("Sefaria's download keeps going", () => {
     expect(await keepSefariaGoing('wifiOnly', 'test', NOW + 1000)).toBe('resumed');
   });
 
+  test('a session waiting for the server to make its bundle is not "stuck" for ten minutes', async () => {
+    await Tracker.startDownloadSession('Update');
+    const started = Tracker.lastActivityAt;
+    expect(started).toBeGreaterThan(NOW);                      // (a session just begun counts as activity)
+    expect(await keepSefariaGoing('wifiOnly', 'test', started + 3 * 60 * 1000)).toBe('');
+    expect(Tracker._downloadSession).toBeTruthy();
+  });
+
   test('not while the reader paused it, or it paused for space, or a bundle is unzipping', async () => {
     Tracker.currentDownload = fakeDownload();
     for (const set of [() => { Tracker.pausedBy = 'user'; }, () => { Tracker.pausedBy = 'low_space'; },

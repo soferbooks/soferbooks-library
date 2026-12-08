@@ -259,6 +259,9 @@ class DownloadTracker {
     this._alreadyDownloaded = value;
   }
   async startDownloadSession(downloadContent) {
+    // (a session just begun is not stalled: keepSefariaGoing counts from here - it called one asking
+    //  the server for its bundle "stuck" after 24 seconds, 2026-12-08)
+    this.lastActivityAt = Date.now();
     this._downloadSession = {
       downloadNotification: downloadContent,
       downloadActive: false
@@ -860,12 +863,13 @@ const downloadRecover = async (networkMode, downloadBuffer) => {
  * the network comes back (downloadWatchdog.js). Not while the reader paused it or it paused for space.
  *  - a download with no progress for STALL_MS (Android had suspended it): paused and resumed from where it was
  *  - a download that failed and waits to be resumed: resumed (if the network allows)
- *  - a download session with nothing happening for STALL_MS: ended, and what is missing downloaded again
+ *  - a download session with nothing happening for SESSION_STALL_MS: ended, and what is missing downloaded again
  *  - no download, but books chosen and not on the phone: downloaded (at most every RESTART_EVERY_MS)
  * Returns what it did ('' for nothing).
  */
 const STALL_MS = 2 * 60 * 1000;
 const RESTART_EVERY_MS = 5 * 60 * 1000;
+const SESSION_STALL_MS = 10 * 60 * 1000;
 let lastRestartAt = 0;
 function missingBooks() {
   return Object.entries(BooksState).filter(([, b]) => b.desired && !b.localLastUpdated).map(([t]) => t);
@@ -891,7 +895,8 @@ async function keepSefariaGoing(networkSetting = 'wifiOnly', reason = '', now = 
       await downloadRecover(args.networkSetting, args.downloadBuffer);
       return 'resumed';
     }
-    if (quiet < STALL_MS) { return '' }
+    // (no transfer yet: the server may still be making the bundle - longer than a transfer's pause)
+    if (quiet < SESSION_STALL_MS) { return '' }
   } else {
     if (!wereBooksDownloaded() || now - lastRestartAt < RESTART_EVERY_MS) { return '' }
     const missing = missingBooks();

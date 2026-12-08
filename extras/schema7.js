@@ -189,8 +189,8 @@ export function tocItem(entry, firstSection) {
     categories: entry.categories,
     primary_category: entry.categories[0],
     firstSection: firstSection || entry.title,
-    enShortDesc: '',
-    heShortDesc: '',
+    enShortDesc: entry.enShortDesc || '',
+    heShortDesc: entry.heShortDesc || '',
     librarySource: entry.source,
   };
   if (entry.enTitle) { item.enTitle = entry.enTitle; }

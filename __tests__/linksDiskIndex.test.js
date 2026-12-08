@@ -77,3 +77,17 @@ test('a book\'s links changing moves the generation on (the sections\' links kep
   await links.removeLinks('Book E');
   expect(links.linksGeneration()).toBeGreaterThan(mid);
 });
+
+// (owner, 2026-12-08: Kitzur Hadar Zekenim "doesn't show the verses as a connection" - downloaded during
+//  Download all, while the index was being made with the books then on the phone)
+test('a book downloaded while the index is being made is in it when asked for', async () => {
+  links._reset();
+  await links.saveLinks('Book F', { title: 'Book F', links: [link('Leviticus 1:1', 'Book F, S1:1', 'base')] });
+  const first = links.sectionIndex(['Book F'], 'Leviticus 1');          // (the index being made)
+  await links.saveLinks('Book G', { title: 'Book G', links: [link('Numbers 1:1', 'Book G, S1:1', 'base')] });
+  const second = links.sectionIndex(['Book F', 'Book G'], 'Numbers 1');  // (asked meanwhile, with the new book)
+  expect((await first).get('Leviticus 1').map(r => r.other)).toEqual(['Book F, S1:1']);
+  expect((await second).get('Numbers 1').map(r => r.other)).toEqual(['Book G, S1:1']);
+  // the new book's own section too
+  expect((await links.sectionIndex(['Book F', 'Book G'], 'Book G, S1')).get('Book G, S1').map(r => r.other)).toEqual(['Numbers 1:1']);
+});

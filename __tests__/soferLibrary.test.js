@@ -37,6 +37,14 @@ jest.mock('react-native-zip-archive', () => {
       }
       return dest;
     }),
+    extractPrefix: jest.fn(async (zipPath, dest, prefix) => {
+      const entries = JSON.parse(await fsMock.readAsStringAsync(zipPath));
+      let n = 0;
+      for (const [name, content] of Object.entries(entries)) {
+        if (name.startsWith(prefix)) { await fsMock.writeAsStringAsync(`${dest}${dest.endsWith('/') ? '' : '/'}${name}`, content); n += 1; }
+      }
+      return n;
+    }),
   };
 });
 
@@ -183,6 +191,44 @@ describe('the Sofer Library source', () => {
     const e = correctionEmail({ref: 'Tur, Test Part 1', text: 't', version: {librarySource: ID, versionTitle: 'v'}, platform: 'android'});
     expect(e.to).toBe(FALLBACK_EMAIL);
     expect(FALLBACK_EMAIL).toBe('corrections@soferbooks.com');
+  });
+});
+
+// (owner, 2026-12-08: Kitzur Hadar Zekenim "does not show it's description")
+describe("a Sofer Library book's description", () => {
+  const TUR = 'Tur, Test Part';
+  beforeEach(async () => {
+    FileSystem.clear();
+    _resetBundleCache();
+    await AsyncStorage.clear();
+    const files = {...BOOKS[TUR], [`${TUR}_index.json`]: {...BOOKS[TUR][`${TUR}_index.json`], enShortDesc: 'A made-up book.'}};
+    FileSystem.setRemote(`${RELEASE_URL}/${fileFor(TUR)}`, zipOf(files));
+    extras._reset({enabled: {[ID]: true}, catalogs: {[ID]: {fetchedAt: Date.now(), entries: parseCatalog(CATALOG)}}});
+    extras.applyToToc([]);
+  });
+
+  test("the catalogue's, when it has one", () => {
+    const entry = entryFor({...CATALOG.books[1], enShortDesc: ' On the Tur. ', heShortDesc: 'על הטור'});
+    expect(entry).toMatchObject({enShortDesc: 'On the Tur.', heShortDesc: 'על הטור'});
+    const toc = addToToc([], [entry]);
+    expect(JSON.stringify(toc)).toContain('On the Tur.');
+  });
+
+  test("else its own index's, kept when it is downloaded", async () => {
+    expect(extras.descriptionOf(TUR)).toEqual({en: '', he: ''});
+    await extras.downloadBook(TUR);
+    expect(extras.descriptionOf(TUR)).toEqual({en: 'A made-up book.', he: ''});
+  });
+
+  test('a book downloaded before: read from the index in its zip, once', async () => {
+    await extras.downloadBook(TUR);
+    const state = JSON.parse(await FileSystem.readAsStringAsync('library/_extras/state.json'));
+    delete state.installed[TUR].desc;                     // (as installed before descriptions were kept)
+    extras._reset({enabled: {[ID]: true}, state, catalogs: {[ID]: {fetchedAt: Date.now(), entries: parseCatalog(CATALOG)}}});
+    expect(extras.descriptionOf(TUR)).toEqual({en: '', he: ''});
+    expect(await extras.fillDescriptions()).toBe(1);
+    expect(extras.descriptionOf(TUR)).toEqual({en: 'A made-up book.', he: ''});
+    expect(await extras.fillDescriptions()).toBe(1);      // (once a session: the same answer)
   });
 });
 

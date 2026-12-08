@@ -86,6 +86,10 @@ export function entryFor(b) {
   // (an edition's notes its licence asks to keep with it: Pninim's notice, extras/pninim.js)
   if (typeof b.versionNotesInHebrew === 'string' && b.versionNotesInHebrew) { entry.versionNotesInHebrew = b.versionNotesInHebrew; }
   if (b.base_text_titles) { entry.base_text_titles = b.base_text_titles; }
+  // (what the book is about, shown under its name in the library's lists - when the catalogue has it)
+  for (const k of ['enShortDesc', 'heShortDesc']) {
+    if (typeof b[k] === 'string' && b[k].trim()) { entry[k] = b[k].trim(); }
+  }
   // its English name (English interfaces show it) and its other names (a title search finds the
   // book by them: "Return to Your Homes" -> Shuvu Lachem LeOhaleichem, whose English edition it is)
   if (typeof b.enTitle === 'string' && b.enTitle) { entry.enTitle = b.enTitle; }

@@ -10,6 +10,7 @@ import * as shomer from './shomer';
 import {isEnglishTranslation, preferredEnglishVersion} from './translationLanguage';
 import {applyCorrections} from './corrections';
 import {defaultAlias, withoutDefault, orderStems, sectionsOfFile} from './reader/sectionOrder';
+import {needsCounts, withCountsFromRefs, sectionStemOf} from './contentCounts';
 
 /*
 PUBLIC INTERFACE
@@ -76,12 +77,43 @@ export const loadTextIndexOffline = async function(ref) {
             console.error('No schema field on index when loading with loadTextIndexOffline for', title);
             return null;
         }
+        // (a book in parts whose index has no chapters listed: worked out from its files - contentCounts.js)
+        if (needsCounts(index.schema, title)) {
+            try {
+                if (!_countedSchemas[title]) { _countedSchemas[title] = withCountsFromRefs(index.schema, title, await sectionRefsOnDisk(title)); }
+                index.schema = _countedSchemas[title];
+            } catch (e) {
+                console.log('the chapters of', title, 'could not be worked out', e);
+            }
+        }
         return index;
     } catch (err) {
         console.error('Error loading offline index. Message:', err);
         return null;
     }
 };
+
+// (each book's schema with the chapters worked out, once a session; a book deleted or updated starts a
+//  new session's worth of files, so this is kept only for the session)
+const _countedSchemas = {};
+export const _forgetCountedSchemas = () => { for (const k of Object.keys(_countedSchemas)) { delete _countedSchemas[k]; } };
+
+/** The refs of the sections of `title` on the phone: its section files' names, and the sections inside them */
+async function sectionRefsOnDisk(title) {
+    const zipPath = _zipSourcePath(title);
+    if (await fileExists(zipPath)) { await _unzip(zipPath); }
+    const names = await FileSystem.readDirectoryAsync(FileSystem.documentDirectory);
+    const refs = [];
+    for (const name of names) {
+        const stem = sectionStemOf(name, title);
+        if (!stem) { continue; }
+        let data = null;
+        try { data = await _loadJSON(_JSONMetadataPath(stem)); } catch (e) { data = null; }
+        const inside = data && data.sections && typeof data.sections === 'object' ? Object.keys(data.sections) : [];
+        if (inside.length) { refs.push(...inside); } else { refs.push(stem); }
+    }
+    return refs;
+}
 
 export const getOfflineVersionObjectsAvailable = function(ref) {
     /**
