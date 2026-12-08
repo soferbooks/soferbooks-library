@@ -7,12 +7,12 @@ import {
     CategoryColorLine,
     ContentTextWithFallback,
     FlexFrame,
-    LanguageToggleButton,
     PageHeader,
     InterfaceText,
     SefariaPressable,
 } from "./Misc";
 import styles from "./Styles";
+import HomeDisplayMenu from "./HomeDisplayMenu";
 import {LearningSchedulesBox} from "./learningSchedules/LearningSchedulesBox";
 import {useGlobalState} from "./Hooks";
 import {TextCategoryPage} from "./TextCategoryPage";
@@ -174,7 +174,7 @@ const HomePageHeader = ({ openRef, openHistory }) => (
     <View>
         <FlexFrame dir={"row"} justifyContent={"space-between"} alignItems={"center"}>
             <HomeLogo />
-            <LanguageToggleButton />
+            <HomeDisplayMenu />
         </FlexFrame>
         <OpenTabsSlot />
         <ContinueReading openRef={openRef} openHistory={openHistory} />

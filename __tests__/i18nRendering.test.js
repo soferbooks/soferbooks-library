@@ -883,6 +883,16 @@ describe('"Offline search" (Settings)', () => {
   });
 });
 
+describe("The home page's Aa menu", () => {
+  test('its button, and opened: app colors, menu language, sefer language, in both languages', () => {
+    const HomeDisplayMenu = require('../HomeDisplayMenu').default;
+    expectScreenLocalizes(wrap(HomeDisplayMenu),
+      ['settings.display_menu', 'settings.app_colors', 'settings.menu_language', 'settings.sefer_language',
+        'settings.sefer_language_note'],
+      { interact: inst => inst.root.findByProps({ testID: 'home-display-menu' }).props.onPress() });
+  });
+});
+
 describe('"Keep the screen on" (Settings)', () => {
   test('its name, its five choices and what they mean, in both languages', async () => {
     await expectSettledScreenLocalizes(wrap(KeepScreenOnSetting, { langStyle: {} }),
