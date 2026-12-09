@@ -3344,5 +3344,285 @@
   "died": {
    "year": 1420
   }
+ },
+ "extra:רבי אברהם אביש": {
+  "about": {
+   "en": "Rabbi Avraham Abish of Lissa and Frankfurt was the rabbi and av beit din of Lissa and later of Frankfurt. He is remembered as one of the leading rabbis who prohibited the get of Cleves.",
+   "he": "רבי אברהם אביש מליסא ומפרנקפורט כיהן כרב ואב בית דין בליסא ולאחר מכן בפרנקפורט. נודע כאחד מראשי האוסרים בפרשת הגט מקליווא."
+  },
+  "died": {
+   "year": 1768
+  }
+ },
+ "extra:רבי אברהם טיקטין": {
+  "about": {
+   "en": "Rabbi Avraham Tiktin was an Ashkenazi rabbi who served several cities in Germany, and at the end of his life was rabbi of Breslau. He was a contemporary and friend of Rabbi Akiva Eiger and Rabbi Yaakov Lorberbaum.",
+   "he": "רבי אברהם טיקטין היה רב אשכנזי שכיהן ברבנות בערים שונות בגרמניה, ובסוף ימיו היה רבה של ברסלאו. בן דורם וידידם של רבי עקיבא איגר ורבי יעקב לורברבוים."
+  },
+  "born": {
+   "year": 1764,
+   "place": "Schwersenz"
+  },
+  "died": {
+   "year": 1820
+  }
+ },
+ "extra:רבי אברהם לונשטם": {
+  "about": {
+   "en": "Rabbi Avraham Lowenstamm was rabbi of Meseritz and of Emden, and among the first to fight the Reform movement. He is known for his Tzror HaChaim, written against the Reformers.",
+   "he": "רבי אברהם לוונשטאם היה רבן של מזריטש ושל אמדן, ומראשוני הלוחמים בתנועת הרפורמה. נודע בספרו ״צרור החיים״ שכתב נגד הרפורמים."
+  },
+  "born": {
+   "year": 1775
+  },
+  "died": {
+   "year": 1839
+  }
+ },
+ "extra:רבי דוד שלמה מרגליות": {
+  "about": {
+   "en": "Rabbi David Shlomo Margolies, author of Chiddushei Maharshdam, was a Polish rabbi and posek who corresponded on halacha with the great rabbis of his day. In the 1830s and 1840s he served as rabbi of important towns in Poland and Lithuania, among them Kalvarija, for about ten years, and Ostrów Mazowiecka.",
+   "he": "רבי דוד שלמה מרגליות, מחבר ״חידושי מהרשד״ם״, היה רב ופוסק בפולין שנשא ונתן בהלכה עם גדולי דורו. בשנות השלושים והארבעים של המאה התשע־עשרה כיהן ברבנות עיירות מרכזיות בפולין ובליטא, ובהן קלווריה, כעשר שנים, ואוסטרוב מזובייצקה."
+  }
+ },
+ "extra:רבי זכריה מנדל מירוסלב": {
+  "about": {
+   "en": "Rabbi Zecharia Mendel Horowitz, also called Rabbi Zecharia Mendel of Jaroslaw, was rabbi in Jaroslaw and in Sędziszów, and a Hasidic tzaddik of the movement's fourth generation. A disciple of Rabbi Elimelech of Lizhensk, he brought his master's Noam Elimelech to print. He wrote Darkei Tzedek.",
+   "he": "רבי זכריה מנדל הורוביץ, המכונה גם רבי זכריה מנדל מירוסלב, כיהן ברבנות בירוסלב ובשנדישוב, והיה מצדיקי החסידות בדורה הרביעי. תלמידו של רבי אלימלך מליז׳נסק, והוא שהביא לדפוס את ספרו ״נועם אלימלך״. חיבר את הספר ״דרכי צדק״."
+  }
+ },
+ "extra:רבי י-הודה אסאד": {
+  "about": {
+   "en": "Rabbi Yehuda Assad was a rabbi, av beit din, rosh yeshiva, posek and author, and a leader of Orthodox Jewry in Hungary. He was rabbi of the city of Dunaszerdahely.",
+   "he": "רבי יהודה אסאד היה רב ואב בית דין, ראש ישיבה, פוסק ומחבר ספרים, ומנהיג היהדות האורתודוקסית בהונגריה. כיהן כרבה של העיר דונא סרדאהלי."
+  },
+  "born": {
+   "year": 1794,
+   "place": "Assod"
+  },
+  "died": {
+   "year": 1866
+  }
+ },
+ "extra:רבי י-הודה בן הרא\"ש": {
+  "about": {
+   "en": "Rabbi Yehuda ben HaRosh was a posek among the Rishonim, the son of the Rosh and his successor. He wrote the responsa Zichron Yehuda.",
+   "he": "רבי יהודה בן הרא״ש היה פוסק הלכה מן הראשונים, בנו של הרא״ש וממלא מקומו. חיבר את שו״ת ״זכרון יהודה״."
+  },
+  "born": {
+   "year": 1290
+  },
+  "died": {
+   "year": 1349
+  }
+ },
+ "extra:רבי י-הודה כהנא הלר": {
+  "about": {
+   "en": "Rabbi Yehuda Kahana Heller was rabbi of Sighet in the Máramaros region, and the elder brother of Rabbi Aryeh Leib HaKohen, author of the Ketzot HaChoshen. He is known for his Kuntres HaSefeikot and Terumat HaKeri.",
+   "he": "רבי יהודה כהנא הלר היה רבה של סיגט שבמחוז מרמורש, ואחיו הבכור של רבי אריה לייב הכהן, בעל ״קצות החושן״. נודע בחיבוריו ״קונטרס הספיקות״ ו״תרומת הכרי״."
+  },
+  "born": {
+   "year": 1743
+  },
+  "died": {
+   "year": 1819
+  }
+ },
+ "extra:רבי י-הודה ליב אלתר מגור": {
+  "about": {
+   "en": "Rabbi Yehuda Aryeh Leib Alter, called the Sefat Emet, was the second Rebbe of Ger and among the foremost leaders of Polish Jewry in his time. Under his leadership Ger became one of the central Hasidic courts in Poland. His Sefat Emet gathers his teachings on the weekly Torah portion and the festivals, and his novellae on the Talmud.",
+   "he": "רבי יהודה אריה ליב אלתר, המכונה ה״שפת אמת״, היה האדמו״ר השני בשושלת גור, ומן הבולטים שבמנהיגי יהדות פולין בדורו. בהנהגתו הייתה חסידות גור לאחת החצרות המרכזיות בפולין. ספרו ״שפת אמת״ כולל דרשות על פרשת השבוע ועל המועדים, וחידושים על הש״ס."
+  },
+  "born": {
+   "year": 1847
+  },
+  "died": {
+   "year": 1905
+  }
+ },
+ "extra:רבי י-הודה ליב מזקילקוב": {
+  "about": {
+   "en": "Rabbi Yehuda Leib of Zaklików was a Hasidic leader, a disciple of Rabbi Elimelech of Lizhensk and of the Chozeh of Lublin, and among those who carried on the Chozeh's leadership after his passing. In his Likutei Mahari\"l he often teaches that true fear of Heaven comes through cleaving to tzaddikim.",
+   "he": "רבי יהודה ליב מזקליקוב היה ממנהיגי החסידות, תלמידם של רבי אלימלך מליז׳נסק ושל החוזה מלובלין, ומממשיכי הנהגת החסידות אחרי פטירת החוזה. בספרו ״ליקוטי מהרי״ל״ הוא מרבה ללמד שעל ידי דביקות בצדיקים זוכים ליראת שמים אמיתית."
+  },
+  "died": {
+   "year": 1826
+  }
+ },
+ "extra:רבי י-הודה לייב גרויברט": {
+  "about": {
+   "en": "Rabbi Yehuda Leib Graubart was rabbi of several towns in Lithuania and Poland, and from 1920 a rabbi in Toronto, Canada. He wrote the responsa Chavalim BaNe'imim.",
+   "he": "הרב יהודה לייב גרויברט כיהן ברבנות כמה עיירות בליטא ובפולין, ומשנת תר״ף (1920) שימש כרב בטורונטו שבקנדה. חיבר את שו״ת ״חבלים בנעימים״."
+  },
+  "born": {
+   "year": 1861
+  },
+  "died": {
+   "year": 1937
+  }
+ },
+ "extra:רבי י-הודה מאיר שפירא": {
+  "about": {
+   "en": "Rabbi Yehuda Meir Shapiro (the Maharam Shapiro) was president of Agudath Israel in Poland, founder and head of Yeshivat Chachmei Lublin, the last rabbi of Lublin, and the originator of the Daf Yomi. He served five years in the Polish Sejm, from 1922 to 1927.",
+   "he": "רבי יהודה מאיר שפירא (מהר״ם שפירא) היה נשיא אגודת ישראל בפולין, מייסד ישיבת חכמי לובלין וראשה, רבה האחרון של לובלין, ומחולל רעיון הדף היומי. כיהן חמש שנים כחבר הסיים הפולני (1922–1927)."
+  },
+  "born": {
+   "year": 1887
+  },
+  "died": {
+   "year": 1933
+  }
+ },
+ "extra:רבי י-הודה מינץ": {
+  "about": {
+   "en": "Rabbi Yehuda HaLevi Mintz (the Mahari Mintz) was an Ashkenazi rosh yeshiva and posek who lived in Padua, Italy, in the fifteenth century, at the turn from the Rishonim to the Acharonim.",
+   "he": "רבי יהודה הלוי מינץ (מהר״י מינץ) היה ראש ישיבה ופוסק הלכה אשכנזי שחי בפאדובה שבאיטליה במאה החמש־עשרה, בתקופת המעבר מן הראשונים לאחרונים."
+  },
+  "died": {
+   "year": 1508
+  }
+ },
+ "extra:רבי י-הודה רוזנס (ה'משנה למלך')": {
+  "about": {
+   "en": "Rabbi Yehuda Rosanes was a renowned rabbi and posek in Turkey. He wrote several works, the most famous and influential being the Mishneh LaMelech on the Rambam's Mishneh Torah.",
+   "he": "רבי יהודה רוזאניס היה רב ופוסק נודע בטורקיה. חיבר ספרים אחדים, והמפורסם והמשפיע שבהם הוא ״משנה למלך״ על משנה תורה לרמב״ם."
+  },
+  "born": {
+   "year": 1657
+  },
+  "died": {
+   "year": 1727
+  }
+ },
+ "extra:רבי י-הודה שמואל אשכנזי": {
+  "about": {
+   "en": "Rabbi Yehuda Shmuel Ashkenazi was a rabbi in Tiberias and in Italy, and served as an emissary. He wrote several books of halacha, chiefly arranged around the order of the prayers, and also edited prayer books.",
+   "he": "רבי יהודה שמואל אשכנזי היה רב בטבריה ובאיטליה, ושימש כשד״ר. חיבר כמה ספרי הלכה, שעיקרם ערוכים סביב סדר התפילה, והוציא לאור גם סידורי תפילה."
+  },
+  "born": {
+   "year": 1780,
+   "place": "Tiberias"
+  },
+  "died": {
+   "year": 1849,
+   "place": "Livorno"
+  }
+ },
+ "extra:רבי יואל אונגר": {
+  "about": {
+   "en": "Rabbi Yoel Unger was rabbi and rosh yeshiva in Paks, Hungary. Some of his responsa were printed in Teshuvat Riva.",
+   "he": "רבי יואל אונגר היה רב וראש ישיבה בפאקש. חלק מתשובותיו נדפסו בספר ״תשובת ריב״א״."
+  },
+  "born": {
+   "year": 1800
+  },
+  "died": {
+   "year": 1885
+  }
+ },
+ "extra:רבי יוסף בלוך": {
+  "about": {
+   "en": "Rabbi Yosef Bloch was a disciple of the Maggid of Mezeritch, and rabbi and maggid in the town of Stanov. He wrote Ginzei Yosef.",
+   "he": "רבי יוסף בלוך היה מתלמידי המגיד ממעזריטש, רב ומגיד בעיירה סטאנוב, ומחבר הספר ״גנזי יוסף״."
+  },
+  "born": {
+   "year": 1723
+  },
+  "died": {
+   "year": 1789
+  }
+ },
+ "extra:רבי יצחק י-הודה שמלקיש": {
+  "about": {
+   "en": "Rabbi Yitzchak Yehuda Schmelkes was one of the rabbis of Galicia and counted among the greatest poskim of his generation. He headed the beit din of Lvov and wrote the responsa Beit Yitzchak.",
+   "he": "רבי יצחק יהודה שמלקיש היה מרבני גליציה ונחשב לאחד מגדולי הפוסקים בדורו. כיהן כראב״ד לבוב, וחיבר את שו״ת ״בית יצחק״."
+  },
+  "born": {
+   "year": 1827
+  },
+  "died": {
+   "year": 1905
+  }
+ },
+ "extra:רבי ירוחם י-הודה ליב פרלמן (הגדול ממינסק)": {
+  "about": {
+   "en": "Rabbi Yerucham Yehuda Leib Perlman was rabbi of Minsk, known as \"the Gadol of Minsk\".",
+   "he": "רבי ירוחם יהודה ליב פרלמן היה רבה של מינסק, ונודע בכינויו ״הגדול ממינסק״."
+  },
+  "born": {
+   "year": 1835
+  },
+  "died": {
+   "year": 1896
+  }
+ },
+ "extra:רבי מרדכי י-הודה ליב וינקלר": {
+  "about": {
+   "en": "Rabbi Mordechai Yehuda Leib Winkler was a Hungarian rabbi and rosh yeshiva in the town of Mád. He wrote the responsa Levushei Mordechai.",
+   "he": "רבי מרדכי יהודה ליב וינקלר היה רב הונגרי וראש ישיבה בעיירה מאד שבהונגריה. חיבר את שו״ת ״לבושי מרדכי״."
+  },
+  "born": {
+   "year": 1844
+  },
+  "died": {
+   "year": 1932
+  }
+ },
+ "extra:רבי משה י-הודה לייב זילברברג": {
+  "about": {
+   "en": "Rabbi Moshe Yehuda Leib Zilberberg of Kutno was a well-known rabbi in Poland and later in Jerusalem. He became famous through his book Zayit Ra'anan.",
+   "he": "רבי משה יהודה לייב זילברברג מקוטנא היה רב מפורסם בפולין ולאחר מכן בירושלים. נודע בשם ספרו ״זית רענן״."
+  },
+  "born": {
+   "year": 1794
+  },
+  "died": {
+   "year": 1865
+  }
+ },
+ "extra:רבי עוזיאל מייזלש": {
+  "about": {
+   "en": "Rabbi Uziel Meisels was rabbi of Ostrovtse, Ryczywół and Neustadt, and among the founders of Hasidism in Poland. His books include Kerem Shlomo, Menorah HaTehorah, Tiferet Uziel, Tiferet HaTzvi and Etz HaDaat Tov.",
+   "he": "רבי עוזיאל מייזליש היה רבן של אוסטרובצה, ריטשוואל וניישטאט, ומראשוני תנועת החסידות בפולין. מספריו: ״כרם שלמה״, ״מנורה הטהורה״, ״תפארת עוזיאל״, ״תפארת הצבי״ ו״עץ הדעת טוב״."
+  },
+  "born": {
+   "year": 1744
+  },
+  "died": {
+   "year": 1785
+  }
+ },
+ "extra:רבי שלמה אשכנזי רפפורט מחלם": {
+  "about": {
+   "en": "Rabbi Shlomo Ashkenazi Rapoport of Chelm was a rabbi and dayan, and the author of Merkevet HaMishneh on the Rambam's Mishneh Torah.",
+   "he": "רבי שלמה אשכנזי רפפורט מחלם היה רב ודיין, ומחבר ״מרכבת המשנה״ על משנה תורה לרמב״ם."
+  },
+  "died": {
+   "year": 1781
+  }
+ },
+ "extra:רבי שלמה י-הודה טבק": {
+  "about": {
+   "en": "Rabbi Shlomo Yehuda Leib Tabak headed the beit din of Sighet and was among the great poskim of Hungary in his time. He is known for his responsa Erech Shai and Teshurat Shai.",
+   "he": "רבי שלמה יהודה ליב טבק היה ראב״ד סיגט ומגדולי פוסקי הונגריה בדורו. נודע בספרי השו״ת שלו, ״ערך ש״י״ ו״תשורת ש״י״."
+  },
+  "born": {
+   "year": 1832
+  },
+  "died": {
+   "year": 1907
+  }
+ },
+ "extra:רבי שמעון י-הודה הכהן שְׁקוֹפּ": {
+  "about": {
+   "en": "Rabbi Shimon Yehuda HaKohen Shkop was rosh yeshiva of Sha'ar HaTorah in Grodno, and also taught in the yeshiva of Telz. He developed a way of learning of his own, best seen in his Sha'arei Yosher: a logical, legal analysis of the basic principles of halacha.",
+   "he": "רבי שמעון יהודה הכהן שקופ היה ראש ישיבת שער התורה בגרודנה, ושימש גם ר״מ בישיבת טלז. יצר דרך לימוד ייחודית, הניכרת בעיקר בספרו ״שערי יושר״: ניתוח הגיוני־משפטי של עקרונות היסוד שבהלכה."
+  },
+  "born": {
+   "year": 1859
+  },
+  "died": {
+   "year": 1939
+  }
  }
 }

@@ -149,22 +149,6 @@
    }
   ]
  },
- "extra:רבי אברהם אביש": {
-  "he": "רבי אברהם אביש",
-  "en": "Rabbi Avraham Abish",
-  "books": [
-   {
-    "he": "ברכת אברהם (ברכות)",
-    "en": "Bircat Avraham Berakhot",
-    "printed": "Piotrków 1930"
-   },
-   {
-    "he": "ברכת אברהם (רות)",
-    "en": "Bircat Avraham (Ruth)",
-    "printed": "Warsaw 1934"
-   }
-  ]
- },
  "extra:רבי אברהם אלישוב": {
   "he": "רבי אברהם אלישוב",
   "en": "Rabbi Avraham Eliashiv",
@@ -219,27 +203,6 @@
    }
   ]
  },
- "extra:רבי אברהם טיקטין": {
-  "he": "רבי אברהם טיקטין",
-  "en": "Rabbi Avraham Tiktin",
-  "books": [
-   {
-    "he": "פתח הבית חלק א",
-    "en": "Petach ha-bayit part 1",
-    "printed": "Warsaw 1910"
-   },
-   {
-    "he": "פתח הבית חלק ב",
-    "en": "Petach ha-bayit part 2",
-    "printed": "Warsaw 1916"
-   },
-   {
-    "he": "פתח הבית (רמב\"ם)",
-    "en": "Petach Ha-Bayit (Rambam)",
-    "printed": "Warsaw 1926"
-   }
-  ]
- },
  "extra:רבי אברהם יצחק סובלמן": {
   "he": "רבי אברהם יצחק סובלמן",
   "en": "Rabbi Abraham itzchak Sobelman",
@@ -269,17 +232,6 @@
     "he": "דבר אברהם - ג",
     "en": "Dvar Avraham part 3",
     "printed": "Warsaw 1906"
-   }
-  ]
- },
- "extra:רבי אברהם לונשטם": {
-  "he": "רבי אברהם לונשטם",
-  "en": "Avraham Lowenstam",
-  "books": [
-   {
-    "he": "צרור החיים (לונשטם)",
-    "en": "Tzror haChaim (Lowenstam)",
-    "printed": "Ujhely (Satoraljaujhely) 1869"
    }
   ]
  },
@@ -844,22 +796,6 @@
    }
   ]
  },
- "extra:רבי דוד שלמה מרגליות": {
-  "he": "רבי דוד שלמה מרגליות",
-  "en": "Rabbi Dovid Shlomo Margolios",
-  "books": [
-   {
-    "he": "חידושי מהרשד\"ם - חלק א",
-    "en": "Chidushei Maharshdam – Vol. 1",
-    "printed": "Vilna (Vilnius) 1877"
-   },
-   {
-    "he": "חידושי מהרשד\"ם - חלק ב",
-    "en": "Chidushei Maharshdam – Vol. 2",
-    "printed": "Warsaw 1882"
-   }
-  ]
- },
  "extra:רבי זאב וולף מליזנסק": {
   "he": "רבי זאב וולף מליזנסק",
   "en": "rabbi zeev wolf of Lizhensk",
@@ -884,17 +820,6 @@
     "he": "זכר ישעיהו (רמב\"ם)",
     "en": "Zekher Yeshayahu (Rambam)",
     "printed": "Vilna (Vilnius) 1882"
-   }
-  ]
- },
- "extra:רבי זכריה מנדל מירוסלב": {
-  "he": "רבי זכריה מנדל מירוסלב",
-  "en": "Rabbi Zechariah Mendel of Yaroslav",
-  "books": [
-   {
-    "he": "דרכי צדק",
-    "en": "Darchei Tzedek",
-    "printed": "Lemberg (Lvov) 1796"
    }
   ]
  },
@@ -1070,48 +995,6 @@
    }
   ]
  },
- "extra:רבי י-הודה אסאד": {
-  "he": "רבי י-הודה אסאד",
-  "en": "Rabbi Yehudah Assad",
-  "books": [
-   {
-    "he": "חידושי מהרי\"א על כתובות",
-    "en": "Hidushei Mahari Ketuvot",
-    "printed": "Turnau (Turnov) 1931"
-   },
-   {
-    "he": "דברי מהרי\"א חלק א",
-    "en": "Divrei Mahari part 1",
-    "printed": "Sabinov 1931"
-   },
-   {
-    "he": "דברי מהרי\"א חלק ב",
-    "en": "Divrei Mahari part 2",
-    "printed": "Michalovce 1931"
-   },
-   {
-    "he": "יהודה יעלה אבן העזר וחושן משפט",
-    "en": "Yehudah Yaaleh Even haEzer Choshen Mishpat",
-    "printed": "Lemberg (Lvov) 1880"
-   },
-   {
-    "he": "יהודה יעלה אורח חיים",
-    "en": "Yehudah Yaaleh Orach Chayim",
-    "printed": "Lemberg (Lvov) 1873"
-   }
-  ]
- },
- "extra:רבי י-הודה בן הרא\"ש": {
-  "he": "רבי י-הודה בן הרא\"ש",
-  "en": "Judah ben Asher",
-  "books": [
-   {
-    "he": "שו\"ת זכרון י-הודה",
-    "en": "Zichron Yehudah",
-    "printed": "Berlin 1846"
-   }
-  ]
- },
  "extra:רבי י-הודה גרינולד מסטמר": {
   "he": "רבי י-הודה גרינולד מסטמר",
   "en": "Rabbi Yehuda Grunwald of Satmar",
@@ -1145,33 +1028,6 @@
    }
   ]
  },
- "extra:רבי י-הודה כהנא הלר": {
-  "he": "רבי י-הודה כהנא הלר",
-  "en": "Rabbi Yhoda Heller",
-  "books": [
-   {
-    "he": "קונטרס הספקות",
-    "en": "Kuntres Hasfeikot",
-    "printed": "Munkatch (Mukacheve) 1890"
-   }
-  ]
- },
- "extra:רבי י-הודה ליב אלתר מגור": {
-  "he": "רבי י-הודה ליב אלתר מגור",
-  "en": "Yehudah Aryeh Leib Alter Megur",
-  "books": [
-   {
-    "he": "שפת אמת על קדשים",
-    "en": "Sefat Emet (KODASHIM)",
-    "printed": "Warsaw 1925"
-   },
-   {
-    "he": "שפת אמת על מועד חלק א",
-    "en": "Sefat Emet (MOED part 1)",
-    "printed": "Warsaw 1925-1931"
-   }
-  ]
- },
  "extra:רבי י-הודה ליב דבורץ": {
   "he": "רבי י-הודה ליב דבורץ",
   "en": "Rabbi Yehudah Leib Daboretz",
@@ -1180,27 +1036,6 @@
     "he": "ארצות י-הודה",
     "en": "Artzos Yehudah",
     "printed": "Vilna (Vilnius) 1887"
-   }
-  ]
- },
- "extra:רבי י-הודה ליב מזקילקוב": {
-  "he": "רבי י-הודה ליב מזקילקוב",
-  "en": "Yhoda Leib of Zakilkov",
-  "books": [
-   {
-    "he": "ליקוטי מהרי\"ל על בראשית שמות",
-    "en": "Likkutei Maharil (Bereshit Shemot)",
-    "printed": "Lublin 1862"
-   },
-   {
-    "he": "ליקוטי מהרי\"ל על כתובות וקידושין",
-    "en": "Likkutei Maharil (Ketubot Kiddushin)",
-    "printed": "Lemberg (Lvov) 1862"
-   },
-   {
-    "he": "ליקוטי מהרי\"ל על ויקרא במדבר דברים",
-    "en": "Likkutei Maharil (vayikra bamidbar dvarim)",
-    "printed": "Lemberg (Lvov) 1862"
    }
   ]
  },
@@ -1220,44 +1055,6 @@
    }
   ]
  },
- "extra:רבי י-הודה לייב גרויברט": {
-  "he": "רבי י-הודה לייב גרויברט",
-  "en": "Rabbi Yehuda Leib Groibart",
-  "books": [
-   {
-    "he": "חבלים בנעימים חלק א",
-    "en": "Chavalim B’Ne’imim – Vol. 1",
-    "printed": "Piotrków 1901"
-   },
-   {
-    "he": "חבלים בנעימים חלק ג",
-    "en": "Chavalim B’Ne’imim – Vol. 3",
-    "printed": "Lodz 1928"
-   }
-  ]
- },
- "extra:רבי י-הודה מאיר שפירא": {
-  "he": "רבי י-הודה מאיר שפירא",
-  "en": "Rabbi Yehuda Meir Shapiro",
-  "books": [
-   {
-    "he": "אור המאיר",
-    "en": "Or Hameir responsa",
-    "printed": "Piotrków 1926"
-   }
-  ]
- },
- "extra:רבי י-הודה מינץ": {
-  "he": "רבי י-הודה מינץ",
-  "en": "Judah ben Eliezer ha-Levi Minz",
-  "books": [
-   {
-    "he": "מהר\"י מינץ",
-    "en": "Mahari Mintz",
-    "printed": "Krakow 1882"
-   }
-  ]
- },
  "extra:רבי י-הודה משה קרמר": {
   "he": "רבי י-הודה משה קרמר",
   "en": "Rabbi Yehuda Moshe Kremer",
@@ -1266,28 +1063,6 @@
     "he": "לדובר מישרים",
     "en": "Shut Ledover Mesharim",
     "printed": "Piotrków 1901"
-   }
-  ]
- },
- "extra:רבי י-הודה רוזנס (ה'משנה למלך')": {
-  "he": "רבי י-הודה רוזנס (ה'משנה למלך')",
-  "en": "Rabbi Yehuda Rosanes (the Mishneh LaMelech)",
-  "books": [
-   {
-    "he": "פרשת דרכים",
-    "en": "Parshat Derachim",
-    "printed": "Warsaw 1881"
-   }
-  ]
- },
- "extra:רבי י-הודה שמואל אשכנזי": {
-  "he": "רבי י-הודה שמואל אשכנזי",
-  "en": "Rabbi Yehuda shmuel Ashkenazi",
-  "books": [
-   {
-    "he": "גזע ישי",
-    "en": "Geza Yishai",
-    "printed": "Livorno (Leghorn) 1842"
    }
   ]
  },
@@ -1351,17 +1126,6 @@
    }
   ]
  },
- "extra:רבי יואל אונגר": {
-  "he": "רבי יואל אונגר",
-  "en": "Rabbi Yoel Ungar",
-  "books": [
-   {
-    "he": "תשובת ריב\"א (אונגר) - חלק א",
-    "en": "Teshuvot Riva – Ungar – Vol. 1",
-    "printed": "Paks 1889"
-   }
-  ]
- },
  "extra:רבי יואל אשכנזי": {
   "he": "רבי יואל אשכנזי",
   "en": "Ashkenazi, Yoel",
@@ -1381,17 +1145,6 @@
     "he": "בית המלך (בוים)",
     "en": "Beit Hamelekh (Baum)",
     "printed": "Lublin 1935"
-   }
-  ]
- },
- "extra:רבי יוסף בלוך": {
-  "he": "רבי יוסף בלוך",
-  "en": "Yosef Alter Epstein",
-  "books": [
-   {
-    "he": "גנזי יוסף",
-    "en": "Ginzei Yosef",
-    "printed": "Warsaw 1932"
    }
   ]
  },
@@ -1749,42 +1502,6 @@
    }
   ]
  },
- "extra:רבי יצחק י-הודה שמלקיש": {
-  "he": "רבי יצחק י-הודה שמלקיש",
-  "en": "Rabbi Yitsḥak Yehudah Schmelkes",
-  "books": [
-   {
-    "he": "בית יצחק חושן משפט",
-    "en": "Beit Yitzchak Choshen Mishpat",
-    "printed": "Lemberg (Lvov) 1908"
-   },
-   {
-    "he": "בית יצחק אבן העזר חלק א",
-    "en": "Beit Yitzchak Even haEzer part 1",
-    "printed": "Przemyśl 1901"
-   },
-   {
-    "he": "בית יצחק אבן העזר חלק ב",
-    "en": "Beit Yitzchak Even haEzer part 2",
-    "printed": "Przemyśl 1901"
-   },
-   {
-    "he": "בית יצחק אורח חיים",
-    "en": "Beit Yitzchak Orach Chayim",
-    "printed": "Lemberg (Lvov) 1912"
-   },
-   {
-    "he": "בית יצחק (יו\"ד א)",
-    "en": "Beit Yitzchak (Yoreh Deah part 1)",
-    "printed": "Przemyśl 1888"
-   },
-   {
-    "he": "בית יצחק (יו\"ד ב)",
-    "en": "Beit Yitzchak (Yoreh Deah part 2)",
-    "printed": "Przemyśl 1895"
-   }
-  ]
- },
  "extra:רבי יצחק יעקב הורביץ": {
   "he": "רבי יצחק יעקב הורביץ",
   "en": "Rabbi Yitzchak Yaakov Horowitz of Yaroslav",
@@ -1898,17 +1615,6 @@
     "he": "גחלי אש",
     "en": "Gahale esh",
     "printed": "Warsaw 1908"
-   }
-  ]
- },
- "extra:רבי ירוחם י-הודה ליב פרלמן (הגדול ממינסק)": {
-  "he": "רבי ירוחם י-הודה ליב פרלמן (הגדול ממינסק)",
-  "en": "Rabbi Yerucham Yehuda Leib Perelman (the Gadol of Minsk)",
-  "books": [
-   {
-    "he": "אור גדול",
-    "en": "Or Gadol",
-    "printed": "Vilna (Vilnius) 1924"
    }
   ]
  },
@@ -2341,62 +2047,6 @@
    }
   ]
  },
- "extra:רבי מרדכי י-הודה ליב וינקלר": {
-  "he": "רבי מרדכי י-הודה ליב וינקלר",
-  "en": "Rabbi Mordechai Yehuda Leib Winkler",
-  "books": [
-   {
-    "he": "לבושי מרדכי על חושן משפט",
-    "en": "Levushe Mordekhai Choshen Mishpat",
-    "printed": "Tulcea 1913"
-   },
-   {
-    "he": "לבושי מרדכי על חושן משפט מהדורא תנינא",
-    "en": "Levushe Mordekhai Choshen Mishpat tanina",
-    "printed": "Tulcea 1912"
-   },
-   {
-    "he": "לבושי מרדכי - חלק ד (שו\"ע)",
-    "en": "Levushe Mordekhai Dalet Helkei Shulchan Aruch",
-    "printed": "Tulshin 1913"
-   },
-   {
-    "he": "לבושי מרדכי על אבן העזר מהדורא תנינא",
-    "en": "Levushe Mordekhai Even Haezer tanina",
-    "printed": "Tulcea 1913"
-   },
-   {
-    "he": "לבושי מרדכי על אורח חיים",
-    "en": "Levushe Mordekhai Orach Chaim",
-    "printed": "Budapest 1913"
-   },
-   {
-    "he": "לבושי מרדכי על אורח חיים מהדורא תליתאי",
-    "en": "Levushe Mordekhai Orach Chaim talitai",
-    "printed": "Tulcea 1912"
-   },
-   {
-    "he": "לבושי מרדכי על אורח חיים מהדורא תנינא",
-    "en": "Levushe Mordekhai Orach Chaim tanina",
-    "printed": "Tulcea 1912"
-   },
-   {
-    "he": "לבושי מרדכי על יורה דעה",
-    "en": "Levushe Mordekhai Yoreh Deah",
-    "printed": "Budapest 1913"
-   },
-   {
-    "he": "לבושי מרדכי על יורה דעה מהדורא תליתאי",
-    "en": "Levushe Mordekhai Yoreh Deah talitai",
-    "printed": "Tulcea 1913"
-   },
-   {
-    "he": "לבושי מרדכי על יורה דעה מהדורא תנינא",
-    "en": "Levushe Mordekhai Yoreh Deah tanina",
-    "printed": "Tulcea 1913"
-   }
-  ]
- },
  "extra:רבי מרדכי לוריא": {
   "he": "רבי מרדכי לוריא",
   "en": "Rabbi Mordechai Luria",
@@ -2533,22 +2183,6 @@
     "he": "ישמח משה על נ\"ך",
     "en": "Yismah Mosheh nach",
     "printed": "Sziget (Sighetu Marmației) 1906"
-   }
-  ]
- },
- "extra:רבי משה י-הודה לייב זילברברג": {
-  "he": "רבי משה י-הודה לייב זילברברג",
-  "en": "Rabbi Moshe Yehuda Leib Zilberberg",
-  "books": [
-   {
-    "he": "זית רענן חלק א",
-    "en": "Zayit Raanan part 1",
-    "printed": "Warsaw 1851"
-   },
-   {
-    "he": "זית רענן חלק ב",
-    "en": "Zayit Raanan part 2",
-    "printed": "Warsaw 1851"
    }
   ]
  },
@@ -2702,22 +2336,6 @@
     "he": "אמרי שפר (לנדא)",
     "en": "Imrei Shefer – Landa",
     "printed": "Lemberg (Lvov) 1885"
-   }
-  ]
- },
- "extra:רבי עוזיאל מייזלש": {
-  "he": "רבי עוזיאל מייזלש",
-  "en": "Meisels, Uziel ben Tzvi",
-  "books": [
-   {
-    "he": "תפארת עוזיאל חלק א",
-    "en": "Tiferet Uziel part 1",
-    "printed": "Bilgoraj 1909"
-   },
-   {
-    "he": "תפארת עוזיאל חלק ב",
-    "en": "Tiferet Uziel part 2",
-    "printed": "Bilgoraj 1909"
    }
   ]
  },
@@ -2938,22 +2556,6 @@
    }
   ]
  },
- "extra:רבי שלמה אשכנזי רפפורט מחלם": {
-  "he": "רבי שלמה אשכנזי רפפורט מחלם",
-  "en": "Rabbi Shlomo Ashkenazi Rapoport of Chelm",
-  "books": [
-   {
-    "he": "מרכבת המשנה (חעלמא) - א",
-    "en": "Mirkevet Ha-Mishneh (Chelma) part 1",
-    "printed": "New York 1949"
-   },
-   {
-    "he": "מרכבת המשנה (חעלמא) - ב",
-    "en": "Mirkevet Ha-Mishneh (Chelma) part 2",
-    "printed": "New York 1949"
-   }
-  ]
- },
  "extra:רבי שלמה הלל פרידר": {
   "he": "רבי שלמה הלל פרידר",
   "en": "rabbi Shlomo Hillel Frieder",
@@ -2973,42 +2575,6 @@
     "he": "כרוב ממשח",
     "en": "Keruv Mimshach",
     "printed": "Livorno (Leghorn) 1859"
-   }
-  ]
- },
- "extra:רבי שלמה י-הודה טבק": {
-  "he": "רבי שלמה י-הודה טבק",
-  "en": "Rabbi Shlomo Yehudah Tabak",
-  "books": [
-   {
-    "he": "ערך ש\"י (חו\"מ)",
-    "en": "Erech Shi (Choshen Mishpat)",
-    "printed": "Sziget (Sighetu Marmației) 1892"
-   },
-   {
-    "he": "ערך ש\"י (אבהע\"ז) - חלק א",
-    "en": "Erech Shi (Even haEzer part 1)",
-    "printed": "Sziget (Sighetu Marmației) 1909"
-   },
-   {
-    "he": "ערך ש\"י (אבהע\"ז) - חלק ב",
-    "en": "Erech Shi (Even haEzer part 2)",
-    "printed": "Sziget (Sighetu Marmației) 1909"
-   },
-   {
-    "he": "ערך ש\"י (או\"ח)",
-    "en": "Erech Shi (Orach Chayim)",
-    "printed": "Sziget (Sighetu Marmației) 1909"
-   },
-   {
-    "he": "תשורת ש\"י",
-    "en": "Teshurat",
-    "printed": "Sziget (Sighetu Marmației) 1905"
-   },
-   {
-    "he": "תשורת ש\"י מהדורא תנינא",
-    "en": "Teshurat Shai Mehadurah Tanina",
-    "printed": "Sziget (Sighetu Marmației) 1905"
    }
   ]
  },
@@ -3090,22 +2656,6 @@
     "he": "אורח משפט",
     "en": "Orach Mishpat",
     "printed": "Piotrków 1908"
-   }
-  ]
- },
- "extra:רבי שמעון י-הודה הכהן שְׁקוֹפּ": {
-  "he": "רבי שמעון י-הודה הכהן שְׁקוֹפּ",
-  "en": "Rabbi Shimon Yehuda HaKohen Shkop",
-  "books": [
-   {
-    "he": "שערי ישר חלק א",
-    "en": "Shaarei Yosher part 1",
-    "printed": "Warsaw 1928"
-   },
-   {
-    "he": "שערי ישר חלק ב",
-    "en": "Shaarei Yosher part 2",
-    "printed": "Warsaw 1928"
    }
   ]
  },
