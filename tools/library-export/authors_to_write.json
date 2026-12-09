@@ -1,54 +1,4 @@
 {
- "bruce-heitler": {
-  "en": "Bruce Heitler",
-  "he": "ברוס הייטלר",
-  "others": [],
-  "born": null,
-  "died": null,
-  "books": [
-   "Footnotes to Kohelet by Bruce Heitler"
-  ]
- },
- "micah-halpern6": {
-  "en": "Micah Halpern",
-  "he": "מיכה הלפרן",
-  "others": [],
-  "born": null,
-  "died": null,
-  "books": [
-   "Jewish Legal Writings by Women"
-  ]
- },
- "shmuel-navon": {
-  "en": "Shmuel Navon",
-  "he": "שמואל נבון",
-  "others": [],
-  "born": 1968,
-  "died": null,
-  "books": [
-   "Torah Temimah on Psalms"
-  ]
- },
- "yitzchak-bar-yekutiel-zalman": {
-  "en": "Yitzchak bar Yekutiel Zalman",
-  "he": "יצחק ב\"ר יקותיאל זלמן",
-  "others": [],
-  "born": null,
-  "died": null,
-  "books": [
-   "Pri Yitzhak on Sefer Yetzirah Gra Version"
-  ]
- },
- "yosef-farber": {
-  "en": "Yosef Farber",
-  "he": "יוסף פרבר",
-  "others": [],
-  "born": 1888,
-  "died": 1969,
-  "books": [
-   "Ein Yosef on Sefer HaMitzvot"
-  ]
- },
  "extra:לא ידוע": {
   "he": "לא ידוע",
   "en": "Unknown",
@@ -405,17 +355,6 @@
    }
   ]
  },
- "extra:רבי יוסף ברקוביץ'": {
-  "he": "רבי יוסף ברקוביץ'",
-  "en": "Rabbi Yosef Berkowitz",
-  "books": [
-   {
-    "he": "חלקת יוסף",
-    "en": "Chelkas Yosef",
-    "printed": "Bilgoraj 1938"
-   }
-  ]
- },
  "extra:רבי יוסף יהושע קריו": {
   "he": "רבי יוסף יהושע קריו",
   "en": "Rabbi Yosef Yehoshua Kario",
@@ -597,17 +536,6 @@
    }
   ]
  },
- "extra:רבי משה רוטנברג": {
-  "he": "רבי משה רוטנברג",
-  "en": "Rabbi Moshe Rotenberg",
-  "books": [
-   {
-    "he": "בכורי אביב (רוטנברג)",
-    "en": "Bikurei Aviv (rotenberg)",
-    "printed": "St. Louis 1942"
-   }
-  ]
- },
  "extra:רבי משה שפירא": {
   "he": "רבי משה שפירא",
   "en": "Rabbi Moshe Shapira",
@@ -616,28 +544,6 @@
     "he": "ברכת משה (שפירא)",
     "en": "Birkat Moshe – Shapira",
     "printed": "Piotrków 1872"
-   }
-  ]
- },
- "extra:רבי משה תאומים": {
-  "he": "רבי משה תאומים",
-  "en": "R' Moshe Teomim",
-  "books": [
-   {
-    "he": "דבר משה א",
-    "en": "Dvar Moshe part 1",
-    "printed": "Lemberg (Lvov) 1864"
-   }
-  ]
- },
- "extra:רבי נח מקארוב": {
-  "he": "רבי נח מקארוב",
-  "en": "Rabbi Noach of Karov",
-  "books": [
-   {
-    "he": "קב חן",
-    "en": "Kav Chen",
-    "printed": "Breslov 1866"
    }
   ]
  },
@@ -674,17 +580,6 @@
    }
   ]
  },
- "extra:רבי פנחס בן פילטא": {
-  "he": "רבי פנחס בן פילטא",
-  "en": "Rabbi Phinehas ben Filta",
-  "books": [
-   {
-    "he": "ברית שלום (מגילות הגדה של פסח)",
-    "en": "Brit Shalom (megillot haggadah shel pesach)",
-    "printed": "Berdychiv 1925"
-   }
-  ]
- },
  "extra:רבי פנחס ברבי אברהם אריה": {
   "he": "רבי פנחס ברבי אברהם אריה",
   "en": "Rabbi Pinchas ben Rabbi Avraham Aryeh",
@@ -693,28 +588,6 @@
     "he": "פני חיים",
     "en": "Pnei Chaim",
     "printed": "Berdychiv 1903"
-   }
-  ]
- },
- "extra:רבי פנחס צימטבוים": {
-  "he": "רבי פנחס צימטבוים",
-  "en": "Tzaimetbaum, Pinchas Segal",
-  "books": [
-   {
-    "he": "דברי פנחס",
-    "en": "Divrei Pinchas",
-    "printed": "Waitzen (Vac) 1912"
-   }
-  ]
- },
- "extra:רבי פתחיה הורנבלס": {
-  "he": "רבי פתחיה הורנבלס",
-  "en": "Pesachai Horenblass",
-  "books": [
-   {
-    "he": "פתחי שערים",
-    "en": "Pitchei Shaarim",
-    "printed": "Warsaw 1910"
    }
   ]
  },
@@ -777,17 +650,6 @@
    }
   ]
  },
- "extra:רבי רחמים חיים י-הודה ישראל": {
-  "he": "רבי רחמים חיים י-הודה ישראל",
-  "en": "Rabbi Rachamim Chaim Yehudah Yisroel",
-  "books": [
-   {
-    "he": "בן ימין",
-    "en": "Ben Yamin",
-    "printed": "Salonika (Thessaloniki) 1896"
-   }
-  ]
- },
  "extra:רבי שלום דוד מאירוביץ": {
   "he": "רבי שלום דוד מאירוביץ",
   "en": "Rabbi Sholom Dovid Meirovitz",
@@ -834,33 +696,6 @@
     "he": "אמרי שמואל ב",
     "en": "Imrei Shmuel part 2",
     "printed": "Warsaw 1912"
-   }
-  ]
- },
- "extra:רבי שמואל יעקב רבינוביץ": {
-  "he": "רבי שמואל יעקב רבינוביץ",
-  "en": "Rabbi Shmuel Yaakov Rabinowitz",
-  "books": [
-   {
-    "he": "משפטי שמואל-רבינוביץ-חלק א",
-    "en": "Mishpetei Shmuel – Rabinowitz – Vol. 1",
-    "printed": "Vilna (Vilnius) 1914"
-   },
-   {
-    "he": "משפטי שמואל-רבינוביץ-חלק ב",
-    "en": "Mishpetei Shmuel – Rabinowitz – Vol. 2",
-    "printed": "Vilna (Vilnius) 1914"
-   }
-  ]
- },
- "extra:רבי שמואל סג\"ל לנדא": {
-  "he": "רבי שמואל סג\"ל לנדא",
-  "en": "Rabbi Shmuel Segal Landau",
-  "books": [
-   {
-    "he": "בנין שמואל",
-    "en": "Binyan Shemuel",
-    "printed": "Przemyśl 1906"
    }
   ]
  },

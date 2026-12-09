@@ -4759,5 +4759,125 @@
    "year": 1944,
    "place": "Auschwitz"
   }
+ },
+ "bruce-heitler": {
+  "about": {
+   "en": "Bruce Heitler is the author of Footnotes to Kohelet, a commentary on the Book of Ecclesiastes written in Denver between 1977 and 1987.",
+   "he": "ברוס הייטלר הוא מחבר ״הערות שוליים לקהלת״ (Footnotes to Kohelet), פירוש על מגילת קהלת שנכתב בדנוור בין השנים 1977 ו־1987."
+  }
+ },
+ "micah-halpern6": {
+  "about": {
+   "en": "Micah D. Halpern edited, together with Chana Safrai, Jewish Legal Writings by Women, a collection of seventeen original articles on Jewish law written by women, published in Jerusalem by Urim Publications in 1998.",
+   "he": "מיכה ד׳ הלפרן ערך, יחד עם חנה ספראי, את ״נשים בדיון הלכתי״ (Jewish Legal Writings by Women), קובץ של 17 מאמרים הלכתיים מאת נשים, שיצא לאור בירושלים בהוצאת אורים בשנת 1998."
+  }
+ },
+ "shmuel-navon": {
+  "about": {
+   "en": "Shmuel Navon (born 1968) compiled Torah Temimah on Psalms, which gathers the sayings of the Babylonian Talmud on each verse of Psalms in the style of the Torah Temimah on the Chumash. It was published in Jerusalem in 2011.",
+   "he": "שמואל נבון (נולד 1968) ליקט את ״תורה תמימה על תהילים״, ובו מימרות התלמוד הבבלי על סדר פסוקי התהילים, בסגנון ספר ״תורה תמימה״ על החומש. הספר יצא לאור בירושלים בשנת 2011."
+  },
+  "born": {
+   "year": 1968
+  }
+ },
+ "yitzchak-bar-yekutiel-zalman": {
+  "about": {
+   "en": "Rabbi Yitzchak Eizik ben Yekutiel Zalman was a kabbalist and moreh tzedek of the community of Mohilev, and the author of Be'er Yitzchak on the Tikkunei Zohar. His Pri Yitzchak, a kabbalistic commentary on Sefer Yetzirah, was printed in Grodno in 1798.",
+   "he": "רבי יצחק אייזיק ב״ר יקותיאל זלמן היה מקובל ומורה צדק בקהילת מוהילוב, ומחבר ״באר יצחק״ על תיקוני הזוהר. ספרו ״פרי יצחק״, פירוש קבלי על ספר יצירה, נדפס בהורודנה (גרודנו) בשנת תקנ״ח (1798)."
+  }
+ },
+ "yosef-farber": {
+  "about": {
+   "en": "Rabbi Yosef Farber, born in Lithuania in 1888, grew up in the Slabodka yeshiva, where the Alter of Slabodka set him at the head of the Ohr Yisrael yeshiva; he later headed the Heichal HaTalmud yeshiva in Tel Aviv and was a member of the Moetzet Gedolei HaTorah. He died in Israel in 1969, and his Ein Yosef on Maimonides' Sefer HaMitzvot, based on his yeshiva classes, was published in Jerusalem in 1974.",
+   "he": "רבי יוסף פרבר נולד בליטא בשנת 1888 וגדל בישיבת סלבודקה, והסבא מסלבודקה העמידו בראש ישיבת ״אור ישראל״; לימים עמד בראש ישיבת ״היכל התלמוד״ בתל אביב והיה חבר מועצת גדולי התורה. נפטר בארץ ישראל בשנת 1969, וספרו ״עין יוסף״ על ספר המצוות לרמב״ם, שיסודו בשיעוריו בישיבה, יצא לאור בירושלים בשנת תשל״ד (1974)."
+  },
+  "born": {
+   "year": 1888,
+   "place": "Lithuania"
+  },
+  "died": {
+   "year": 1969,
+   "place": "Israel"
+  }
+ },
+ "extra:רבי יוסף ברקוביץ'": {
+  "about": {
+   "en": "Rabbi Yosef ben Kalonymus Kalman Berkowitz was the author of Chelkat Yosef, on judges and testimony, majority and doubt, acquisition, and the sabbatical year, printed in Bilgoraj in 1938.",
+   "he": "רבי יוסף ב״ר קלונימוס קלמן ברקוביץ חיבר את ספר ״חלקת יוסף״, מענייני דיינים ועדות, רוב וספק, קניין וזכייה ושביעית, שנדפס בבילגוריי בשנת תרצ״ח (1938)."
+  }
+ },
+ "extra:רבי משה רוטנברג": {
+  "about": {
+   "en": "Rabbi Moshe ben Yaakov Yosef Rotenberg was the author of Bikurei Aviv, novellae and explanations on topics of the Talmud; its second edition was printed in St. Louis in 1942. He passed away in 2003.",
+   "he": "רבי משה ב״ר יעקב יוסף רוטנברג חיבר את ספר ״בכורי אביב״, חידושים וביאורים בסוגיות הש״ס; מהדורתו השנייה נדפסה בסנט לואיס בשנת תש״ב (1942). נפטר בשנת 2003."
+  },
+  "died": {
+   "year": 2003
+  }
+ },
+ "extra:רבי משה תאומים": {
+  "about": {
+   "en": "Rabbi Moshe ben Efraim Teomim was the rabbi and head of the rabbinical court of Horodenka, a post he held until 1888. His responsa Dvar Moshe, one part of his responsa on the four parts of the Shulchan Aruch, was printed in Lemberg in 1864; a third part, Oryan Telitai, was printed in Lemberg in 1880.",
+   "he": "רבי משה ב״ר אפרים תאומים היה אב״ד הורודנקא, ושימש ברבנות העיר עד שנת תרמ״ח (1888). ספרו שו״ת ״דבר משה״, חלק מתשובותיו על ארבעת חלקי השולחן ערוך, נדפס בלמברג בשנת תרכ״ד (1864); חלק שלישי, ״אוריין תליתאי״, נדפס בלמברג בשנת תר״ם (1880)."
+  }
+ },
+ "extra:רבי נח מקארוב": {
+  "about": {
+   "en": "Rabbi Noach ben Shmuel of Karov delivered sermons in the community of Karov. His book Kav Chen, sermons on the Torah with gleanings on the festivals, verses and aggadot, was printed in Breslau in 1866.",
+   "he": "רבי נח ב״ר שמואל מקארוב דרש בקהילת קארוב. ספרו ״קב חן״, דרושים על התורה ולקוטים על מועדי ה׳, פסוקים ואגדות, נדפס בברסלוי בשנת תרכ״ו (1866)."
+  }
+ },
+ "extra:רבי פנחס בן פילטא": {
+  "about": {
+   "en": "Rabbi Pinchas ben Pilta was a seventeenth-century rabbi who died in 1663. His Brit Shalom is a commentary on the Torah, the Five Megillot and the Passover Haggadah.",
+   "he": "רבי פנחס בן פילטא היה רב במאה השבע־עשרה, ונפטר בשנת 1663. ספרו ״ברית שלום״ הוא פירוש על התורה, על חמש המגילות ועל הגדה של פסח."
+  },
+  "died": {
+   "year": 1663
+  }
+ },
+ "extra:רבי פנחס צימטבוים": {
+  "about": {
+   "en": "Rabbi Pinchas Segal Zimetbaum was born in Tarnow, Galicia, and studied under Rabbi Yitzchak Schmelkes. At the age of thirty he was appointed rosh av beit din of Grosswardein, and served there for fifty years. His responsa Divrei Pinchas, on all four parts of the Shulchan Aruch, was printed in Waitzen in 1912.",
+   "he": "רבי פנחס סג״ל צימטבוים נולד בטרנוב שבגליציה ולמד אצל רבי יצחק שמלקיש. בגיל שלושים נתמנה לראש אב בית הדין בגרוסווארדיין, ושימש שם חמישים שנה. ספרו שו״ת ״דברי פנחס״, על כל ארבעת חלקי השולחן ערוך, נדפס בווייצן בשנת תרע״ב (1912)."
+  },
+  "born": {
+   "year": 1865,
+   "place": "Tarnow"
+  },
+  "died": {
+   "year": 1944
+  }
+ },
+ "extra:רבי פתחיה הורנבלס": {
+  "about": {
+   "en": "Rabbi Petachia ben Yitzchak Hornblass was a dayan and moreh tzedek in Warsaw. His book Pitchei Shaarim, a collection of novellae on the festivals, sermons for Shabbat Shuvah and Shabbat HaGadol, responsa and gleanings, was first printed in Warsaw in 1910.",
+   "he": "רבי פתחיה ב״ר יצחק הורנבלאס היה דיין ומורה צדק בוורשה. ספרו ״פתחי שערים״, קובץ חידושים על הזמנים, דרשות לשבת תשובה ולשבת הגדול, שו״ת וליקוטים, נדפס לראשונה בוורשה בשנת תר״ע (1910)."
+  },
+  "born": {
+   "year": 1844
+  },
+  "died": {
+   "year": 1914
+  }
+ },
+ "extra:רבי רחמים חיים י-הודה ישראל": {
+  "about": {
+   "en": "Rabbi Rachamim Chaim Yehuda Yisrael was chief rabbi of Rhodes. His responsa Ben Yamin, on the four parts of the Shulchan Aruch, was first printed in Salonika in 1896.",
+   "he": "רבי רחמים חיים יהודה ישראל היה רבה הראשי של רודוס. ספרו שו״ת ״בן ימין״, על ארבעת חלקי השולחן ערוך, נדפס לראשונה בשאלוניקי בשנת תרנ״ו (1896)."
+  }
+ },
+ "extra:רבי שמואל יעקב רבינוביץ": {
+  "about": {
+   "en": "Rabbi Shmuel Yaakov ben Yissachar Ber Rabinowitz was the author of Mishpetei Shmuel, studies on Talmudic topics such as agency, oaths and the intercalation of the year, in two parts, printed in Vilna in 1914.",
+   "he": "רבי שמואל יעקב ב״ר יששכר בער רבינוביץ חיבר את ספר ״משפטי שמואל״, עיונים בשמעתות התלמוד כגון שליחות, שבועה ועיבור השנה, בשני חלקים, שנדפס בווילנה בשנת תרע״ד (1914)."
+  }
+ },
+ "extra:רבי שמואל סג\"ל לנדא": {
+  "about": {
+   "en": "Rabbi Shmuel ben Kalonymus Segal Landau was the author of Binyan Shmuel, ten sections on the commandments of the Torah. Its first part, on matters of the soul, the form of the Temple, the festivals and the offerings, was printed in Przemyśl in 1906.",
+   "he": "רבי שמואל ב״ר קלונימוס סג״ל לנדא חיבר את ספר ״בנין שמואל״, עשרה בתים על מצוות התורה. חלקו הראשון, בענייני הנפש, צורת בית המקדש, ענייני המועדים והקרבנות, נדפס בפרמישלא בשנת תרס״ו (1906)."
+  }
  }
 }
