@@ -208,7 +208,7 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     // (inside: in the passage's own box, between its number and bullet, so the passage's highlight covers it - TextRange)
     //  (asText and inside: already within the verse's box - TextRange - so no margins of its own)
     <View style={asText ? (inside ? [localStyles.textBox, { marginTop: 12 }] : [readerStyles.readerSideMargin, localStyles.textBox])
-      : [inside ? localStyles.insideBox : localStyles.box, theme.lighterGreyBorder]}>
+      : (inside ? localStyles.insideBox : localStyles.box)}>
       {parts}
     </View>
   );
@@ -230,8 +230,10 @@ const isCommentaryItem = (ref, links) => {
 
 const localStyles = StyleSheet.create({
   bold: { fontWeight: 'bold' },
-  box: { marginHorizontal: 32, marginBottom: 10, paddingTop: 4, borderTopWidth: 1 },
-  insideBox: { marginTop: 6, marginBottom: 6, paddingTop: 4, borderTopWidth: 1 },
+  // (no line between the passage and the commentary under it: owner, 2026-12-09 "Remove line in between the
+  //  main text and inline commentary")
+  box: { marginHorizontal: 32, marginBottom: 10, paddingTop: 4 },
+  insideBox: { marginTop: 6, marginBottom: 6, paddingTop: 4 },
   textBox: { marginBottom: 10 },
   // (justified, as the verse above it is - owner, 2026-12-04: "the commentary text (onkelos) is not fully justified")
   // (direction: Android lays a justified paragraph's last line out from the left without it, as the reader's own text does - useHTMLViewStyles.js)
