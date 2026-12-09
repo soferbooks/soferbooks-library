@@ -10,60 +10,6 @@
    }
   ]
  },
- "extra:רבי אברהם אבא הרצל": {
-  "he": "רבי אברהם אבא הרצל",
-  "en": "Rabbi Avraham Abba Herzl",
-  "books": [
-   {
-    "he": "שפתי חכמים (ברכות)",
-    "en": "Sifsei Chachamim – Berachos",
-    "printed": "Bratislava (Pressburg) 1889"
-   }
-  ]
- },
- "extra:רבי אברהם הכהן": {
-  "he": "רבי אברהם הכהן",
-  "en": "Rabbi Avraham Hacohen",
-  "books": [
-   {
-    "he": "אברהם יגל על הרמב\"ם",
-    "en": "Avraham Yagel (Rambam)",
-    "printed": "Livorno (Leghorn) 1834"
-   },
-   {
-    "he": "אברהם יגל (על השולחן ערוך)",
-    "en": "Avraham Yagel (shulchan aruch)",
-    "printed": "Livorno (Leghorn) 1834"
-   },
-   {
-    "he": "אברהם יגל (על התנ\"ך)",
-    "en": "Avraham Yagel (tanch)",
-    "printed": "Livorno (Leghorn) 1834"
-   }
-  ]
- },
- "extra:רבי אברהם הלוי הורוויץ": {
-  "he": "רבי אברהם הלוי הורוויץ",
-  "en": "Rabbi Abraham Horowitz",
-  "books": [
-   {
-    "he": "ברית אברהם",
-    "en": "Berit Avraham",
-    "printed": "Munkatch (Mukacheve) 1894"
-   }
-  ]
- },
- "extra:רבי אברהם יצחק סובלמן": {
-  "he": "רבי אברהם יצחק סובלמן",
-  "en": "Rabbi Abraham itzchak Sobelman",
-  "books": [
-   {
-    "he": "האוצר מספורי צדיקים",
-    "en": "HaOtzer meSepurei Tzadikim",
-    "printed": "Warsaw 1937"
-   }
-  ]
- },
  "extra:רבי אברהם לופטיבר": {
   "he": "רבי אברהם לופטיבר",
   "en": "Rabbi Avraham Loftbir",
@@ -77,50 +23,6 @@
     "he": "שו\"ת זרע אברהם",
     "en": "Zera Avraham Responsa",
     "printed": "Bilgoraj 1920"
-   }
-  ]
- },
- "extra:רבי אברהם שלוזאוער": {
-  "he": "רבי אברהם שלוזאוער",
-  "en": "Rabbi Avraham Shluzever",
-  "books": [
-   {
-    "he": "באר י-הודה חלק ב",
-    "en": "Beer Yehudah part 2",
-    "printed": "Warsaw 1885"
-   }
-  ]
- },
- "extra:רבי אהרן הכהן": {
-  "he": "רבי אהרן הכהן",
-  "en": "Kohen, Aharon haCohen",
-  "books": [
-   {
-    "he": "זכרון אהרן",
-    "en": "Zichron Aharon",
-    "printed": "Paks 1915"
-   }
-  ]
- },
- "extra:רבי אהרן יוסף קורץ": {
-  "he": "רבי אהרן יוסף קורץ",
-  "en": "Kurts, Aharon Yosef",
-  "books": [
-   {
-    "he": "זקן אהרן (קורץ)",
-    "en": "Zekan Aharon (Kurts)",
-    "printed": "Krakow 1930"
-   }
-  ]
- },
- "extra:רבי איזיק יעקב ולר": {
-  "he": "רבי איזיק יעקב ולר",
-  "en": "Veller, Ayzik Yaakov",
-  "books": [
-   {
-    "he": "שו\"ת ברית עולם",
-    "en": "Shut Berit Olam",
-    "printed": "Warsaw 1896"
    }
   ]
  },
@@ -150,17 +52,6 @@
    }
   ]
  },
- "extra:רבי אליהו הנליש": {
-  "he": "רבי אליהו הנליש",
-  "en": "Rabbi Eliyahu ben Rabbi Yisrael Yechiel",
-  "books": [
-   {
-    "he": "יד אליהו (הנליש)",
-    "en": "Yad Eliyahu – Eliyahu ben Rabbi Yisrael",
-    "printed": "Vilna (Vilnius) 1905"
-   }
-  ]
- },
  "extra:רבי אליהו י-הודה גוטוירט": {
   "he": "רבי אליהו י-הודה גוטוירט",
   "en": "Rabbi Eliyahu Yehudah Gutwirth",
@@ -169,17 +60,6 @@
     "he": "בית אבא",
     "en": "Bait Abba",
     "printed": "Lemberg (Lvov) 1936"
-   }
-  ]
- },
- "extra:רבי אליהו קליסניקר": {
-  "he": "רבי אליהו קליסניקר",
-  "en": "Rabbi Eliyahu Kalisnicker",
-  "books": [
-   {
-    "he": "הליכות אליהו (קליסינקר)",
-    "en": "Halichos Eliyahu – Kalisinker",
-    "printed": "Warsaw 1903"
    }
   ]
  },
@@ -199,17 +79,6 @@
    }
   ]
  },
- "extra:רבי אלכסנדר שמואל היילפרין": {
-  "he": "רבי אלכסנדר שמואל היילפרין",
-  "en": "Alexander Shmuel Halperin",
-  "books": [
-   {
-    "he": "שו\"ת מהרא\"ש",
-    "en": "Shut Maharash",
-    "printed": "Lemberg (Lvov) 1896"
-   }
-  ]
- },
  "extra:רבי אריה הלר": {
   "he": "רבי אריה הלר",
   "en": "Heller, Ary ben Pinhas Mosheh",
@@ -218,39 +87,6 @@
     "he": "חידוד הלכה",
     "en": "Hidud halakhah",
     "printed": "Bilgoraj 1930"
-   }
-  ]
- },
- "extra:רבי אריה לייב ליפקין הורוויץ (סלנטר)": {
-  "he": "רבי אריה לייב ליפקין הורוויץ (סלנטר)",
-  "en": "Rabbi Aryeh Leib ben Rabbi Yisrael Salanter",
-  "books": [
-   {
-    "he": "חיי אריה (סלנטר)",
-    "en": "Chayei Aryeh – Salanter",
-    "printed": "Vilna (Vilnius) 1907"
-   }
-  ]
- },
- "extra:רבי גרשון חנוך הניך פישמן": {
-  "he": "רבי גרשון חנוך הניך פישמן",
-  "en": "Fishman, Gershon Hanokh Henikh",
-  "books": [
-   {
-    "he": "שמחת החג",
-    "en": "Śimhat he-hag",
-    "printed": "Bilgoraj 1937"
-   }
-  ]
- },
- "extra:רבי גרשון ליפשיץ": {
-  "he": "רבי גרשון ליפשיץ",
-  "en": "Rabbi Gershon Lipshitz",
-  "books": [
-   {
-    "he": "בני גרשון",
-    "en": "Bnei Gershon",
-    "printed": "Vilna (Vilnius) 1906"
    }
   ]
  },
@@ -312,22 +148,6 @@
    }
   ]
  },
- "extra:רבי י-הודה לייב ברבי יוסף הלוי": {
-  "he": "רבי י-הודה לייב ברבי יוסף הלוי",
-  "en": "Rabbi Yehuda Leib ben Rabbi Yosef HaLevi",
-  "books": [
-   {
-    "he": "מנחת י-הודה - חלק ג (אבהע\"ז)",
-    "en": "Minchat Yehuda, Vol. 3 – Even HaEzer",
-    "printed": "Peitrikow 1934"
-   },
-   {
-    "he": "יהל אור",
-    "en": "Yahal Or",
-    "printed": "Piotrków 1928"
-   }
-  ]
- },
  "extra:רבי יהושע פריידין": {
   "he": "רבי יהושע פריידין",
   "en": "Rabbi Yehoshua Freidin",
@@ -363,44 +183,6 @@
     "he": "אספת גאונים",
     "en": "Asefat Geonim",
     "printed": "Lublin 1895"
-   }
-  ]
- },
- "extra:רבי ישראל אליקים": {
-  "he": "רבי ישראל אליקים",
-  "en": "Israel Eliakim",
-  "books": [
-   {
-    "he": "קונטרס המרת הדת פוסלת",
-    "en": "Kuntress hamrat Ha-Dat Poselet",
-    "printed": "Livorno (Leghorn) 1857"
-   }
-  ]
- },
- "extra:רבי מאיר בורנשטין": {
-  "he": "רבי מאיר בורנשטין",
-  "en": "Meir Burnstein",
-  "books": [
-   {
-    "he": "אמרי צדיקים",
-    "en": "Imrei Tzadikim",
-    "printed": "Warsaw 1896"
-   },
-   {
-    "he": "קיצור מחברת הקודש",
-    "en": "Kitzur Machberet haKodesh",
-    "printed": "Warsaw 1896"
-   }
-  ]
- },
- "extra:רבי משה קצנלנבוגן": {
-  "he": "רבי משה קצנלנבוגן",
-  "en": "Rabbi Moshe Katzenellenbogen",
-  "books": [
-   {
-    "he": "אהל משה (קצנלבוגן)",
-    "en": "Ohel Moshe – Katzenellenbogen",
-    "printed": "Warsaw 1889"
    }
   ]
  },
