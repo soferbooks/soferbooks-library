@@ -290,17 +290,6 @@
    }
   ]
  },
- "extra:רבי זאב וולף מליזנסק": {
-  "he": "רבי זאב וולף מליזנסק",
-  "en": "rabbi zeev wolf of Lizhensk",
-  "books": [
-   {
-    "he": "לשון הזהב שבת",
-    "en": "Lashon Hazahav Shabbat",
-    "printed": "Piotrków 1901"
-   }
-  ]
- },
  "extra:רבי חיים יעקב חוידנסקי": {
   "he": "רבי חיים יעקב חוידנסקי",
   "en": "Chevyodanski, Chaim Yaakov",
@@ -355,17 +344,6 @@
    }
   ]
  },
- "extra:רבי יוסף יהושע קריו": {
-  "he": "רבי יוסף יהושע קריו",
-  "en": "Rabbi Yosef Yehoshua Kario",
-  "books": [
-   {
-    "he": "בני יוסף (קריו)",
-    "en": "bnei yosef (Kario)",
-    "printed": "Jerusalem 1890"
-   }
-  ]
- },
  "extra:רבי יוסף פינקלשטיין": {
   "he": "רבי יוסף פינקלשטיין",
   "en": "Rabbi Yosef Finkelstein",
@@ -374,50 +352,6 @@
     "he": "מקורי מנהגים",
     "en": "Mekorei Minhagim",
     "printed": "Warsaw 1874"
-   }
-  ]
- },
- "extra:רבי יוסף שאול אלישר": {
-  "he": "רבי יוסף שאול אלישר",
-  "en": "Yosef Shaul Elishar",
-  "books": [
-   {
-    "he": "ויוסף שאול (אלישר)",
-    "en": "Veyosef Shaul- Elishar",
-    "printed": "Jerusalem 1942"
-   }
-  ]
- },
- "extra:רבי יחיאל מיכל טימר": {
-  "he": "רבי יחיאל מיכל טימר",
-  "en": "Teimer, Yechiel Michel",
-  "books": [
-   {
-    "he": "ברכת המים",
-    "en": "Birkat haMayim",
-    "printed": "Vienna 1862"
-   }
-  ]
- },
- "extra:רבי יחיאל מיכל מורפצ'יק": {
-  "he": "רבי יחיאל מיכל מורפצ'יק",
-  "en": "Yechiel Michel ben Yedidiah",
-  "books": [
-   {
-    "he": "סדר ברכות",
-    "en": "Seder Berachot",
-    "printed": "Frankfurt 1910"
-   }
-  ]
- },
- "extra:רבי יעקב דניזון": {
-  "he": "רבי יעקב דניזון",
-  "en": "Rabbi Yaakov Denizahan",
-  "books": [
-   {
-    "he": "שארית יעקב (דניזון) - חלק א",
-    "en": "Shearit Yaakov – Denison, Vol. 1",
-    "printed": "Sasfala 1896"
    }
   ]
  },
@@ -459,50 +393,6 @@
    }
   ]
  },
- "extra:רבי מיכאל דב ויינגוט": {
-  "he": "רבי מיכאל דב ויינגוט",
-  "en": "Rabbi Michiel Dov Ben Issachar Weingot",
-  "books": [
-   {
-    "he": "אגודת אזוב מדברי",
-    "en": "Agudas Ezov miDivri",
-    "printed": "Piotrków 1879"
-   }
-  ]
- },
- "extra:רבי מרדכי פורהנד": {
-  "he": "רבי מרדכי פורהנד",
-  "en": "Rabbi Mordechai Farhand",
-  "books": [
-   {
-    "he": "באר מרדכי",
-    "en": "Beer Mordechai",
-    "printed": "Galati 1927"
-   }
-  ]
- },
- "extra:רבי משה ליב ליטש-רוזנבוים": {
-  "he": "רבי משה ליב ליטש-רוזנבוים",
-  "en": "R' Moshe Leib Litsch-Rosenbaum",
-  "books": [
-   {
-    "he": "מתא דירושלים",
-    "en": "Mata DeYerushalayim",
-    "printed": "Pressburg 1929"
-   }
-  ]
- },
- "extra:רבי משה מנחם מנדל אהרנסון": {
-  "he": "רבי משה מנחם מנדל אהרנסון",
-  "en": "Moshe Menachem Mendel Eichronson",
-  "books": [
-   {
-    "he": "ביאור מנחם",
-    "en": "Biur Menachem",
-    "printed": "Józefów 1886"
-   }
-  ]
- },
  "extra:רבי משה קצנלנבוגן": {
   "he": "רבי משה קצנלנבוגן",
   "en": "Rabbi Moshe Katzenellenbogen",
@@ -511,39 +401,6 @@
     "he": "אהל משה (קצנלבוגן)",
     "en": "Ohel Moshe – Katzenellenbogen",
     "printed": "Warsaw 1889"
-   }
-  ]
- },
- "extra:רבי משה קרינס": {
-  "he": "רבי משה קרינס",
-  "en": "Rabbi Moshe Krins",
-  "books": [
-   {
-    "he": "שו\"ת אהל משה",
-    "en": "Responsa Ohel Moshe",
-    "printed": "Vilna (Vilnius) 1880"
-   }
-  ]
- },
- "extra:רבי משה רוטמן": {
-  "he": "רבי משה רוטמן",
-  "en": "Rabbi moshe rotman",
-  "books": [
-   {
-    "he": "שו\"ת ברוך השם",
-    "en": "Baruch HaShem Responsa",
-    "printed": "Berdychiv 1911"
-   }
-  ]
- },
- "extra:רבי משה שפירא": {
-  "he": "רבי משה שפירא",
-  "en": "Rabbi Moshe Shapira",
-  "books": [
-   {
-    "he": "ברכת משה (שפירא)",
-    "en": "Birkat Moshe – Shapira",
-    "printed": "Piotrków 1872"
    }
   ]
  },
@@ -558,39 +415,6 @@
    }
   ]
  },
- "extra:רבי נפתלי הירץ בומבאך": {
-  "he": "רבי נפתלי הירץ בומבאך",
-  "en": "Rabbi Naftali Hirz Bumbach",
-  "books": [
-   {
-    "he": "גבעת הלבונה",
-    "en": "Givat Halevonah",
-    "printed": "Lublin 1939"
-   }
-  ]
- },
- "extra:רבי נפתלי הירץ לנדא מז'לחוב": {
-  "he": "רבי נפתלי הירץ לנדא מז'לחוב",
-  "en": "Rabbi Naftali Hertz Landa of Zelachov",
-  "books": [
-   {
-    "he": "אמרי שפר (לנדא)",
-    "en": "Imrei Shefer – Landa",
-    "printed": "Lemberg (Lvov) 1885"
-   }
-  ]
- },
- "extra:רבי פנחס ברבי אברהם אריה": {
-  "he": "רבי פנחס ברבי אברהם אריה",
-  "en": "Rabbi Pinchas ben Rabbi Avraham Aryeh",
-  "books": [
-   {
-    "he": "פני חיים",
-    "en": "Pnei Chaim",
-    "printed": "Berdychiv 1903"
-   }
-  ]
- },
  "extra:רבי צבי הירש כהנא": {
   "he": "רבי צבי הירש כהנא",
   "en": "Tzvi Hirsch ben Aharon",
@@ -599,87 +423,6 @@
     "he": "דברי צבי",
     "en": "Divrei Tzvi",
     "printed": "Vilna (Vilnius) 1890"
-   }
-  ]
- },
- "extra:רבי צבי הירש לוין": {
-  "he": "רבי צבי הירש לוין",
-  "en": "Rabbi Hirschel Levin",
-  "books": [
-   {
-    "he": "תפארת בנים (על הרמב\"ם)",
-    "en": "Tiferes Banim (Rambam)",
-    "printed": "Bilgoraj 1937"
-   }
-  ]
- },
- "extra:רבי צבי מאיר מאברי": {
-  "he": "רבי צבי מאיר מאברי",
-  "en": "Tzvi Meir bar Yosef",
-  "books": [
-   {
-    "he": "אמרי הצבי - חלק א",
-    "en": "Imrei haTzvi part 1",
-    "printed": "Warsaw 1888"
-   },
-   {
-    "he": "אמרי הצבי - חלק ב",
-    "en": "Imrei haTzvi part 2",
-    "printed": "Warsaw 1888"
-   },
-   {
-    "he": "אמרי הצבי - חלק ג",
-    "en": "Imrei haTzvi part 3",
-    "printed": "Piotrków 1914"
-   },
-   {
-    "he": "אמרי הצבי - חלק ד",
-    "en": "Imrei haTzvi part 4",
-    "printed": "Piotrków 1914"
-   }
-  ]
- },
- "extra:רבי צבי פנחס ליפשיץ": {
-  "he": "רבי צבי פנחס ליפשיץ",
-  "en": "Rabbi Tzvi Pinchas Lipschitz",
-  "books": [
-   {
-    "he": "הלכה פסוקה (יו\"ד) - חלק ב",
-    "en": "Halachah Pesukah – Yoreh Deah, Vol. 2",
-    "printed": "Vilna (Vilnius) 1903"
-   }
-  ]
- },
- "extra:רבי שלום דוד מאירוביץ": {
-  "he": "רבי שלום דוד מאירוביץ",
-  "en": "Rabbi Sholom Dovid Meirovitz",
-  "books": [
-   {
-    "he": "אהבת דוד (מאירוביץ')",
-    "en": "Ahavat David (Meirovitz)",
-    "printed": "Vilna (Vilnius) 1872"
-   }
-  ]
- },
- "extra:רבי שלמה הלל פרידר": {
-  "he": "רבי שלמה הלל פרידר",
-  "en": "rabbi Shlomo Hillel Frieder",
-  "books": [
-   {
-    "he": "יד שלמה (רמב\"ם)",
-    "en": "Yad Shlomo (Rambam)",
-    "printed": "Warsaw 1877"
-   }
-  ]
- },
- "extra:רבי שלמה ורבי חיים אלפסי": {
-  "he": "רבי שלמה ורבי חיים אלפסי",
-  "en": "Rabbi Shlomo and Rabbi Chaim Alfasi",
-  "books": [
-   {
-    "he": "כרוב ממשח",
-    "en": "Keruv Mimshach",
-    "printed": "Livorno (Leghorn) 1859"
    }
   ]
  },
@@ -696,28 +439,6 @@
     "he": "אמרי שמואל ב",
     "en": "Imrei Shmuel part 2",
     "printed": "Warsaw 1912"
-   }
-  ]
- },
- "extra:רבי שמעון בצלאל נימן": {
-  "he": "רבי שמעון בצלאל נימן",
-  "en": "Yalkut ha-roim",
-  "books": [
-   {
-    "he": "ילקוט הרועים",
-    "en": "Yilkut HaRo'im",
-    "printed": "Lemberg (Lvov) 1908"
-   }
-  ]
- },
- "extra:רבי שמעון דוב אנוליק": {
-  "he": "רבי שמעון דוב אנוליק",
-  "en": "Shimon Dov Enlik",
-  "books": [
-   {
-    "he": "אורח משפט",
-    "en": "Orach Mishpat",
-    "printed": "Piotrków 1908"
    }
   ]
  }
