@@ -9,6 +9,8 @@
  * failing request per keystroke.
  */
 import NetInfo from '@react-native-community/netinfo';
+import {plain, words, score} from './names';
+import {authorsMatching} from './authors';
 
 export const NAME_DEBOUNCE_MS = 300;    // wait for a pause in typing before asking the API
 export const NAME_RETRY_MS = 30000;     // after a failure, do not ask again for this long
@@ -69,26 +71,6 @@ function categories() {
   return out.filter(c => best[c.title.toLowerCase()] === c);
 }
 
-// (a hyphen or maqaf is a space: "ben david" finds "Ben-David"; a title of respect is not needed:
-//  "Rav Ben David" finds "Rabbi Eliezer Ben-David", owner 2026-12-09)
-const plain = s => String(s || '').toLowerCase().replace(/[-־_]+/g, ' ').replace(/\s+/g, ' ').trim();
-const TITLES = new Set(['rav', 'rabbi', 'r', 'harav', 'hrav', 'rebbe', 'הרב', 'רב', 'רבי', 'ר', "ר'", 'הגאון']);
-const words = s => plain(s).split(/[\s,]+/).filter(w => w && !TITLES.has(w));
-
-/** 0: starts with the query, 1: a word starts with it, 2: contains it, 3: its words (titles of
- *  respect left out, two or more) each start a word of it, -1: no match. */
-function score(name, q) {
-  if (!name) { return -1; }
-  const n = plain(name);
-  const p = plain(q);
-  if (n.startsWith(p)) { return 0; }
-  if (n.split(/[\s,]+/).some(w => w.startsWith(p))) { return 1; }
-  if (n.includes(p)) { return 2; }
-  const want = words(q);
-  const have = words(name);
-  return want.length >= 2 && want.every(w => have.some(h => h.startsWith(w))) ? 3 : -1;
-}
-
 /** "Genesis 1:3" -> the ref parts of a query that starts with a book title, else null. */
 function parseRef(query, all) {
   const low = query.toLowerCase();
@@ -145,6 +127,10 @@ export function localNameResults(query) {
   };
   all.forEach(b => consider(b, 'ref'));
   categories().forEach(c => consider(c, 'toc'));
+  // (the authors, by name: choosing one lists his books)
+  const shelfNames = new Set(found.filter(f => f.c.type === 'toc').map(f => plain(f.c.title)));
+  authorsMatching(q, isHe).filter(a => !shelfNames.has(plain(a.title)))
+    .forEach(a => found.push({s: a.s, len: a.title.length, c: {title: a.title, key: a.key, type: 'author', is_primary: a.is_primary}}));
   found.sort((a, b) => (a.s - b.s) || (a.len - b.len));
   out.completion_objects = found.slice(0, MAX_COMPLETIONS).map(f => f.c)
     .filter(c => !(out.is_ref && out.is_book && c.key === out.ref));  // shown as the ref already
@@ -166,7 +152,8 @@ export function withOwnBooks(query, results, isOwnBook) {
   //  Ben-David": shown while typing, then gone when the API answered, owner 2026-12-09)
   const titles = new Set(results.completion_objects.map(c => plain(c.title)));
   const own = local.completion_objects.filter(c => (c.type === 'ref' ? isOwnBook(c.key) && !keys.has(c.key)
-    : c.type === 'toc' && !titles.has(plain(c.title))));
+    : c.type === 'author' ? !keys.has(c.key)
+      : c.type === 'toc' && !titles.has(plain(c.title))));
   // (a ref in one of these books - "Shuvu Lachem LeOhaleichem 3" - the API does not know either; nor
   //  the book's whole title, which the local list gives as the ref and not as a line of its own: the
   //  book dropped out of the list once its title was typed in full - QA round 16, "Chashukei

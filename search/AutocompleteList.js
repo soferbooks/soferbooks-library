@@ -24,6 +24,7 @@ import {iconData} from "../IconData";
 import {
   localNameResults, shouldCallNameApi, noteNameApiFailure, noteNameApiSuccess, NAME_DEBOUNCE_MS, withOwnBooks,
 } from './localAutocomplete';
+import { authorByKey, authorName } from './authors';
 
 const EXCLUDED_COMPLETION_TYPES = new Set(['topic', 'persontopic', 'authortopic', 'user', 'collection', 'group']);
 
@@ -73,6 +74,7 @@ class AutocompleteList extends React.Component {
 
   onQueryChange = q => {
     clearTimeout(this._nameTimer);
+    if (this._showingAuthor) { this._showingAuthor = false; this.setState({showingAuthor: false}); }
     if (q.length >= 3) {
       // the library on the phone answers at once (and is all there is offline) ...
       this.showResults(q, localNameResults(q));
@@ -100,13 +102,18 @@ class AutocompleteList extends React.Component {
   showResults = (q, results) => {
         // only if the box still holds this query: a late answer for an older one (or for a
         // query since cleared) must not fill the list
-        if (results && this._isMounted && this.props.query === q) {
-          const typeToValue = { "ref": 1, "toc": 3 };
+        // (nor replace an author's books the reader chose to see: a late answer for this same query)
+        if (results && this._isMounted && this.props.query === q && !this._showingAuthor) {
+          const typeToValue = { "ref": 1, "author": 2, "toc": 3 };
+          const shown = new Set();
           let completions = results.completion_objects.map((c,i) =>
           {
             c.type = c.type.toLowerCase()
+            // (Sefaria's author, by any of his names - "Maimonides": his books, when the library has them)
+            if (c.type === 'authortopic' && authorByKey(c.key)) { c.type = 'author'; }
             return c;
           })
+          .filter(c => c.type !== 'author' || (!shown.has(c.key) && shown.add(c.key)))
           // SoferBooks shows library items only: no Sefaria topics, users, groups or collections.
           .filter(c => !EXCLUDED_COMPLETION_TYPES.has(c.type))
           .map((c, i) => {
@@ -164,6 +171,9 @@ class AutocompleteList extends React.Component {
           }
         }
       );
+    } else if (item.type === 'author') {
+      if (!this.showAuthor(item.key)) { return; }
+      recentType = 'author';
     } else if (item.type == "toccategory" || item.type == 'toc') {
       this.props.setCategories(item.key);
       recentType = "toc";
@@ -171,6 +181,28 @@ class AutocompleteList extends React.Component {
       return;  // a type SoferBooks doesn't open (e.g. an old recent query for a topic)
     }
     Sefaria.saveRecentQuery(item.title, recentType, item.key, item.pic);
+  };
+
+  /** The list shows the author's books (choosing one opens it); false if he has none in the library */
+  showAuthor = key => {
+    const a = authorByKey(key);
+    if (!a || !a.books.length) { return false; }
+    const isHe = this.state.completionsLang === 'he' || (!a.en && !!a.he);
+    const bookName = t => {
+      let index = null;
+      try { index = Sefaria.index(t); } catch (e) { index = null; }
+      return isHe && index && index.heTitle ? index.heTitle : t;
+    };
+    clearTimeout(this._nameTimer);
+    this._showingAuthor = true;
+    this.setState({
+      showingAuthor: true,
+      completionsLang: isHe ? 'he' : 'en',
+      completions: [{title: authorName(a, isHe), type: 'authorHeading'}]
+        .concat(a.books.map(t => ({title: bookName(t), key: t, type: 'book'})))
+        .concat(this.props.query ? [{title: `Search for: "${this.props.query}"`, type: 'searchFor'}] : []),
+    });
+    return true;
   };
 
   openItemOLD = (query, index) => {
@@ -245,6 +277,8 @@ class AutocompleteList extends React.Component {
         src = iconData.get('group', this.props.themeStr);
         break;        
       case "authortopic":
+      case "author":
+      case "authorHeading":
         src = iconData.get('quill', this.props.themeStr);
         break;
       case "persontopic":
@@ -261,6 +295,7 @@ class AutocompleteList extends React.Component {
     return (
       <TouchableOpacity
         style={[{flexDirection: this.props.interfaceLanguage === "hebrew" ? 'row-reverse' : 'row'}, styles.autocompleteItem, this.props.theme.lighterGreyBorder]}
+        disabled={item.type === 'authorHeading'}
         onPress={()=>{
           if (item.type === 'query') {
             this.props.search(item.title || item.query);
@@ -280,6 +315,7 @@ class AutocompleteList extends React.Component {
         />
         <SText lang={isHeb ? "hebrew" : "english"} style={[styles.autocompleteItemText, this.props.theme.text, {textAlign: this.props.interfaceLanguage === "hebrew" ? 'right' : 'left', fontFamily: isHeb ? 'Heebo' : 'Amiri', paddingTop: 5, marginTop: isHeb ? 0 : 5}]}>
           { (item.type === 'toc' || item.type === 'toccategory') ? item.title.toUpperCase() : item.title }
+          { item.type === 'authorHeading' ? ':' : null }
         </SText>
         {item.loading ? (<Text style={[{paddingHorizontal: 10}, this.props.theme.secondaryText, !isHeb ? styles.enInt : styles.heInt]}>
           { strings.common.loading }
@@ -295,7 +331,7 @@ class AutocompleteList extends React.Component {
   render() {
     const isheb = this.props.interfaceLanguage === "hebrew";
     // an empty (or too short) box shows recent searches, never the suggestions of an old query
-    const completions = (this.props.query || '').length >= 3 ? this.state.completions : [];
+    const completions = (this.props.query || '').length >= 3 || this.state.showingAuthor ? this.state.completions : [];
     const langStyle = !isheb ? styles.enInt : styles.heInt;
     return (
 

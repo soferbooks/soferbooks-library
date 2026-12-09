@@ -19,6 +19,7 @@ import strings from '../LocalizedStrings';
 import { parseMeasureQuery } from '../shiurim/shiurim';
 import { ShiurCard } from '../shiurim/ShiurCard';
 import { shelfForQuery } from './localAutocomplete';
+import { authorForQuery } from './authors';
 
 class AutocompletePage extends React.Component {
   static propTypes = {
@@ -81,6 +82,12 @@ class AutocompletePage extends React.Component {
       if (shelf) {
         this.props.setCategories(shelf);
         Sefaria.saveRecentQuery(this.props.query, 'toc', shelf);
+        return;
+      }
+      // (an author's name: his books, in the list - a search of the texts for it is the line under them)
+      const author = authorForQuery(this.props.query);
+      if (author && this._autocomplete && this._autocomplete.showAuthor(author)) {
+        Sefaria.saveRecentQuery(this.props.query, 'author', author);
         return;
       }
       this.props.openSearch(...openSearchParams);
