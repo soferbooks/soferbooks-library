@@ -40,6 +40,7 @@ class AutocompleteList extends React.Component {
     search:   PropTypes.func.isRequired,
     openUri: PropTypes.func.isRequired,
     setQueryRef: PropTypes.func.isRequired,
+    openAuthor: PropTypes.func,
   };
 
   constructor(props) {
@@ -172,7 +173,7 @@ class AutocompleteList extends React.Component {
         }
       );
     } else if (item.type === 'author') {
-      if (!this.showAuthor(item.key)) { return; }
+      if (!this.openAuthor(item.key)) { return; }
       recentType = 'author';
     } else if (item.type == "toccategory" || item.type == 'toc') {
       this.props.setCategories(item.key);
@@ -181,6 +182,13 @@ class AutocompleteList extends React.Component {
       return;  // a type SoferBooks doesn't open (e.g. an old recent query for a topic)
     }
     Sefaria.saveRecentQuery(item.title, recentType, item.key, item.pic);
+  };
+
+  /** The author's page (his life and his books); without one, his books in the list */
+  openAuthor = key => {
+    if (!authorByKey(key)) { return false; }
+    if (this.props.openAuthor) { this.props.openAuthor(key); return true; }
+    return this.showAuthor(key);
   };
 
   /** The list shows the author's books (choosing one opens it); false if he has none in the library */

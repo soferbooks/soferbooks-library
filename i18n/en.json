@@ -468,5 +468,9 @@
     "reader.font_rashi": "Rashi",
     "reader.font_vilna_sofer": "Vilna Sofer",
     "storage.low_space_message": "This download needs about {needed}, and {free} is free. Free up space on this device, or choose less to download.",
-    "storage.low_space_title": "Not enough space"
+    "storage.low_space_title": "Not enough space",
+    "author.born": "Born",
+    "author.died": "Died",
+    "author.books": "Books in the library",
+    "author.from_sefaria": "From Sefaria's page on him."
 }

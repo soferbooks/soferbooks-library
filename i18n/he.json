@@ -468,5 +468,9 @@
     "reader.font_rashi": "כתב רש״י",
     "reader.font_vilna_sofer": "וילנא סופר",
     "storage.low_space_message": "ההורדה הזאת צריכה כ-{needed}, ופנויים {free}. פנו מקום במכשיר, או בחרו פחות להורדה.",
-    "storage.low_space_title": "אין מספיק מקום"
+    "storage.low_space_title": "אין מספיק מקום",
+    "author.born": "נולד",
+    "author.died": "נפטר",
+    "author.books": "ספריו בספרייה",
+    "author.from_sefaria": "מתוך הדף עליו בספריא."
 }

@@ -1,0 +1,3348 @@
+{
+ "_note": "SoferBooks' own short author profiles, in the manner of Sefaria's (owner, 2026-12-09). Written from public sources, every fact checked against them; build_author_profiles.js adds them to search/authorProfiles.json.",
+ "extra:רבי אברהם אבלי קרניץ": {
+  "about": {
+   "en": "Rabbi Avraham Aveli ben Bentzion Karnitz was a Lithuanian rabbi of the nineteenth century. His book Ahavat Eitan was printed in Vilna in 1913, after his passing.",
+   "he": "רבי אברהם אבלי ב״ר בנציון קרניץ היה רב ליטאי במאה התשע־עשרה. ספרו ״אהבת איתן״ נדפס בווילנה בשנת תרע״ג (1913), לאחר פטירתו."
+  },
+  "born": {
+   "year": 1829
+  },
+  "died": {
+   "year": 1888
+  }
+ },
+ "extra:רבי אברהם אהרן יודלביץ": {
+  "about": {
+   "en": "Rabbi Avraham Aharon Yudelovitch served as rabbi in Manchester and Boston, and later in New York as rabbi and av beit din of the Lubtch congregation Kahal Adat Yeshurun and as president of the association of preaching rabbis of the United States and Canada. He became well known through his books, among them Av BeChochmah.",
+   "he": "הרב אברהם אהרן יודלוביץ שימש ברבנות במנצ׳סטר ובבוסטון, ולאחר מכן בניו יורק כרב ואב בית דין של קהל עדת ישורון של אנשי לובץ׳, וכנשיא אגודת הרבנים המטיפים של ארצות הברית וקנדה. נודע בזכות ספריו, ובהם ״אב בחכמה״."
+  },
+  "born": {
+   "year": 1850
+  },
+  "died": {
+   "year": 1930
+  }
+ },
+ "extra:רבי אברהם בורנשטיין (ה'אבני נזר')": {
+  "about": {
+   "en": "Rabbi Avraham Bornstein of Sochatchov was a Hasidic rebbe and the founder of the Sochatchov dynasty. Counted among the great poskim and lamdanim, his analytical way of learning became known as the Sochatchov method. He wrote Eglei Tal on the melachot of Shabbat and the responsa Avnei Nezer, which became a standard work of halakhah and learning, especially among the Jews of Poland.",
+   "he": "רבי אברהם בורנשטיין מסוכטשוב היה אדמו״ר ומייסד חסידות סוכטשוב. נמנה עם גדולי הפוסקים והלמדנים, ודרך לימודו נודעה בעולם התורה כ״דרך הסוכטשובית״. חיבר את ״אגלי טל״ על מלאכות שבת ואת שו״ת ״אבני נזר״, שנעשה מספרי הפסיקה והלימוד החשובים, בעיקר ביהדות פולין."
+  },
+  "born": {
+   "year": 1838
+  },
+  "died": {
+   "year": 1910
+  }
+ },
+ "extra:רבי אברהם בן דוד (הראב\"ד)": {
+  "about": {
+   "en": "Rabbi Avraham ben David of Posquières (the Ra'avad) was a rabbi and rosh yeshiva in Posquières in Provence, a commentator on the Talmud and a kabbalist. He is also called the \"Ba'al HaHasagot\" after his well-known glosses on the Rambam's Mishneh Torah. He was the son-in-law of the author of Sefer HaEshkol and the father of Rabbi Yitzchak Saggi Nahor. His Ba'alei HaNefesh was printed in Lemberg in 1858.",
+   "he": "רבי אברהם בן דוד מפושקירה (הראב\"ד) היה רב וראש ישיבה בעיר פוסקייר שבפרובאנס, פרשן התלמוד ומקובל. הוא מכונה גם \"בעל ההשגות\" על שם השגותיו הידועות על משנה תורה לרמב\"ם. היה חתנו של בעל ספר האשכול ואביו של רבי יצחק סגי נהור. ספרו \"בעלי הנפש\" נדפס בלמברג בשנת תרי\"ח (1858)."
+  },
+  "died": {
+   "year": 1198
+  }
+ },
+ "extra:רבי אברהם בנימין קלוגר": {
+  "about": {
+   "en": "Rabbi Avraham Binyamin Kluger was a rabbi and author in Galicia, the son and close attendant of Rabbi Shlomo Kluger. His work Sha'arei Binyamin was printed in Budapest in 1939.",
+   "he": "הרב אברהם בנימין קלוגר היה רב ומחבר ספרים בגליציה, בנו ונאמן ביתו של הרב שלמה קלוגר. ספרו ״שערי בנימין״ נדפס בבודפשט בשנת תרצ״ט (1939)."
+  },
+  "born": {
+   "year": 1839
+  },
+  "died": {
+   "year": 1915
+  }
+ },
+ "extra:רבי אברהם דיין": {
+  "about": {
+   "en": "Rabbi Avraham Dayan was a rabbi, dayan and author, one of the great sages of Aleppo, Syria, in the nineteenth century. His book VaYosef Avraham was printed in Livorno in 1864.",
+   "he": "הרב אברהם דיין היה רב, דיין ומחבר, מגדולי חכמי חאלב שבסוריה במאה התשע־עשרה. ספרו ״ויוסף אברהם״ נדפס בליוורנו בשנת תרכ״ד (1864)."
+  },
+  "died": {
+   "year": 1876
+  }
+ },
+ "extra:רבי אברהם הכהן יצחקי": {
+  "about": {
+   "en": "Rabbi Avraham HaKohen Yitzhaki (c. 1789–1864) was a dayan in Tunis and one of the great rabbis of Tunisian Jewry. He is best known for Mishmerot Kehunah on the Talmud; his other works include Einei HaKohen and Shulchano shel Avraham.",
+   "he": "הרב אברהם הכהן יצחקי (בערך 1789–1864) היה דיין בעיר תוניס ומגדולי רבני יהדות תוניסיה. נודע בעיקר בזכות חיבורו ״משמרות כהונה״ על הש״ס, ומספריו גם ״עיני הכהן״ ו״שלחנו של אברהם״."
+  },
+  "died": {
+   "year": 1864
+  }
+ },
+ "extra:רבי אברהם וינברג": {
+  "about": {
+   "en": "Rabbi Avraham Weinberg was a rabbi in Poland before the Holocaust and a close disciple of Rabbi Avraham Bornstein of Sochatchov. He was killed by gunfire in 1942 after refusing to board the train from the Warsaw Ghetto to Treblinka. His Reishit Bikkurim on tractate Bekhorot was printed in Piotrków in 1930.",
+   "he": "רבי אברהם ויינברג היה רב בפולין לפני השואה ותלמיד מובהק של רבי אברהם בורנשטיין מסוכטשוב. הוא נרצח ביריות בשנת תש\"ב (1942), לאחר שסירב לעלות על הרכבת מגטו ורשה לטרבלינקה. ספרו \"ראשית ביכורים\" על מסכת בכורות נדפס בפיוטרקוב בשנת תר\"ץ (1930)."
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי אברהם חיים אדאדי": {
+  "about": {
+   "en": "Rabbi Avraham Chaim Adadi was one of the great rabbis of Libya in the nineteenth century. His works, printed in Livorno in 1865, include Makom SheNahagu, VaYikra Avraham and Zeh HaKlal.",
+   "he": "רבי אברהם חיים אדאדי היה מגדולי רבני לוב במאה התשע־עשרה. ספריו נדפסו בליוורנו בשנת תרכ״ה (1865), ובהם ״מקום שנהגו״, ״ויקרא אברהם״ ו״זה הכלל״."
+  },
+  "born": {
+   "year": 1800
+  },
+  "died": {
+   "year": 1874
+  }
+ },
+ "extra:רבי אברהם חיים מזלוטשוב": {
+  "about": {
+   "en": "Rabbi Avraham Chaim of Zlotchov (c. 1726–1816) was a tzaddik of the third and fourth generations of the Hasidic movement. He wrote Orach LeChaim.",
+   "he": "רבי אברהם חיים מזלוטשוב (בערך 1726–1816) היה מצדיקי החסידות בדור השלישי והרביעי של התנועה. חיבר את הספר ״אורח לחיים״."
+  },
+  "died": {
+   "year": 1816
+  }
+ },
+ "extra:רבי אברהם חיים שור": {
+  "about": {
+   "en": "Rabbi Avraham Chaim Shor was one of the great rabbis of Galicia, serving as av beit din of Belz and Satanov. He is known for Torat Chaim on the Babylonian Talmud, and also wrote Tzon Kedoshim, glosses on Seder Kodashim. His father, Rabbi Naftali Tzvi Shor, was a student of the Rema, and his brother was Rabbi Ephraim Zalman Shor, author of Tevuot Shor.",
+   "he": "הרב אברהם חיים שור היה מגדולי רבני גליציה וכיהן כאב בית דין בבלז ובסטנוב. נודע על שם ספרו ״תורת חיים״ על התלמוד הבבלי, וחיבר גם את ״צאן קדשים״, הגהות על סדר קדשים. אביו, הרב נפתלי צבי שור, היה תלמיד הרמ״א, ואחיו הוא הרב אפרים זלמן שור בעל ״תבואת שור״."
+  },
+  "died": {
+   "year": 1632
+  }
+ },
+ "extra:רבי אברהם יהושע השל מאפטא": {
+  "about": {
+   "en": "Rabbi Avraham Yehoshua Heshel of Apta, known as the Apter Rav and as the Ohev Yisrael after his book, was a Hasidic rebbe. He was the founder of the Apta-Zinkov (Medzhybizh) and Kopitchinitz lines.",
+   "he": "רבי אברהם יהושע העשיל מאפטא, המכונה ״האפטר רב״ וה״אוהב ישראל״ על שם ספרו, היה אדמו״ר ואבי שושלות אפטא־זינקוב (מז׳יבוז׳) וקופיטשניץ."
+  },
+  "born": {
+   "year": 1748
+  },
+  "died": {
+   "year": 1825
+  }
+ },
+ "extra:רבי אברהם לנדא מצ'כנוב": {
+  "about": {
+   "en": "Rabbi Avraham Landau of Ciechanów was a rabbi, posek and Hasidic rebbe of the nineteenth century. He served as the rabbi of Ciechanów for fifty-five years and was the founder of the Strikov Hasidic dynasty. His works Zechuta DeAvraham and Beit Avraham were printed in Warsaw in 1895 and 1899.",
+   "he": "רבי אברהם לנדא מצ'חנוב (\"רבי אברמהלע טשכנובר\") היה רב, פוסק ואדמו\"ר במאה ה-19. כיהן כרבה של צ'חנוב במשך חמישים וחמש שנה, והיה אבי שושלת חסידות סטריקוב. ספריו \"זכותא דאברהם\" ו\"בית אברהם\" נדפסו בוורשה בשנים תרנ\"ה ותרנ\"ט (1895, 1899)."
+  },
+  "born": {
+   "year": 1784
+  },
+  "died": {
+   "year": 1875
+  }
+ },
+ "extra:רבי אברהם משה זרח איידליץ": {
+  "about": {
+   "en": "Rabbi Avraham Moshe Zerach Eidlitz was a dayan, darshan and rosh yeshiva in Prague. He wrote Or LaYesharim.",
+   "he": "רבי אברהם משה זרח איידליץ היה דיין, דרשן וראש ישיבה בפראג, ומחבר הספר ״אור לישרים״."
+  },
+  "born": {
+   "year": 1725
+  },
+  "died": {
+   "year": 1780
+  }
+ },
+ "extra:רבי אברהם נפתלי הירץ ינר": {
+  "about": {
+   "en": "Rabbi Avraham Naftali Hirtz Yener was a rabbi and posek in Galicia who headed the beit din of Krakow for decades. He was known for his mild temperament. His Birkat Avraham was printed in Lemberg in 1870.",
+   "he": "רבי אברהם נפתלי הירץ ינר היה רב ופוסק בגליציה, ועמד בראש בית הדין של קרקוב במשך עשרות שנים. נודע במזגו המתון. ספרו \"ברכת אברהם\" נדפס בלמברג בשנת תר\"ל (1870)."
+  },
+  "born": {
+   "year": 1806
+  },
+  "died": {
+   "year": 1876
+  }
+ },
+ "extra:רבי אברהם ענתיבי": {
+  "about": {
+   "en": "Rabbi Avraham ben Yitzchak Antebi was the chief rabbi of Aleppo, Syria, as well as a dayan, kabbalist and liturgical poet. His book Mor VaAhalot was printed in Livorno in 1843.",
+   "he": "הרב אברהם בן יצחק ענתבי היה רבה הראשי של חלב שבסוריה, דיין, מקובל ופייטן. ספרו ״מור ואהלות״ נדפס בליוורנו בשנת תר״ג (1843)."
+  },
+  "born": {
+   "year": 1765
+  },
+  "died": {
+   "year": 1858
+  }
+ },
+ "extra:רבי אברהם רפפורט": {
+  "about": {
+   "en": "Rabbi Avraham Schrenzel HaKohen Rappoport was a rabbi and rosh yeshiva who served as the rabbi of Lvov. He wrote the responsa Eitan HaEzrachi.",
+   "he": "רבי אברהם שרנצל הכהן רפפורט היה רב וראש ישיבה, רבה של לבוב, ומחבר ספר השו״ת ״איתן האזרחי״."
+  },
+  "born": {
+   "year": 1584
+  },
+  "died": {
+   "year": 1651
+  }
+ },
+ "extra:רבי אברהם שאג צוובנר": {
+  "about": {
+   "en": "Rabbi Avraham Shag-Zuber was the rabbi of Schattmannsdorf and later of Kobersdorf. His Ohel Avraham was printed in Jerusalem in 1886, after his passing.",
+   "he": "רבי אברהם שאג-צוובנר היה רבה של שטמנסדורף ולאחר מכן של קוברסדורף. ספרו \"אהל אברהם\" נדפס בירושלים בשנת תרמ\"ו (1886), לאחר פטירתו."
+  },
+  "born": {
+   "year": 1801
+  },
+  "died": {
+   "year": 1876
+  }
+ },
+ "extra:רבי אברהם שמואל בנימין סופר": {
+  "about": {
+   "en": "Rabbi Avraham Shmuel Binyamin Sofer, known as the Ketav Sofer after his works, was the son of the Chatam Sofer and succeeded him as rabbi of Pressburg and head of its yeshiva. A prolific author, he was one of the leaders of Orthodox Jewry in Hungary in his time. His Ketav Sofer includes responsa on all four sections of the Shulchan Arukh and novellae on the Talmud.",
+   "he": "הרב אברהם שמואל בנימין סופר, המכונה ״הכתב סופר״ על שם חיבוריו, היה בנו של החתם סופר וממלא מקומו כרבה של פרשבורג וראש הישיבה בה. היה מחבר תורני פורה וממנהיגי היהדות האורתודוקסית בהונגריה בדורו. ספריו ״כתב סופר״ כוללים שו״ת על ארבעת חלקי השולחן ערוך וחידושים על הש״ס."
+  },
+  "born": {
+   "year": 1815
+  },
+  "died": {
+   "year": 1872
+  }
+ },
+ "extra:רבי אהרן בכור אלחדיף (אב\"א)": {
+  "about": {
+   "en": "Rabbi Aharon Bechor Elhadif, known as Aba, was a rabbi and emissary of the Land of Israel who served as chief rabbi and Chacham Bashi of Tiberias and as chief rabbi of Safed. His book Mipi Aharon was printed in Jerusalem in 1907.",
+   "he": "רבי אהרן בכור אלחדיף, המכונה אב״א, היה רב ושד״ר, שכיהן כרב הראשי והחכם באשי של טבריה וכרב הראשי של צפת. ספרו ״מפי אהרן״ נדפס בירושלים בשנת תרס״ז (1907)."
+  },
+  "born": {
+   "year": 1835
+  },
+  "died": {
+   "year": 1909
+  }
+ },
+ "extra:רבי אהרן וואלקין": {
+  "about": {
+   "en": "Rabbi Aharon Volkin was the rabbi of Pinsk-Karlin and a posek in Europe between the two World Wars. He is best known for Beit Aharon, a series of commentaries on the Babylonian Talmud, and for the responsa Zekan Aharon. He was killed in the Holocaust.",
+   "he": "הרב אהרן וולקין היה רבה של פינסק־קרלין ופוסק הלכה באירופה שבין שתי מלחמות העולם. נודע בעיקר בזכות סדרת ספריו ״בית אהרן״ על התלמוד הבבלי ובזכות ספר השו״ת ״זקן אהרן״. נספה בשואה."
+  },
+  "born": {
+   "year": 1864
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי אהרן לוין": {
+  "about": {
+   "en": "Rabbi Aharon Levin was the rabbi of Sambor and later of Rzeszów, one of the heads of Agudath Israel and a leader of the Jews of Poland, and a member of the Polish Sejm. He was killed in the Holocaust. His works include Birkat Aharon and Avnei Chefetz.",
+   "he": "הרב אהרן לוין היה רבה של סמבור ושל ריישא, מראשי אגודת ישראל וממנהיגי יהודי פולין, וחבר הסיים הפולני. נספה בשואה. מספריו ״ברכת אהרן״ ו״אבני חפץ״."
+  },
+  "born": {
+   "year": 1879
+  },
+  "died": {
+   "year": 1941
+  }
+ },
+ "extra:רבי אהרן עזריאל": {
+  "about": {
+   "en": "Rabbi Aharon Azriel was a kabbalist in the Land of Israel and head of the Beit El yeshiva of kabbalists in the Old City of Jerusalem from 1871 until his passing in 1879. His Kappei Aharon, responsa and novellae on the Talmud, Rambam and Tur, was printed in Jerusalem in 1874.",
+   "he": "הרב אהרן עזריאל היה מקובל בארץ ישראל וראש ישיבת המקובלים ״בית אל״ בעיר העתיקה בירושלים משנת תרל״א (1871) ועד פטירתו בשנת תרל״ט (1879). ספרו ״כפי אהרן״, שו״ת וחידושים על הש״ס, הרמב״ם והטור, נדפס בירושלים בשנת תרל״ד (1874)."
+  },
+  "born": {
+   "year": 1818
+  },
+  "died": {
+   "year": 1879,
+   "place": "Jerusalem"
+  }
+ },
+ "extra:רבי אהרן פריד": {
+  "about": {
+   "en": "Rabbi Aharon Fried was a well-known Hungarian rabbi who served the towns of Mezőcsát, Hajdúsámson and Hajdúböszörmény. He wrote the responsa Maharap, and his works also include Challat Aharon and Zekan Aharon.",
+   "he": "הרב אהרן פריד היה רב הונגרי ידוע, רבן של הערים מזצ׳אט, היידושאמשון וביסערמין, ומחבר שו״ת מהרא״פ. מספריו גם ״חלת אהרן״ ו״זקן אהרן״."
+  },
+  "born": {
+   "year": 1812,
+   "place": "Hajdúböszörmény, Hungary"
+  },
+  "died": {
+   "year": 1891,
+   "place": "Hajdúböszörmény, Hungary"
+  }
+ },
+ "extra:רבי אהרן שמואל קוידנובר (מהרש\"ק)": {
+  "about": {
+   "en": "Rabbi Aharon Shmuel Kaidanover, known as the Maharshak, was an Ashkenazi rabbi among the early Acharonim, who served as rabbi of many cities in Central and Eastern Europe. He wrote many books, among them Birkat HaZevach on Seder Kodashim and Tiferet Shmuel on the rulings of the Rosh. His Emunat Shmuel was printed in Lemberg in 1884. His son was Rabbi Tzvi Hirsch Kaidanover, author of Kav HaYashar.",
+   "he": "רבי אהרן שמואל קאיידנובר, המכונה מהרש\"ק, היה רב אשכנזי מראשוני האחרונים, וכיהן ברבנות ערים רבות במרכז אירופה ובמזרחה. חיבר ספרים רבים, ובהם \"ברכת הזבח\" על סדר קדשים ו\"תפארת שמואל\" על פסקי הרא\"ש. ספרו \"אמונת שמואל\" נדפס בלמברג בשנת תרמ\"ד (1884). בנו היה רבי צבי הירש קאיידנובר, מחבר \"קב הישר\"."
+  },
+  "born": {
+   "year": 1614
+  },
+  "died": {
+   "year": 1676
+  }
+ },
+ "extra:רבי אלחנן אשכנזי": {
+  "about": {
+   "en": "Rabbi Elchanan Ashkenazi was the rabbi of Danzig. He is known for his book Sidrei Taharah on the laws of niddah.",
+   "he": "רבי אלחנן אשכנזי היה רבה של העיר דנציג, ונודע על שם ספרו ״סדרי טהרה״ בהלכות נדה."
+  },
+  "born": {
+   "year": 1713
+  },
+  "died": {
+   "year": 1780
+  }
+ },
+ "extra:רבי אלחנן בונים וסרמן": {
+  "about": {
+   "en": "Rabbi Elchonon Bunim Wasserman was a prominent rosh yeshiva in Europe between the two World Wars and one of the leaders of Agudath Israel. He was a close disciple of the Chofetz Chaim. His shiurim were collected in Kovetz Shiurim on the Talmud, and his Kovetz He'arot contains his insights on tractate Yevamot. He was murdered in the Holocaust.",
+   "he": "רבי אלחנן בונים וסרמן היה ראש ישיבה בולט באירופה בין שתי מלחמות העולם וממנהיגי אגודת ישראל. היה תלמיד מובהק של ה\"חפץ חיים\". שיעוריו נאספו בספר \"קובץ שיעורים\" על התלמוד, ובספרו \"קובץ הערות\" חידושים על מסכת יבמות. נרצח בשואה."
+  },
+  "born": {
+   "year": 1875
+  },
+  "died": {
+   "year": 1941
+  }
+ },
+ "extra:רבי אליהו בכור חזן": {
+  "about": {
+   "en": "Rabbi Eliyahu Bechor Chazan was an av beit din in Jerusalem, then Chacham Bashi and chief rabbi of Tripoli in Libya and later chief rabbi of Alexandria in Egypt. He wrote several books, among them the responsa Ta'alumot Lev.",
+   "he": "רבי אליהו בכור חזן היה אב בית דין בירושלים, ולאחר מכן החכם באשי ורבה הראשי של טריפולי שבלוב ורבה הראשי של אלכסנדריה שבמצרים. חיבר ספרים, ובהם שו״ת ״תעלומות לב״."
+  },
+  "born": {
+   "year": 1848
+  },
+  "died": {
+   "year": 1908
+  }
+ },
+ "extra:רבי אליהו הכהן האתמרי (ה'שבט מוסר')": {
+  "about": {
+   "en": "Rabbi Eliyahu ben Avraham Shlomo HaKohen HaItamari (c. 1659–1729) was a dayan, author and kabbalist among the sages of Izmir. He is best known for his book Shevet Mussar; his works also include Midrash HaItamari.",
+   "he": "רבי אליהו בן אברהם שלמה הכהן האתמרי (בערך 1659–1729) היה דיין, מחבר ומקובל מחכמי איזמיר. נודע בעיקר בזכות ספרו ״שבט מוסר״, ומחיבוריו גם ״מדרש האתמרי״."
+  },
+  "died": {
+   "year": 1729
+  }
+ },
+ "extra:רבי אליהו ילוז": {
+  "about": {
+   "en": "Rabbi Eliyahu Yeloz was a rabbi, posek and emissary who served as av beit din in Tiberias. His book Yesh Me'ayin was printed in Jerusalem in 1909.",
+   "he": "הרב אליהו ילוז היה רב, פוסק הלכה ושד״ר, ושימש כאב בית דין בטבריה. ספרו ״יש מאין״ נדפס בירושלים בשנת תרס״ט (1909)."
+  },
+  "born": {
+   "year": 1860
+  },
+  "died": {
+   "year": 1929
+  }
+ },
+ "extra:רבי אליהו מזרחי (רא\"ם)": {
+  "about": {
+   "en": "Rabbi Eliyahu Mizrachi, the Re'em, was a posek and rosh yeshiva in the Ottoman Empire and the chief rabbi and leader of its Jews; he was also learned in the sciences. He is one of the three principal commentators on Rashi's commentary on the Torah, and his responsa are known as Shut HaRe'em.",
+   "he": "רבי אליהו מזרחי, הרא״ם, היה פוסק הלכה וראש ישיבה, רבה הראשי של יהדות האימפריה העות׳מאנית ומנהיגה, ואיש מדע. הוא אחד משלושת המפרשים העיקריים של פירוש רש״י על התורה, ותשובותיו נקראות שו״ת הרא״ם."
+  },
+  "born": {
+   "year": 1435
+  },
+  "died": {
+   "year": 1526
+  }
+ },
+ "extra:רבי אליהו פוסק": {
+  "about": {
+   "en": "Rabbi Eliyahu Posek served as rabbi in Ukraine, in Mohalika and in Zlatopol, and wrote many Torah works, among them Mor VaAhalot, printed in Lemberg in 1896.",
+   "he": "הרב אליהו פוסק שימש ברבנות באוקראינה, במוהליקה ובזלטופול, וחיבר ספרים תורניים רבים, ובהם ״מור ואהלות״ שנדפס בלמברג בשנת תרנ״ו (1896)."
+  },
+  "born": {
+   "year": 1859
+  },
+  "died": {
+   "year": 1932
+  }
+ },
+ "extra:רבי אליהו פיינשטיין": {
+  "about": {
+   "en": "Rabbi Eliyahu HaLevi Feinstein, called Reb Ele Pruzhiner, was a Lithuanian rabbi who served several towns in Lithuania and became best known as rabbi of his last community, Pruzhany. His Halichot Eliyahu on the Rambam and the Shulchan Arukh was printed in Vilna in 1932.",
+   "he": "רבי אליהו הלוי פיינשטיין, המכונה ״ר׳ אלה פרוז׳ינער״, היה רב ליטאי שכיהן בערים שונות בליטא ונודע בעיקר כרבה של עיר רבנותו האחרונה, פרוז׳ני. ספרו ״הליכות אליהו״ על הרמב״ם ועל השולחן ערוך נדפס בווילנה בשנת תרצ״ב (1932)."
+  },
+  "born": {
+   "year": 1842
+  },
+  "died": {
+   "year": 1928
+  }
+ },
+ "extra:רבי אליהו קלאצקין": {
+  "about": {
+   "en": "Rabbi Eliyahu Klatzkin was a rabbi and posek who served as rabbi of Lublin and of other communities. He wrote many books, including responsa and derashot; his Dvar Eliyahu was printed in Lublin in 1915.",
+   "he": "רבי אליהו קלצקין היה רב ופוסק הלכה, רבה של לובלין ושל קהילות נוספות. חיבר ספרים רבים, ספרי שו״ת ודרשות; ספרו ״דבר אליהו״ נדפס בלובלין בשנת תרע״ה (1915)."
+  },
+  "born": {
+   "year": 1852,
+   "place": "Ushpol, Lithuania"
+  },
+  "died": {
+   "year": 1932,
+   "place": "Jerusalem"
+  }
+ },
+ "extra:רבי אליעזר אשכנזי הרופא": {
+  "about": {
+   "en": "Rabbi Eliezer Ashkenazi, son of Rabbi Eliyah the physician (1513–1585/6), was a rabbi, Bible commentator, liturgical poet and philosopher, well known in Europe and the Middle East. Independent in his views, he moved between many communities. His main work is Ma'asei Hashem on the Five Books of the Torah, printed in Warsaw in 1871.",
+   "he": "רבי אליעזר אשכנזי בן רבי אליה הרופא (ה'רע\"ג – כ\"ב בכסלו ה'שמ\"ו) היה רב, פרשן מקרא, פייטן ופילוסוף, שהתפרסם באירופה ובמזרח התיכון. בעל דעה עצמאית, נדד בין קהילות רבות. ספרו העיקרי הוא \"מעשי ה'\" על חמשה חומשי תורה, שנדפס בוורשה בשנת תרל\"א (1871)."
+  },
+  "born": {
+   "year": 1513
+  }
+ },
+ "extra:רבי אליעזר דון יחיא": {
+  "about": {
+   "en": "Rabbi Eliezer Don Yichya was the rabbi of Lutzin in Latvia and one of the teachers of Rav Kook. His book Even Shetiyah was printed in Vilna in 1893.",
+   "he": "הרב אליעזר דון יחיא היה רבה של העיר לוצין שבלטביה ומרבותיו של הרב קוק. ספרו ״אבן שתיה״ נדפס בווילנה בשנת תרנ״ג (1893)."
+  },
+  "born": {
+   "year": 1838
+  },
+  "died": {
+   "year": 1926
+  }
+ },
+ "extra:רבי אליעזר חיים דייטש": {
+  "about": {
+   "en": "Rabbi Eliezer Chaim Deutsch was a Hungarian rabbi who served in Bonyhád. He wrote a series of books on halakhah and Talmud, among them Pri HaSadeh and Tevuot HaSadeh.",
+   "he": "רבי אליעזר חיים דייטש היה רב הונגרי ששימש ברבנות בבונהיד. חיבר שורה של ספרים בהלכה ובתלמוד, ובהם ״פרי השדה״ ו״תבואות השדה״."
+  },
+  "born": {
+   "year": 1850
+  },
+  "died": {
+   "year": 1916
+  }
+ },
+ "extra:רבי אליעזר יצחק פריד": {
+  "about": {
+   "en": "Rabbi Eliezer Yitzchak Fried, called Reb Leib Itche by his contemporaries, was the rabbi of the town of Volozhin and head of the Volozhin yeshiva. His writings appear in Chut HaMeshulash, printed in Vilna in 1882.",
+   "he": "הרב אליעזר יצחק פריד, שכונה בפי בני דורו ״ר׳ לייב איצ׳ה״, היה רב העיירה וולוז׳ין וראש ישיבת וולוז׳ין. מדבריו נדפסו בספר ״חוט המשולש״ (וילנה תרמ״ב, 1882)."
+  },
+  "born": {
+   "year": 1809
+  },
+  "died": {
+   "year": 1853
+  }
+ },
+ "extra:רבי אליעזר ניצברג": {
+  "about": {
+   "en": "Rabbi Eliezer Nitzberg, of the Lithuanian tradition, was counted among the great Torah scholars of his generation, noted for his sharpness and breadth of knowledge. He wrote Damesek Eliezer, Yad Eliezer, Torat Eliezer and Dvar Eliezer.",
+   "he": "הרב אליעזר ניצברג, מן הזרם הליטאי, נחשב לאחד מגדולי דורו בתורה, בחריפות ובבקיאות. חיבר את הספרים ״דמשק אליעזר״, ״יד אליעזר״, ״תורת אליעזר״ ו״דבר אליעזר״."
+  },
+  "born": {
+   "year": 1849
+  },
+  "died": {
+   "year": 1935
+  }
+ },
+ "extra:רבי אלכסנדר זיסקינד מהורודנה": {
+  "about": {
+   "en": "Rabbi Alexander Ziskind of Horodna (Grodno), called Maharaz, was an eighteenth-century Lithuanian rabbi and kabbalist, renowned as one of the great rabbis of his generation and as an exceptional tzaddik. He is known as the author of Yesod VeShoresh HaAvodah.",
+   "he": "הרב אלכסנדר זיסקינד מהוראדנא (גרודנו), המכונה מהרא״ז, היה רב ומקובל ליטאי במאה השמונה־עשרה. נודע כאחד מגדולי הרבנים בדורו וכצדיק מיוחד במינו, ונקרא ״בעל יסוד ושורש העבודה״ על שם ספרו."
+  },
+  "died": {
+   "year": 1794
+  }
+ },
+ "extra:רבי אלכסנדר סנדר הכהן קפלן": {
+  "about": {
+   "en": "Rabbi Alexander Sender HaKohen Kaplan (c. 1815–1884) was a Lithuanian rabbi who served as rabbi of Vilkomir and of Kupishok. He wrote Shalmei Nedarim on tractate Nedarim, printed in Vilna in 1881.",
+   "he": "רבי אלכסנדר סנדר הכהן קפלן (בסביבות תקע\"ה – ד' באב תרמ\"ד) היה רב ליטאי, שכיהן ברבנות וילקומיר וקופישוק. חיבר את הספר \"שלמי נדרים\" על מסכת נדרים, שנדפס בווילנה בשנת תרמ\"א (1881)."
+  },
+  "died": {
+   "year": 1884
+  }
+ },
+ "extra:רבי אלעזר אזכרי": {
+  "about": {
+   "en": "Rabbi Elazar ben Moshe Azikri was a kabbalist, darshan and poet born in Safed. He is best known for the piyyut Yedid Nefesh and for Sefer Charedim, a book on the mitzvot that is counted among the foundational works of mussar.",
+   "he": "רבי אלעזר בן משה אזכרי היה מקובל, דרשן ומשורר, יליד צפת. מפורסם בעיקר בזכות הפיוט ״ידיד נפש״ וחיבורו ״ספר חרדים״, ספר מצוות הנחשב לספר יסוד בתורת המוסר."
+  },
+  "born": {
+   "year": 1533,
+   "place": "Safed"
+  },
+  "died": {
+   "year": 1600
+  }
+ },
+ "extra:רבי אלעזר מגרמייזא": {
+  "about": {
+   "en": "Rabbi Elazar of Worms (c. 1160–1230), known as the Rokeach after his book, was a kabbalist and posek, one of the great rabbis of the Chasidei Ashkenaz and a student of Rabbi Yehudah HaChasid. One of the Ba'alei HaTosafot, he served as rabbi and dayan in Worms and shaped customs still kept in Ashkenazi Jewry. Many of his kabbalistic writings remain in manuscript.",
+   "he": "רבי אלעזר מגרמייזא (וורמס), המכונה ״הרוקח״ על שם ספרו, היה מקובל ופוסק, מגדולי רבני חסידי אשכנז ותלמידו של רבי יהודה החסיד. נמנה עם בעלי התוספות, שימש רב ודיין בוורמס, וקבע מנהגים הנוהגים ביהדות אשכנז עד ימינו. רבים מכתביו הקבליים נותרו בכתב יד."
+  }
+ },
+ "extra:רבי אלעזר משה הורוויץ": {
+  "about": {
+   "en": "Rabbi Elazar Moshe HaLevi Horowitz was the rabbi of Pinsk. He wrote Ohel Moshe, and his glosses and novellae were printed in the Vilna Shas.",
+   "he": "רבי אלעזר משה הלוי הורוויץ היה רבה של פינסק, מחבר הספר ״אהל משה״, והגהותיו וחידושיו נדפסו בש״ס וילנא."
+  },
+  "born": {
+   "year": 1817
+  },
+  "died": {
+   "year": 1890
+  }
+ },
+ "extra:רבי אלתר יחיאל נבנצל": {
+  "about": {
+   "en": "Rabbi Alter Yechiel Nebenzahl (c. 1858–1939) was a Galician rabbi who served as rabbi of Vishnitsa and Stanislav. He wrote the responsa Minchat Yechiel and was one of the founders of Agudath Israel in Galicia.",
+   "he": "הרב אלתר יחיאל נבנצל (בערך 1858–1939) היה רב גליציאני ששימש כרבן של וישניצה וסטניסלב. חיבר את שו״ת ״מנחת יחיאל״, והיה ממייסדי אגודת ישראל בגליציה."
+  },
+  "died": {
+   "year": 1939
+  }
+ },
+ "extra:רבי אפרים הכהן": {
+  "about": {
+   "en": "Rabbi Ephraim HaKohen served as rabbi in Lithuania, Moravia and Hungary. He wrote the responsa Sha'ar Ephraim.",
+   "he": "רבי אפרים הכהן כיהן ברבנות בליטא, במורביה ובהונגריה, וחיבר את שו״ת ״שער אפרים״."
+  },
+  "born": {
+   "year": 1616
+  },
+  "died": {
+   "year": 1678
+  }
+ },
+ "extra:רבי אפרים יצחק מפרמיסלה": {
+  "about": {
+   "en": "Rabbi Efraim Yitzchak of Przemyśl was a rabbi and dayan of the late 18th and early 19th centuries and a commentator on the Mishnah. He wrote two commentaries on it, Mishnah Rishonah and Mishnah Achronah.",
+   "he": "רבי אפרים יצחק מפרמיסלה היה רב ודיין, מפרשני המשנה בסוף המאה ה-18 ובמחצית הראשונה של המאה ה-19. חיבר שני פירושים על המשנה: \"משנה ראשונה\" ו\"משנה אחרונה\"."
+  },
+  "born": {
+   "year": 1761
+  },
+  "died": {
+   "year": 1842
+  }
+ },
+ "extra:רבי אריה ליב ברודא": {
+  "about": {
+   "en": "Rabbi Aryeh Leib Broda was a Galician rabbi who served as the last rabbi of the Jewish community of Lemberg (Lvov), and was counted among the leading rabbis of Galicia. He wrote the responsa Metzapeh Aryeh, printed in Lemberg in 1880, with a second series (Metzapeh Aryeh Tinyana) printed there in 1912.",
+   "he": "רבי אריה ליב ברודא היה רב גליציאני, ששימש כרבה האחרון של הקהילה היהודית בלבוב, ונחשב לאחד מחשובי רבני גליציה. חיבר את שו\"ת \"מצפה אריה\", שנדפס בלמברג בשנת תר\"מ (1880), ואת \"מצפה אריה תנינא\" שנדפס שם בשנת תרע\"ב (1912)."
+  },
+  "born": {
+   "year": 1840
+  },
+  "died": {
+   "year": 1928
+  }
+ },
+ "extra:רבי אריה ליב גינזבורג (ה'שאגת אריה')": {
+  "about": {
+   "en": "Rabbi Aryeh Leib Ginzburg, known after his books as the Sha'agat Aryeh or the Turei Even, was a Talmud commentator and one of the prominent posekim among the Acharonim. He headed a yeshiva in Lithuania and later served as av beit din and rosh yeshiva in Metz, France. He is best known for his works Sha'agat Aryeh and Turei Even.",
+   "he": "רבי אריה ליב בר אשר גינצבורג, המכונה על שם ספריו \"שאגת אריה\" ו\"טורי אבן\", היה פרשן תלמוד ומבולטי הפוסקים שבאחרונים. עמד בראש ישיבה בליטא, ולאחר מכן כיהן כאב בית דין וראש ישיבה במץ שבצרפת. נודע בעיקר בזכות חיבוריו \"שאגת אריה\" ו\"טורי אבן\"."
+  },
+  "born": {
+   "year": 1695
+  },
+  "died": {
+   "year": 1785
+  }
+ },
+ "extra:רבי אריה ליב הכהן הלר (ה'קצות')": {
+  "about": {
+   "en": "Rabbi Aryeh Leib HaKohen Heller was a rabbi, posek and rosh yeshiva of the 18th and early 19th centuries. He is known above all for his Ketzot HaChoshen, which became a foundational work both for the study and ruling of halakhah and for analytical learning in the yeshivot. His other works include Avnei Milu'im and Meshovev Netivot.",
+   "he": "רבי אריה ליב בן רבי יוסף הכהן הלר היה רב, פוסק וראש ישיבה במאה ה-18 ובתחילת המאה ה-19. נודע בעיקר בספרו \"קצות החושן\", שנעשה לספר יסוד בלימוד ההלכה ופסיקתה וכן בלימוד העיוני שבישיבות. מספריו האחרים: \"אבני מילואים\" ו\"משובב נתיבות\"."
+  },
+  "born": {
+   "year": 1745
+  },
+  "died": {
+   "year": 1812
+  }
+ },
+ "extra:רבי אריה ליב ליפשיץ": {
+  "about": {
+   "en": "Rabbi Aryeh Leib Lipshitz was a rabbi and Hasidic rebbe, one of the great rabbis of Galicia and the founder of the Wiśnicz Hasidic dynasty. He is known as the Aryeh DeVei Ila'i after his book; his responsa Aryeh DeVei Ila'i were printed in Przemyśl in 1874, and his novellae on the Talmud there in 1880.",
+   "he": "רבי אריה לייב ליפשיץ היה רב ואדמו\"ר חסידי, מגדולי רבני גליציה ואבי חסידות וישניצא. הוא מכונה \"אריה דבי עילאי\" על שם ספרו; שו\"ת \"אריה דבי עילאי\" נדפס בפשמישל בשנת תרל\"ד (1874), וחידושיו על הש\"ס נדפסו שם בשנת תר\"מ (1880)."
+  },
+  "born": {
+   "year": 1767
+  },
+  "died": {
+   "year": 1846
+  }
+ },
+ "extra:רבי אריה ליבש הלוי הורוויץ": {
+  "about": {
+   "en": "Rabbi Aryeh Leibush HaLevi Horowitz was the rabbi and av beit din of the community of Stanislav. He wrote the responsa Harei Besamim, printed in Lemberg in 1883.",
+   "he": "רבי אריה לייבוש הלוי איש הורוויץ היה רב ואב\"ד של קהילת סטניסלב. חיבר את שו\"ת \"הרי בשמים\", שנדפס בלמברג בשנת תרמ\"ג (1883)."
+  },
+  "born": {
+   "year": 1847
+  },
+  "died": {
+   "year": 1909
+  }
+ },
+ "extra:רבי אריה לייב צינץ": {
+  "about": {
+   "en": "Rabbi Aryeh Leib Zuenz, known as the Maharal (Maharaltz), was a rabbi, dayan, posek, kabbalist and rosh yeshiva, counted among the leading Torah scholars of Poland and Eastern Europe in his time. He wrote many Torah works, among them Chiddushei Maharal on the Talmud, responsa, Geresh Yerachim and Meshivat Nefesh.",
+   "he": "רבי אריה לייב צינץ, הנודע בכינוי מהרא\"ל, היה רב, דיין, פוסק, מקובל וראש ישיבה, ונמנה עם גדולי התורה בפולין ובמזרח אירופה בדורו. חיבר ספרים תורניים רבים, ובהם חידושי מהרא\"ל על הש\"ס, שו\"ת מהרא\"ל, \"גרש ירחים\" ו\"משיבת נפש\"."
+  },
+  "born": {
+   "year": 1768
+  },
+  "died": {
+   "year": 1833
+  }
+ },
+ "extra:רבי אריה פומרנצ'יק": {
+  "about": {
+   "en": "Rabbi Aryeh Pomeranchik was a disciple of the Brisker Rav, of Rabbi Yaakov Yisrael Kanievsky (the Steipler) and of the Chazon Ish. His works include Emek Berachah, Torat Zera'im and Yehgeh HaAryeh.",
+   "he": "הרב אריה פומרנצ'יק היה מתלמידי הרב מבריסק, רבי יעקב ישראל קניבסקי (הסטייפלר) והחזון איש. מספריו: \"עמק ברכה\", \"תורת זרעים\" ו\"יהגה האריה\"."
+  },
+  "born": {
+   "year": 1908
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי אריה צבי פרומר": {
+  "about": {
+   "en": "Rabbi Aryeh Tzvi Frommer, the Rav of Kozhiglov, was one of the rabbis of Polish Jewry before the Holocaust. He headed the yeshiva of Sochaczew and Yeshivat Chachmei Lublin, and was among the initiators of the daily Mishnah study. He perished in the Holocaust. His works include Eretz Tzvi and Siach HaSadeh.",
+   "he": "הרב אריה צבי פרומר, הרב מקוז'יגלוב, היה מרבני יהדות פולין שלפני השואה. עמד בראש ישיבת סוכטשוב וישיבת חכמי לובלין, והיה מיוזמי לימוד המשנה היומית. נספה בשואה. מספריו: \"ארץ צבי\" ו\"שיח השדה\"."
+  },
+  "born": {
+   "year": 1884
+  },
+  "died": {
+   "year": 1943
+  }
+ },
+ "extra:רבי אשר הכהן אשכנזי": {
+  "about": {
+   "en": "Rabbi Asher HaKohen Ashkenazi was one of the rabbis of Tiktin. He wrote Birkat Rosh on tractates Nazir and Berakhot; his Sheyarit HaBerakhah was printed after his passing, and his glosses on the Babylonian Talmud appear in tractate Nazir of the Vilna Shas.",
+   "he": "רבי אשר הכהן אשכנזי היה מרבני טיקטין. חיבר את \"ברכת ראש\" על מסכתות נזיר וברכות; לאחר פטירתו נדפס ספרו \"שארית הברכה\", והגהותיו לתלמוד הבבלי נדפסו במסכת נזיר בש\"ס וילנא."
+  },
+  "born": {
+   "year": 1797
+  },
+  "died": {
+   "year": 1866
+  }
+ },
+ "extra:רבי בן ציון מיטבסקי": {
+  "about": {
+   "en": "Rabbi Ben Zion Mitavski was the rabbi of Lebedeva in Lithuania. He was killed in 1905, and his book Bnei Tzion was published after his death.",
+   "he": "הרב בן ציון מיטבסקי היה רבה של לבדובה שבליטא. נהרג בשנת תרס\"ו, וספרו \"בני ציון\" יצא לאור לאחר מותו."
+  },
+  "born": {
+   "year": 1862
+  },
+  "died": {
+   "year": 1905
+  }
+ },
+ "extra:רבי בנימין אהרן סלניק": {
+  "about": {
+   "en": "Rabbi Binyamin Aharon Selnik was a 16th-century rabbi and av beit din in Poland and a member of the Council of Four Lands. He is the author of the book Masat Binyamin.",
+   "he": "הרב בנימין אהרן סלניק היה אב בית דין בפולין במאה ה-16 ומרבני ועד ארבע ארצות. מחבר הספר \"משאת בנימין\"."
+  },
+  "born": {
+   "year": 1530
+  },
+  "died": {
+   "year": 1620
+  }
+ },
+ "extra:רבי בנימין וולף לעוו": {
+  "about": {
+   "en": "Rabbi Binyamin Ze'ev Wolf Lev was a Polish-born rabbi who became one of the leading rabbis of Hungarian Jewry. He served as rabbi of Verbo and headed its yeshiva. He is the author of the series of works Shaarei Torah.",
+   "he": "רבי בנימין זאב וולף לעוו, יליד פולין, היה מגדולי רבני יהדות הונגריה. כיהן כרבה של העיר ורבו ועמד בראש הישיבה בה. מחבר סדרת הספרים \"שערי תורה\"."
+  },
+  "born": {
+   "year": 1777,
+   "place": "Poland"
+  },
+  "died": {
+   "year": 1851
+  }
+ },
+ "extra:רבי בנימין עוזר הכהן": {
+  "about": {
+   "en": "Rabbi Binyamin Ozer HaKohen, son of Rabbi Meir, was a Polish rabbi and posek who served as av beit din of the community of Klimentov. He wrote Even HaOzer on the Babylonian Talmud and on the Shulchan Arukh; his Even HaOzer on the Talmud was printed in Warsaw in 1878.",
+   "he": "רבי בנימין עוזר הכהן בן רבי מאיר היה רב ופוסק פולני, ששימש כאב\"ד קהילת קלימנטוב. חיבר את ספרי \"אבן העוזר\" על התלמוד הבבלי ועל השולחן ערוך; \"אבן העוזר\" על הש\"ס נדפס בוורשה בשנת תרל\"ח (1878)."
+  },
+  "died": {
+   "year": 1710
+  }
+ },
+ "extra:רבי בצלאל אשכנזי (השטמ\"ק)": {
+  "about": {
+   "en": "Rabbi Betzalel Ashkenazi was one of the leading sages and rabbis of Jerusalem and Egypt in his day and an emissary (shadar) of the community. He belongs to the first generation of the Acharonim and is the author of the Shitah Mekubetzet; his responsa were also printed.",
+   "he": "רבי בצלאל אשכנזי היה מגדולי חכמי ורבני ירושלים ומצרים בתקופתו, ושימש גם שד\"ר. נמנה עם ראשוני האחרונים, ומחבר ה\"שיטה מקובצת\"; גם תשובותיו נדפסו."
+  },
+  "born": {
+   "year": 1520
+  },
+  "died": {
+   "year": 1594
+  }
+ },
+ "extra:רבי בצלאל זאב שפרן": {
+  "about": {
+   "en": "Rabbi Betzalel Ze'ev Shafran, known by his initials as the Rabaz, was a rabbi and posek in Romania, who spent most of his years in the city of Bacău in Moldavia. His responsa were printed as Shut Rabaz.",
+   "he": "הרב בצלאל זאב שפרן, המכונה בראשי תיבות רב\"ז, היה רב ופוסק ברומניה, ופעל רוב שנותיו בעיר בקאו שבמולדובה. תשובותיו נדפסו בספר שו\"ת רב\"ז."
+  },
+  "born": {
+   "year": 1867
+  },
+  "died": {
+   "year": 1929
+  }
+ },
+ "extra:רבי ברוך בנדיט גויטיין": {
+  "about": {
+   "en": "Rabbi Baruch Bendit Goitein (c. 1770–1841) was the av beit din of Hedyes. He wrote Kesef Nivchar, printed in Lemberg in 1895.",
+   "he": "רבי ברוך בנדיט גויטיין (בסביבות תק\"ל – י\"ג בכסלו תר\"ב) היה אב\"ד העדיעס. חיבר את הספר \"כסף נבחר\", שנדפס בלמברג בשנת תרנ\"ה (1895)."
+  },
+  "died": {
+   "year": 1841
+  }
+ },
+ "extra:רבי ברוך לבסקי": {
+  "about": {
+   "en": "Rabbi Baruch Lavsky was a Lithuanian rabbi and Torah scholar who served as rabbi of Krynki. He is known after his book Minchat Baruch.",
+   "he": "רבי ברוך לאווסקי היה רב ולמדן ליטאי, רבה של קריניק. נודע על שם ספרו \"מנחת ברוך\"."
+  },
+  "born": {
+   "year": 1841,
+   "place": "Łomża"
+  },
+  "died": {
+   "year": 1903,
+   "place": "Krynki"
+  }
+ },
+ "extra:רבי ברוך מקוסוב": {
+  "about": {
+   "en": "Rabbi Baruch of Kosov was a rabbi and kabbalist who lived in the generation of the Baal Shem Tov and worked to spread the teachings of Kabbalah. His work Amud HaAvodah was printed long after his death.",
+   "he": "רבי ברוך מקוסוב היה רב ומקובל בדורו של הבעל שם טוב, ופעל להפצת תורת הקבלה. ספרו \"עמוד העבודה\" נדפס זמן רב לאחר פטירתו."
+  },
+  "born": {
+   "year": 1720
+  },
+  "died": {
+   "year": 1779
+  }
+ },
+ "extra:רבי ברוך מרדכי ליבשיץ": {
+  "about": {
+   "en": "Rabbi Baruch Mordechai Libschitz was a Lithuanian-Polish rabbi of the 19th century who served as rabbi of Semiatycze, Volkovysk, Novogrudok and Siedlce. His works include Brit Yaakov.",
+   "he": "הרב ברוך מרדכי ליבשיץ היה רב ליטאי-פולני במאה ה-19, וכיהן כרבן של הערים סמיאטיץ', וולקוביסק, נובהרדוק ושדליץ. מספריו: \"ברית יעקב\"."
+  },
+  "born": {
+   "year": 1809,
+   "place": "Vilna"
+  },
+  "died": {
+   "year": 1885,
+   "place": "Siedlce"
+  }
+ },
+ "extra:רבי גרשון בן יצחק אשכנזי": {
+  "about": {
+   "en": "Rabbi Gershon Ashkenazi was a seventeenth-century rabbi who served in Prossnitz, Hanau, Nikolsburg, Vienna and Metz, and was among those exiled in the expulsion from Vienna. He wrote responsa and a commentary on the Torah, Avodat HaGershuni, and the book of derashot Tiferet HaGershuni. Avodat HaGershuni was printed in Lemberg in 1861.",
+   "he": "רבי גרשון אשכנזי היה רב במאה ה-17, וכיהן ברבנות פרוסטיץ, הענא, ניקלשבורג, וינה ומץ; היה בין מגורשי וינה. חיבר שו\"ת ופירוש על התורה בשם \"עבודת הגרשוני\", ואת ספר הדרשות \"תפארת הגרשוני\". \"עבודת הגרשוני\" נדפס בלמברג בשנת תרכ\"א (1861)."
+  },
+  "born": {
+   "year": 1618
+  },
+  "died": {
+   "year": 1693
+  }
+ },
+ "extra:רבי גרשון חנוך ליינר": {
+  "about": {
+   "en": "Rabbi Gershon Henoch Leiner was the third Rebbe of the Izhbitza-Radzin Chassidic dynasty, rabbi of Ostrów Mazowiecka, and a prolific author of Torah and Chassidic works. He initiated the renewal of the mitzvah of techelet, writing Ein HaTechelet and Petil Techelet, and became known for his work Sidrei Taharot.",
+   "he": "רבי גרשון חנוך הניך ליינר היה האדמו\"ר השלישי בשושלת איזביצה-ראדזין, רבה של אוסטרוב מזובייצק ומחבר פורה של ספרי תורה וחסידות. יזם את חידוש מצוות התכלת, וחיבר בעניין זה את \"עין התכלת\" ו\"פתיל תכלת\". נודע גם בספרו \"סדרי טהרות\", ובחסידות ראדזין הוא מכונה ה\"ארחות חיים\"."
+  },
+  "born": {
+   "year": 1839
+  },
+  "died": {
+   "year": 1890
+  }
+ },
+ "extra:רבי גרשון שטרן": {
+  "about": {
+   "en": "Rabbi Gershon Stern, known after his best-known work as the Yalkut HaGershuni, served as rabbi of Ludus and the neighbouring towns in the Maros region near Kolozsvár in Hungary (today Romania). The Yalkut HaGershuni includes responsa on Orach Chayim and novellae on the Talmud.",
+   "he": "הרב גרשון שטרן, המכונה \"ילקוט הגרשוני\" על שם חיבורו המפורסם, היה רב בעיירה לודאש והעיירות הסמוכות לה בחבל מארוש, ליד קלויזנבורג שבהונגריה (כיום רומניה). ספרו \"ילקוט הגרשוני\" כולל שו\"ת על אורח חיים וחידושים על הש\"ס."
+  },
+  "born": {
+   "year": 1861
+  },
+  "died": {
+   "year": 1936
+  }
+ },
+ "extra:רבי דוד בן שלמה אבן זמרא (רדב\"ז)": {
+  "about": {
+   "en": "Rabbi David ben Shlomo ibn Zimra (Radbaz) was a posek, rosh yeshiva and av beit din who led the Jewish community of Egypt, and later served as a rabbi in Safed. He wrote a large body of responsa and a commentary on the Rambam's Mishneh Torah.",
+   "he": "רבי דוד בן שלמה אבן זמרא (רדב\"ז) היה פוסק, ראש ישיבה ואב בית דין, ומנהיגה של יהדות מצרים; לאחר מכן כיהן כרב בצפת. חיבר שו\"ת וכן פירוש על משנה תורה לרמב\"ם."
+  },
+  "born": {
+   "year": 1479
+  },
+  "died": {
+   "year": 1573
+  }
+ },
+ "extra:רבי דוד דייטש": {
+  "about": {
+   "en": "Rabbi David Deutsch was a rosh yeshiva and rabbi in Hungary. He served as av beit din of Frauenkirchen, one of the Seven Communities (today in Austria), and as rabbi of Nové Mesto. His Talmudic novellae Ohel David were printed after his death.",
+   "he": "הרב דוד דייטש היה ראש ישיבה ורב בהונגריה. כיהן כאב בית הדין בפראונקירכן, אחת משבע הקהילות (כיום באוסטריה), וכרב העיר נובומסטא (\"עיר חדש\"). חידושיו על הש\"ס, \"אהל דוד\", נדפסו לאחר פטירתו."
+  },
+  "born": {
+   "year": 1755
+  },
+  "died": {
+   "year": 1831
+  }
+ },
+ "extra:רבי דוד הגר": {
+  "about": {
+   "en": "Rabbi David Hager was the founder and first rebbe of the Zablotov Hasidic dynasty. He wrote Tzemach David, printed in Chernovtsy in 1929.",
+   "he": "רבי דוד הגר היה מייסד חסידות זבלטוב והאדמו\"ר הראשון בה. חיבר את הספר \"צמח דוד\", שנדפס בצ'רנוביץ בשנת תרפ\"ט (1929)."
+  },
+  "died": {
+   "year": 1848
+  }
+ },
+ "extra:רבי דוד הכהן סקלי": {
+  "about": {
+   "en": "Rabbi David HaKohen Skali was a kabbalist, dayan and av beit din of Oran in Algeria. His works include the responsa Kiryat Chanah David and derashot on the Torah.",
+   "he": "הרב דוד הכהן סקלי היה מקובל, דיין ואב בית הדין של אוראן שבאלג'יריה. מספריו: שו\"ת \"קריית חנה דוד\" ודרשות על התורה."
+  },
+  "born": {
+   "year": 1862
+  },
+  "died": {
+   "year": 1949
+  }
+ },
+ "extra:רבי דוד הלוי הורביץ": {
+  "about": {
+   "en": "Rabbi David HaLevi Horowitz was a rabbi in Galicia who served as rabbi of Kozlov and of Stanislav, in today's western Ukraine. He wrote the responsa Imrei David, printed in Bilgoraj in 1934.",
+   "he": "רבי דוד הלוי איש הורוויץ היה רב בגליציה, וכיהן כרבן של קוזלוב וסטניסלב שבמערב אוקראינה של היום. חיבר את ספר השו\"ת \"אמרי דוד\", שנדפס בבילגוריי בשנת תרצ\"ד (1934)."
+  },
+  "born": {
+   "year": 1860
+  },
+  "died": {
+   "year": 1934
+  }
+ },
+ "extra:רבי דוד טבל רובין": {
+  "about": {
+   "en": "Rabbi David Tevel was the rabbi of Minsk and was counted in his time among the leading Torah scholars of the generation. He is known above all for his work Nachalat David. His responsa, Beit David, were printed in Warsaw in 1854.",
+   "he": "רבי דוד טביל כיהן כרבה של מינסק, ובדורו נמנה עם גדולי התורה. נודע בעיקר בזכות ספרו \"נחלת דוד\". ספר השו\"ת שלו, \"בית דוד\", נדפס בוורשה בשנת 1854."
+  },
+  "born": {
+   "year": 1794
+  },
+  "died": {
+   "year": 1861
+  }
+ },
+ "extra:רבי דוד לידא": {
+  "about": {
+   "en": "Rabbi David Lida was a 17th-century rabbi who served as rabbi of Ostroh, of Mainz, and of the Ashkenazi community of Amsterdam. His work Chelkei Avanim was printed long after his death.",
+   "he": "רבי דוד לידא היה רב במאה ה-17, וכיהן כרבה של אוסטרהא, של מגנצא ושל הקהילה האשכנזית באמסטרדם. ספרו \"חלקי אבנים\" נדפס זמן רב לאחר פטירתו."
+  },
+  "born": {
+   "year": 1630
+  },
+  "died": {
+   "year": 1696
+  }
+ },
+ "extra:רבי דוד מועטי": {
+  "about": {
+   "en": "Rabbi David ben Shmuel Moeti was one of the leading posekim of Algeria in the 19th century. His works, printed in Livorno and Algiers, include Levav David, Ne'um David, Shelal David and Yedei David.",
+   "he": "רבי דוד בן שמואל מועטי היה מגדולי הפוסקים באלג'יריה במאה ה-19. ספריו נדפסו בליוורנו ובאלג'יר, ובהם \"לבב דוד\", \"נאם דוד\", \"שלל דוד\" ו\"ידי דוד\"."
+  },
+  "born": {
+   "year": 1796
+  },
+  "died": {
+   "year": 1876
+  }
+ },
+ "extra:רבי דוד מנובהרדוק": {
+  "about": {
+   "en": "Rabbi David of Novardok served as the rabbi of Novogrudok in the late 18th and early 19th centuries. He is known after his book Galya Masechet.",
+   "he": "רבי דוד מנובהרדוק כיהן כרבה של נובהרדוק בסוף המאה ה-18 ובתחילת המאה ה-19. נודע על שם ספרו \"גליא מסכת\"."
+  },
+  "born": {
+   "year": 1769
+  },
+  "died": {
+   "year": 1836
+  }
+ },
+ "extra:רבי דוד מנחם מאניש באב\"ד": {
+  "about": {
+   "en": "Rabbi David Menachem Manish Babad was a Chassidic rabbi and rosh yeshiva in Galicia, rabbi of Tarnopol, and one of the great posekim of Galicia between the two World Wars. He is known for his book of responsa, Chavatzelet HaSharon.",
+   "he": "רבי דוד מנחם מאניש באב\"ד היה רב וראש ישיבה חסידי בגליציה, רבה של טרנופול, ומגדולי הפוסקים בגליציה בין שתי מלחמות העולם. נודע בספר השו\"ת שלו, \"חבצלת השרון\"."
+  },
+  "born": {
+   "year": 1865
+  },
+  "died": {
+   "year": 1937
+  }
+ },
+ "extra:רבי דוד פיפאנו": {
+  "about": {
+   "en": "Rabbi David Pipano was one of the leading rabbis of Salonika and, at the end of his life, acting chief rabbi of Bulgaria. He was among the first to write the history of Salonika's Jewry, and is best known for his series of works on Jewish law, especially Avnei HaEphod and Choshen HaEphod.",
+   "he": "רבי דוד פיפאנו (רד\"ף) היה מגדולי רבני סלוניקי, ובסוף ימיו רבה הראשי בפועל של בולגריה. היה מחלוצי כותבי תולדות יהדות סלוניקי, ונודע בסדרת ספריו בדיני ממונות ובמשפט העברי, ובפרט \"אבני האפוד\" ו\"חושן האפוד\"."
+  },
+  "born": {
+   "year": 1851
+  },
+  "died": {
+   "year": 1924
+  }
+ },
+ "extra:רבי דוד קונפורטי": {
+  "about": {
+   "en": "Rabbi David Conforti was a 17th-century rabbi, posek and chronicler. He is known for his bibliographical work Kore HaDorot.",
+   "he": "רבי דוד קונפורטי היה רב, פוסק וכרוניקן במאה ה-17. נודע בזכות ספרו הביבליוגרפי \"קורא הדורות\"."
+  },
+  "born": {
+   "year": 1618,
+   "place": "Salonika"
+  },
+  "died": {
+   "year": 1690,
+   "place": "Cairo"
+  }
+ },
+ "extra:רבי דוד רפפורט": {
+  "about": {
+   "en": "Rabbi David HaKohen Rappoport was a maggid shiur at Yeshivat Ohel Torah in Baranovichi between the two World Wars. He wrote Tzemach David and Mikdash David on the Talmud. He died in Siberia during the Second World War.",
+   "he": "הרב דוד הכהן רפפורט היה ר\"מ בישיבת \"אהל תורה\" בברנוביץ' בין שתי מלחמות העולם. חיבר את \"צמח דוד\" ו\"מקדש דוד\" על הש\"ס. נפטר בסיביר בימי מלחמת העולם השנייה."
+  },
+  "died": {
+   "year": 1941,
+   "place": "Siberia"
+  }
+ },
+ "extra:רבי דניאל בן יעקב מהורודנה": {
+  "about": {
+   "en": "Rabbi Daniel of Grodno was a Lithuanian rabbi and halachic authority who served as a moreh tzedek in Grodno. He became known through his work Chamudei Daniel on Yoreh De'ah, which was printed in Vilna in 1877. He passed away on the seventh day of Pesach in 1807.",
+   "he": "רבי דניאל מהורודנה היה רב ופוסק ליטאי, ששימש מורה צדק בעיר הורודנה. נודע בזכות ספרו \"חמודי דניאל\" על יורה דעה, שנדפס בווילנה בשנת 1877. נפטר בשביעי של פסח בשנת 1807."
+  },
+  "died": {
+   "year": 1807
+  }
+ },
+ "extra:רבי דניאל טירני": {
+  "about": {
+   "en": "Rabbi Daniel Terni was one of the sages of Italy at the turn of the 18th and 19th centuries and rabbi of the Jewish community of Florence. He is known for his book Ikkarei HaDat.",
+   "he": "רבי דניאל טירני היה מחכמי איטליה במפנה המאות ה-18 וה-19, ורבה של קהילת פירנצה. נודע בספרו \"עיקרי הד\"ט\"."
+  },
+  "died": {
+   "year": 1814
+  }
+ },
+ "extra:רבי הלל דוד הכהן טריווש": {
+  "about": {
+   "en": "Rabbi Hillel David HaKohen Trivush was av beit din of Vilki in the Kovno region. He wrote Torah works, among them Avodat HaKohen and VeNigash HaKohen, and edited the Torah journal HaPisgah.",
+   "he": "הרב הלל דוד הכהן טריווש היה אב\"ד וילקי שבאזור קובנה. חיבר ספרים תורניים, ובהם \"עבודת הכהן\" ו\"ונגש הכהן\", וערך את כתב העת התורני \"הפסגה\"."
+  },
+  "died": {
+   "year": 1901
+  }
+ },
+ "extra:רבי הלל פריד": {
+  "about": {
+   "en": "Rabbi Hillel Fried was deputy rosh yeshiva of the Volozhin yeshiva under its head, his father-in-law Rabbi Chaim of Volozhin. He later served as av beit din and moreh tzedek in Grodno.",
+   "he": "הרב הלל פריד היה \"משנה לראש הישיבה\" בישיבת וולוז'ין, תחת הנהגת חותנו רבי חיים מוולוז'ין, ולאחר מכן כיהן כאב\"ד ומו\"ץ בעיר גרודנה."
+  },
+  "born": {
+   "year": 1763
+  },
+  "died": {
+   "year": 1833
+  }
+ },
+ "extra:רבי זאב וולף הלוי": {
+  "about": {
+   "en": "Rabbi Ze'ev Wolf of Zhitomir was a Chassidic tzaddik of the third generation of the Chassidic movement and among the foremost disciples of the Maggid of Mezeritch. After an early career in the wine trade, he served as a maggid in Zhitomir and spread the teachings of Chassidut there. He is known by the name of his book Or HaMeir, Chassidic teachings arranged by the weekly Torah portion and the festivals.",
+   "he": "רבי זאב וולף מז'יטומיר היה מצדיקי החסידות בדור השלישי ומגדולי תלמידי המגיד ממזריטש. בתחילה עסק במסחר ביין, ולאחר מכן שימש מגיד מישרים בז'יטומיר והפיץ שם את תורת החסידות. הוא מכונה על שם ספרו \"אור המאיר\", דברי חסידות על סדר פרשיות השבוע ומועדי השנה."
+  },
+  "died": {
+   "year": 1798
+  }
+ },
+ "extra:רבי זאב וולף טורבוביץ": {
+  "about": {
+   "en": "Rabbi Ze'ev Wolf Turbowitz was a Lithuanian rabbi and Torah scholar. He served several communities, among them Svislach, Kletsk and Vawpa, and Krozh, where he was rabbi for 36 years. He wrote works in halakhah, derush and Kabbalah, among them Ziv HaMishnah.",
+   "he": "הרב זאב וולף טורבוביץ היה רב ולמדן ליטאי. כיהן ברבנות בכמה קהילות, ובהן סוויסלוץ', קלצק, וולפה וקראז', שבה כיהן 36 שנים. חיבר ספרים בהלכה, בדרש ובקבלה, ובהם \"זיו המשנה\"."
+  },
+  "born": {
+   "year": 1840
+  },
+  "died": {
+   "year": 1921
+  }
+ },
+ "extra:רבי זוסמאן אליעזר סופר": {
+  "about": {
+   "en": "Rabbi Eliezer Zusman Sofer was a rabbi and rosh yeshiva in Kiskunhalas and later in Paks in Hungary, and one of the leaders of Hungarian Orthodox Jewry in the late nineteenth century. Born in Pressburg (Bratislava) in 1828, he passed away in Paks in 1902. His work Et Sofer was printed in Paks in 1899.",
+   "he": "רבי אליעזר זוסמן סופר היה רב וראש ישיבה בקישקונהלש ובפאקש שבהונגריה, ומראשי היהדות האורתודוקסית בהונגריה בסוף המאה התשע עשרה. נולד בפרשבורג (ברטיסלבה) בשנת 1828 ונפטר בפאקש בשנת 1902. ספרו \"עט סופר\" נדפס בפאקש בשנת 1899."
+  },
+  "born": {
+   "year": 1828,
+   "place": "Pressburg"
+  },
+  "died": {
+   "year": 1902,
+   "place": "Paks, Hungary"
+  }
+ },
+ "extra:רבי זליג ראובן בנגיס": {
+  "about": {
+   "en": "Rabbi Zelig Reuven Bengis served as a rabbi in Belarus and later as head of the beit din (Gaavad) of the Edah HaChareidit in Jerusalem. He is the author of the series Lifelagot Reuven.",
+   "he": "רבי זליג ראובן בנגיס כיהן כרב בבלארוס, ולאחר מכן כגאב\"ד העדה החרדית בירושלים. מחבר סדרת הספרים \"לפלגות ראובן\"."
+  },
+  "born": {
+   "year": 1864
+  },
+  "died": {
+   "year": 1953
+  }
+ },
+ "extra:רבי זרחיה הלוי מגירונה (בעל המאור)": {
+  "about": {
+   "en": "Rabbi Zerachiah HaLevi of Girona (the Razah) was one of the Rishonim and among the foremost sages of Provence in the 12th century: Talmudist, commentator, posek and poet. He wrote Sefer HaMaor, critical glosses on the Rif, and so is known as the Ba'al HaMaor. Some of his piyyutim and selichot entered the prayer book.",
+   "he": "רבי זרחיה הלוי מגירונה (רז\"ה), מן הראשונים, היה למדן, פרשן, פוסק ומשורר, מחשובי חכמי פרובנס במאה ה-12. חיבר את \"ספר המאור\", השגות על הרי\"ף, ולכן נקרא \"בעל המאור\". כמה מפיוטיו, סליחותיו וקינותיו נכנסו לסידור התפילה."
+  }
+ },
+ "extra:רבי חזקיה פיבל פלויט": {
+  "about": {
+   "en": "Rabbi Chizkiyah Feivel Plaut was a prominent Hungarian Orthodox rabbi and a disciple of the Chatam Sofer. He served as the rabbi of Shuran. He wrote the series Likutei Chaver ben Chaim, whose volumes were printed between 1878 and 1893 in Pressburg, Munkatch, Paks and Sighet.",
+   "he": "רבי חזקיה פייבל פלויט היה רב אורתודוקסי בולט בהונגריה ומתלמידי החתם סופר. כיהן כרבה של שוראן. חיבר את סדרת הספרים \"ליקוטי חבר בן חיים\", שחלקיה נדפסו בין השנים 1878 ו-1893 בפרשבורג, במונקאטש, בפאקש ובסיגט."
+  },
+  "born": {
+   "year": 1818
+  },
+  "died": {
+   "year": 1894
+  }
+ },
+ "extra:רבי חיים אלעזר וקס": {
+  "about": {
+   "en": "Rabbi Chaim Elazar Wachs was a renowned rabbi and posek in Poland in the late 19th century and the author of Nefesh Chayah, responsa and novellae on the Shulchan Aruch and the Talmud. He was especially noted for his support of the settlement of the Land of Israel.",
+   "he": "הרב חיים אלעזר וקס היה רב ופוסק מפורסם בפולין בסוף המאה ה-19, ומחבר הספר \"נפש חיה\" – שו\"ת וחידושים על השולחן ערוך והש\"ס. בלט במיוחד בתמיכתו ביישוב ארץ ישראל."
+  },
+  "born": {
+   "year": 1822
+  },
+  "died": {
+   "year": 1889
+  }
+ },
+ "extra:רבי חיים אלעזר שפירא": {
+  "about": {
+   "en": "Rabbi Chaim Elazar Spira, known after his book as the Minchat Elazar, was rabbi and av beit din of Munkatch and the third Rebbe of the Munkatch Chassidic dynasty. He was one of the most important rabbis of East-Central Europe between the two World Wars. His works include the responsa Minchat Elazar and Nimukei Orach Chaim.",
+   "he": "הרב חיים אלעזר שפירא, המכונה \"מנחת אלעזר\" על שם ספרו, היה רב ואב\"ד מונקאטש והאדמו\"ר השלישי של חסידות מונקאטש, ומחשובי הרבנים במזרח-מרכז אירופה בין שתי מלחמות העולם. מספריו: שו\"ת \"מנחת אלעזר\" ו\"נמוקי אורח חיים\"."
+  },
+  "born": {
+   "year": 1871
+  },
+  "died": {
+   "year": 1937
+  }
+ },
+ "extra:רבי חיים אריה כהנא": {
+  "about": {
+   "en": "Rabbi Chaim Aryeh Kahane was a dayan in Sighet and the author of the book Divrei Geonim.",
+   "he": "רבי חיים אריה כהנא היה דיין בסיגט, ומחבר הספר \"דברי גאונים\"."
+  },
+  "born": {
+   "year": 1830
+  },
+  "died": {
+   "year": 1917
+  }
+ },
+ "extra:רבי חיים הלברשטאם": {
+  "about": {
+   "en": "Rabbi Chaim Halberstam of Sanz, known after his book as the Divrei Chaim, was the rabbi of Sanz and the founder and first Rebbe of the Sanz Chassidic dynasty. He is regarded as one of the great leaders of Eastern European Jewry in his generation and among the most important and influential Chassidic authors.",
+   "he": "רבי חיים הלברשטאם מצאנז, המכונה \"הדברי חיים\" על שם ספרו, היה רבה של העיר צאנז, מייסדה והאדמו\"ר הראשון של חסידות צאנז. נחשב לאחד מגדולי מנהיגי יהדות מזרח אירופה בדורו, ומן היוצרים החשובים והמשפיעים ביותר בספרות החסידות."
+  },
+  "born": {
+   "year": 1797
+  },
+  "died": {
+   "year": 1876
+  }
+ },
+ "extra:רבי חיים הלוי סולוביצ'יק (הגר\"ח)": {
+  "about": {
+   "en": "Rabbi Chaim HaLevi Soloveitchik, known as Reb Chaim of Brisk, was among the great rabbinic figures of the modern era and the father of the Brisker method of Torah study. His Chiddushei Rabbeinu Chaim HaLevi, novellae on the Rambam's Mishneh Torah, was first printed in 1936, some eighteen years after his passing, and for many years was his only published work.",
+   "he": "רבי חיים הלוי סולובייצ'יק, המכונה \"רב חיים מבריסק\", היה מגדולי הדמויות הרבניות בדורות האחרונים ואבי שיטת בריסק בלימוד התורה. ספרו \"חידושי רבנו חיים הלוי\" על משנה תורה לרמב\"ם נדפס לראשונה בשנת 1936, כשמונה עשרה שנה אחרי פטירתו, ובמשך שנים רבות היה ספרו היחיד שנדפס."
+  },
+  "born": {
+   "year": 1853
+  },
+  "died": {
+   "year": 1918
+  }
+ },
+ "extra:רבי חיים חזקיהו מדיני": {
+  "about": {
+   "en": "Rabbi Chaim Chizkiyahu Medini, one of the great Acharonim, is usually called the Sdei Chemed after his best-known work. He served as rabbi of Karasubazar in the Crimea and later of Hebron.",
+   "he": "הרב חיים חזקיהו מדיני, מגדולי האחרונים, מכונה לרוב \"השדי חמד\" על שם ספרו הגדול, וגם החח\"מ על פי ראשי התיבות של שמו. כיהן כרבה של קרסו-בזאר שבחצי האי קרים, ולאחר מכן כרבה של חברון."
+  },
+  "born": {
+   "year": 1832
+  },
+  "died": {
+   "year": 1904
+  }
+ },
+ "extra:רבי חיים טירר מטשרנוביץ": {
+  "about": {
+   "en": "Rabbi Chaim Tyrer (c. 1740–1817) was one of the great figures of the Chassidic movement and a disciple of Rabbi Yechiel Michel of Zlotchov. As rabbi of Chernowitz he became known as Rabbi Chaim of Chernowitz, and also by the name of his book Be'er Mayim Chaim. His Eretz HaChaim was printed in Chernowitz in 1861.",
+   "he": "רבי חיים טירר (בערך 1740–1817) היה מגדולי תנועת החסידות ותלמידו של רבי יחיאל מיכל מזלוטשוב. בשל כהונתו כרבה של צ'רנוביץ נודע בשם רבי חיים מצ'רנוביץ, וכן על שם ספרו \"באר מים חיים\". ספרו \"ארץ החיים\" נדפס בצ'רנוביץ בשנת 1861."
+  },
+  "died": {
+   "year": 1817
+  }
+ },
+ "extra:רבי חיים יוסף דוד אזולאי (חיד\"א)": {
+  "about": {
+   "en": "Rabbi Chaim Yosef David Azulai (the Chida) was a posek, dayan, emissary (shadar) and kabbalist, one of the great Acharonim. He wrote dozens of books across many areas of Torah, as well as bibliographical and autobiographical works; his responsa include Chaim Sha'al, and his other works include Le-David Emet and Tov Ayin.",
+   "he": "הרב חיים יוסף דוד אזולאי (החיד\"א) היה פוסק, דיין, שד\"ר ומקובל, מגדולי האחרונים. חיבר עשרות ספרים בתחומי תורה מגוונים, וכן חיבורים ביבליוגרפיים ואוטוביוגרפיים. מספריו: שו\"ת \"חיים שאל\", \"לדוד אמת\" ו\"טוב עין\"."
+  },
+  "born": {
+   "year": 1724
+  },
+  "died": {
+   "year": 1806
+  }
+ },
+ "extra:רבי חיים מודעי": {
+  "about": {
+   "en": "Rabbi Chaim Modai was head of the sages of Safed and rabbi of Izmir. He was a dayan, posek, emissary (shadar) and poet. His work Tiv Gittin was printed in Jerusalem long after his death.",
+   "he": "הרב חיים מודעי היה ראש חכמי צפת ורב העיר איזמיר; דיין, פוסק, שד\"ר ומשורר. ספרו \"טיב גיטין\" נדפס בירושלים זמן רב לאחר פטירתו."
+  },
+  "born": {
+   "year": 1720
+  },
+  "died": {
+   "year": 1794
+  }
+ },
+ "extra:רבי חיים מוולוז'ין": {
+  "about": {
+   "en": "Rabbi Chaim of Volozhin was the foremost disciple of the Vilna Gaon and the rabbi of Volozhin. He founded the Etz Chaim yeshiva, known as the Volozhin yeshiva and called the mother of the yeshivot.",
+   "he": "רבי חיים מוולוז'ין היה תלמידו המובהק של הגאון מווילנה ורב העיירה וולוז'ין. ייסד את ישיבת עץ חיים, הידועה כישיבת וולוז'ין, \"אם הישיבות\"."
+  },
+  "born": {
+   "year": 1749
+  },
+  "died": {
+   "year": 1821
+  }
+ },
+ "extra:רבי חיים מרדכי רולר": {
+  "about": {
+   "en": "Rabbi Chaim Mordechai Roller served as rabbi of Târgu Neamț for some fifty years. He was known as an expert in freeing agunot, and is the author of the responsa Be'er Chaim Mordechai.",
+   "he": "הרב חיים מרדכי רולר כיהן כרבה של טרגו ניאמץ במשך כיובל שנים. נודע כמומחה בהתרת עגונות, ומחבר שו\"ת \"באר חיים מרדכי\"."
+  },
+  "born": {
+   "year": 1868
+  },
+  "died": {
+   "year": 1946
+  }
+ },
+ "extra:רבי חיים סופר": {
+  "about": {
+   "en": "Rabbi Chaim Sofer was a rabbi and posek in Hungary in the 19th century. He served as rabbi of several communities, among them Munkatch and Pest. His responsa, Machaneh Chaim, are arranged by the sections of the Shulchan Aruch.",
+   "he": "הרב חיים סופר היה רב ופוסק בהונגריה במאה ה-19, וכיהן ברבנות בכמה קהילות, בהן מונקאטש ופשט. ספר השו\"ת שלו, \"מחנה חיים\", ערוך לפי חלקי השולחן ערוך."
+  },
+  "born": {
+   "year": 1821
+  },
+  "died": {
+   "year": 1886
+  }
+ },
+ "extra:רבי חיים סתהון": {
+  "about": {
+   "en": "Rabbi Chaim Sethon was one of the rabbis of Safed and for a time served as its chief rabbi. He is the author of Eretz Chaim, on the customs of the Land of Israel.",
+   "he": "רבי חיים סתהון היה מרבני צפת, ולתקופה כיהן כרבה הראשי של העיר. מחבר הספר \"ארץ חיים\" על מנהגי ארץ ישראל."
+  },
+  "born": {
+   "year": 1871,
+   "place": "Safed"
+  },
+  "died": {
+   "year": 1918,
+   "place": "Safed"
+  }
+ },
+ "extra:רבי חיים עוזר גרודזינסקי": {
+  "about": {
+   "en": "Rabbi Chaim Ozer Grodzinski, known as the Achiezer, was one of the great Torah leaders of Lithuania before the Holocaust and rabbi of Vilna. A leading posek of his time and president of the Moetzet Gedolei HaTorah, he had great influence on Lithuanian Torah Jewry. His responsa are collected in Achiezer.",
+   "he": "הרב חיים עוזר גרודזנסקי, המכונה הגרח\"ע או \"האחיעזר\", היה מגדולי התורה בליטא בתקופה שקדמה לשואה ורבה של וילנה. היה מן הפוסקים הבולטים בדורו ונשיא מועצת גדולי התורה, והשפיע רבות על היהדות החרדית הליטאית. תשובותיו קובצו בספר \"אחיעזר\"."
+  },
+  "born": {
+   "year": 1863
+  },
+  "died": {
+   "year": 1940
+  }
+ },
+ "extra:רבי חיים פישל אפשטיין": {
+  "about": {
+   "en": "Rabbi Chaim Fishel Epstein was a rabbi, posek and Torah author. He served as rabbi of Libau and of Sejny, and as chief rabbi of Estonia; he later emigrated to the United States, where he was rabbi of several cities and a member of the Agudath HaRabbanim. He is the author of the responsa Teshuvah Shleimah.",
+   "he": "הרב חיים פישל אפשטיין היה רב, פוסק ומחבר תורני. כיהן כרבן של ליבוי וסייני וכרב הראשי של אסטוניה, ולאחר מכן היגר לארצות הברית, שם כיהן כרבן של כמה ערים והיה חבר אגודת הרבנים. מחבר שו\"ת \"תשובה שלמה\"."
+  },
+  "born": {
+   "year": 1874
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי חיים צבי טייטלבוים": {
+  "about": {
+   "en": "Rabbi Chaim Tzvi Teitelbaum was the rabbi of Sighet and the Rebbe of Sighet. He is the author of the Atzei Chaim works on the Torah and the festivals.",
+   "he": "הרב חיים צבי (הרש) טייטלבוים היה רבה של סיגט והאדמו\"ר מסיגט. מחבר ספרי \"עצי חיים\" על התורה והמועדים."
+  },
+  "born": {
+   "year": 1879
+  },
+  "died": {
+   "year": 1926
+  }
+ },
+ "extra:רבי חנוך אייגש": {
+  "about": {
+   "en": "Rabbi Chanoch Henich Eiges served as a dayan and rabbi in Vilna for more than forty years, and for about a year during the Holocaust as the last rabbi of the Vilna community. Known as a prodigious Torah scholar, he became famous for his Marcheshet, halakhic responsa and Talmudic discourses. He perished in the Holocaust.",
+   "he": "הרב חנוך הניך אייגש היה דיין ורב בווילנה יותר מארבעים שנה, ובתקופת השואה כיהן כשנה כרבה האחרון של קהילת וילנה. נודע כתלמיד חכם וכעילוי, ופרסומו בא לו בזכות ספרו \"מרחשת\" – שו\"ת ופלפולים בתלמוד. נספה בשואה."
+  },
+  "born": {
+   "year": 1864
+  },
+  "died": {
+   "year": 1941
+  }
+ },
+ "extra:רבי חנניה יום טוב ליפא טייטלבוים": {
+  "about": {
+   "en": "Rabbi Chananya Yom Tov Lipa Teitelbaum was the second Rebbe of the Sighet Chassidic dynasty in Hungary (today Romania). He is the author of Kedushat Yom Tov.",
+   "he": "הרב חנניה יום טוב ליפא טייטלבוים היה האדמו\"ר השני בשושלת חסידות סיגט שבהונגריה (כיום רומניה). מחבר הספר \"קדושת יום טוב\"."
+  },
+  "born": {
+   "year": 1836
+  },
+  "died": {
+   "year": 1904
+  }
+ },
+ "extra:רבי י-הודה נג'אר": {
+  "about": {
+   "en": "Rabbi Yehudah Najar (c. 1750 – c. 1835) was a dayan, rabbi and commentator in Tunis and the author of several works. His book Limudei HaShem was printed in Jerusalem in 1899.",
+   "he": "רבי יהודה נג'אר (בערך 1750 – בערך 1835) היה דיין, רב ופרשן בתוניס, ומחבר ספרים. ספרו \"למודי ה'\" נדפס בירושלים בשנת 1899."
+  }
+ },
+ "extra:רבי יהונתן אבלמן": {
+  "about": {
+   "en": "Rabbi Yehonatan Abelman was a Lithuanian rabbi who served as a rabbi and dayan (rabbinical judge) in Bialystok in the second half of the nineteenth century. His work Zichron Yehonatan was printed in Vilna in 1905, shortly after his passing.",
+   "he": "הרב יהונתן אבלמן היה רב ודיין ליטאי בעיר ביאליסטוק, במחצית השנייה של המאה התשע־עשרה. ספרו \"זכרון יהונתן\" נדפס בווילנה בשנת תרס\"ה (1905), זמן קצר אחר פטירתו."
+  },
+  "born": {
+   "year": 1854
+  },
+  "died": {
+   "year": 1903
+  }
+ },
+ "extra:רבי יהונתן בן אייבשיץ": {
+  "about": {
+   "en": "Rabbi Yonatan Eybeschutz (c. 1694–1764) was a rabbi, kabbalist, rosh yeshiva and darshan, and one of the leading halachic authorities of Ashkenazi Jewry in his time. He served as rabbi of Prague, Metz and the three communities of Altona, Hamburg and Wandsbek. His influential works include Kreti uPleti on Yoreh De'ah, Urim veTumim on Choshen Mishpat, and the sermons Ya'arot Devash.",
+   "he": "רבי יהונתן אייבשיץ (בערך 1694–1764) היה רב, מקובל, ראש ישיבה ודרשן, ומגדולי פוסקי ההלכה ביהדות אשכנז בדורו. כיהן ברבנות בפראג, במץ ובקהילות אה\"ו. חיבר ספרי הלכה רבי השפעה, ובהם \"כרתי ופלתי\" על יורה דעה ו\"אורים ותומים\" על חושן משפט, וכן את ספר הדרשות \"יערות דבש\"."
+  },
+  "died": {
+   "year": 1764
+  }
+ },
+ "extra:רבי יהושע איזיק שפירא (ר' איזל חריף)": {
+  "about": {
+   "en": "Rabbi Yehoshua Eizik Shapira was the av beit din of Slonim and of other towns in Lithuania and Poland, and one of the Torah giants of his generation. He was renowned for his memory, breadth of knowledge and sharpness of mind, and was called Reb Eizel Charif for his keen intellect and sharp wit. His works include Noam Yerushalmi, printed in Vilna in 1869, and Emek Yehoshua.",
+   "he": "רבי יהושע אייזיק שפירא היה אב\"ד סלונים וערים נוספות בליטא ובפולין, ומגדולי התורה בדורו. נודע בזיכרונו, בבקיאותו ובחריפותו, וכונה \"ר' אייזל חריף\" על שום שכלו החריף ולשונו השנונה. מספריו \"נועם ירושלמי\", שנדפס בווילנה בשנת 1869, ו\"עמק יהושע\"."
+  },
+  "born": {
+   "year": 1801
+  },
+  "died": {
+   "year": 1873
+  }
+ },
+ "extra:רבי יהושע העשיל": {
+  "about": {
+   "en": "Rabbi Yehoshua Charif (c. 1578–1648), born in Vilna, was one of the rabbis of Poland and Lithuania. He is known by the name of his book Maginei Shlomo. He passed away in Krakow in 1648.",
+   "he": "רבי יהושע חריף (בערך 1578–1648), יליד וילנה, היה מרבני פולין וליטא, ונודע על שם ספרו \"מגיני שלמה\". נפטר בקראקא בשנת 1648."
+  },
+  "born": {
+   "place": "Vilna"
+  },
+  "died": {
+   "year": 1648,
+   "place": "Krakow"
+  }
+ },
+ "extra:רבי יהושע לאנג": {
+  "about": {
+   "en": "Rabbi Yehoshua Lang was a Lithuanian rabbi and halakhic authority who served as rabbi of several important communities in Lithuania, among them Sielec, Iwieniec, Shereshov, Stawiski and Shumiatz. A prolific author, he wrote Kerem Yehoshua, Anaf Yehoshua, Pri Yehoshua and Chibat HaKodesh, as well as Binyan Yehoshua on the Rambam.",
+   "he": "הרב יהושע לאנג היה רב ופוסק ליטאי, שכיהן ברבנות בכמה קהילות חשובות בליטא, ובהן סעליב, איוויינייץ, שרשוב, סטוויסקי ושומיאץ. חיבר ספרים רבים, ביניהם \"כרם יהושע\", \"ענף יהושע\", \"פרי יהושע\" ו\"חיבת הקודש\", וכן \"בנין יהושע\" על הרמב\"ם."
+  },
+  "born": {
+   "year": 1837
+  },
+  "died": {
+   "year": 1908
+  }
+ },
+ "extra:רבי יהושע סיגל": {
+  "about": {
+   "en": "Rabbi Yehoshua Segal (Joshua Siegel) was a rabbi and halakhic authority, born in Poland, who served in New York in the late nineteenth and early twentieth centuries. His work Oznei Yehoshua was printed in Jerusalem in 1914, after his passing.",
+   "he": "הרב יהושע סיגל היה רב ופוסק הלכה יליד פולין, שפעל בניו יורק בסוף המאה התשע־עשרה ובראשית המאה העשרים. ספרו \"אזני יהושע\" נדפס בירושלים בשנת תרע\"ד (1914), לאחר פטירתו."
+  },
+  "born": {
+   "year": 1846
+  },
+  "died": {
+   "year": 1910
+  }
+ },
+ "extra:רבי יהושע צבי מיכל שפירא": {
+  "about": {
+   "en": "Rabbi Yehoshua Tzvi Michel Shapira, known as Reb Hirsh Michel, was a tzaddik of Jerusalem and one of the exemplary figures of the Old Yishuv in the nineteenth century. Among his students was Rabbi Yaakov Moshe Charlap. His work Tzitz HaKodesh was printed in Jerusalem in 1920.",
+   "he": "הרב יהושע צבי מיכל שפירא, המכונה ר' הירש מיכל, היה צדיק ירושלמי ומדמויות המופת של היישוב הישן במאה התשע־עשרה. בין תלמידיו היה הרב יעקב משה חרל\"פ. ספרו \"ציץ הקודש\" נדפס בירושלים בשנת תר\"ף (1920)."
+  },
+  "born": {
+   "year": 1840
+  },
+  "died": {
+   "year": 1906
+  }
+ },
+ "extra:רבי יואל סירקיש (הב\"ח)": {
+  "about": {
+   "en": "Rabbi Yoel Sirkis is known as the Bach, after his Bayit Chadash, a commentary on the Arba'ah Turim. He is counted among the foremost of the Acharonim. Born in Lublin, he died in Krakow. His son-in-law was the Taz, one of the great commentators on the Shulchan Arukh. His responsa were published as Shut HaBach.",
+   "he": "רבי יואל סירקיש, המכונה הב\"ח על שם ספרו \"בית חדש\" על ארבעה טורים, נחשב לאחד מגדולי האחרונים. נולד בלובלין ונפטר בקרקוב. חתנו היה הט\"ז, מגדולי נושאי הכלים של השולחן ערוך. תשובותיו נדפסו בספר שו\"ת הב\"ח."
+  },
+  "born": {
+   "year": 1561,
+   "place": "Lublin"
+  },
+  "died": {
+   "year": 1640,
+   "place": "Krakow"
+  }
+ },
+ "extra:רבי יואל צבי ראטה": {
+  "about": {
+   "en": "Rabbi Yoel Tzvi Roth was a rabbi and rosh yeshiva in several Hungarian communities, foremost among them Huszt. He is known as the author of the responsa Beit HaYotzer.",
+   "he": "הרב יואל צבי ראטה (רוט) כיהן כרב וכראש ישיבה בכמה קהילות בהונגריה, ובראשן חוסט. הוא מחבר שו\"ת \"בית היוצר\"."
+  },
+  "born": {
+   "year": 1820
+  },
+  "died": {
+   "year": 1892
+  }
+ },
+ "extra:רבי יום טוב אלגאזי": {
+  "about": {
+   "en": "Rabbi Yom Tov Algazi (the Maharit Algazi) was born in Izmir and died in Jerusalem. He served as Rishon LeZion, as an emissary of the Land of Israel, and as head of Beit El, the yeshiva of the kabbalists. He is best known for his work on the Ramban's Hilkhot Bekhorot and Challah.",
+   "he": "הרב יום טוב אלגאזי (המהרי\"ט אלגאזי) נולד באיזמיר ונפטר בירושלים. כיהן כראשון לציון, יצא בשליחות כשד\"ר, ועמד בראש ישיבת המקובלים \"בית אל\". נודע בעיקר בחיבורו על הלכות בכורות וחלה לרמב\"ן."
+  },
+  "born": {
+   "year": 1727,
+   "place": "Izmir"
+  },
+  "died": {
+   "year": 1802,
+   "place": "Jerusalem"
+  }
+ },
+ "extra:רבי יום טוב ליפמן הלפרין": {
+  "about": {
+   "en": "Rabbi Yom Tov Lipman Halperin was a Lithuanian rabbi. He is known for his book Kedushat Yom Tov, printed in Vilna in 1866, and for his notes Melechet Yom Tov, which were printed in the Vilna Shas.",
+   "he": "רבי יום טוב ליפמן הלפרין היה רב ליטאי. נודע בזכות ספרו \"קדושת יום טוב\", שנדפס בווילנה בשנת 1866, ובזכות הערותיו \"מלאכת יום טוב\" שנדפסו בש\"ס וילנא."
+  },
+  "born": {
+   "year": 1756
+  },
+  "died": {
+   "year": 1794
+  }
+ },
+ "extra:רבי יונה לנדסופר": {
+  "about": {
+   "en": "Rabbi Yonah Landsofer was a rabbi, halakhic authority and astronomer, one of the great rabbis of Bohemia. He is called the Meil Tzedakah after his best-known work.",
+   "he": "רבי יונה לנדסופר היה רב, פוסק ותוכן, מגדולי רבני בוהמיה. הוא מכונה \"המעיל צדקה\" על שם ספרו."
+  },
+  "born": {
+   "year": 1678
+  },
+  "died": {
+   "year": 1712
+  }
+ },
+ "extra:רבי יוסף אבן עזרא": {
+  "about": {
+   "en": "Rabbi Yosef ibn Ezra, who lived in the sixteenth century and into the early seventeenth, was a student of Rabbi Shmuel de Medina and rabbi of Sofia, Bulgaria. He is the author of the well-known Atzmot Yosef on Tractate Kiddushin.",
+   "he": "רבי יוסף אבן עזרא (בערך ה'ש – ה'שס\"ה) היה תלמידו של רבי שמואל די מדינה ורבה של סופיה שבבולגריה. הוא מחבר הפירוש הנודע \"עצמות יוסף\" על מסכת קידושין."
+  }
+ },
+ "extra:רבי יוסף אירגס": {
+  "about": {
+   "en": "Rabbi Yosef Ergas, son of Emanuel, was an Italian rabbi and kabbalist of the late seventeenth and early eighteenth centuries. He was among the leading opponents of Nechemia Chayon and of the Sabbatean movement. His Shomer Emunim was printed in Vilna in 1876.",
+   "he": "רבי יוסף בן עמנואל אירגאס היה רב ומקובל איטלקי, שחי בסוף המאה השבע־עשרה ובראשית המאה השמונה־עשרה. היה מראשי הלוחמים בנחמיה חיון ובשבתאות. ספרו \"שומר אמונים\" נדפס בווילנה בשנת תרל\"ו (1876)."
+  },
+  "born": {
+   "year": 1685
+  },
+  "died": {
+   "year": 1730
+  }
+ },
+ "extra:רבי יוסף בן דוד אבן לב": {
+  "about": {
+   "en": "Rabbi Yosef ibn Lev (c. 1503 – c. 1580), known as Maharival, was a sage of Monastir in the Ottoman Empire. He served as a dayan, halachic authority and rosh yeshiva in Salonika and later in Constantinople, and was known for his firm and uncompromising rulings. His responsa, Shut Maharival, were printed in Amsterdam in 1726.",
+   "he": "רבי יוסף בן דוד אבן לב (בערך 1503 – בערך 1580), המכונה מהריב\"ל, היה מחכמי מונסטיר שבאימפריה העות'מאנית. שימש דיין, פוסק וראש ישיבה בשאלוניקי ובקושטא, ונודע בפסיקתו התקיפה והבלתי מתפשרת. ספר השו\"ת שלו נדפס באמסטרדם בשנת 1726."
+  }
+ },
+ "extra:רבי יוסף דב הלוי סולוביצ'יק": {
+  "about": {
+   "en": "Rabbi Yosef Dov (Yoshe Ber) HaLevi Soloveitchik, known as the Beit HaLevi after his works, served as deputy rosh yeshiva of the Volozhin yeshiva, then as rabbi of Slutsk, and from 1879 to 1892 as rabbi of Brisk in Lithuania. He is considered the first of the Brisk dynasty of rabbis and one of the founders of the Brisker method. The first part of Beit HaLevi was printed in Vilna in 1863.",
+   "he": "רבי יוסף דובער (יושה בער) הלוי סולובייצ'יק, המכונה \"בית הלוי\" על שם ספריו, היה משנה לראש ישיבת וולוז'ין, אחר כך רבה של סלוצק, ובשנים 1879–1892 רבה של בריסק שבליטא. הוא נחשב לראשון לשושלת בריסק ומאבות שיטת בריסק. החלק הראשון של \"בית הלוי\" נדפס בווילנה בשנת 1863."
+  },
+  "born": {
+   "year": 1820
+  },
+  "died": {
+   "year": 1892
+  }
+ },
+ "extra:רבי יוסף הלוי אבן מיגאש": {
+  "about": {
+   "en": "Rabbi Yosef HaLevi ibn Migash (the Ri Migash) was one of the great Rishonim, head of the yeshiva of Lucena, a Talmud commentator and halakhic authority. He was the foremost student of the Rif, and the Rambam regarded him as his teacher. His responsa and his novellae on Bava Batra and Shevuot have been printed.",
+   "he": "רבי יוסף ב\"ר מאיר הלוי אבן מיגאש (הר\"י מיגאש) היה מגדולי הראשונים, ראש ישיבת אליסנה, מפרש התלמוד ופוסק הלכה. היה תלמידו המובהק של הרי\"ף, והרמב\"ם ראה בו את רבו. נדפסו שו\"ת ר\"י מיגאש וחידושיו על בבא בתרא ושבועות."
+  },
+  "born": {
+   "year": 1077,
+   "place": "Seville"
+  },
+  "died": {
+   "year": 1141,
+   "place": "Lucena"
+  }
+ },
+ "extra:רבי יוסף זונדל הוטנר": {
+  "about": {
+   "en": "Rabbi Yosef Zundel Hutner, known as Reb Zundel Eishishoker, was the rabbi of Eishishok in Lithuania. His works include Bikurei Yosef and the several volumes of Chevel Yosef.",
+   "he": "הרב יוסף זונדל הוטנר, הידוע בכינויו ר' זונדל איישישוקר, היה רבה של איישישוק שבליטא. מספריו: \"בכורי יוסף\" וכרכי \"חבל יוסף\"."
+  },
+  "born": {
+   "year": 1846
+  },
+  "died": {
+   "year": 1919
+  }
+ },
+ "extra:רבי יוסף זוסמנוביץ'": {
+  "about": {
+   "en": "Rabbi Yosef Zusmanovits was a Lithuanian rabbi who served as a rabbi in Slobodka and later as rabbi of Vilkomir. Born in Minsk in 1895, he passed away in Vilkomir in 1941. His work Chelko shel Yosef, on the Talmud and the Rambam, was printed in Kedainiai in 1926.",
+   "he": "רבי יוסף זוסמנוביץ היה רב ליטאי, ששימש רב בסלובודקה ולאחר מכן רבה של וילקומיר. נולד במינסק בשנת 1895 ונפטר בווילקומיר בשנת 1941. ספרו \"חלקו של יוסף\" על הש\"ס ועל הרמב\"ם נדפס בקיידאן בשנת 1926."
+  },
+  "born": {
+   "year": 1895,
+   "place": "Minsk"
+  },
+  "died": {
+   "year": 1941,
+   "place": "Vilkomir"
+  }
+ },
+ "extra:רבי יוסף זכריה שטרן": {
+  "about": {
+   "en": "Rabbi Yosef Zechariah Stern was the rabbi of Shavli in Lithuania and a prolific author, among the leading rabbis and religious writers of his time. He is generally called after his best-known work, Zecher Yehosef.",
+   "he": "הרב יוסף זכריה שטרן היה רבה של שאוולי שבליטא ומחבר פורה, מחשובי הרבנים והכותבים התורניים בדורו. הוא מכונה בדרך כלל על שם ספרו הידוע \"זכר יהוסף\"."
+  },
+  "born": {
+   "year": 1831
+  },
+  "died": {
+   "year": 1903
+  }
+ },
+ "extra:רבי יוסף חיים מבגדד (ה'בן איש חי')": {
+  "about": {
+   "en": "Rabbi Yosef Chaim of Baghdad, known after his book as the Ben Ish Chai, was a kabbalist, darshan, communal leader and author, and one of the most prominent halakhic authorities among the sages of Eastern Jewry. His work Od Yosef Chai was printed in Jerusalem in 1910.",
+   "he": "הרב יוסף חיים מבגדאד, המכונה \"הבן איש חי\" על שם ספרו, היה מקובל, דרשן, מנהיג וראש קהילה ומחבר ספרים, ומהפוסקים הבולטים שבחכמי יהדות המזרח. ספרו \"עוד יוסף חי\" נדפס בירושלים בשנת תר\"ע (1910)."
+  },
+  "born": {
+   "year": 1835
+  },
+  "died": {
+   "year": 1909
+  }
+ },
+ "extra:רבי יוסף כ\"ץ": {
+  "about": {
+   "en": "Rabbi Yosef Katz was a rosh yeshiva and head of the rabbinical court in Krakow, Poland, in the sixteenth century, and the brother-in-law of the Rema. He is the author of the responsa She'erit Yosef.",
+   "he": "רבי יוסף כ\"ץ היה ראש ישיבה ואב בית דין בקרקוב שבפולין במאה השש־עשרה, וגיסו של הרמ\"א. הוא מחבר שו\"ת \"שארית יוסף\"."
+  },
+  "died": {
+   "year": 1591
+  }
+ },
+ "extra:רבי יוסף ענגיל": {
+  "about": {
+   "en": "Rabbi Yosef Engel was a Torah scholar and head of the rabbinical court in Krakow, Poland. His method of learning was distinctive, and he is regarded as one of the first to explain the Talmud through a logical approach close to philosophy. Only some of his writings survived; among them are Atvan DeOraita, Beit HaOtzar, Ben Porat and Gilyonei HaShas.",
+   "he": "הרב יוסף ענגיל (אנגל) היה מחבר ספרות תורנית־למדנית וראב\"ד בקראקא שבפולין. דרך לימודו הייתה מיוחדת, והוא נחשב מן הראשונים שפירשו את התלמוד בדרך הגיונית הקרובה לפילוסופיה. רק חלק מכתביו שרדו, וביניהם \"אתוון דאורייתא\", \"בית האוצר\", \"בן פורת\" ו\"גליוני הש\"ס\"."
+  },
+  "born": {
+   "year": 1858
+  },
+  "died": {
+   "year": 1919
+  }
+ },
+ "extra:רבי יוסף קאנוויץ": {
+  "about": {
+   "en": "Rabbi Yosef Konvitz served as rabbi of several cities in Lithuania and in the United States, and was president of the Agudath HaRabbanim of the United States and Canada. He was the son-in-law of the Ridbaz. His Divrei Yosef was printed in New York in 1947.",
+   "he": "הרב יוסף קונביץ (קאנוויץ) כיהן כרב בכמה ערים בליטא ובארצות הברית, והיה נשיא אגודת הרבנים דארצות הברית וקנדה. היה חתנו של הרידב\"ז. ספרו \"דברי יוסף\" נדפס בניו יורק בשנת תש\"ז (1947)."
+  },
+  "born": {
+   "year": 1878
+  },
+  "died": {
+   "year": 1944
+  }
+ },
+ "extra:רבי יוסף שלופר": {
+  "about": {
+   "en": "Rabbi Yosef Shlufer was a Lithuanian rabbi who served several communities in the Pale of Settlement. He was known as a sharp Torah scholar, deeply devoted to Torah study and to pure Torah education. His Porat Yosef was printed in Vilna in 1875.",
+   "he": "רבי יוסף שלופר היה רב ליטאי שכיהן בכמה קהילות בתחום המושב. נודע כתלמיד חכם חריף, מסור מאוד ללימוד התורה ולטהרת החינוך. ספרו \"פורת יוסף\" נדפס בווילנה בשנת תרל\"ה (1875)."
+  },
+  "born": {
+   "year": 1841
+  },
+  "died": {
+   "year": 1903
+  }
+ },
+ "extra:רבי יוסף תאומים (ה'פרי מגדים')": {
+  "about": {
+   "en": "Rabbi Yosef Teomim, rabbi of Frankfurt an der Oder, was one of the great commentators on the Shulchan Arukh. He is best known for his Pri Megadim on Orach Chaim and Yoreh De'ah, chiefly a commentary on the Magen Avraham, Taz and Shach, on which later poskim such as the Mishnah Berurah relied heavily. He also wrote Rosh Yosef, Porat Yosef and Shoshanat HaAmakim.",
+   "he": "רבי יוסף בר מאיר תאומים היה רבה של פרנקפורט דאודר ומגדולי מפרשי השולחן ערוך. נודע בעיקר בחיבורו \"פרי מגדים\" על אורח חיים ויורה דעה, המפרש בעיקר את המגן אברהם, הט\"ז והש\"ך, ועליו הסתמכו פוסקים אחרונים כמו המשנה ברורה. חיבר גם את \"ראש יוסף\", \"פורת יוסף\" ו\"שושנת העמקים\"."
+  },
+  "born": {
+   "year": 1727
+  },
+  "died": {
+   "year": 1792
+  }
+ },
+ "extra:רבי יחזקאל ברנשטיין": {
+  "about": {
+   "en": "Rabbi Yechezkel HaLevi Burstein (c. 1889–1941), sometimes mistakenly called Bernstein, was a Lithuanian Torah scholar and rosh yeshiva. He became known in the yeshiva world through his book Divrei Yechezkel, printed in Kedainiai in 1935. He was killed in the Holocaust at the Ninth Fort in Kovno.",
+   "he": "רבי יחזקאל הלוי ברשטין (בערך 1889–1941), שלעיתים נכתב בטעות ברנשטיין, היה תלמיד חכם וראש ישיבה ליטאי. נודע בעולם הישיבות על שם ספרו \"דברי יחזקאל\", שנדפס בקיידאן בשנת 1935. נספה בשואה בפורט התשיעי בקובנה."
+  },
+  "died": {
+   "year": 1941,
+   "place": "Kovno"
+  }
+ },
+ "extra:רבי יחזקאל הלוי לנדא (נוב\"י)": {
+  "about": {
+   "en": "Rabbi Yechezkel Landau was a Polish-born rabbi who served as rabbi of Prague, and one of the leading halachic authorities of the eighteenth century. He is known as the Noda BiYehuda, the Tzlach and the Dagul MeRevavah, after his works. His Tzlach on Berakhot was printed in Prague in 1828.",
+   "he": "רבי יחזקאל לנדא היה רב יהודי מפולין, רבה של פראג, ומגדולי פוסקי ההלכה במאה השמונה עשרה. נודע בכינויים \"נודע ביהודה\", \"צל\"ח\" ו\"דגול מרבבה\" על שם ספריו. ה\"צל\"ח\" על מסכת ברכות נדפס בפראג בשנת 1828."
+  },
+  "born": {
+   "year": 1713
+  },
+  "died": {
+   "year": 1793
+  }
+ },
+ "extra:רבי יחזקאל ליבשיץ": {
+  "about": {
+   "en": "Rabbi Yechezkel Lipschitz was a Polish-Lithuanian rabbi who served as rabbi of several cities in Lithuania and Poland. He is known for his work HaMidrash VeHaMaaseh on the Torah.",
+   "he": "רבי יחזקאל ליבשיץ היה רב פולני־ליטאי, רבן של כמה ערים בליטא ובפולין. נודע על שם ספרו \"המדרש והמעשה\" על התורה."
+  },
+  "died": {
+   "year": 1932
+  }
+ },
+ "extra:רבי יחיאל הלר": {
+  "about": {
+   "en": "Rabbi Yechiel Heller was a Lithuanian rabbi who served the communities of Hlusk, Volkovisk, Suvalk and Plungyan. He wrote Amudei Ohr and many other works.",
+   "he": "רבי יחיאל הלר היה רב ליטאי, רבן של הלוסק, וולקוביסק, סובאלק ופלונגיאן. חיבר את הספר \"עמודי אור\" וחיבורים רבים נוספים."
+  },
+  "born": {
+   "year": 1814
+  },
+  "died": {
+   "year": 1861
+  }
+ },
+ "extra:רבי יחיאל מיכל הולנדר": {
+  "about": {
+   "en": "Rabbi Yechiel Michel HaKohen Hollander was a rabbi in Tarnow, Galicia, and the author of the responsa Imrei Kohen. He perished in the Holocaust in 1942.",
+   "he": "הרב יחיאל מיכל הכהן הולנדר היה רב בטרנוב שבגליציה ומחבר שו\"ת \"אמרי כהן\". נספה בשואה בשנת תש\"ב (1942), הי\"ד."
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי יחיאל מיכל לייטר": {
+  "about": {
+   "en": "Rabbi Yechiel Michel Leiter was the rabbi of Duniv in Galicia, near Zlotchov, and later rabbi of the congregation Machzikei HaDas Zlotchov in New York. He wrote the responsa Darchei Shalom.",
+   "he": "הרב יחיאל מיכל לייטר היה רבה של דוניוב שבגליציה, סמוך לזלוטשוב, ולאחר מכן רב קהילת \"מחזיקי הדת זלוטשוב\" בניו יורק. חיבר את שו\"ת \"דרכי שלום\"."
+  },
+  "born": {
+   "year": 1864
+  },
+  "died": {
+   "year": 1933
+  }
+ },
+ "extra:רבי יחיאל מיכל רבינוביץ": {
+  "about": {
+   "en": "Rabbi Yechiel Michel Rabinowitz was a Lithuanian rabbi, the rabbi of Shchuchin. He became known as the author of Afikei Yam, a work studied in yeshivot. He was murdered in Elul 1941.",
+   "he": "רבי יחיאל מיכל רבינוביץ היה רב ליטאי, רבה של שצ'וצ'ין. התפרסם כמחבר הספר \"אפיקי ים\" הנלמד בישיבות. נרצח באלול תש\"א (1941), הי\"ד."
+  },
+  "died": {
+   "year": 1941
+  }
+ },
+ "extra:רבי יעקב אלפנדרי": {
+  "about": {
+   "en": "Rabbi Yaakov Alfandari was one of the rabbis of Constantinople in the 17th century. He wrote the responsa collection Mutzal MeEsh, which was printed in Pressburg in 1878.",
+   "he": "רבי יעקב אלפנדרי (אליפנדרי) היה מרבני קושטא במאה ה-17. חיבר את ספר השו\"ת מוצל מאש, שנדפס בפרשבורג בשנת 1878."
+  }
+ },
+ "extra:רבי יעקב אנטולי": {
+  "about": {
+   "en": "Rabbi Yaakov ben Abba Mari Anatoli was one of the sages of Provence: a rabbi, philosopher, darshan, physician and translator, and the son-in-law of Rabbi Shmuel ibn Tibbon. He is known for Malmad HaTalmidim, his collection of sermons on the Torah.",
+   "he": "רבי יעקב ב\"ר אבא מרי אנטולי היה מחכמי פרובנס: רב, פילוסוף, דרשן, רופא ומתרגם, וחתנו של רבי שמואל אבן תיבון. נודע בקובץ דרשותיו על התורה \"מלמד התלמידים\"."
+  },
+  "born": {
+   "year": 1194,
+   "place": "Provence"
+  },
+  "died": {
+   "year": 1256
+  }
+ },
+ "extra:רבי יעקב בנדיטמן": {
+  "about": {
+   "en": "Rabbi Yaakov Benditman was a Lithuanian rabbi who served as rabbi of Bauska in Courland. He was the author of Zichron Yaakov.",
+   "he": "רבי יעקב בנדטמן היה רב ליטאי, רבה של בויסק שבקורלנד, ומחבר הספר \"זכרון יעקב\"."
+  },
+  "born": {
+   "year": 1790
+  },
+  "died": {
+   "year": 1861
+  }
+ },
+ "extra:רבי יעקב ברוכין": {
+  "about": {
+   "en": "Rabbi Yaakov Baruchin, also called Reb Yaakov Karliner, was a Lithuanian rabbi who served as rabbi of Karlin. He is known for his work Mishkenot Yaakov, and also wrote Kehilat Yaakov.",
+   "he": "הרב יעקב ברוכין, הנקרא גם ר' יעקב קארלינער, היה רב ליטאי ורבה של קרלין. נודע על שם ספרו \"משכנות יעקב\", וחיבר גם את \"קהלת יעקב\"."
+  },
+  "born": {
+   "year": 1780
+  },
+  "died": {
+   "year": 1844
+  }
+ },
+ "extra:רבי יעקב גזונדהייט": {
+  "about": {
+   "en": "Rabbi Yaakov Gezundheit was a rabbi, halakhic authority and head of the rabbinical court, and chief rabbi of Warsaw. He wrote Tiferet Yaakov on the tractates Gittin and Chullin and on the Yoreh De'ah, Even HaEzer and Choshen Mishpat sections of the Shulchan Arukh.",
+   "he": "הרב יעקב גזונדהייט היה רב, פוסק ואב בית דין, ורבה הראשי של ורשה. חיבר את \"תפארת יעקב\" על מסכתות גיטין וחולין ועל חלקי השולחן ערוך יורה דעה, אבן העזר וחושן משפט."
+  },
+  "born": {
+   "year": 1815
+  },
+  "died": {
+   "year": 1878
+  }
+ },
+ "extra:רבי יעקב הלוי מולין": {
+  "about": {
+   "en": "Rabbi Yaakov ben Moshe HaLevi Moelin (Maharil) was born in Mainz around 1363 and served as its rabbi and rosh yeshiva. The spiritual leader of Ashkenazi Jewry in his time, he answered questions from all over Central Europe and is regarded as the father of Ashkenazi customs. His customs and rulings were collected by his student in Sefer Maharil, often cited by the Rema. He died in Worms in 1427.",
+   "he": "רבי יעקב בן משה הלוי מולין (מהרי\"ל) נולד במגנצא בסביבות שנת 1363, ושימש רבה וראש הישיבה בה. היה מנהיגה הרוחני של יהדות אשכנז בדורו, השיב תשובות לכל רחבי מרכז אירופה, ונחשב 'אבי מנהגי אשכנז'. מנהגיו ופסקיו נאספו בידי תלמידו בספר מהרי\"ל, שהרמ\"א מרבה לצטטו. נפטר בוורמייזא בשנת 1427."
+  },
+  "died": {
+   "year": 1427,
+   "place": "Worms"
+  }
+ },
+ "extra:רבי יעקב הלוי קופשטיין": {
+  "about": {
+   "en": "Rabbi Yaakov HaLevi Kopstein served as rabbi of Nemenčinė in Lithuania for about fifty years. His work Beit Levi was printed in Vilna in 1881.",
+   "he": "הרב יעקב הלוי קופשטיין כיהן כרבה של נמנצ'ין שבליטא במשך כחמישים שנה. ספרו \"בית לוי\" נדפס בווילנה בשנת תרמ\"א (1881)."
+  },
+  "born": {
+   "year": 1847
+  },
+  "died": {
+   "year": 1933
+  }
+ },
+ "extra:רבי יעקב חי זריהן": {
+  "about": {
+   "en": "Rabbi Yaakov Chai Zrihan was a rabbi, rosh yeshiva and head of the rabbinical court in Tiberias, and one of the leaders of the city's Jewish community. His work Ohel Yaakov was printed in Jerusalem in 1931.",
+   "he": "הרב יעקב חי זריהן היה רב, ראש ישיבה ואב בית דין בטבריה, ומראשי הקהילה היהודית בעיר. ספרו \"אהל יעקב\" נדפס בירושלים בשנת תרצ\"א (1931)."
+  },
+  "born": {
+   "year": 1869
+  },
+  "died": {
+   "year": 1953
+  }
+ },
+ "extra:רבי יעקב ישראל חגיז": {
+  "about": {
+   "en": "Rabbi Yisrael Yaakov Chagiz, son of Shmuel, was born in Fez and died in Constantinople. He headed the Beit Yaakov yeshiva in Jerusalem and wrote works of commentary and halakhah, the best known of which is the responsa Halachot Ketanot.",
+   "he": "רבי ישראל יעקב בן שמואל חגיז נולד בפאס ונפטר בקושטא. עמד בראש ישיבת \"בית יעקב\" בירושלים, וחיבר ספרי פרשנות והלכה, הנודע שבהם שו\"ת \"הלכות קטנות\"."
+  },
+  "born": {
+   "year": 1620,
+   "place": "Fez, Morocco"
+  },
+  "died": {
+   "year": 1674,
+   "place": "Constantinople"
+  }
+ },
+ "extra:רבי יעקב כהנא": {
+  "about": {
+   "en": "Rabbi Yaakov Kahana was a disciple of the Vilna Gaon. He is known for his work Gaon Yaakov on Tractate Eruvin. He died in Vilna.",
+   "he": "רבי יעקב כהנא היה מתלמידי הגאון מווילנה, ונודע בזכות ספרו \"גאון יעקב\" על מסכת עירובין. נפטר בווילנה."
+  },
+  "born": {
+   "year": 1764
+  },
+  "died": {
+   "year": 1826,
+   "place": "Vilna"
+  }
+ },
+ "extra:רבי יעקב לורברבוים מליסא (ה'נתיבות')": {
+  "about": {
+   "en": "Rabbi Yaakov Lorberbaum, known as the Gaon of Lissa or the Netivot after his Netivot HaMishpat, was a rabbi and halakhic authority and rabbi of Lissa (Leszno) in Poland. He is among the most prominent of the Acharonim, and his works are studied both in yeshiva learning and for halakhic ruling. His books include Nachalat Yaakov, Emet LeYaakov, Derech HaChaim and Torat Gittin.",
+   "he": "רבי יעקב לורברבוים מליסא, המכונה הגאון מליסא או \"הנתיבות\" על שם ספרו \"נתיבות המשפט\", היה רב ופוסק ורבה של ליסא שבפולין. הוא מן הבולטים שבאחרונים, וספריו נלמדים בעיון בישיבות ובלימוד ההלכה והפסיקה. מספריו: \"נחלת יעקב\", \"אמת ליעקב\", \"דרך החיים\" ו\"תורת גיטין\"."
+  },
+  "born": {
+   "year": 1770
+  },
+  "died": {
+   "year": 1832
+  }
+ },
+ "extra:רבי יעקב מפשיסחה": {
+  "about": {
+   "en": "Rabbi Yaakov Yitzchak Rabinowicz (1766–1813), known as the \"Yehudi HaKadosh\" (the Holy Jew), founded the Peshischa school of Chassidut, marked by sharp Torah study and little emphasis on miracles. His main followers were Rabbi Simcha Bunim of Peshischa and Rabbi Menachem Mendel of Kotzk.",
+   "he": "רבי יעקב יצחק רבינוביץ' (1766–1813), המכונה \"היהודי הקדוש\", ייסד את חסידות פשיסחה, שהצטיינה בחריפות ובלמדנות ומיעטה בעיסוק במופתים. ממשיכי דרכו העיקריים היו רבי שמחה בונם מפשיסחה ורבי מנחם מנדל מקוצק."
+  },
+  "born": {
+   "year": 1766
+  },
+  "died": {
+   "year": 1813
+  }
+ },
+ "extra:רבי יעקב משולם אורנשטיין": {
+  "about": {
+   "en": "Rabbi Yaakov Meshulam Orenstein was a rabbi and halakhic authority, head of the rabbinical court of Lvov and one of the great rabbis of Galicia. He is called the Yeshuot Yaakov after his best-known work.",
+   "he": "רבי יעקב משולם אורנשטיין היה רב ופוסק, אב בית דין לבוב ומגדולי רבני גליציה. הוא מכונה \"הישועות יעקב\" על שם ספרו."
+  },
+  "born": {
+   "year": 1775
+  },
+  "died": {
+   "year": 1839
+  }
+ },
+ "extra:רבי יעקב עטלינגר (ה'ערוך לנר')": {
+  "about": {
+   "en": "Rabbi Yaakov Ettlinger was a rabbi, halakhic authority and author, chief rabbi of Altona and one of the leaders of Orthodox Jewry in Germany. He wrote Aruch LaNer on the Babylonian Talmud, Bikurei Yaakov on the laws of Sukkah, and the responsa Binyan Tzion.",
+   "he": "הרב יעקב עטלינגר היה רב, פוסק ומחבר, רבה הראשי של אלטונה ומראשי היהדות האורתודוקסית בגרמניה. חיבר את \"ערוך לנר\" על התלמוד הבבלי, \"ביכורי יעקב\" על הלכות סוכה ושו\"ת \"בנין ציון\"."
+  },
+  "born": {
+   "year": 1798
+  },
+  "died": {
+   "year": 1871
+  }
+ },
+ "extra:רבי יעקב פולק": {
+  "about": {
+   "en": "Rabbi Yaakov ben Yitzchak HaLevi Pollak was one of the first sages to help establish the center of Torah in Poland. Known as the Baal HaChilukim for his method of learning through pilpul, he served for a time as dayan and rosh yeshiva in Prague, then moved to Poland and founded a yeshiva in Krakow.",
+   "he": "הרב יעקב בן הרב יצחק הלוי פולק היה מראשוני החכמים שתרמו להקמת מרכז התורה בפולין. כונה \"בעל החילוקים\" בשל דרכו בלימוד בשיטת הפלפול. שימש תקופה כדיין וכראש ישיבה בפראג, ואחר כך עבר לפולין והקים ישיבה בקרקוב."
+  },
+  "died": {
+   "year": 1541
+  }
+ },
+ "extra:רבי יעקב פראג'י": {
+  "about": {
+   "en": "Rabbi Yaakov Faraji, known as the Maharif, was rabbi and head of the rabbinical court of Alexandria, Egypt. He was learned in halakhah and kabbalah, as well as in grammar and astronomy. He wrote the responsa Maharif.",
+   "he": "רבי יעקב פראג'י, הנודע בכינויו מהרי\"ף, היה רב ואב בית דין באלכסנדריה שבמצרים. עסק בהלכה ובקבלה, והיה בקי גם בדקדוק ובחכמת התכונה. חיבר את שו\"ת מהרי\"ף."
+  },
+  "born": {
+   "year": 1660
+  },
+  "died": {
+   "year": 1730
+  }
+ },
+ "extra:רבי יעקב צבי יולס": {
+  "about": {
+   "en": "Rabbi Yaakov Tzvi Yolles was a Polish rabbi and kabbalist, born in Przemyśl, who served as head of the rabbinical court in several towns, among them Dinov, Husakow, Glogow and Rzeszów, where he died. His Melo HaRo'im was printed in Warsaw in 1880.",
+   "he": "הרב יעקב צבי יאליש (יולס) היה רב ומקובל פולני, יליד פשמישל, שכיהן כאב בית דין בכמה ערים, ובהן דינוב, הוסאקוב, גלוגוב וריישא, שבה נפטר. ספרו \"מלא הרועים\" נדפס בוורשה בשנת תר\"ם (1880)."
+  },
+  "born": {
+   "year": 1777,
+   "place": "Przemyśl"
+  },
+  "died": {
+   "year": 1825,
+   "place": "Rzeszów"
+  }
+ },
+ "extra:רבי יעקב קראנץ (המגיד מדובנא)": {
+  "about": {
+   "en": "Rabbi Yaakov Kranz, the Maggid of Dubno, was a renowned eighteenth-century preacher. His Mishlei Yaakov was printed in Przemyśl in 1875.",
+   "he": "רבי יעקב קראנץ, המגיד מדובנא, היה דרשן נודע בן המאה השמונה־עשרה. ספרו \"משלי יעקב\" נדפס בפשמישל בשנת תרל\"ה (1875)."
+  },
+  "born": {
+   "year": 1741
+  },
+  "died": {
+   "year": 1804
+  }
+ },
+ "extra:רבי יעקב שאול אלישר (יש\"א ברכה)": {
+  "about": {
+   "en": "Rabbi Yaakov Shaul Elyashar, known as the Yisa Beracha, served as Rishon LeZion from 1893 to 1906 and as head of the rabbinical court in Jerusalem. His works include Ish Emunim and Simcha LeIsh.",
+   "he": "הרב יעקב שאול אלישר, המכונה היש\"א ברכה, כיהן כראשון לציון בשנים תרנ\"ג–תרס\"ו (1893–1906) וכאב בית הדין בירושלים. מספריו: \"איש אמונים\" ו\"שמחה לאיש\"."
+  },
+  "born": {
+   "year": 1817
+  },
+  "died": {
+   "year": 1906
+  }
+ },
+ "extra:רבי יעקב שאלתיאל ניניו": {
+  "about": {
+   "en": "Chacham Yaakov Shealtiel Nino was a rabbi and kabbalist, one of the sages of Safed in the first half of the nineteenth century. His Zera Yaakov was printed in Jerusalem in 1912.",
+   "he": "חכם יעקב שאלתיאל ניניו היה רב מקובל מחכמי צפת, במחצית הראשונה של המאה התשע־עשרה. ספרו \"זרע יעקב\" נדפס בירושלים בשנת תרע\"ב (1912)."
+  },
+  "born": {
+   "year": 1800
+  },
+  "died": {
+   "year": 1849
+  }
+ },
+ "extra:רבי יעקב שמחה רפיש": {
+  "about": {
+   "en": "Rabbi Yaakov Simcha Rapish was rabbi and head of the rabbinical court of Kempen in Prussia, and a close associate of Rabbi Akiva Eiger. He wrote Shaarei Simcha and Mishkan HaEdut.",
+   "he": "רבי יעקב שמחה רפיש היה ראב\"ד ורב העיר קמפנו שבפרוסיה, ומקורביו של רבי עקיבא איגר. חיבר את הספרים \"שערי שמחה\" ו\"משכן העדות\"."
+  },
+  "born": {
+   "year": 1807
+  },
+  "died": {
+   "year": 1877
+  }
+ },
+ "extra:רבי יצחק אדרבי": {
+  "about": {
+   "en": "Rabbi Yitzchak Adarbi was a halakhic authority and rosh yeshiva among the sages of Salonika, one of the rabbis of the Sephardic diaspora in the Ottoman Empire in the sixteenth century. His responsa Divrei Rivot were printed in Sudylkiv in 1833.",
+   "he": "רבי יצחק אדרבי היה פוסק הלכה וראש ישיבה מחכמי סלוניקי, מרבני הפזורה הספרדית באימפריה העות'מאנית במאה השש־עשרה. ספרו \"דברי ריבות\" נדפס בסדילקוב בשנת תקצ\"ג (1833)."
+  },
+  "died": {
+   "year": 1577
+  }
+ },
+ "extra:רבי יצחק אהרן הלוי איטינגא": {
+  "about": {
+   "en": "Rabbi Yitzchak Aharon HaLevi Ettinga (1826–1891) was a posek in Galicia and the rabbi of Lemberg (Lvov). He also served as president of Kollel Chibat Yerushalayim. His responsa, Shut Maharia HaLevi, were printed in Lemberg in 1893.",
+   "he": "רבי יצחק אהרן הלוי איטינגא (1826–1891) היה מפוסקי ההלכה בגליציה ורבה של לבוב, ושימש נשיא כולל חבת ירושלים. ספר השו\"ת שלו, שו\"ת מהרי\"א הלוי, נדפס בלבוב בשנת 1893."
+  },
+  "born": {
+   "year": 1826
+  },
+  "died": {
+   "year": 1891
+  }
+ },
+ "extra:רבי יצחק אייזיק הלוי אפשטיין": {
+  "about": {
+   "en": "Rabbi Yitzchak Isaac ben Mordechai HaLevi Epstein, known as Reb Isaac of Homel (c. 1770–1857), was the rabbi of Homel and head of its yeshiva. One of the early chassidim of Rabbi Shneur Zalman of Liadi, he wrote works of Chassidic Kabbalah; his Chana Ariel on the Torah was printed in Berdichev in 1912.",
+   "he": "הרב יצחק אייזיק ב\"ר מרדכי הלוי אפשטיין, הידוע כר' אייזיק הומלר (בערך 1770–1857), היה רבה של העיר הומל וראש הישיבה בה. נמנה עם חסידיו המוקדמים של רבי שניאור זלמן מלאדי, וחיבר ספרים בקבלה חסידית; ספרו חנה אריאל על התורה נדפס בברדיצ'ב בשנת 1912."
+  },
+  "died": {
+   "year": 1857
+  }
+ },
+ "extra:רבי יצחק אייזיק קראסילשציקוב": {
+  "about": {
+   "en": "Rabbi Yitzchak Isaac Krasilshchikov (1888–1965) was a rabbi in Poltava, Russia. He wrote the commentaries Toldot Yitzchak and Tevunah on the Jerusalem Talmud, as well as novellae on the Rambam's Mishneh Torah. Tevunah was printed in Poltava in 1926.",
+   "he": "הרב יצחק אייזיק קרסילשצ'יקוב (1888–1965) היה רב בפולטבה שברוסיה. חיבר את הפירושים תולדות יצחק ותבונה על התלמוד הירושלמי, וחידושים על משנה תורה לרמב\"ם. ספרו תבונה נדפס בפולטבה בשנת 1926."
+  },
+  "born": {
+   "year": 1888
+  },
+  "died": {
+   "year": 1965
+  }
+ },
+ "extra:רבי יצחק אייזק חבר": {
+  "about": {
+   "en": "Rabbi Yitzchak Isaac Chaver (Wildman) (1789–1852) was a leading Lithuanian posek and kabbalist who served as rabbi in several Lithuanian towns. A student of Rabbi Menachem Mendel of Shklov, himself a disciple of the Vilna Gaon, he wrote many works in both halacha and Kabbalah, among them Beit Yitzchak and Binyan Olam.",
+   "he": "רבי יצחק אייזיק חבר (וילדמן; 1789–1852) היה פוסק הלכה ומקובל ליטאי בולט, ששימש ברבנות בכמה עיירות בליטא. היה תלמידו של רבי מנחם מנדל משקלוב, מתלמידי הגאון מווילנה, וחיבר ספרים רבים בנגלה ובנסתר, ביניהם בית יצחק ובנין עולם."
+  },
+  "born": {
+   "year": 1789
+  },
+  "died": {
+   "year": 1852
+  }
+ },
+ "extra:רבי יצחק אלחנן ספקטור": {
+  "about": {
+   "en": "Rabbi Yitzchak Elchanan Spektor was the chief rabbi of Kovno and one of the greatest halakhic authorities of his generation, called \"the rabbi of all the Diaspora\". He was regarded as an authority on permitting agunot to remarry. His works include the responsa Be'er Yitzchak, Ein Yitzchak and Nachal Yitzchak.",
+   "he": "הרב יצחק אלחנן ספקטור היה רבה הראשי של קובנה ומגדולי הפוסקים בדורו, וכונה \"רשכבה\"ג\" – רבן של כל בני הגולה. נחשב לסמכות בהתרת עגונות. מספריו: \"באר יצחק\", \"עין יצחק\" ו\"נחל יצחק\"."
+  },
+  "born": {
+   "year": 1817
+  },
+  "died": {
+   "year": 1896
+  }
+ },
+ "extra:רבי יצחק בלזר": {
+  "about": {
+   "en": "Rabbi Yitzchak Blazer, also called Reb Itzele Peterburger, was one of the early leaders of the Mussar movement and among the foremost disciples of Rabbi Yisrael Salanter. His Pri Yitzchak was printed in Jerusalem in 1913.",
+   "he": "רבי יצחק בלאזר, המכונה גם ר' איצל'ה פטרבורגר, היה מראשוני תנועת המוסר ומגדולי תלמידיו של רבי ישראל מסלנט. ספרו \"פרי יצחק\" נדפס בירושלים בשנת תרע\"ג (1913)."
+  },
+  "born": {
+   "year": 1837
+  },
+  "died": {
+   "year": 1907
+  }
+ },
+ "extra:רבי יצחק בן אבא מרי": {
+  "about": {
+   "en": "Rabbi Yitzchak ben Abba Mari was a rabbi of Marseille in Provence. He is best known for his Sefer HaIttur and is called the Baal HaIttur; some also call him Baal HaDibrot, after his Aseret HaDibrot appended to the Ittur.",
+   "he": "רבי יצחק בן אבא מרי היה רב במרסיי שבפרובאנס. נודע בעיקר בספרו \"העיטור\" וכונה \"בעל העיטור\", ויש המכנים אותו \"בעל הדברות\" על שם חיבורו \"עשרת הדברות\" הנספח לספר העיטור."
+  },
+  "born": {
+   "year": 1122
+  },
+  "died": {
+   "year": 1193
+  }
+ },
+ "extra:רבי יצחק בן אליעזר": {
+  "about": {
+   "en": "Rabbi Yitzchak ben Eliezer was a German rabbi who lived in Worms in the later fifteenth century. He was a student of Rabbi Moshe ben Eliezer HaDarshan and the author of Sefer HaGan.",
+   "he": "רבי יצחק בן אליעזר היה רב בגרמניה שחי בוורמס במחצית השנייה של המאה החמש־עשרה. היה מתלמידי רבי משה בן אליעזר הדרשן, ומחבר \"ספר הגן\"."
+  }
+ },
+ "extra:רבי יצחק בן וואליד": {
+  "about": {
+   "en": "Rabbi Yitzchak Ben Walid, known as the Mahariv or the Ner HaMaaravi, was a kabbalist and one of the great rabbis of Morocco. For about forty years he served as head of the rabbinical court and rabbi of the Jewish community of Tetouan. He wrote the responsa Vayomer Yitzchak.",
+   "he": "רבי יצחק בן וואליד, המכונה מהריב\"ו או \"הנר המערבי\", היה מקובל ומגדולי רבני מרוקו. במשך כארבעים שנה שימש אב בית הדין ורבה של קהילת תטואן. חיבר את שו\"ת \"ויאמר יצחק\"."
+  },
+  "born": {
+   "year": 1777
+  },
+  "died": {
+   "year": 1870
+  }
+ },
+ "extra:רבי יצחק טייב": {
+  "about": {
+   "en": "Rabbi Yitzchak Tayeb was one of the leading rabbis of Tunisia. He is known as the author of the Erekh HaShulchan series of works on the Shulchan Arukh, volumes of which cover Even HaEzer and Choshen Mishpat.",
+   "he": "רבי יצחק טייב היה מגדולי חכמי תוניסיה. נודע כמחבר סדרת הספרים \"ערך השלחן\" על השולחן ערוך, ובה חלקים על אבן העזר ועל חושן משפט."
+  },
+  "born": {
+   "year": 1786
+  },
+  "died": {
+   "year": 1830
+  }
+ },
+ "extra:רבי יצחק יעקב ריינס": {
+  "about": {
+   "en": "Rabbi Yitzchak Yaakov Reines was a Lithuanian rabbi, recognized as a Talmudic prodigy from his youth. He explained the Talmud and the works of its commentators and poskim with the help of logical and scientific ideas, and founded the Torah VeDa'at yeshiva as well as the Mizrachi movement. His works include Edut BeYaakov and Urim Gedolim.",
+   "he": "הרב יצחק יעקב ריינס היה מגדולי רבני ליטא, ונודע כעילוי בתלמוד כבר בצעירותו. ביאר את התלמוד ואת דברי המפרשים והפוסקים בשילוב רעיונות הגיוניים ומדעיים, וייסד את ישיבת \"תורה ודעת\" ואת תנועת המזרחי. מספריו: \"עדות ביעקב\" ו\"אורים גדולים\"."
+  },
+  "born": {
+   "year": 1839
+  },
+  "died": {
+   "year": 1915
+  }
+ },
+ "extra:רבי יצחק מאיר אלתר (רוטנברג) מגור": {
+  "about": {
+   "en": "Rabbi Yitzchak Meir Alter (Rotenberg) of Gur (1799–1866) was the founder of the Gur Chassidic dynasty. He wrote the Chiddushei HaRim, novellae on the Talmud and on the Shulchan Aruch, printed in Warsaw between 1870 and 1891.",
+   "he": "רבי יצחק מאיר אלתר (רוטנברג) מגור (1799–1866) היה מייסד חסידות גור. חיבר את ספרי חידושי הרי\"ם על הש\"ס ועל השולחן ערוך, שנדפסו בוורשה בין השנים 1870 ו-1891."
+  },
+  "born": {
+   "year": 1799
+  },
+  "died": {
+   "year": 1866
+  }
+ },
+ "extra:רבי יצחק מינקובסקי": {
+  "about": {
+   "en": "Rabbi Yitzchak Minkovski was the rabbi of Karlin. He wrote Keren Orah, novellae on many tractates of the Babylonian Talmud.",
+   "he": "הרב יצחק מינקובסקי כיהן כרבה של קרלין. חיבר את הספר \"קרן אורה\", חידושים על מסכתות רבות בתלמוד הבבלי."
+  },
+  "born": {
+   "year": 1788
+  },
+  "died": {
+   "year": 1851
+  }
+ },
+ "extra:רבי ירוחם אשר ורהפטיג": {
+  "about": {
+   "en": "Rabbi Yerucham Asher Warhaftig was a posek and Torah scholar who wrote books on halakhah, among them Shalmei Yerucham. He studied at the Telz and Volozhin yeshivot and in Rabbi Chaim Soloveitchik's kollel in Brisk, and was known for his diligence in learning.",
+   "he": "הרב ירוחם אשר ורהפטיג היה פוסק ותלמיד חכם, מחבר ספרים בהלכה, ובהם \"שלמי ירוחם\". למד בישיבות טלז ווולוז'ין ובכולל של רבי חיים סולובייצ'יק בבריסק, ונודע בהתמדתו בתורה."
+  },
+  "born": {
+   "year": 1875
+  },
+  "died": {
+   "year": 1965
+  }
+ },
+ "extra:רבי ישכר בריש גרויברט": {
+  "about": {
+   "en": "Rabbi Yissachar Berish Groybart was the rabbi of Bendin and a well-known posek in Poland. He is the author of the responsa Divrei Yissachar. He was also active in communal affairs and was among the prominent Polish rabbis at the rabbinical conference in St. Petersburg.",
+   "he": "רבי ישכר בעריש גרויברט היה רבה של בנדין ופוסק נודע בפולין, מחבר שו\"ת \"דברי יששכר\". עסק גם בצרכי ציבור, והיה מן הרבנים הבולטים מפולין שהשתתפו בוועידת פטרבורג."
+  },
+  "born": {
+   "year": 1847
+  },
+  "died": {
+   "year": 1913
+  }
+ },
+ "extra:רבי ישכר שלמה טייכטאל": {
+  "about": {
+   "en": "Rabbi Yissachar Shlomo Teichtal (1885–1945) was the author of the responsa Mishneh Sachir. The first part of Mishneh Sachir was printed in Berdichev in 1924.",
+   "he": "הרב יששכר שלמה טייכטל (1885–1945) חיבר את ספר השו\"ת משנה שכיר. חלקו הראשון של משנה שכיר נדפס בברדיצ'ב בשנת 1924."
+  },
+  "born": {
+   "year": 1885
+  },
+  "died": {
+   "year": 1945
+  }
+ },
+ "extra:רבי ישראל איסר איסרלין": {
+  "about": {
+   "en": "Rabbi Yisrael Isser Isserlin (c. 1827–1888) was a moreh tzedek (halachic authority) in Vilna. He wrote several books, all published during his lifetime, among them Ashei Yisrael on tractate Shabbat, printed in Vilna in 1864.",
+   "he": "הרב ישראל איסר איסרלין (בערך 1827–1888) היה מורה צדק בעיר וילנה. חיבר כמה ספרים, שכולם יצאו לאור בחייו, ביניהם אשי ישראל על מסכת שבת, שנדפס בווילנה בשנת 1864."
+  },
+  "died": {
+   "year": 1888
+  }
+ },
+ "extra:רבי ישראל חיים פרידמן": {
+  "about": {
+   "en": "Rabbi Yisrael Chaim Friedman was a Chasidic rabbi who served as the rabbi of the Jewish community of Rachov. He wrote Likutei Maharich, on the texts and customs of the prayers.",
+   "he": "רבי ישראל חיים פרידמן היה רב חסידי, וכיהן כרבה של הקהילה היהודית בראחוב. חיבר את הספר \"ליקוטי מהרי\"ח\" על נוסחי התפילה ומנהגיה."
+  },
+  "born": {
+   "year": 1852
+  },
+  "died": {
+   "year": 1922
+  }
+ },
+ "extra:רבי ישראל יהושע טרונק": {
+  "about": {
+   "en": "Rabbi Yisrael Yehoshua Trunk of Kutno was one of the important poskim of Poland in the second half of the nineteenth century. His works include Yeshuot Malko, among them a commentary on the Rambam.",
+   "he": "הרב ישראל יהושע טרונק מקוטנא היה מן הפוסקים החשובים בפולין במחצית השנייה של המאה התשע עשרה. מספריו: \"ישועות מלכו\", ובכלל זה על הרמב\"ם."
+  },
+  "born": {
+   "year": 1820
+  },
+  "died": {
+   "year": 1893
+  }
+ },
+ "extra:רבי ישראל יעקב אלגאזי": {
+  "about": {
+   "en": "Rabbi Yisrael Yaakov Algazi was one of the sages of Izmir and of Jerusalem, and served as Rishon LeZion from 1755 until his death. His works include Neot Yaakov.",
+   "he": "הרב ישראל יעקב אלגאזי היה מחכמי איזמיר וירושלים, וכיהן כראשון לציון משנת תקט\"ו ועד פטירתו. מספריו: \"נאות יעקב\"."
+  },
+  "born": {
+   "year": 1680
+  },
+  "died": {
+   "year": 1756
+  }
+ },
+ "extra:רבי ישראל יעקב אלגזי": {
+  "about": {
+   "en": "Rabbi Yisrael Yaakov Algazi was one of the sages of Izmir and of Jerusalem, and served as Rishon LeZion from 1755 until his death. His works include the responsa Kehillat Yaakov.",
+   "he": "הרב ישראל יעקב אלגאזי היה מחכמי איזמיר וירושלים, וכיהן כראשון לציון משנת תקט\"ו ועד פטירתו. מספריו: שו\"ת \"קהילת יעקב\"."
+  },
+  "born": {
+   "year": 1680
+  },
+  "died": {
+   "year": 1756
+  }
+ },
+ "extra:רבי ישראל מאיר מזרחי": {
+  "about": {
+   "en": "Rabbi Yisrael Meir Mizrachi was a rabbi in Jerusalem who also travelled as an emissary on behalf of its community. He is the author of the responsa Peri HaAretz.",
+   "he": "הרב ישראל מאיר מזרחי היה רב בירושלים ושד\"ר מטעמה, ומחבר שו\"ת \"פרי הארץ\"."
+  }
+ },
+ "extra:רבי ישראל מברונא": {
+  "about": {
+   "en": "Rabbi Yisrael of Bruna, known as the Mahari Bruna, was one of the greatest halakhic authorities of fifteenth-century Ashkenaz, living from about 1400 to about 1480. His responsa are known as Shut Mahari Bruna.",
+   "he": "רבי ישראל מברונא, המכונה מהר\"י ברונא, היה מגדולי פוסקי ההלכה באשכנז במאה החמש עשרה (בערך ק\"ס–ר\"מ). תשובותיו נקראות שו\"ת מהר\"י ברונא."
+  }
+ },
+ "extra:רבי ישראל משה חזן": {
+  "about": {
+   "en": "Rabbi Yisrael Moshe Chazan, grandson of Rabbi Refael Yosef Chazan, sat on the beit din of Rabbi Yaakov Finzi in Jerusalem, travelled as an emissary to the cities of Western Europe, and served as chief rabbi of Rome, Corfu and Alexandria. He was a kabbalist and wrote many works, among them the responsa Kerakh shel Romi.",
+   "he": "רבי ישראל משה חזן, נכדו של רבי רפאל יוסף חזן, ישב בבית הדין של רבי יעקב פינצ'י בירושלים, יצא בשליחות כשד\"ר לערי מערב אירופה, וכיהן כרב הראשי של רומא, קורפו ואלכסנדריה. היה מקובל וחיבר ספרים רבים, ובהם שו\"ת \"כרך של רומי\"."
+  },
+  "born": {
+   "year": 1808,
+   "place": "Izmir"
+  },
+  "died": {
+   "year": 1862,
+   "place": "Beirut"
+  }
+ },
+ "extra:רבי כלפון משה הכהן": {
+  "about": {
+   "en": "Rabbi Kalfon Moshe HaCohen, called Chacham Kalfon by the Jews of Djerba, was the chief rabbi of Djerba and one of the great rabbis of Tunisia. He wrote many works of halakhah, education, mussar and derashot, as well as responsa, among them Sho'el VeNishal. He died in Djerba, and his remains were later brought to Jerusalem.",
+   "he": "הרב כלפון משה הכהן, שיהודי ג'רבה כינוהו \"חכם כלפון\", היה רבה הראשי של ג'רבה ומגדולי רבני תוניסיה. חיבר ספרים רבים בהלכה, בחינוך, במוסר ובדרשות, וכן שו\"ת, ובהם \"שואל ונשאל\". נפטר בג'רבה, ולימים הועלו עצמותיו לירושלים."
+  },
+  "born": {
+   "year": 1874
+  },
+  "died": {
+   "year": 1950,
+   "place": "Djerba"
+  }
+ },
+ "extra:רבי מאיר אבן גבאי (מהר\"ם גבאי)": {
+  "about": {
+   "en": "Rabbi Meir ibn Gabbai was one of the important kabbalists of the generation of the expulsion from Spain, living from about 1480 to about 1540. Little is known of his life. He wrote major works of Kabbalah, among them Avodat HaKodesh, Derekh Emunah and Tola'at Yaakov.",
+   "he": "רבי מאיר אבן גבאי היה מחשובי המקובלים בדור גירוש ספרד (בערך ר\"מ–ש'). מעט ידוע על קורות חייו. חיבר ספרי קבלה חשובים, ובהם \"עבודת הקודש\", \"דרך אמונה\" ו\"תולעת יעקב\"."
+  }
+ },
+ "extra:רבי מאיר אויערבך": {
+  "about": {
+   "en": "Rabbi Meir Auerbach was a rabbi in Poland who later settled in the Land of Israel, where he headed Kollel Polin and was among the leaders of the Ashkenazi community of Jerusalem, serving as its Ashkenazi rabbi for about eighteen years. He is known by the name of his work, Imrei Binah.",
+   "he": "רבי מאיר אוירבך היה רב בפולין, ולאחר עלייתו לארץ ישראל עמד בראש כולל פולין והיה ממנהיגי העדה האשכנזית בירושלים, ושימש כרבה האשכנזי של העיר כשמונה עשרה שנה. נקרא על שם ספרו \"אמרי בינה\"."
+  },
+  "born": {
+   "year": 1815
+  },
+  "died": {
+   "year": 1878
+  }
+ },
+ "extra:רבי מאיר אייזנשטטר": {
+  "about": {
+   "en": "Rabbi Meir Eisenstadter, known as the Maharam Ash, was one of the great rabbis of nineteenth-century Hungary, a posek and prominent Orthodox leader who headed a large yeshiva there. His responsa are Imrei Esh.",
+   "he": "הרב מאיר איזנשטטר, הנודע בכינוי מהר\"ם א\"ש, היה מגדולי רבני הונגריה במאה התשע עשרה, פוסק ומנהיג בולט של היהדות האורתודוקסית, ועמד בראש ישיבה גדולה. מספריו: שו\"ת \"אמרי אש\"."
+  },
+  "born": {
+   "year": 1780
+  },
+  "died": {
+   "year": 1852
+  }
+ },
+ "extra:רבי מאיר אריק": {
+  "about": {
+   "en": "Rabbi Meir Arik was one of the great rabbis of Galicia, serving as rabbi of Yazlovets and of Tarnow. His works include Imrei Yosher and Minchat Pitim.",
+   "he": "הרב מאיר אריק היה מגדולי רבני גליציה, וכיהן כרבן של יאזלוביץ וטרנא. מספריו: \"אמרי יושר\" ו\"מנחת פתים\"."
+  },
+  "born": {
+   "year": 1855
+  },
+  "died": {
+   "year": 1925
+  }
+ },
+ "extra:רבי מאיר דן פלוצקי": {
+  "about": {
+   "en": "Rabbi Meir Dan Plotzki was one of the rabbis of Polish Jewry in the early twentieth century. He was among the founders of Agudath Israel in Poland, a member of its Council of Torah Sages, and one of the heads of the Mesivta in Warsaw. He wrote Kli Chemdah on the Torah and other works.",
+   "he": "הרב מאיר דן פלוצקי היה מרבני יהדות פולין בראשית המאה העשרים, ממייסדי אגודת ישראל בפולין, חבר מועצת גדולי התורה ומראשי המתיבתא בוורשה. חיבר את \"כלי חמדה\" על התורה וספרים נוספים."
+  },
+  "born": {
+   "year": 1866
+  },
+  "died": {
+   "year": 1928
+  }
+ },
+ "extra:רבי מאיר מלובלין": {
+  "about": {
+   "en": "Rabbi Meir of Lublin, known as the Maharam Lublin, was a rabbi, posek and commentator on the Talmud. He was born and died in Lublin. His responsa are known as Shut Maharam Lublin.",
+   "he": "רבי מאיר מלובלין, המכונה מהר\"ם לובלין, היה רב, פוסק ומפרש התלמוד. נולד בלובלין ונפטר בה. תשובותיו נקראות שו\"ת מהר\"ם לובלין."
+  },
+  "born": {
+   "year": 1558,
+   "place": "Lublin"
+  },
+  "died": {
+   "year": 1616,
+   "place": "Lublin"
+  }
+ },
+ "extra:רבי מאיר פוזנר": {
+  "about": {
+   "en": "Rabbi Meir Posner was the rabbi and head of the beit din of Königsberg and of Schottland near Danzig. He is the author of Beit Meir, which includes works on Orach Chaim, Yoreh De'ah and the Talmud.",
+   "he": "רבי מאיר פוזנר היה אב\"ד קניגסברג ושוטלנד שליד דנציג. חיבר את הספר \"בית מאיר\", ובו חלקים על אורח חיים, יורה דעה והש\"ס."
+  },
+  "born": {
+   "year": 1725
+  },
+  "died": {
+   "year": 1807
+  }
+ },
+ "extra:רבי מלאכי הכהן": {
+  "about": {
+   "en": "Rabbi Malachi HaCohen was an Italian rabbi and one of the leading rabbis of Livorno in the eighteenth century. He is known for Yad Malachi, his encyclopedic work on the rules of the Talmud.",
+   "he": "רבי מלאכי הכהן היה רב איטלקי, מגדולי רבני ליוורנו במאה השמונה עשרה. נודע בספרו \"יד מלאכי\", חיבור מקיף על כללי התלמוד."
+  },
+  "born": {
+   "year": 1700
+  },
+  "died": {
+   "year": 1771
+  }
+ },
+ "extra:רבי מלכיאל צבי טננבוים": {
+  "about": {
+   "en": "Rabbi Malkiel Tzvi HaLevi Tenenbaum was the rabbi of Lomza and one of the leading respondents of his generation. Born in Motele, he studied in the yeshivot of Volozhin and Eishishok, served as rabbi of Bodki, and from 1887 was rabbi of Lomza for twenty-three years. His responsa are Divrei Malkiel.",
+   "he": "הרב מלכיאל צבי הלוי טננבוים היה רבה של לומז'ה ומגדולי המשיבים בדורו. נולד במוטלה, למד בישיבות וולוז'ין ואיישישוק, כיהן ברבנות בודקי, ומשנת תרמ\"ז שימש כרבה של לומז'ה עשרים ושלוש שנים. תשובותיו נדפסו בספר \"דברי מלכיאל\"."
+  },
+  "born": {
+   "year": 1847,
+   "place": "Motele"
+  },
+  "died": {
+   "year": 1910
+  }
+ },
+ "extra:רבי מנחם מנדל קרוכמל": {
+  "about": {
+   "en": "Rabbi Menachem Mendel Krochmal was a prominent rabbi and leader in Eastern and Central Europe in the seventeenth century. He is known by the name of his responsa, Tzemach Tzedek.",
+   "he": "הרב מנחם מנדל קרוכמל היה רב ומנהיג בולט במזרח אירופה ובמרכזה במאה השבע עשרה. נודע על שם ספר השו\"ת שלו, \"צמח צדק\"."
+  },
+  "died": {
+   "year": 1661
+  }
+ },
+ "extra:רבי מנחם מנדל שניאורסון (הצמח צדק)": {
+  "about": {
+   "en": "Rabbi Menachem Mendel Schneersohn, called the Tzemach Tzedek after his work, was the third rebbe of the Chabad dynasty, leading it from 1827 until his death in 1866. His works include the responsa Tzemach Tzedek on Orach Chaim, Yoreh De'ah and Even HaEzer.",
+   "he": "רבי מנחם מנדל שניאורסון, המכונה \"הצמח צדק\" על שם ספרו, היה האדמו\"ר השלישי בשושלת חב\"ד, ועמד בראשה משנת תקפ\"ח ועד פטירתו בשנת תרכ\"ו. מספריו: שו\"ת \"צמח צדק\" על אורח חיים, יורה דעה ואבן העזר."
+  },
+  "born": {
+   "year": 1789
+  },
+  "died": {
+   "year": 1866
+  }
+ },
+ "extra:רבי מנחם עזריה (רמ\"ע) מפאנו": {
+  "about": {
+   "en": "Rabbi Menachem Azariah of Fano, known as the Rema MiFano, was a rabbi, posek and kabbalist, regarded as the greatest kabbalist of Italy. His works include Yonat Ilem.",
+   "he": "רבי מנחם עזריה מפאנו, המכונה הרמ\"ע מפאנו, היה רב, פוסק ומקובל, ונחשב לגדול המקובלים באיטליה. מספריו: \"יונת אלם\"."
+  },
+  "born": {
+   "year": 1548
+  },
+  "died": {
+   "year": 1620
+  }
+ },
+ "extra:רבי מנחם פנט": {
+  "about": {
+   "en": "Rabbi Menachem Mendel Pant (1818–1884) was the son of Rabbi Yechezkel Pant, author of Mareh Yechezkel, and the second Rebbe of Deesh. His book Avnei Tzedek was printed in Munkatch in 1886.",
+   "he": "רבי מנחם מנדל פנט (1818–1884) היה בנו של רבי יחזקאל פנט בעל המראה יחזקאל, והאדמו\"ר השני מדעעש. ספרו אבני צדק נדפס במונקאטש בשנת 1886."
+  },
+  "born": {
+   "year": 1818
+  },
+  "died": {
+   "year": 1884
+  }
+ },
+ "extra:רבי מנשה בן פורת": {
+  "about": {
+   "en": "Rabbi Menashe ben Porat, also known as Rabbi Menashe of Ilya, was a rabbi in Lithuania, a disciple of the Vilna Gaon, and a thinker. His works include Alfei Menashe.",
+   "he": "רבי מנשה בן פורת, הוא רבי מנשה מאיליה, היה רב בליטא, תלמיד הגר\"א והוגה דעות. מספריו: \"אלפי מנשה\"."
+  },
+  "born": {
+   "year": 1767
+  },
+  "died": {
+   "year": 1831
+  }
+ },
+ "extra:רבי מסעוד הכהן": {
+  "about": {
+   "en": "Rabbi Mas'ud HaKohen (1893–1950) was the rabbi of Tamoshent (Aïn Témouchent) in Algeria and head of the yeshiva there. He wrote the responsa Pirchei Kehunah, printed in Casablanca in 1948.",
+   "he": "הרב מסעוד הכהן (1893–1950) היה רבה של תמושנת שבאלג'יריה וראש הישיבה בעיר. חיבר את ספר השו\"ת פרחי כהונה, שנדפס בקזבלנקה בשנת 1948."
+  },
+  "born": {
+   "year": 1893
+  },
+  "died": {
+   "year": 1950
+  }
+ },
+ "extra:רבי מרדכי בנט (מהר\"ם בנט)": {
+  "about": {
+   "en": "Rabbi Mordechai Bennet, known as the Maharam Bennet, was the head of the beit din and rosh yeshiva of Nikolsburg and chief rabbi of Moravia. His works include Biur Mordechai.",
+   "he": "רבי מרדכי בנט, המכונה מהר\"ם בנט, היה אב\"ד וראש ישיבת ניקלשבורג ורבה הראשי של מוראביה. מספריו: \"ביאור מרדכי\"."
+  },
+  "born": {
+   "year": 1753
+  },
+  "died": {
+   "year": 1829
+  }
+ },
+ "extra:רבי מרדכי דוב טברסקי": {
+  "about": {
+   "en": "Rabbi Mordechai Dov Twersky (1839–1903) was a Chassidic Rebbe and the founder of the Hornosteipel dynasty. His book Emek She'eilah was printed in Piotrkow in 1872.",
+   "he": "רבי מרדכי דב טברסקי (1839–1903) היה אדמו\"ר חסידי ואבי שושלת חסידות הורניסטייפול. ספרו עמק שאלה נדפס בפיוטרקוב בשנת 1872."
+  },
+  "born": {
+   "year": 1839
+  },
+  "died": {
+   "year": 1903
+  }
+ },
+ "extra:רבי מרדכי יצחק איזיק רבינוביץ": {
+  "about": {
+   "en": "Rabbi Mordechai Yitzchak Isaac Rabinowitz (1856–1920) was a Lithuanian rabbi and darshan, born in Novo-Zagare. He served as rabbi of Ligum, Salant and Memel. His works include Hafla'ah SheBa'arachin, printed in Vilna in 1905, and Da'at Mordechai.",
+   "he": "רבי מרדכי יצחק אייזיק רבינוביץ (1856–1920), יליד זאגר החדשה, היה רב ודרשן ליטאי. כיהן כרבן של ליגום, סלנט וממל. מספריו: הפלאה שבערכין, שנדפס בווילנה בשנת 1905, ודעת מרדכי."
+  },
+  "born": {
+   "year": 1856,
+   "place": "Novo-Zagare"
+  },
+  "died": {
+   "year": 1920
+  }
+ },
+ "extra:רבי משה אבן חביב": {
+  "about": {
+   "en": "Rabbi Moshe ben Shlomo ibn Chaviv was Rishon LeZion and a rosh yeshiva in Jerusalem. His works include Kappot Temarim, Yom Teruah, Tosefet Yom HaKippurim and the responsa Maharam ibn Chaviv.",
+   "he": "רבי משה בן רבי שלמה אבן חביב היה הראשון לציון וראש ישיבה בירושלים. מספריו: \"כפות תמרים\", \"יום תרועה\", \"תוספת יום הכיפורים\" ושו\"ת מהר\"ם בן חביב."
+  },
+  "born": {
+   "year": 1654
+  },
+  "died": {
+   "year": 1696
+  }
+ },
+ "extra:רבי משה אליקים בריעה מקוז'ניץ": {
+  "about": {
+   "en": "Rabbi Moshe Elyakim Beriah Hopstein was the son of the Maggid of Kozhnitz and the second rebbe of the Kozhnitz Chasidic dynasty. He is also called the Be'er Moshe after his book. His works include Kehillat Moshe.",
+   "he": "רבי משה אליקים בריעה הופשטיין היה בנו של המגיד מקוז'ניץ והאדמו\"ר השני בשושלת קוז'ניץ. מכונה גם \"הבאר משה\" על שם ספרו. מספריו: \"קהילת משה\"."
+  },
+  "died": {
+   "year": 1828
+  }
+ },
+ "extra:רבי משה אלשקר": {
+  "about": {
+   "en": "Rabbi Moshe Alashkar, known as the Maharam Alashkar, was a leading Sephardic rabbi, posek and dayan of the generation of the expulsion from Spain. Born in Zamora, he died in Jerusalem. His responsa are known as Shut Maharam Alashkar.",
+   "he": "רבי משה אלשקר, המכונה מהר\"ם אלשקר, היה רב, פוסק ודיין ספרדי בולט בדור גירוש ספרד. נולד בסמורה ונפטר בירושלים. תשובותיו נקראות שו\"ת מהר\"ם אלשקר."
+  },
+  "born": {
+   "year": 1466,
+   "place": "Zamora, Spain"
+  },
+  "died": {
+   "year": 1542,
+   "place": "Jerusalem"
+  }
+ },
+ "extra:רבי משה בצלאל לוריא": {
+  "about": {
+   "en": "Rabbi Moshe Betzalel Luria was a Lithuanian rabbi who served as rabbi of several towns in Lithuania. He was a prolific author of commentary and novellae on the Babylonian Talmud; his works include Melekhet Choshev.",
+   "he": "רבי משה בצלאל לוריא היה רב ליטאי, ששימש ברבנות בכמה ערים בליטא. חיבר ספרים רבים של פירושים וחידושים על התלמוד הבבלי, ובהם \"מלאכת חושב\"."
+  },
+  "born": {
+   "year": 1834
+  },
+  "died": {
+   "year": 1914
+  }
+ },
+ "extra:רבי משה גרינוולד": {
+  "about": {
+   "en": "Rabbi Moshe Greenwald was one of the great rabbis of Hungary at the end of the nineteenth century. He is known for his work Arugat HaBosem, which includes responsa on Orach Chaim and Yoreh De'ah.",
+   "he": "הרב משה גרינוולד היה מגדולי רבני הונגריה בסוף המאה התשע עשרה. נודע בחיבורו \"ערוגת הבושם\", ובו תשובות על אורח חיים ויורה דעה."
+  },
+  "born": {
+   "year": 1853
+  },
+  "died": {
+   "year": 1910
+  }
+ },
+ "extra:רבי משה דנישבסקי": {
+  "about": {
+   "en": "Rabbi Moshe Danishevsky was a Lithuanian rabbi, the rabbi of Slobodka, and one of the founders and the chief administrator of the Knesset Beit Yitzchak yeshiva. He is the author of Be'er Moshe.",
+   "he": "רבי משה דנישבסקי היה רב ליטאי, רבה של סלובודקה, ממייסדי ישיבת \"כנסת בית יצחק\" ומנהלה הראשי. חיבר את הספר \"באר משה\"."
+  },
+  "born": {
+   "year": 1830,
+   "place": "Smorgon"
+  },
+  "died": {
+   "year": 1910,
+   "place": "Slobodka"
+  }
+ },
+ "extra:רבי משה הלוי מינץ": {
+  "about": {
+   "en": "Rabbi Moshe ben Yitzchak HaLevi Mintz, known as the Maharam Mintz, was one of the leaders of Ashkenazi Jewry in the fifteenth century (c. 1415 – c. 1480). He served as rabbi in a number of communities, among them Würzburg, Mainz, Ulm, Landau, Bamberg, Nuremberg and Posen. He wrote the responsa Shut Maharam Mintz, printed in Lemberg in 1851.",
+   "he": "רבי משה בן רבי יצחק הלוי מינץ, המכונה מהר\"ם מינץ, היה ממנהיגי יהדות אשכנז במאה החמש עשרה (בערך ה'קע\"ה–ה'ר\"ם). כיהן ברבנות בקהילות רבות, ובהן וירצבורג, מגנצא, אולם, לנדא, במברג, נירנברג ופוזן. חיבר את ספר שו\"ת מהר\"ם מינץ, שנדפס בלמברג בשנת 1851."
+  }
+ },
+ "extra:רבי משה זכות (רמ\"ז)": {
+  "about": {
+   "en": "Rabbi Moshe Zacuto, known as the Ramaz, was a rabbi, kabbalist and poet of Portuguese descent, born in Amsterdam. He served as rabbi of Mantua and as a rosh yeshiva there and in the Sephardic community of Venice, and was among the greatest kabbalists of seventeenth-century Italy. His works include Kol HaRamaz on the Mishnah.",
+   "he": "רבי משה זכות, הידוע בכינוי הרמ\"ז, היה רב, מקובל ומשורר ממוצא פורטוגזי, יליד אמסטרדם. כיהן כרב קהילת מנטובה וכראש ישיבה בה ובקהילת הספרדים בוונציה, ונחשב מגדולי המקובלים באיטליה במאה השבע עשרה. מספריו: \"קול הרמ\"ז\" על המשנה."
+  },
+  "born": {
+   "year": 1625,
+   "place": "Amsterdam"
+  },
+  "died": {
+   "year": 1697,
+   "place": "Mantua"
+  }
+ },
+ "extra:רבי משה חגיז": {
+  "about": {
+   "en": "Rabbi Moshe Chagiz was one of the sages of Jerusalem in the eighteenth century and among the leaders of the struggle against Sabbateanism. He died around 1750. His works include Shtei HaLechem and Eleh HaMitzvot.",
+   "he": "רבי משה חגיז היה מחכמי ירושלים במאה השמונה עשרה ומראשי הלוחמים בשבתאות. נפטר בסביבות שנת תק\"י. מספריו: \"שתי הלחם\" ו\"אלה המצות\"."
+  },
+  "born": {
+   "year": 1672
+  }
+ },
+ "extra:רבי משה חלאווה": {
+  "about": {
+   "en": "Rabbi Moshe Chalava, known as the Maharam Chalava, was a fourteenth-century Sephardic rabbi, one of the Rishonim, a commentator on the Babylonian Talmud and a posek. His novellae on Pesachim are known as Chiddushei Maharam Chalava.",
+   "he": "רבי משה חלאווה, הידוע כמהר\"ם חלאווה, היה רב ספרדי במאה הארבע עשרה, מן הראשונים, מפרש התלמוד הבבלי ופוסק הלכה. חידושיו על מסכת פסחים נקראים \"חידושי מהר\"ם חלאווה\"."
+  }
+ },
+ "extra:רבי משה חפץ": {
+  "about": {
+   "en": "Rabbi Moshe Chefetz (Moses Gentili) was a rabbi, author and poet who lived in Italy in the seventeenth century. His works include Melekhet Machshevet.",
+   "he": "רבי משה חפץ (באיטלקית: Moses Gentili) היה רב, מחבר ומשורר שחי באיטליה במאה השבע עשרה. מספריו: \"מלאכת מחשבת\"."
+  },
+  "born": {
+   "year": 1663
+  },
+  "died": {
+   "year": 1711
+  }
+ },
+ "extra:רבי משה יהושע לייב דיסקין": {
+  "about": {
+   "en": "Rabbi Moshe Yehoshua Yehudah Leib Diskin, known as the Maharil Diskin and as the Rav of Brisk, was a rabbi and posek (1818–1898). In the late nineteenth century he was one of the rabbis of Jerusalem and among the leaders of the Old Yishuv. His Torat Ohel Moshe was printed in Jerusalem in 1902.",
+   "he": "הרב משה יהושע יהודה לייב דיסקין, המכונה המהרי\"ל דיסקין והרב מבריסק, היה רב ופוסק (ה'תקע\"ט–ה'תרנ\"ח). בסוף המאה התשע עשרה היה מרבני ירושלים, ונמנה עם מנהיגי היישוב הישן. ספרו תורת אהל משה נדפס בירושלים בשנת 1902."
+  },
+  "born": {
+   "year": 1818
+  },
+  "died": {
+   "year": 1898
+  }
+ },
+ "extra:רבי משה כריף": {
+  "about": {
+   "en": "Rabbi Moshe Kraif (Charif) was one of the sages of Tunis; he died before the Hebrew year 5611 (1850/51). He wrote Be'er Moshe on Tractate Nazir, which was printed in Livorno in 1852.",
+   "he": "הרב משה כרייף היה מחכמי תוניס, ונפטר קודם שנת ה'תרי\"א. חיבר את הספר באר משה על מסכת נזיר, שנדפס בליוורנו בשנת 1852."
+  }
+ },
+ "extra:רבי משה מאט": {
+  "about": {
+   "en": "Rabbi Moshe Mat was one of the sages of Poland and a disciple of the Maharshal. He is the author of Mateh Moshe.",
+   "he": "רבי משה מת היה מחכמי פולין ותלמידו של המהרש\"ל. חיבר את הספר \"מטה משה\"."
+  },
+  "died": {
+   "year": 1606
+  }
+ },
+ "extra:רבי משה מרדכי אפשטיין": {
+  "about": {
+   "en": "Rabbi Moshe Mordechai Epstein was rosh yeshiva of the Knesset Yisrael yeshiva in Slobodka and later in Hebron, and a member of the Council of Torah Sages. His works include Levush Mordechai on several tractates of the Talmud, as well as responsa.",
+   "he": "הרב משה מרדכי אפשטיין היה ראש ישיבת \"כנסת ישראל\" בסלובודקה ובחברון וחבר מועצת גדולי התורה. מספריו: \"לבוש מרדכי\" על כמה מסכתות התלמוד ושו\"ת \"לבוש מרדכי\"."
+  },
+  "born": {
+   "year": 1866
+  },
+  "died": {
+   "year": 1933
+  }
+ },
+ "extra:רבי משה נחום ירושלמסקי": {
+  "about": {
+   "en": "Rabbi Moshe Nachum Yerushalimsky was a posek known for his many responsa. His responsa were printed as Be'er Moshe.",
+   "he": "הרב משה נחום ירושלמסקי היה פוסק הלכה, שנודע בתשובותיו הרבות. תשובותיו נדפסו בספר \"באר משה\"."
+  },
+  "born": {
+   "year": 1855
+  },
+  "died": {
+   "year": 1916
+  }
+ },
+ "extra:רבי משה סוקולובסקי": {
+  "about": {
+   "en": "Rabbi Moshe Sokolovsky was a Lithuanian rosh yeshiva who headed the Torat Chesed yeshiva in Brisk. He became known in the yeshiva world by the name of his book, Imrei Moshe.",
+   "he": "רבי משה סוקולובסקי היה ראש ישיבה ליטאי, ועמד בראש ישיבת \"תורת חסד\" בבריסק. נודע בעולם הישיבות על שם ספרו \"אמרי משה\"."
+  },
+  "born": {
+   "year": 1868,
+   "place": "Rozhinoy"
+  },
+  "died": {
+   "year": 1931,
+   "place": "Brisk"
+  }
+ },
+ "extra:רבי משה רוזין": {
+  "about": {
+   "en": "Rabbi Moshe Rosen was a Lithuanian-born American rabbi, president of the Agudath HaRabbanim of the United States and Canada, and son-in-law of Rabbi Hillel David HaKohen Trivosh. He is the author of Nezer HaKodesh on many tractates of the Talmud.",
+   "he": "הרב משה רוזין היה רב ליטאי-אמריקאי, נשיא אגודת הרבנים דארצות הברית וקנדה וחתנו של הרב הלל דוד הכהן טריווש. חיבר את ספרי \"נזר הקודש\" על מסכתות רבות בתלמוד."
+  },
+  "born": {
+   "year": 1871
+  },
+  "died": {
+   "year": 1957
+  }
+ },
+ "extra:רבי משה שיק": {
+  "about": {
+   "en": "Rabbi Moshe Schick, known as the Maharam Schick, was the leading disciple of the Chatam Sofer. He served as rabbi of Jergin and then as rabbi of Chust and head of its great yeshiva, and was the foremost posek of Hungary in his day. His works include responsa on all four sections of the Shulchan Arukh and Maharam Schick on the Taryag Mitzvot.",
+   "he": "הרב משה שיק, הנודע בכינוי מהר\"ם שיק, היה תלמידו המובהק של החת\"ם סופר. כיהן כאב\"ד ירגין ואחר כך כגאב\"ד חוסט וראש הישיבה הגדולה בה, והיה גדול פוסקי הונגריה בימיו. מספריו: שו\"ת מהר\"ם שיק על ארבעת חלקי השולחן ערוך, ומהר\"ם שיק על תרי\"ג מצוות."
+  },
+  "born": {
+   "year": 1807
+  },
+  "died": {
+   "year": 1879
+  }
+ },
+ "extra:רבי משולם פייבוש הלר": {
+  "about": {
+   "en": "Rabbi Meshulam Feivush Heller of Zbarazh was one of the Chassidic rebbes of the movement's earliest period. He wrote Yosher Divrei Emet, one of the first works of Chassidic teaching. He passed away in 1794.",
+   "he": "רבי משולם פייבוש הלוי הלר מזבארז' היה מאדמו\"רי החסידות בתקופתה הראשונה. חיבר את הספר \"יושר דברי אמת\", מן הספרים הראשונים של תורת החסידות. נפטר בכ' בכסלו תקנ\"ה (1794)."
+  },
+  "died": {
+   "year": 1794
+  }
+ },
+ "extra:רבי נחום ברוך גינצבורג": {
+  "about": {
+   "en": "Rabbi Nachum Baruch Ginzburg was a Lithuanian rabbi, born in Ponevezh in 1882. He was the last rabbi of Janova before the Holocaust and headed the association of rabbis in Lithuania. He wrote the Mekor Baruch series of sefarim. He was killed in the Holocaust in 1941, in a forest near Janova.",
+   "he": "רבי נחום ברוך גינצבורג, יליד פוניבז' (תרמ\"ב, 1882), היה רב ליטאי, רבה האחרון של יאנובה לפני השואה, ועמד בראש אגודת הרבנים בליטא. חיבר את סדרת הספרים \"מקור ברוך\". נספה בשואה בח' באב תש\"א (1941), ביער סמוך ליאנובה."
+  },
+  "born": {
+   "year": 1882,
+   "place": "Ponevezh"
+  },
+  "died": {
+   "year": 1941,
+   "place": "near Janova, Lithuania"
+  }
+ },
+ "extra:רבי נחום וידנפלד": {
+  "about": {
+   "en": "Rabbi Nachum Weidenfeld (1875–1939) was the rabbi of Dąbrowa Tarnowska in Galicia. He was counted among the leading respondents to halachic questions in Galicia in his time, and his responsa were published as Chazon Nachum.",
+   "he": "הרב נחום ויידנפלד (תרל\"ה – ד' בכסלו ת\"ש) היה רבה של דומברובה שבגליציה, ונמנה עם גדולי המשיבים בגליציה בדורו. תשובותיו נדפסו בספר שו\"ת \"חזון נחום\"."
+  },
+  "born": {
+   "year": 1875
+  },
+  "died": {
+   "year": 1939
+  }
+ },
+ "extra:רבי נחמיה הלוי בירך גינזבורג מדוברובנה": {
+  "about": {
+   "en": "Rabbi Nechemiah HaLevi Beirach Ginzburg of Dubrovna (1788–1852) was a rabbi, commentator and posek. His halachic work Divrei Nechemiah, on Orach Chaim, Yoreh Deah and Even HaEzer, was printed in Vilna in 1866–1869.",
+   "he": "הרב נחמיה הלוי בירך גינזבורג מדוברובנה (ה'תקמ\"ח–ה'תרי\"ב) היה רב, פרשן ופוסק. ספרו דברי נחמיה על אורח חיים, יורה דעה ואבן העזר נדפס בווילנה בשנים 1866–1869."
+  },
+  "born": {
+   "year": 1788
+  },
+  "died": {
+   "year": 1852
+  }
+ },
+ "extra:רבי נסים גירונדי (הר\"ן)": {
+  "about": {
+   "en": "Rabbi Nissim ben Reuven Gerondi (the Ran) was one of the Rishonim of Spain in the fourteenth century, living from about 1315 until the end of 1375 or the start of 1376. A posek and one of the great Talmud commentators, he wrote the accepted commentary on the Rif, and his works remain a foundation of in-depth Talmud and halachah study. He was also learned in science, philosophy and medicine, and Rabbi Yosef Karo named him among the leading poskim in the introduction to his Beit Yosef.",
+   "he": "רבי נסים בן ראובן גירונדי (הר\"ן) היה מראשוני ספרד במאה הארבע עשרה (נולד בערך ה'ע\"ה, נפטר בט' בשבט ה'קל\"ו). פוסק ומגדולי פרשני התלמוד, ופירושו הוא המקובל שבין פרשני הרי\"ף; חיבוריו משמשים עד היום יסוד ללימוד העיוני בתלמוד ובהלכה. היה בקיא גם במדעים, בפילוסופיה וברפואה, ורבי יוסף קארו מנה אותו בהקדמת \"בית יוסף\" בין הפוסקים החשובים."
+  }
+ },
+ "extra:רבי נתן בורג'יל": {
+  "about": {
+   "en": "Rabbi Natan Bourguiel (c. 1720–1791) was among the great rabbis of Tunisia in his day, serving as head of the rabbinical court of Tunis and chief of Tunisia's rabbis. He wrote Chok Natan on Seder Kodashim; his Meorot Natan was printed in Tunisia in 1903.",
+   "he": "הרב נתן בורג'יל (בערך ת\"פ – חשוון תקנ\"ב) היה מגדולי רבני תוניסיה בזמנו, אב בית הדין של תוניס וראש רבני תוניסיה. חיבר את הספר \"חק נתן\" על סדר קדשים; ספרו \"מאורות נתן\" נדפס בתוניסיה בשנת 1903."
+  },
+  "died": {
+   "year": 1791
+  }
+ },
+ "extra:רבי נתן נטע שפירא מקרקוב": {
+  "about": {
+   "en": "Rabbi Natan Nata Shapira of Kraków (c. 1584–1633) was one of the rabbis of Poland and among the foremost kabbalists of his time. He is known by the name of his book, Megaleh Amukot, which was printed in Lublin in 1884.",
+   "he": "רבי נתן נטע שפירא מקרקוב (בערך ה'שמ\"ה–ה'שצ\"ג) היה מרבני פולין ומגדולי המקובלים בדורו. הוא מכונה על שם ספרו מגלה עמוקות, שנדפס בלובלין בשנת 1884."
+  },
+  "died": {
+   "year": 1633
+  }
+ },
+ "extra:רבי עוזיאל אלחאייק": {
+  "about": {
+   "en": "Rabbi Uziel Alchaik (c. 1740 – c. 1818) was a rabbi and dayan of Tunisian Jewry. His writings, among them Mishkanot HaRo'im, are an important historical source on the life of the Jewish communities of Tunisia.",
+   "he": "הרב עוזיאל אלחאייק (בערך ה'ת\"ק – בערך ה'תקע\"ח) היה רב ודיין ביהדות תוניסיה. כתביו, ובהם \"משכנות הרועים\", הם מקור היסטורי חשוב לחיי הקהילות היהודיות בתוניסיה."
+  }
+ },
+ "extra:רבי עזרא אלטשולר": {
+  "about": {
+   "en": "Rabbi Ezra Altshuler (1858–1938) was a Lithuanian rabbi who served several communities in Lithuania and wrote prolifically on Torah subjects. His best-known work is Takanat Ezra on Tractate Me'ilah and on the laws of me'ilah in the Rambam's Mishneh Torah.",
+   "he": "הרב עזרא אלטשולר (כ\"ה בשבט תרי\"ח – ח' באייר תרצ\"ח) היה רב ליטאי ששימש ברבנות כמה קהילות בליטא, ומחבר פורה של ספרות תורנית. ספרו הידוע ביותר הוא \"תקנת עזרא\" על מסכת מעילה ועל הלכות מעילה ברמב\"ם."
+  },
+  "born": {
+   "year": 1858
+  },
+  "died": {
+   "year": 1938
+  }
+ },
+ "extra:רבי עזרא הכהן טראב מסלתון": {
+  "about": {
+   "en": "Rabbi Ezra HaKohen Maslaton Trab was a rosh yeshiva and head of the rabbinical court in Damascus. He was also a mohel, a darshan and an author, and he died in 1920. His book Sha'arei Ezra was printed in Jerusalem in 1906.",
+   "he": "הרב עזרא הכהן מסלתון טראב היה ראש ישיבה ואב בית דין בדמשק, וכן מוהל, דרשן ומחבר ספרים. נפטר בשנת ה'תר\"ף. ספרו שערי עזרה נדפס בירושלים בשנת 1906."
+  },
+  "died": {
+   "year": 1920
+  }
+ },
+ "extra:רבי עזריה פיג'ו": {
+  "about": {
+   "en": "Rabbi Azariah Piccio (1579–1647) was one of the sages of seventeenth-century Italy, a rabbi, posek and darshan. He wrote Gidulei Terumah and Binah LeIttim.",
+   "he": "רבי עזריה פיג'ו (ה'של\"ט – א' באדר א' ה'ת\"ז) היה מחכמי איטליה במאה השבע עשרה, רב, פוסק ודרשן. חיבר את הספרים \"גידולי תרומה\" ו\"בינה לעיתים\"."
+  },
+  "born": {
+   "year": 1579
+  },
+  "died": {
+   "year": 1647
+  }
+ },
+ "extra:רבי עמרם בלום": {
+  "about": {
+   "en": "Rabbi Amram Blum (1834–1907) was a Hungarian rabbi and rosh yeshiva, one of the leading halachic authorities of Hungarian Jewry at the turn of the twentieth century. He is known for his responsa Beit She'arim.",
+   "he": "הרב עמרם בלום (תקצ\"ד – כ\"ו באלול תרס\"ז) היה רב וראש ישיבה בהונגריה, מגדולי פוסקי ההלכה של יהדות הונגריה בסוף המאה התשע עשרה ובראשית המאה העשרים. נודע בספר השו\"ת \"בית שערים\"."
+  },
+  "born": {
+   "year": 1834
+  },
+  "died": {
+   "year": 1907
+  }
+ },
+ "extra:רבי פארוז קרסינטי": {
+  "about": {
+   "en": "Rabbi Pariz Keresinti (1785–1850) was a posek from among the sages of Tlemcen who later served as rosh yeshiva, head of the rabbinical court and rabbi of Oran in Algeria. His Gushpanka DeMalka, with derashot and novellae on the Talmud and the Rambam, was printed in Livorno in 1861.",
+   "he": "הרב פארוז קרסינטי (תקמ\"ה – תר\"י) היה פוסק מחכמי תלמסאן, ולאחר מכן כיהן כראש ישיבה, אב בית דין ורבה של אוראן שבאלג'יריה. ספרו \"גושפנקא דמלכא\", ובו דרשות וחידושים על הש\"ס ועל הרמב\"ם, נדפס בליוורנו בשנת תרכ\"א."
+  },
+  "born": {
+   "year": 1785
+  },
+  "died": {
+   "year": 1850
+  }
+ },
+ "extra:רבי פנחס אפשטיין": {
+  "about": {
+   "en": "Rabbi Pinchas Epstein was the head of the rabbinical court (ravad) of the Edah HaChareidit in Jerusalem. His work Mincha Chareiva was printed in Jerusalem in 1923. He passed away in December 1969.",
+   "he": "הרב פנחס אפשטיין היה ראב\"ד העדה החרדית בירושלים. ספרו \"מנחה חריבה\" נדפס בירושלים בשנת תרפ\"ג. נפטר בי\"ז בטבת תש\"ל (1969)."
+  },
+  "died": {
+   "year": 1969
+  }
+ },
+ "extra:רבי פנחס הלוי הורוויץ": {
+  "about": {
+   "en": "Rabbi Pinchas HaLevi Horowitz (1731–1805) was the rabbi of Frankfurt am Main and a disciple of the Maggid of Mezritch. He is known as the Ba'al HaHafla'ah after his work Hafla'ah; his other works include HaMakneh, Givat Pinchas and Panim Yafot. His brother was Rabbi Shmuel Shmelke of Nikolsburg, and his best-known student was the Chatam Sofer.",
+   "he": "הרב פנחס הלוי הורוויץ (תצ\"א – ד' בתמוז תקס\"ה) היה רבה של פרנקפורט דמיין ומתלמידי המגיד ממזריטש. נודע בכינוי \"בעל ההפלאה\" על שם חיבורו, ומספריו האחרים: \"המקנה\", \"גבעת פנחס\" ו\"פנים יפות\". אחיו היה רבי שמואל שמעלקא מניקלשבורג, ותלמידו המפורסם היה ה\"חתם סופר\"."
+  },
+  "born": {
+   "year": 1731
+  },
+  "died": {
+   "year": 1805
+  }
+ },
+ "extra:רבי פראג'י עלוש": {
+  "about": {
+   "en": "Rabbi Faraji Alloush (1854–1921) was a Tunisian rabbi, dayan and rosh yeshiva who served as rabbi of the city of Gabès and head of its rabbinical court. His Ohev Mishpat was printed in Djerba in 1936.",
+   "he": "הרב פראג'י עלוש (תרי\"ד – י\"ט בכסלו תרפ\"א) היה רב, דיין וראש ישיבה בתוניסיה, ששימש כרבה של העיר גאבס וכאב בית הדין שלה. ספרו \"אוהב משפט\" נדפס בג'רבה בשנת 1936."
+  },
+  "born": {
+   "year": 1854
+  },
+  "died": {
+   "year": 1921
+  }
+ },
+ "extra:רבי צבי הירש אורנשטיין": {
+  "about": {
+   "en": "Rabbi Tzvi Hirsch Orenstein (1816–1888), known by his initials as Ratzah, was a Galician rabbi who served as rabbi of Brisk, Rzeszów and Lviv. He wrote the responsa Birkat Ratzah.",
+   "he": "רבי צבי הירש אורנשטיין (רצ\"ה; תקע\"ו – ט' בניסן תרמ\"ח) היה רב בגליציה, רבן של בריסק, רישא ולבוב, ומחבר ספר השו\"ת \"ברכת רצ\"ה\"."
+  },
+  "born": {
+   "year": 1816
+  },
+  "died": {
+   "year": 1888
+  }
+ },
+ "extra:רבי צבי הירש בוצ'קו": {
+  "about": {
+   "en": "Rabbi Tzvi Hirsch Bushka (Butchko), also known as Reb Hershele Zamoshcher (1740–1807), was a well-known posek in Poland and Germany. He served as rabbi of Tyszowce, Hotzenplotz, Brody and Glogau, and was the last rabbi of the united communities of Altona, Hamburg and Wandsbek. He wrote the responsa Tiferet Tzvi.",
+   "he": "רבי צבי הירש בושקא (בוצ'קו), הנקרא גם ר' הערשל'י זאמושטשער (ה'ת\"ק–ה'תקס\"ז), היה פוסק נודע בפולין ובגרמניה. כיהן ברבנות טישווייץ, הוצנפלץ, ברודי וגלוגא, והיה הרב האחרון של הקהילות המאוחדות אלטונא, המבורג ווונדסבק. חיבר את ספר השו\"ת תפארת צבי."
+  },
+  "born": {
+   "year": 1740
+  },
+  "died": {
+   "year": 1807
+  }
+ },
+ "extra:רבי צבי הירש הלר": {
+  "about": {
+   "en": "Rabbi Tzvi Hirsch Heller (1776–1834), known as Reb Hirsch Charif, was a rosh yeshiva in Brody and rabbi of Ungvar and Bonyhád; in the last months of his life he was rabbi of Óbuda. He is known for his work Tiv Gittin.",
+   "he": "רבי צבי הירש הלר (נודע בכינוי ר' צבי הירש חריף; תקל\"ו – כ\"ה בתשרי תקצ\"ה) היה ראש ישיבה בברודי ורב באונגוואר ובבוניהאד, ובחודשי חייו האחרונים רבה של אובן ישן. נודע בספרו \"טיב גיטין\"."
+  },
+  "born": {
+   "year": 1776
+  },
+  "died": {
+   "year": 1834
+  }
+ },
+ "extra:רבי צבי הירש מנדבורנא": {
+  "about": {
+   "en": "Rabbi Tzvi Hirsch of Nadvorna (c. 1740–1802) was a Chassidic rebbe of the third generation of Chassidut, a disciple of the Maggid of Mezritch and of Rabbi Yechiel Michel of Zlotchov. His Alfa Beita was printed in Warsaw in 1878.",
+   "he": "רבי צבי הירש מנדבורנה (בערך ת\"ק – כ' בסיוון תקס\"ב) היה אדמו\"ר בדור השלישי לחסידות, מתלמידי המגיד ממזריטש ורבי יחיאל מיכל מזלוטשוב. ספרו \"אלפא ביתא\" נדפס בוורשה בשנת תרל\"ח."
+  },
+  "died": {
+   "year": 1802
+  }
+ },
+ "extra:רבי צבי יחזקאל מיכלזון": {
+  "about": {
+   "en": "Rabbi Tzvi Yechezkel Michelson (1863–1942), known as the Plonsker Rav, was a Polish rabbi, writer and editor. He wrote works of halachah and aggadah, biographies of rabbis and bibliographical studies; among his books are the responsa Tirosh VeYitzhar and Beit Yechezkel. He was killed in the Holocaust.",
+   "he": "הרב צבי יחזקאל מיכלסון (ט' בשבט תרכ\"ג – 1942), הידוע כ\"הרב מפלונסק\", היה רב, סופר ועורך בפולין. חיבר ספרי הלכה ואגדה, תולדות רבנים ועבודות ביבליוגרפיה, ובהם שו\"ת \"תירוש ויצהר\" ו\"בית יחזקאל\". נספה בשואה."
+  },
+  "born": {
+   "year": 1863
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי צבי יחזקאל מיכלסון": {
+  "about": {
+   "en": "Rabbi Tzvi Yechezkel Michelson (1863–1942), known as the Plonsker Rav, was a Polish rabbi, writer and editor. He wrote works of halachah and aggadah, biographies of rabbis and bibliographical studies; among his books are Beit Yechezkel and the responsa Tirosh VeYitzhar. He was killed in the Holocaust.",
+   "he": "הרב צבי יחזקאל מיכלסון (ט' בשבט תרכ\"ג – 1942), הידוע כ\"הרב מפלונסק\", היה רב, סופר ועורך בפולין. חיבר ספרי הלכה ואגדה, תולדות רבנים ועבודות ביבליוגרפיה, ובהם \"בית יחזקאל\" ושו\"ת \"תירוש ויצהר\". נספה בשואה."
+  },
+  "born": {
+   "year": 1863
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי צדוק הכהן מלובלין": {
+  "about": {
+   "en": "Rabbi Tzadok HaKohen Rabinowitz of Lublin (1823–1900) was a Torah scholar and thinker who wrote prolifically in Chassidut and halachah. His thought joins Talmudic learning and original interpretation with Kabbalah and Chassidut. He followed the paths of Izhbitza-Radzin and of Rabbi Yehudah Leib Eiger of Lublin, and also studied astronomy, geometry and algebra. His works include Tzidkat HaTzaddik, Resisei Lailah, Divrei Sofrim and Dover Tzedek.",
+   "he": "רבי צדוק הכהן רבינוביץ' מלובלין (כ\"ב בשבט תקפ\"ג – ט' באלול תר\"ס) היה תלמיד חכם, הוגה ומחבר פורה בחסידות ובהלכה. בהגותו משולבות למדנות ופרשנות מקורית עם תורת הקבלה והחסידות. דרכו קשורה לחסידות איזביצה־ראדזין ולחסידות לובלין של רבי יהודה לייב איגר, ועסק גם באסטרונומיה, בהנדסה ובאלגברה. מספריו: \"צדקת הצדיק\", \"רסיסי לילה\", \"דברי סופרים\" ו\"דובר צדק\"."
+  },
+  "born": {
+   "year": 1823
+  },
+  "died": {
+   "year": 1900
+  }
+ },
+ "extra:רבי צדקה חוצין": {
+  "about": {
+   "en": "Rabbi Tzadka Chutzin (1876–1961) was a dayan of the rabbinical court of the Sephardic Edah HaChareidit in Jerusalem and founded the Shemesh Tzedakah synagogue there. He was a student of Rabbi Yosef Chaim of Baghdad. His Tzedakah UMishpat was printed in Jerusalem in 1926.",
+   "he": "הרב צדקה חוצין (1876–1961) היה דיין בבית הדין של העדה החרדית הספרדית בירושלים ומייסד בית הכנסת \"שמש צדקה\" בעיר, מתלמידי רבי יוסף חיים מבגדאד. ספרו \"צדקה ומשפט\" נדפס בירושלים בשנת תרפ\"ו."
+  },
+  "born": {
+   "year": 1876
+  },
+  "died": {
+   "year": 1961
+  }
+ },
+ "extra:רבי רפאל אנקווה": {
+  "about": {
+   "en": "Rabbi Raphael Ankawa (1847–1935) was a renowned thinker, commentator and posek in Morocco, regarded as one of the most important Moroccan rabbis of the modern era. He was the first to be appointed Chief Rabbi of Morocco. His works include Karnei Re'em and Pa'amonei Zahav.",
+   "he": "רבי רפאל אנקווה (ב' בטבת תר\"ח – ד' באב תרצ\"ה) היה הוגה, פרשן ופוסק הלכה נודע במרוקו, ונחשב מחשובי רבני מרוקו בעת החדשה. הוא היה הראשון שנתמנה לרב הראשי של מרוקו. מספריו: \"קרני רא\"ם\" ו\"פעמוני זהב\"."
+  },
+  "born": {
+   "year": 1847
+  },
+  "died": {
+   "year": 1935
+  }
+ },
+ "extra:רבי רפאל ברדוגו": {
+  "about": {
+   "en": "Rabbi Raphael Berdugo (1747–1821), known as the Malach Raphael, was a leading commentator and posek, a kabbalist and darshan. He belonged to the Berdugo family, a line of rabbis and dayanim known in Morocco and especially in Meknes since the seventeenth century. His Mishpatim Yesharim was printed in Krakow in 1891.",
+   "he": "רבי רפאל בירדוגו (תק\"ז – הושענא רבה תקפ\"ב), הידוע בכינוי \"המלאך רפאל\", היה מגדולי הפרשנים והפוסקים, מקובל ודרשן. בן למשפחת בירדוגו, שושלת רבנים ודיינים במרוקו ובייחוד במקנס מאז המאה השבע עשרה. ספרו \"משפטים ישרים\" נדפס בקרקוב בשנת תרנ\"א."
+  },
+  "born": {
+   "year": 1747
+  },
+  "died": {
+   "year": 1821
+  }
+ },
+ "extra:רבי רפאל יום טוב ליפמן היילפרין": {
+  "about": {
+   "en": "Rabbi Raphael Yom Tov Lipman Heilprin (1816–1879), called Reb Lipale, was a Lithuanian rabbi who served as rabbi of several cities in Lithuania and Poland, and died in Białystok. He is known for his responsa Oneg Yom Tov.",
+   "he": "רבי רפאל יום טוב ליפמן היילפרין (תקע\"ו – ו' בשבט תרל\"ט), המכונה ר' ליפאלע, היה רב ליטאי שכיהן ברבנות ערים שונות בליטא ובפולין, ונפטר בביאליסטוק. נודע על שם ספר השו\"ת שלו \"עונג יום טוב\"."
+  },
+  "born": {
+   "year": 1816
+  },
+  "died": {
+   "year": 1879,
+   "place": "Białystok"
+  }
+ },
+ "extra:רבי רפאל מילדולה": {
+  "about": {
+   "en": "Chacham Raphael ben Moshe Chizkiyah Meldola (1754–1828) was the rabbi of the Spanish and Portuguese Jewish community in London. He wrote Chuppat Chatanim, on the laws of marriage, which was printed in Warsaw in 1875.",
+   "he": "חכם רפאל בן משה חזקיה מלדולה (ה'תקי\"ד–ה'תקפ\"ח) היה רבה של קהילת היהודים הספרדים והפורטוגזים בלונדון. חיבר את ספר הלכות הנישואין חופת חתנים, שנדפס בוורשה בשנת 1875."
+  },
+  "born": {
+   "year": 1754
+  },
+  "died": {
+   "year": 1828
+  }
+ },
+ "extra:רבי רפאל עמנואל חי ריקי (ה'משנת חסידים')": {
+  "about": {
+   "en": "Rabbi Raphael Immanuel Chai Ricchi (1687–1743) was an Italian rabbi, commentator on the Mishnah, kabbalist and paytan, born in Ferrara. He is best known for Mishnat Chassidim, a widely used work that sets out the Kabbalah of the Arizal in a systematic way. His Yosher Levav was printed in Kraków in 1890.",
+   "he": "רבי רפאל עמנואל חי ריקי (ה'תמ\"ז–ה'תק\"ג), יליד פרארה, היה רב איטלקי, פרשן המשנה, מקובל ופייטן. נודע בעיקר בזכות ספרו משנת חסידים, חיבור יסוד רב השפעה המציג באופן שיטתי את קבלת האר\"י. ספרו יושר לבב נדפס בקרקוב בשנת 1890."
+  },
+  "born": {
+   "year": 1687,
+   "place": "Ferrara"
+  },
+  "died": {
+   "year": 1743
+  }
+ },
+ "extra:רבי שאול בראך": {
+  "about": {
+   "en": "Rabbi Shaul Brach (1865–1940) was a posek in Hungary and Czechoslovakia who served as head of the rabbinical court of Nagymegyer (Magendorf), Nagykároly and Kassa. His works include Shaul Sha'al, Dvar HaMelukhah and Mishmeret Elazar.",
+   "he": "הרב שאול בראך (כ\"ט בשבט תרכ\"ה – כ\"ו בשבט ת\"ש) היה פוסק בהונגריה ובצ'כוסלובקיה, אב בית דין במאגענדארף, בקרולי ובקאשוי. מספריו: \"שאול שאל\", \"דבר המלוכה\" ו\"משמרת אלעזר\"."
+  },
+  "born": {
+   "year": 1865
+  },
+  "died": {
+   "year": 1940
+  }
+ },
+ "extra:רבי שאול ישועה אביטבול": {
+  "about": {
+   "en": "Rabbi Shaul Yeshua Abitbol (1739–1809) was a dayan and the chief rabbi of the city of Sefrou in Morocco. His Avnei Shayish was printed in Jerusalem in 1930.",
+   "he": "הרב שאול ישועה אביטבול (תצ\"ט – כ\"ה באלול תקס\"ט) היה דיין ורבה הראשי של העיר צפרו שבמרוקו. ספרו \"אבני שיש\" נדפס בירושלים בשנת תר\"ץ."
+  },
+  "born": {
+   "year": 1739
+  },
+  "died": {
+   "year": 1809
+  }
+ },
+ "extra:רבי שבתי הכהן (הש\"ך)": {
+  "about": {
+   "en": "Rabbi Shabbetai HaKohen (1622–1663), known as the Shach, was a rabbi and posek, author of the Siftei Kohen (Shach) commentary on the Shulchan Aruch. His other works include Po'el Tzedek and Takfo Kohen.",
+   "he": "רבי שבתי הכהן (ה'שפ\"ב – א' באדר א' ה'תכ\"ג), המכונה הש\"ך, היה רב ופוסק הלכה, מחבר פירוש \"שפתי כהן\" (ש\"ך) על השולחן ערוך. מספריו האחרים: \"פועל צדק\" ו\"תקפו כהן\"."
+  },
+  "born": {
+   "year": 1622
+  },
+  "died": {
+   "year": 1663
+  }
+ },
+ "extra:רבי שלום מרדכי שבדרון": {
+  "about": {
+   "en": "Rabbi Shalom Mordechai HaKohen Schwadron (1835–1911), known as the Maharsham of Berezhany, was a famous rabbi and posek in Galicia. His works include the responsa Shut Maharsham and Da'at Torah.",
+   "he": "רבי שלום מרדכי הכהן שבדרון (כ\"ז בניסן תקצ\"ה – ט\"ז בשבט תרע\"א), הידוע בכינויו המהרש\"ם מברז'אן, היה רב ופוסק מפורסם בגליציה. מספריו: שו\"ת מהרש\"ם ו\"דעת תורה\"."
+  },
+  "born": {
+   "year": 1835
+  },
+  "died": {
+   "year": 1911
+  }
+ },
+ "extra:רבי שלמה אבן דנאן": {
+  "about": {
+   "en": "Rabbi Shlomo Ibn Danan (1848–1928) was head of the rabbinical court and chief rabbi of Fez, and one of the great rabbis of Moroccan Jewry. His Asher LiShlomo was printed in Jerusalem in 1906.",
+   "he": "הרב שלמה אבן דנאן (ט' בסיון תר\"ח – כ\"ח בחשוון תרפ\"ט) היה אב בית הדין ורבה הראשי של פאס שבמרוקו, מגדולי רבני יהדות מרוקו. ספרו \"אשר לשלמה\" נדפס בירושלים בשנת תרס\"ו."
+  },
+  "born": {
+   "year": 1848
+  },
+  "died": {
+   "year": 1928
+  }
+ },
+ "extra:רבי שלמה אליעזר אלפנדרי": {
+  "about": {
+   "en": "Rabbi Shlomo Eliezer Alfandari, known as the Saba Kadisha, was a posek and kabbalist who served as Chacham Bashi (chief rabbi) of Damascus and later of Safed. He passed away in 1930. His responsa were printed as Shut Maharsha Alfandari.",
+   "he": "הרב שלמה אליעזר אלפנדרי, הידוע בכינוי \"הסבא קדישא\", היה פוסק ומקובל, החכם באשי של דמשק ולאחר מכן של צפת. נפטר בכ\"ב באייר תר\"ץ (1930). תשובותיו נדפסו בספר שו\"ת מהר\"ש אלפנדרי."
+  },
+  "died": {
+   "year": 1930
+  }
+ },
+ "extra:רבי שלמה אפרים לונטשיץ (ה'כלי יקר')": {
+  "about": {
+   "en": "Rabbi Shlomo Ephraim of Luntschitz (1550–1619), known as the Kli Yakar after his commentary on the Torah, was a rabbi, darshan, rosh yeshiva and head of the rabbinical court in Prague in the days of the Maharal and the Shelah. The Kli Yakar, often a reworking of his weekly sermons, became one of the pillars of Torah commentary. His other works include Olelot Ephraim, Orach LeChayim and Siftei Da'at.",
+   "he": "רבי שלמה אפרים מלונטשיץ (ה'ש\"י – ז' באדר ה'שע\"ט), המכונה \"כלי יקר\" על שם פירושו לתורה, היה רב, דרשן, ראש ישיבה ואב בית דין בפראג, בימי המהר\"ל והשל\"ה. פירושו \"כלי יקר\", שנבנה פעמים רבות מדרשותיו השבועיות, נעשה מעמודי התווך של פרשנות המקרא. מספריו האחרים: \"עוללות אפרים\", \"אורח לחיים\" ו\"שפתי דעת\"."
+  },
+  "born": {
+   "year": 1550
+  },
+  "died": {
+   "year": 1619
+  }
+ },
+ "extra:רבי שלמה דאנה": {
+  "about": {
+   "en": "Rabbi Shlomo Dana (1850–1913) was one of the great rabbis of Tunisia. He founded and headed the Chevrat HaTalmud yeshiva in Tunis. His Shalmei Todah was printed in Tunisia in 1918.",
+   "he": "הרב שלמה דאנה (תר\"י – כ\"ט בסיוון תרע\"ג) היה מגדולי רבני תוניסיה, מייסד ישיבת \"חברת התלמוד\" בתוניס וראשה. ספרו \"שלמי תודה\" נדפס בתוניסיה בשנת 1918."
+  },
+  "born": {
+   "year": 1850
+  },
+  "died": {
+   "year": 1913
+  }
+ },
+ "extra:רבי שלמה דרימר": {
+  "about": {
+   "en": "Rabbi Shlomo Dreimer (c. 1800–1872) was a rabbi and posek, one of the great rabbis of Galician Jewry in his generation. He wrote Yashresh Yaakov on Tractate Yevamot and the responsa Beit Shlomo.",
+   "he": "רבי שלמה דרימר (בערך ת\"ק – כ\"ב בתשרי תרל\"ג) היה רב ופוסק, מגדולי רבני גליציה בדורו. חיבר את \"ישרש יעקב\" על מסכת יבמות ואת שו\"ת \"בית שלמה\"."
+  },
+  "died": {
+   "year": 1872
+  }
+ },
+ "extra:רבי שלמה הכהן מווילנה": {
+  "about": {
+   "en": "Rabbi Shlomo HaKohen of Vilna, known as Reb Shlomele of Vilna (c. 1828–1905), served for more than forty years as a chief moreh tzedek in Vilna. He is known for his Torah works Cheshek Shlomo on the Talmud and the responsa Binyan Shlomo, which was printed in Vilna in 1888.",
+   "he": "הרב שלמה הכהן מווילנה, המכונה ר' שלמה'לי מווילנה (בערך ה'תקפ\"ח–ה'תרס\"ו), שימש רב ומורה צדק ראשי בווילנה יותר מארבעים שנה. נודע בספריו חשק שלמה על הש\"ס ושו\"ת בנין שלמה, שנדפס בווילנה בשנת 1888."
+  },
+  "died": {
+   "year": 1905
+  }
+ },
+ "extra:רבי שלמה זלמן אולמן": {
+  "about": {
+   "en": "Rabbi Shlomo Zalman Ullmann (died 1863) was the av beit din of Makó in Hungary. He is known by the name of his responsa, Yeriot Shlomo, which was printed in Munkatch in 1913.",
+   "he": "רבי שלמה זלמן אולמן (ה'תקנ\"ב–ה'תרכ\"ג) היה אב בית הדין של מאקו (מאקאווא). הוא נודע על שם ספר השו\"ת שלו, יריעות שלמה, שנדפס במונקאטש בשנת 1913."
+  },
+  "died": {
+   "year": 1863
+  }
+ },
+ "extra:רבי שלמה זלמן ליפשיץ": {
+  "about": {
+   "en": "Rabbi Shlomo Zalman Lipschitz (1765–1839), known as the Chemdat Shlomo after the most important of his books, was born in Posen and became the first rabbi of the city of Warsaw. He wrote responsa on all four parts of the Shulchan Aruch.",
+   "he": "הרב שלמה זלמן ליפשיץ (תקכ\"ה – י\"א בניסן תקצ\"ט), המכונה \"חמדת שלמה\" על שם החשוב שבספריו, נולד בפוזנא והיה רבה הראשון של ורשה. חיבר שו\"ת על ארבעת חלקי השולחן ערוך."
+  },
+  "born": {
+   "year": 1765,
+   "place": "Posen"
+  },
+  "died": {
+   "year": 1839,
+   "place": "Warsaw"
+  }
+ },
+ "extra:רבי שלמה זלמן שניאורסון": {
+  "about": {
+   "en": "Rabbi Shlomo Zalman Schneersohn (1830–1900), son of Rabbi Yehudah Leib, was the second rebbe of Kapust, a branch of Chabad Chassidut. He was born in Lubavitch and is called the Magen Avot after his book.",
+   "he": "רבי שלמה זלמן שניאורסון, בנו של רבי יהודה ליב (תק\"ץ – כ\"ז באייר תר\"ס), היה האדמו\"ר השני של חסידות קאפוסט, ענף של חסידות חב\"ד. נולד בליובאוויטש, ומכונה \"מגן אבות\" על שם ספרו."
+  },
+  "born": {
+   "year": 1830,
+   "place": "Lubavitch"
+  },
+  "died": {
+   "year": 1900
+  }
+ },
+ "extra:רבי שלמה יהודה טאבאק": {
+  "about": {
+   "en": "Rabbi Shlomo Yehudah Leib Tabak (1832–1907) was head of the rabbinical court of Sighet and one of the leading poskim of Hungary in his time. He is known for his responsa Erech Shai and Teshurat Shai.",
+   "he": "רבי שלמה יהודה ליב טבק (תקצ\"ב – י\"א בטבת תרס\"ח) היה אב בית הדין של סיגט ומגדולי פוסקי הונגריה בתקופתו. נודע בספרי השו\"ת שלו \"ערך ש\"י\" ו\"תשורת ש\"י\"."
+  },
+  "born": {
+   "year": 1832
+  },
+  "died": {
+   "year": 1907
+  }
+ },
+ "extra:רבי שלמה נתן קוטלר": {
+  "about": {
+   "en": "Rabbi Shlomo Natan Neta Kotler (1865–1945), born in Kovno, was a Lithuanian rabbi and rosh yeshiva who held rabbinic posts in Lithuania, the United States and Jerusalem, where he died. His Kerem Shlomo on Orach Chaim was printed in Jerusalem in 1936.",
+   "he": "רבי שלמה נתן נטע קוטלר (תרכ\"ו – כ\"ה בשבט תש\"ה), יליד קובנה, היה רב וראש ישיבה ליטאי, ששימש ברבנות בליטא, בארצות הברית ובירושלים, ובה נפטר. ספרו \"כרם שלמה\" על אורח חיים נדפס בירושלים בשנת תרצ\"ו."
+  },
+  "born": {
+   "year": 1865,
+   "place": "Kovno"
+  },
+  "died": {
+   "year": 1945,
+   "place": "Jerusalem"
+  }
+ },
+ "extra:רבי שלמה צבי שיק": {
+  "about": {
+   "en": "Rabbi Shlomo Tzvi Schück (1844–1916), known as the Rashban, was a Hungarian rabbi and posek who served as rabbi of the community of Karcag. He published many Torah works and articles, among them Siddur Rashban and the responsa Teshuvot Rashban.",
+   "he": "הרב שלמה צבי בן נתן שיק (תר\"ד – כ' בתמוז תרע\"ו), המכונה הרשב\"ן, היה רב ופוסק בהונגריה ורבה של קהילת קרצג. פרסם ספרים ומאמרים תורניים רבים, ובהם \"סדור רשב\"ן\" ושו\"ת רשב\"ן."
+  },
+  "born": {
+   "year": 1844
+  },
+  "died": {
+   "year": 1916
+  }
+ },
+ "extra:רבי שלמה רייזנר": {
+  "about": {
+   "en": "Rabbi Shlomo Reizner (1853–1933) was a rabbi in Ukraine and Galicia and an author of works of halachah, among them Avnei HaChoshen. He was a Chassid of Chortkov.",
+   "he": "הרב שלמה רייזנר (תרי\"ג – תרצ\"ג) היה רב באוקראינה ובגליציה ומחבר ספרי הלכה, ובהם \"אבני החושן\". נמנה עם חסידי צ'ורטקוב."
+  },
+  "born": {
+   "year": 1853
+  },
+  "died": {
+   "year": 1933
+  }
+ },
+ "extra:רבי שמואל אנגל": {
+  "about": {
+   "en": "Rabbi Shmuel Engel (1853–1935), known as the Maharash Engel and as the Gaon of Radomyśl, served as head of the rabbinical court of Kassa. His teacher was Rabbi Chaim Halberstam, founder of the Sanz dynasty. He wrote the responsa Shut Maharash.",
+   "he": "רבי שמואל אנגל (מהר\"ש אנגל; ל' בניסן תרי\"ג – י\"ט באדר א' תרצ\"ה), שנודע בשם \"הגאון מראדומישלא\", היה ראב\"ד קאשוי. רבו היה רבי חיים הלברשטאם, מייסד חסידות צאנז. חיבר את ספרי שו\"ת מהר\"ש."
+  },
+  "born": {
+   "year": 1853
+  },
+  "died": {
+   "year": 1935
+  }
+ },
+ "extra:רבי שמואל יצחק הילמן": {
+  "about": {
+   "en": "Rabbi Shmuel Yitzchak Hillman (1868–1953) was chief rabbi of Glasgow and head of the rabbinical court of London. He wrote the Ohr HaYashar series. He was the father-in-law of Rabbi Yitzchak Isaac HaLevi Herzog, Chief Rabbi of Israel.",
+   "he": "הרב שמואל יצחק הילמן (י\"ב בתמוז תרכ\"ח – י\"ח בסיוון תשי\"ג) היה הרב הראשי של גלאזגו וראב\"ד לונדון, ומחבר סדרת ספרי \"אור הישר\". היה חותנו של הרב הראשי לישראל, הרב יצחק אייזיק הלוי הרצוג."
+  },
+  "born": {
+   "year": 1868
+  },
+  "died": {
+   "year": 1953
+  }
+ },
+ "extra:רבי שמואל יצחק שור": {
+  "about": {
+   "en": "Rabbi Shmuel Yitzchak Shor (1839–1902) was the rabbi of Monasterzyska in Galicia and author of the responsa Minchat Shai.",
+   "he": "הרב שמואל יצחק שור (תקצ\"ט – ד' באדר ב' תרס\"ב) היה רבה של מונסטריץ שבגליציה, ובעל ספר השו\"ת \"מנחת שי\"."
+  },
+  "born": {
+   "year": 1839
+  },
+  "died": {
+   "year": 1902
+  }
+ },
+ "extra:רבי שמואל מאמדור": {
+  "about": {
+   "en": "Rabbi Shmuel of Amdur (c. 1718–1777), called Reb Shmuel Galil Rav, was a Lithuanian rabbi and posek who served as rabbi and head of the rabbinical court of Amdur and of the Minsk region. He wrote the responsa Teshuvat Shmuel and Chiddushei Mar Shmuel on the Talmud.",
+   "he": "רבי שמואל מאמדור (כונה \"ר' שמואל גליל רב\"; בערך תע\"ח – י\"ז באייר תקל\"ז) היה רב ופוסק בליטא, מרא דאתרא ואב\"ד באמדור ובפלך מינסק. חיבר את שו\"ת \"תשובת שמואל\" ואת \"חדושי מר שמואל\" על הש\"ס."
+  },
+  "died": {
+   "year": 1777
+  }
+ },
+ "extra:רבי שמואל עמאר": {
+  "about": {
+   "en": "Rabbi Shmuel Amar (1830–1889) was a dayan and poet in the city of Meknes in Morocco. He wrote the books Dvar Shmuel and Shema Shmuel.",
+   "he": "רבי שמואל עמאר (תק\"ץ – י\"ח באלול תרמ\"ט) היה דיין ומשורר בעיר מקנס שבמרוקו, ומחבר הספרים \"דבר שמואל\" ו\"שמע שמואל\"."
+  },
+  "born": {
+   "year": 1830
+  },
+  "died": {
+   "year": 1889
+  }
+ },
+ "extra:רבי שמואל פירר": {
+  "about": {
+   "en": "Rabbi Shmuel Firer (1863–1942) was a Galician rabbi who served as rabbi of Krosno. His Har Shefer was printed in Berdychiv in 1923.",
+   "he": "הרב שמואל פירר (1863–1942) היה רב בגליציה, רבה של קרוסנו. ספרו \"הר שפר\" נדפס בברדיטשוב בשנת תרפ\"ג."
+  },
+  "born": {
+   "year": 1863
+  },
+  "died": {
+   "year": 1942
+  }
+ },
+ "extra:רבי שמואל שאטין כ\"ץ": {
+  "about": {
+   "en": "Rabbi Shmuel Schotten Katz (1644–1719), known as the Maharshashach, was one of the rabbis of Ashkenaz in the seventeenth and eighteenth centuries. He was rabbi and rosh yeshiva of the Frankfurt Klaus and rabbi of the county of Hesse-Darmstadt. He wrote Kos HaYeshuot on the Babylonian Talmud.",
+   "he": "רבי שמואל שאטין כ\"ץ (ה'ת\"ד – י\"ד בתמוז ה'תע\"ט), שנודע בכינוי מהרשש\"ך, היה מרבני אשכנז במאות השבע עשרה והשמונה עשרה, רב וראש ישיבה ב\"קלויז\" שבפרנקפורט ורבה של רוזנות הסן־דרמשטאדט. חיבר את \"כוס הישועות\" על התלמוד הבבלי."
+  },
+  "born": {
+   "year": 1644
+  },
+  "died": {
+   "year": 1719
+  }
+ },
+ "extra:רבי שמחה בונים סופר": {
+  "about": {
+   "en": "Rabbi Simcha Bunim Sofer (Schreiber) (1842–1906) was rabbi and rosh yeshiva of Pressburg (Bratislava), the third generation of the Pressburg rabbinic dynasty. He is also called the Shevet Sofer after his work on the four parts of the Shulchan Aruch and on tractates of the Talmud.",
+   "he": "רבי שמחה בונם סופר (שרייבר) (כ\"ה בכסלו תר\"ג – ט\"ו בכסלו תרס\"ז) היה רבה של פרשבורג וראש הישיבה בה, הדור השלישי בשושלת רבני פרשבורג. מכונה \"שבט סופר\" על שם ספרו על ארבעת חלקי השולחן ערוך ועל מסכתות התלמוד."
+  },
+  "born": {
+   "year": 1842,
+   "place": "Pressburg"
+  },
+  "died": {
+   "year": 1906,
+   "place": "Frankfurt"
+  }
+ },
+ "extra:רבי שמעון זרחי": {
+  "about": {
+   "en": "Rabbi Shimon Zarachi (1788–1860) was a Lithuanian rabbi who served as rabbi of Jakobstadt in Courland and of Tavrig in Lithuania; at the end of his life he was president of the Etz Chaim yeshiva in Jerusalem. His Nachalat Shimon was printed in Vilna in 1897.",
+   "he": "הרב שמעון זרחי (תקמ\"ח – ט' באלול תר\"ך) היה רב ליטאי, רבן של יאקובשטאדט שבקורלנד ושל טבריג שבליטא, ובסוף ימיו נשיא ישיבת עץ חיים בירושלים. ספרו \"נחלת שמעון\" נדפס בווילנה בשנת תרנ\"ז."
+  },
+  "born": {
+   "year": 1788
+  },
+  "died": {
+   "year": 1860
+  }
+ },
+ "extra:רבי שניאור זלמן פרדקין (הגאון מלובלין)": {
+  "about": {
+   "en": "Rabbi Shneur Zalman Fradkin of Lublin (1830–1902), known as the Gaon of Lublin and as the Torat Chesed after his book, was a Chabad rabbi and posek and a Chassid of the Tzemach Tzedek.",
+   "he": "הרב שניאור זלמן פרדקין מלובלין (אדר תק\"צ – ה' בניסן תרס\"ב), המכונה \"הגאון מלובלין\" ו\"התורת חסד\" על שם ספרו, היה רב ופוסק חב\"די, מחסידיו של ה\"צמח צדק\"."
+  },
+  "born": {
+   "year": 1830
+  },
+  "died": {
+   "year": 1902
+  }
+ },
+ "extra:רבי תנחום גרשון בילצקי": {
+  "about": {
+   "en": "Rabbi Tanchum Gershon Bilitzky (1858–1941), born in Grodno, was a Lithuanian rabbi and scholar who served as rabbi of the town of Jasionówka for more than fifty years. He became known in the Lithuanian yeshivot for his book Ginat Bitan.",
+   "he": "רבי תנחום גרשון ביליצקי (תרי\"ח – ט\"ז באדר תש\"א), יליד הורדנה, היה רב ולמדן ליטאי, רבה של העיירה יאשינובקה במשך יותר מחמישים שנה. התפרסם בישיבות ליטא בזכות ספרו \"גנת ביתן\"."
+  },
+  "born": {
+   "year": 1858,
+   "place": "Grodno"
+  },
+  "died": {
+   "year": 1941,
+   "place": "Jasionówka"
+  }
+ },
+ "jeremiah-lw": {
+  "about": {
+   "en": "Rabbi Jeremiah Löw was one of the leading rabbis of Hungary in the nineteenth century. He wrote Divrei Yirmiyahu, a commentary on the Mishneh Torah of the Rambam.",
+   "he": "הרב ירמיה לעוו היה מחשובי רבני הונגריה במאה התשע־עשרה. חיבר את ״דברי ירמיהו״, פירוש על משנה תורה לרמב״ם."
+  },
+  "born": {
+   "year": 1811
+  },
+  "died": {
+   "year": 1874
+  }
+ },
+ "levi-ibn-habib": {
+  "about": {
+   "en": "Rabbi Levi ibn Habib, known as the Ralbach (c. 1480 – c. 1541), was the head of the sages of Jerusalem and one of its leaders during the years when exiles from Spain and Portugal were settling in the Land of Israel.",
+   "he": "רבי לוי בן חביב, הרלב״ח (בערך 1480 – בערך 1541), עמד בראש חכמי ירושלים והיה ממנהיגיה בימים שבהם עלו לארץ ישראל מגורשי ספרד ופורטוגל."
+  }
+ },
+ "pinchas-horowitz": {
+  "about": {
+   "en": "Rabbi Pinchas HaLevi Horowitz was the rabbi of Frankfurt am Main and a disciple of the Maggid of Mezeritch. He is known as the Ba'al HaHafla'ah after his work Hafla'ah, which includes his commentary on Ketubot. His brother was Rabbi Shmuel Shmelke Horowitz of Nikolsburg, and his best-known student was Rabbi Moshe Sofer, the Chatam Sofer.",
+   "he": "רבי פנחס הלוי איש הורוויץ היה רבה של פרנקפורט דמיין ומתלמידי המגיד ממזריטש. הוא נודע בכינוי \"בעל ההפלאה\" על שם חיבורו \"הפלאה\", הכולל את פירושו למסכת כתובות. אחיו היה רבי שמואל שמעלקא הורוויץ מניקלשבורג, ותלמידו המפורסם היה רבי משה סופר, בעל ה\"חתם סופר\"."
+  },
+  "born": {
+   "year": 1731
+  },
+  "died": {
+   "year": 1805
+  }
+ },
+ "rabbenu-yehonatan-of-lunel": {
+  "about": {
+   "en": "Rabbi Yehonatan ben David HaKohen of Lunel was among the foremost sages of Provence and the head of the scholars of Lunel. He wrote a commentary on the Talmud made up of explanations of the Mishnah and of the Rif's Halakhot, the first to explain the Mishnah in Hebrew and the first commentator on the Rif. He is quoted often by later sages of Provence, in the Nimukei Yosef and in the Shitah Mekubetzet. He died in Akko.",
+   "he": "רבי יהונתן בן רבי דוד הכהן מלוניל היה מגדולי חכמי פרובנס ועמד בראש חכמי לוניל. חיבר פירוש על התלמוד, הכולל פירוש על המשנה ופירוש על ספר ההלכות של הרי״ף; הוא הראשון שפירש את המשנה בעברית והראשון ממפרשי הרי״ף. דבריו מובאים הרבה אצל חכמי פרובנס שאחריו, ב״נמוקי יוסף״ וב״שיטה מקובצת״. נפטר בעכו."
+  },
+  "died": {
+   "year": 1211,
+   "place": "Akko"
+  }
+ },
+ "samuel-kolin": {
+  "about": {
+   "en": "Rabbi Shmuel HaLevi Kolin (also called Samuel Löw) was an Ashkenazi rosh yeshiva and posek who commented on the Babylonian Talmud and the Shulchan Arukh. Born in Kolín in Bohemia and passing away in Boskovice, he is known by the name of his work Machatzit HaShekel on Orach Chayim.",
+   "he": "רבי שמואל הלוי קעלין (נקרא גם שמואל לעוו) היה ראש ישיבה ופוסק אשכנזי, שפירש את התלמוד הבבלי ואת השולחן ערוך. נולד בקולין שבבוהמיה ונפטר בבוסקוביץ. נודע על שם ספרו ״מחצית השקל״ על אורח חיים."
+  },
+  "born": {
+   "year": 1724,
+   "place": "Kolín, Bohemia"
+  },
+  "died": {
+   "year": 1806,
+   "place": "Boskovice"
+  }
+ },
+ "solomon-ibn-gabirol": {
+  "about": {
+   "en": "Rabbi Solomon ibn Gabirol was a Jewish poet and philosopher of the Golden Age of Spanish Jewry, counted among the greatest poets in the history of Hebrew literature. His writing is deep, rich and intricate, with a style all its own. His works include the poem Keter Malkhut, his Azharot on the commandments, Mivchar HaPeninim, and The Improvement of the Moral Qualities.",
+   "he": "רבי שלמה בן יהודה אבן גבירול היה משורר ופילוסוף יהודי בתור הזהב של יהדות ספרד, ונמנה עם גדולי המשוררים בספרות העברית לדורותיה. כתיבתו עמוקה, עשירה ומורכבת, בעלת סגנון ייחודי. בין חיבוריו: \"כתר מלכות\", האזהרות על המצוות, \"מבחר הפנינים\" ו\"תיקון מידות הנפש\"."
+  },
+  "born": {
+   "year": 1021
+  },
+  "died": {
+   "year": 1058
+  }
+ },
+ "yerucham-leiner": {
+  "about": {
+   "en": "Rabbi Yerucham Leiner was a Hasidic rebbe in the United States from the Izhbitza-Radzin dynasty, a Torah researcher and an author of books, among them Ma'amar Zohar HaRakia.",
+   "he": "רבי ירוחם ליינר היה אדמו״ר בארצות הברית מבית חסידות איזביצה־ראדזין, חוקר תורני ומחבר ספרים, ובהם ״מאמר זוהר הרקיע״."
+  },
+  "born": {
+   "year": 1888
+  },
+  "died": {
+   "year": 1964
+  }
+ },
+ "yosef-ibn-habib": {
+  "about": {
+   "en": "Rabbi Yosef ben David Habiba, author of the Nimukei Yosef, was a Spanish sage of the early fifteenth century and one of the last of the Rishonim. Little is known of his life: he lived in Barcelona, where he studied under the Ran and his student Rabbi Chasdai Crescas, and later moved to Saragossa. His Nimukei Yosef covers many tractates of the Talmud.",
+   "he": "רבי יוסף בן דוד חביבא, בעל ״נמוקי יוסף״, היה מחכמי ספרד בראשית המאה החמש־עשרה ומאחרוני הראשונים. מעט ידוע על קורותיו: ישב בברצלונה ולמד שם לפני הר״ן ולפני תלמידו רבי חסדאי קרשקש, ולאחר מכן עבר לסרגוסה. ספרו ״נמוקי יוסף״ נכתב על מסכתות רבות בתלמוד."
+  },
+  "born": {
+   "year": 1340
+  },
+  "died": {
+   "year": 1420
+  }
+ }
+}

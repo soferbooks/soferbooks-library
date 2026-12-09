@@ -27,6 +27,7 @@ import SettingsPage, { SefariaLinksSetting, OfflineSearchSetting, KeepScreenOnSe
 import { _setOfflineSearchForTests } from '../searchPrefs';
 import ConnectionsPanel from '../ConnectionsPanel';
 import ShiurimPage from '../shiurim/ShiurimPage';
+import AuthorPage from '../search/AuthorPage';
 import ConnectionsPanelHeader from '../ConnectionsPanelHeader';
 import TextList from '../TextList';
 import LexiconBox from '../LexiconBox';
@@ -1853,6 +1854,21 @@ describe('Reader tabs', () => {
     expectScreenLocalizes(wrap(ShiurimPage, { close: noop, start: { id: 'amah', amount: 4 } }), ['shiurim.enter_amount'], {
       interact: inst => inst.root.findByProps({ testID: 'shiurim-amount' }).props.onChangeText(''),
     });
+  });
+
+  test("an author's page renders in both languages", () => {
+    // (the Ramchal: Sefaria's profile of him, his years and places, a book of his in the library - owner, 2026-12-09)
+    const was = Sefaria.booksDict;
+    Sefaria.booksDict = { ...(was || {}), 'Mesillat Yesharim': 1 };
+    require('../search/authors')._resetAuthorsForTests();
+    try {
+      expectScreenLocalizes(wrap(AuthorPage, { authorKey: 'moses-chaim-luzzatto-(ramchal)', close: noop, openBook: noop }), [
+        'author.born', 'author.died', 'author.books', 'author.from_sefaria',
+      ]);
+    } finally {
+      Sefaria.booksDict = was;
+      require('../search/authors')._resetAuthorsForTests();
+    }
   });
 
   test('the home page strip of open tabs renders in both languages', () => {

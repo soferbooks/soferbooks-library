@@ -35,6 +35,7 @@ class AutocompletePage extends React.Component {
     openTextTocDirectly: PropTypes.func.isRequired,
     setCategories:   PropTypes.func.isRequired,
     openUri:         PropTypes.func.isRequired,
+    openAuthor:      PropTypes.func,
   };
 
   constructor(props) {
@@ -86,7 +87,7 @@ class AutocompletePage extends React.Component {
       }
       // (an author's name: his books, in the list - a search of the texts for it is the line under them)
       const author = authorForQuery(this.props.query);
-      if (author && this._autocomplete && this._autocomplete.showAuthor(author)) {
+      if (author && this._autocomplete && this._autocomplete.openAuthor(author)) {
         Sefaria.saveRecentQuery(this.props.query, 'author', author);
         return;
       }
@@ -130,6 +131,7 @@ class AutocompletePage extends React.Component {
           openRef={this.props.openRef}
           openTextTocDirectly={this.props.openTextTocDirectly}
           setCategories={this.props.setCategories}
+          openAuthor={this.props.openAuthor}
           setQueryRef={this.setQueryRef}
           search={this.search}
         />

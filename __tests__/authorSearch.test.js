@@ -47,8 +47,9 @@ test("Sefaria's authors with their books in the library, Dicta's by its catalogu
   expect(rambam.books).toEqual(['Mishneh Torah, Prayer and the Priestly Blessing', 'Guide for the Perplexed']);   // (the library's order; only these)
   expect(authorByKey('moses-chaim-luzzatto-(ramchal)').books).toEqual(['Mesillat Yesharim']);
   expect(allAuthors().every(a => a.books.length)).toBe(true);   // (an author with none in the library is not listed)
-  const gra = allAuthors().find(a => a.key.startsWith('extra:'));
-  expect(gra.books).toEqual(["Aderet Eliyahu (nevi'im ketuvim)"]);
+  // (Dicta's Gra is Sefaria's Vilna Gaon: his books together)
+  expect(authorByKey('vilna-gaon').books).toEqual(["Aderet Eliyahu (nevi'im ketuvim)"]);
+  expect(allAuthors().some(a => a.key.startsWith('extra:'))).toBe(false);
 });
 
 test('found by any part of the name, with or without a title of respect, in English or Hebrew', () => {
@@ -56,7 +57,8 @@ test('found by any part of the name, with or without a title of respect, in Engl
   expect(authorsMatching('Moses ben Maimon', false)[0].key).toBe('rambam');
   expect(authorsMatching('ramchal', false).map(a => a.key)).toContain('moses-chaim-luzzatto-(ramchal)');
   expect(authorsMatching('משה חיים לוצאטו', true)[0].title).toBe('משה חיים לוצאטו');
-  expect(authorsMatching('Vilna Gaon', false).map(a => a.key)).toContain(allAuthors().find(a => a.key.startsWith('extra:')).key);
+  expect(authorsMatching('Vilna Gaon', false).map(a => a.key)).toContain('vilna-gaon');
+  expect(authorsMatching('Maimonides', false)[0].key).toBe('rambam');   // (another of his names, Sefaria's)
   const local = localNameResults('ramchal');
   expect(local.completion_objects).toContainEqual(expect.objectContaining({type: 'author', key: 'moses-chaim-luzzatto-(ramchal)'}));
 });
@@ -67,7 +69,8 @@ test('the whole name, or the name in brackets, is the author; a word alone is a 
   expect(authorForQuery('רמבם')).toBe('rambam');
   expect(authorForQuery('רמב"ם')).toBe('rambam');
   expect(authorForQuery('Ramchal')).toBe('moses-chaim-luzzatto-(ramchal)');
-  expect(authorForQuery('the gra')).toMatch(/^extra:/);
+  expect(authorForQuery('Maimonides')).toBe('rambam');
+  expect(authorForQuery('הגר"א')).toBe('vilna-gaon');
   expect(authorForQuery('tefillah')).toBeNull();
   expect(authorForQuery('')).toBeNull();
 });

@@ -160,6 +160,7 @@ import {
 import { ERRORS } from "./errors";
 import { findMeasures } from "./shiurim/shiurim";
 import ShiurimPage from "./shiurim/ShiurimPage";
+import AuthorPage from "./search/AuthorPage";
 
 const ViewPort = Dimensions.get('window');
 // Chok LeYisrael's page: Onkelos under each pasuk of the Torah, as the sefer prints it
@@ -2561,6 +2562,12 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     this.openMenu('shiurim');
   };
 
+  /** An author's page: his life and his books (from the search box, owner 2026-12-09) */
+  openAuthor = key => {
+    this.setState({ authorKey: key });
+    this.openMenu('author');
+  };
+
   getDisplayedText = (withUrl, sectionIndex, segmentIndex, segmentRef) => {
     // need to be careful because sectionIndex and segmentIndex can be 0
     if (typeof sectionIndex == 'undefined') { sectionIndex = this.state.sectionIndexRef; }
@@ -3488,6 +3495,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
             setCategories={cats => { /* first need to go to nav page */ this.openNav(); this.setNavigationCategories(cats);} }
             openUri={this.openUri}
             openShiurim={this.openShiurim}
+            openAuthor={this.openAuthor}
           />);
         break;
       case ("settings"):
@@ -3500,6 +3508,8 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
         return <AboutPage close={this.manageBackMain} openUri={this.openUri} />;
       case ("shiurim"):
         return <ShiurimPage key={JSON.stringify(this.state.shiurimStart || null)} close={this.manageBackMain} start={this.state.shiurimStart} />;
+      case ("author"):
+        return <AuthorPage key={this.state.authorKey || ''} authorKey={this.state.authorKey || ''} close={this.manageBackMain} openBook={this.openTextTocDirectly} />;
     }
     const isSheet = !!this.state.sheet;
     let textColumnFlex = this.state.textListVisible ? 1.0 - this.state.textListFlex : 1.0;

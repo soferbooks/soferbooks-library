@@ -8,21 +8,43 @@
  * Sefaria's export). Dicta's books name their authors in the catalogue (entry.author, authorEnglish).
  * Only books in the library now are listed (the content filter's hidden ones, and copies another
  * book is used instead of, are not in booksDict).
+ *
+ * Profiles (owner, 2026-12-09: "author data and profiles for them based of public info"):
+ * tools/library-export/build_author_profiles.js - each Sefaria author's other names and years
+ * (authors.json), Dicta's authors that are Sefaria's (authorAliases.json: their books listed with his),
+ * and the profiles themselves (authorProfiles.json, read when one is opened: AuthorPage.js).
  */
 import {plain, words, score} from './names';
 
-let sefariaAuthors = null;   // {slug: {key, en, he, books}}
+let sefariaAuthors = null;   // {slug: {key, en, he, books, others, born, died}}
 function fromSefaria() {
   if (!sefariaAuthors) {
     sefariaAuthors = {};
     try {
       const data = require('./authors.json');
-      for (const [slug, en, he, books] of (data && data.authors) || []) {
-        sefariaAuthors[slug] = {key: slug, en, he, books};
+      for (const [slug, en, he, books, others, born, died] of (data && data.authors) || []) {
+        sefariaAuthors[slug] = {key: slug, en, he, books, others: others || [], born: born ?? null, died: died ?? null};
       }
     } catch (e) { /* none */ }
   }
   return sefariaAuthors;
+}
+
+let aliasMap = null;
+function authorAliases() {
+  if (!aliasMap) {
+    try { aliasMap = require('./authorAliases.json') || {}; } catch (e) { aliasMap = {}; }
+  }
+  return aliasMap;
+}
+
+let profileMap = null;
+/** The author's profile (authorProfiles.json), or null */
+export function profileOf(key) {
+  if (!profileMap) {
+    try { profileMap = require('./authorProfiles.json') || {}; } catch (e) { profileMap = {}; }
+  }
+  return profileMap[key] || null;
 }
 
 /** Every author with a book in the library now: [{key, en, he, books: [titles, in the library's order]}] */
@@ -42,14 +64,15 @@ export function allAuthors() {
   for (const a of Object.values(fromSefaria())) {
     byKey[a.key] = {...a, books: a.books.filter(t => t in inLibrary)};
   }
-  // (Dicta's: by the names in its catalogue)
+  // (Dicta's: by the names in its catalogue - with the Sefaria author of that name, when there is one)
+  const aliases = authorAliases();
   for (const [title, e] of Object.entries(extraBooks)) {
     const he = typeof e.author === 'string' ? e.author.trim() : '';
     const en = typeof e.authorEnglish === 'string' ? e.authorEnglish.trim() : '';
     if ((!he && !en) || !(title in inLibrary)) { continue; }
-    const key = `extra:${en || he}`;
-    const a = byKey[key] || (byKey[key] = {key, en, he, books: []});
-    a.books.push(title);
+    const key = (aliases[he] && byKey[aliases[he]] ? aliases[he] : null) || `extra:${he || en}`;
+    const a = byKey[key] || (byKey[key] = {key, en, he, books: [], others: [], born: null, died: null});
+    if (!a.books.includes(title)) { a.books.push(title); }
   }
   const list = Object.values(byKey).filter(a => a.books.length)
     .map(a => ({...a, books: a.books.slice().sort((x, y) => order[x] - order[y])}));
@@ -68,7 +91,8 @@ export function authorsMatching(query, isHe) {
   if (q.length < 3) { return []; }
   const out = [];
   for (const a of allAuthors()) {
-    const s = [isHe ? a.he : a.en, isHe ? a.en : a.he].reduce((best, n) => {
+    // (his other names too: "Maimonides", "RaMBaM")
+    const s = [isHe ? a.he : a.en, isHe ? a.en : a.he, ...(a.others || [])].reduce((best, n) => {
       const x = score(n, q);
       return x >= 0 && (best < 0 || x < best) ? x : best;
     }, -1);
@@ -86,7 +110,7 @@ export function authorForQuery(query) {
   const q = plain(query);
   if (!q) { return null; }
   const all = allAuthors();
-  const names = a => [a.en, a.he].filter(Boolean);
+  const names = a => [a.en, a.he, ...(a.others || [])].filter(Boolean);
   const bracketed = n => (plain(n).match(/\(([^)]*)\)/g) || []).flatMap(m => m.slice(1, -1).split(/[;,]/)).map(x => x.trim());
   const exact = all.filter(a => names(a).some(n => plain(n) === q || bracketed(n).includes(q)));
   if (exact.length) { return exact.sort((x, y) => y.books.length - x.books.length)[0].key; }
@@ -96,4 +120,14 @@ export function authorForQuery(query) {
   return hits.length === 1 ? hits[0].key : null;
 }
 
-export function _resetAuthorsForTests() { sefariaAuthors = null; cached = null; }
+/** "1137 - 1204", "d. 1204", "b. 1910", "" (a year before 0: BCE) */
+export function yearsOf(a) {
+  const y = n => (n < 0 ? `${-n} BCE` : `${n}`);
+  const b = a && Number.isFinite(a.born) ? a.born : null;
+  const d = a && Number.isFinite(a.died) ? a.died : null;
+  if (b !== null && d !== null) { return `${y(b)} - ${y(d)}`; }
+  if (d !== null) { return `d. ${y(d)}`; }
+  return b !== null ? `b. ${y(b)}` : '';
+}
+
+export function _resetAuthorsForTests() { sefariaAuthors = null; cached = null; aliasMap = null; profileMap = null; }
