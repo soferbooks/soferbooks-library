@@ -18,6 +18,7 @@ import styles from '../Styles';
 import strings from '../LocalizedStrings';
 import { parseMeasureQuery } from '../shiurim/shiurim';
 import { ShiurCard } from '../shiurim/ShiurCard';
+import { shelfForQuery } from './localAutocomplete';
 
 class AutocompletePage extends React.Component {
   static propTypes = {
@@ -74,6 +75,14 @@ class AutocompletePage extends React.Component {
         this.props.openRef(this.state.queryRef);
       }
     } else {
+      // (a shelf's name - an author's, "Rav Ben David" - opens the shelf: his books, which a search
+      //  of the texts for his name does not find. Owner, 2026-12-09)
+      const shelf = shelfForQuery(this.props.query);
+      if (shelf) {
+        this.props.setCategories(shelf);
+        Sefaria.saveRecentQuery(this.props.query, 'toc', shelf);
+        return;
+      }
       this.props.openSearch(...openSearchParams);
     }
   };

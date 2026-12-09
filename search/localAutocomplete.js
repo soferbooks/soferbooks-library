@@ -49,25 +49,44 @@ function books() {
 
 function categories() {
   const out = [];
+  const count = node => (node.contents || []).reduce((n, c) => n + (c && c.contents ? count(c) : 1), 0);
   const walk = (nodes, path) => {
     for (const node of nodes || []) {
       if (!node || !node.contents || !node.category) { continue; }
       const p = path.concat(node.category);
-      out.push({title: node.category, heTitle: node.heCategory || null, key: p});
+      out.push({title: node.category, heTitle: node.heCategory || null, key: p, books: count(node)});
       walk(node.contents, p);
     }
   };
   try { walk(global.Sefaria && global.Sefaria.toc, []); } catch (e) { /* no TOC */ }
-  return out;
+  // (one line per name: an author's shelf under two sections - Rabbi Eliezer Ben-David's, in Jewish
+  //  Thought and in Acharonim on Tanakh - is the one with more of his books)
+  const best = {};
+  for (const c of out) {
+    const k = c.title.toLowerCase();
+    if (!best[k] || c.books > best[k].books) { best[k] = c; }
+  }
+  return out.filter(c => best[c.title.toLowerCase()] === c);
 }
 
-/** 0: starts with the query, 1: a word starts with it, 2: contains it, -1: no match. */
+// (a hyphen or maqaf is a space: "ben david" finds "Ben-David"; a title of respect is not needed:
+//  "Rav Ben David" finds "Rabbi Eliezer Ben-David", owner 2026-12-09)
+const plain = s => String(s || '').toLowerCase().replace(/[-־_]+/g, ' ').replace(/\s+/g, ' ').trim();
+const TITLES = new Set(['rav', 'rabbi', 'r', 'harav', 'hrav', 'rebbe', 'הרב', 'רב', 'רבי', 'ר', "ר'", 'הגאון']);
+const words = s => plain(s).split(/[\s,]+/).filter(w => w && !TITLES.has(w));
+
+/** 0: starts with the query, 1: a word starts with it, 2: contains it, 3: its words (titles of
+ *  respect left out, two or more) each start a word of it, -1: no match. */
 function score(name, q) {
   if (!name) { return -1; }
-  const n = name.toLowerCase();
-  if (n.startsWith(q)) { return 0; }
-  if (n.split(/[\s,\-]+/).some(w => w.startsWith(q))) { return 1; }
-  return n.includes(q) ? 2 : -1;
+  const n = plain(name);
+  const p = plain(q);
+  if (n.startsWith(p)) { return 0; }
+  if (n.split(/[\s,]+/).some(w => w.startsWith(p))) { return 1; }
+  if (n.includes(p)) { return 2; }
+  const want = words(q);
+  const have = words(name);
+  return want.length >= 2 && want.every(w => have.some(h => h.startsWith(w))) ? 3 : -1;
 }
 
 /** "Genesis 1:3" -> the ref parts of a query that starts with a book title, else null. */
@@ -143,7 +162,11 @@ export function withOwnBooks(query, results, isOwnBook) {
   if (!results || !Array.isArray(results.completion_objects) || typeof isOwnBook !== 'function') { return results; }
   const local = localNameResults(query);
   const keys = new Set(results.completion_objects.map(c => c.key));
-  const own = local.completion_objects.filter(c => c.type === 'ref' && isOwnBook(c.key) && !keys.has(c.key));
+  // (and the shelves on the phone the API does not name - the Sofer Library's "Rabbi Eliezer
+  //  Ben-David": shown while typing, then gone when the API answered, owner 2026-12-09)
+  const titles = new Set(results.completion_objects.map(c => plain(c.title)));
+  const own = local.completion_objects.filter(c => (c.type === 'ref' ? isOwnBook(c.key) && !keys.has(c.key)
+    : c.type === 'toc' && !titles.has(plain(c.title))));
   // (a ref in one of these books - "Shuvu Lachem LeOhaleichem 3" - the API does not know either; nor
   //  the book's whole title, which the local list gives as the ref and not as a line of its own: the
   //  book dropped out of the list once its title was typed in full - QA round 16, "Chashukei
@@ -159,4 +182,23 @@ export function withOwnBooks(query, results, isOwnBook) {
     });
   }
   return out;
+}
+
+/**
+ * The shelf the search box's whole query names, or null: its name (or its Hebrew name) as typed,
+ * or - two or more words, titles of respect left out - the one shelf whose name has them all
+ * ("Rav Ben David": Rabbi Eliezer Ben-David's). Search opens it rather than searching the texts
+ * for its name (owner 2026-12-09: "it is a regular search and his books are nowhere to be found").
+ */
+export function shelfForQuery(query) {
+  const q = plain(query);
+  if (!q) { return null; }
+  const all = categories();
+  const exact = all.find(c => plain(c.title) === q || plain(c.heTitle) === q);
+  if (exact) { return exact.key; }
+  const want = words(query);
+  if (want.length < 2) { return null; }
+  const has = name => { const have = words(name); return !!name && want.every(w => have.includes(w)); };
+  const hits = all.filter(c => has(c.title) || has(c.heTitle));
+  return hits.length === 1 ? hits[0].key : null;
 }
