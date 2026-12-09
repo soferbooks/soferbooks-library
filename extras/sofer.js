@@ -86,6 +86,9 @@ export function entryFor(b) {
   // (an edition's notes its licence asks to keep with it: Pninim's notice, extras/pninim.js)
   if (typeof b.versionNotesInHebrew === 'string' && b.versionNotesInHebrew) { entry.versionNotesInHebrew = b.versionNotesInHebrew; }
   if (b.base_text_titles) { entry.base_text_titles = b.base_text_titles; }
+  // (a book numbered otherwise than Sefaria's copy - the Tur by se'if: Sefaria's links into it are dropped,
+  //  its own stand instead - extras/links.js withExtraLinks)
+  if (b.ownLinksOnly === true) { entry.ownLinksOnly = true; }
   // (what the book is about, shown under its name in the library's lists - when the catalogue has it)
   for (const k of ['enShortDesc', 'heShortDesc']) {
     if (typeof b[k] === 'string' && b[k].trim()) { entry[k] = b[k].trim(); }
@@ -440,7 +443,9 @@ export function ownLinks(entry, files) {
           if (!l || !l.sourceRef) { continue; }
           const t = String(l.sourceRef);
           out.push({a: `${meta.ref}:${j + 1}`, ah: `${meta.heRef || meta.ref} ${j + 1}`, t, th: l.sourceHeRef || t,
-            r: bases.some(b => t.startsWith(`${b} `) || t.startsWith(`${b},`)) ? 'base' : 'cite'});
+            // (a link the build marks "commentary" - the Tur's Beit Yosef, Bach ... on its pieces: t explains a)
+            r: l.type === 'commentary' ? 'commentary'
+              : bases.some(b => t.startsWith(`${b} `) || t.startsWith(`${b},`)) ? 'base' : 'cite'});
         }
       });
     }

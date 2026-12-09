@@ -1073,7 +1073,15 @@ export function relatedFromIndex(map, sectionRef) {
 }
 
 /** The links API's response for a section with the extra books' links of it added */
-export function withExtraLinks(response, extra) {
+export function withExtraLinks(response, extra, dropTitles = []) {
+  // dropTitles: books whose Sofer Library copy numbers its passages otherwise than Sefaria's (the Tur by se'if:
+  // its catalogue entry's ownLinksOnly) - Sefaria's links into them point at the wrong passage; the copy's own
+  // links, moved onto its passages, stand instead (owner via Sofer, 2026-12-09: "the commentary goes on the actual word")
+  const into = l => dropTitles.some(t => typeof l.sourceRef === 'string' &&
+    (l.sourceRef.startsWith(`${t} `) || l.sourceRef.startsWith(`${t},`)));
+  if (dropTitles.length && response && Array.isArray(response.links)) {
+    response = {...response, links: response.links.filter(l => !into(l))};
+  }
   if (!extra || !extra.length) { return response; }
   const links = (response && response.links) || [];
   const have = new Set(links.map(l => `${l.anchorRef}|${l.sourceRef}`));

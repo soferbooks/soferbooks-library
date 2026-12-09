@@ -1062,6 +1062,9 @@ let readyNotice = null;
 /** fn() once the downloaded books' links are read (after a withExtraLinks that did not wait); returns an unsubscribe */
 export const onExtraLinksReady = fn => { readyListeners.add(fn); return () => readyListeners.delete(fn); };
 
+/** The downloaded books whose own links replace Sefaria's into them (their entry's ownLinksOnly: the Tur by se'if) */
+export const ownLinksOnlyTitles = () => installedTitles().filter(t => books[t] && books[t].ownLinksOnly);
+
 /** Sefaria's links API's response for a section, with the downloaded extra books' links of it */
 export async function withExtraLinks(sectionRef, response, { wait = true } = {}) {
   // wait: false - the first time in a session, the downloaded books' links are read from all their
@@ -1076,10 +1079,10 @@ export async function withExtraLinks(sectionRef, response, { wait = true } = {})
         for (const fn of readyListeners) { try { fn(); } catch (e) {} }
       }, () => { readyNotice = null; });
     }
-    return response;
+    return links.withExtraLinks(response, [], ownLinksOnlyTitles());
   }
   const extra = await extraLinksFor(sectionRef);
-  return links.withExtraLinks(response, extra);
+  return links.withExtraLinks(response, extra, ownLinksOnlyTitles());
 }
 
 /**
