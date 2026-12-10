@@ -148,3 +148,22 @@ describe('the commentator\'s own "ה"ג" is not bold (it is not the Gemara\'s wo
     expect(stripLeadingVerseMarker('<b>ה"ג מכדי</b> כו\'')).toBe('ה"ג <b>מכדי</b> כו\'');
   });
 });
+
+// The panel's list of many commentaries: a book's own bold counts for that book only (owner, 2026-12-10:
+// "Why is ibn ezra on 9.18 not have words in it bolded" - Ralbag's and Malbim's own bold on Mishlei 9:18
+// had switched off Ibn Ezra's dibbur)
+import { booksUsingOwnBold } from '../reader/dibbur';
+test('own bold is counted book by book', () => {
+  const titleOf = ref => ref.replace(/ \d.*$/, '');
+  const list = [
+    { ref: 'Ralbag on Proverbs 9:18:1', he: '<b>ולא ידע.</b> מי שהוא נפתה לדבריה' },
+    { ref: 'Malbim on Proverbs 9:18:1', he: '<b>ולא ידע כי רפאים שם</b>, כי הוא סם המות לנפש' },
+    { ref: 'Ibn Ezra on Proverbs 9:18:1', he: 'ולא ידע - הפתי ההולך אחריה פתאום' },
+  ];
+  expect([...booksUsingOwnBold(list, titleOf)]).toEqual([]);
+  const ralbag = [1, 2].map(n => ({ ref: `Ralbag on Proverbs 9:${n}:1`, he: '<b>מלה.</b> פירוש' }));
+  const own = booksUsingOwnBold([...ralbag, ...list], titleOf);
+  expect(own.has('Ralbag on Proverbs')).toBe(true);
+  expect(own.has('Ibn Ezra on Proverbs')).toBe(false);
+  expect(booksUsingOwnBold([null, { ref: 'X 1', he: undefined }], titleOf).size).toBe(0);
+});

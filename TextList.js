@@ -17,7 +17,7 @@ import {
   SYSTEM_FONTS,
 } from './Misc.js';
 import { GlobalStateContext, getTheme, commentaryFontSize } from './StateManager';
-import { boldDibbur, stripLeadingVerseMarker, isCommentaryBook, isCommentaryCategory } from './reader/dibbur';
+import { boldDibbur, stripLeadingVerseMarker, isCommentaryBook, isCommentaryCategory, booksUsingOwnBold } from './reader/dibbur';
 import { withQuotesBold } from './reader/quoteBold';
 import { useQuotesBold, useQuoteBasesVersion } from './reader/quoteBoldPrefs';
 import { commentaryTitles } from './extras/links';
@@ -141,9 +141,12 @@ class TextList extends React.Component {
       return [];
     }
     const displayRef = filter.displayRef();
-    const hasExplicitBold = (props.listContents || []).filter(c => c && typeof c.he === 'string' && /<(?:b|strong)\b[^>]*>[^<\s]/i.test(c.he)).length >= 2;
+    // (the books in the list that bold their own dibburim: counted book by book - reader/dibbur.js)
+    const titleOf = ref => (ref && Sefaria.textTitleForRef ? Sefaria.textTitleForRef(ref) : ref);
+    const ownBoldBooks = booksUsingOwnBold(filter.refList.map((ref, i) => ({ ref, he: (props.listContents || [])[i]?.he })), titleOf);
     return filter.refList.map((ref, index) => {
       const key = filter.listKey(index);
+      const hasExplicitBold = ownBoldBooks.has(titleOf(ref));
       const loading = props.listContents[index] === null;
       return {
         key,

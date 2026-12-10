@@ -211,6 +211,25 @@ export function isCommentaryBook(title, extraCommentaries = null) {
   return !!(extraCommentaries && extraCommentaries.has(title));
 }
 
+const OWN_BOLD = /<(?:b|strong)\b[^>]*>[^<\s]/i;
+
+/**
+ * The books, among a list of comments ([{ref, he}]), that bold their own dibburim (two comments or
+ * more with bold of their own): their comments get no added dibbur. Counted book by book - a list of
+ * many commentaries (the panel's "Commentary") once took Metzudat David's own bold as everyone's, and
+ * Ibn Ezra on Mishlei, which has none, lost its dibbur (owner, 2026-12-10: "Why is ibn ezra on 9.18
+ * not have words in it bolded").
+ */
+export function booksUsingOwnBold(entries, titleOf) {
+  const counts = new Map();
+  (entries || []).forEach(e => {
+    if (!e || typeof e.he !== 'string' || !OWN_BOLD.test(e.he)) { return; }
+    const title = titleOf(e.ref);
+    counts.set(title, (counts.get(title) || 0) + 1);
+  });
+  return new Set([...counts].filter(([, n]) => n >= 2).map(([t]) => t));
+}
+
 /* ---------- plain text with its bold (the commentary under each passage) ---------- */
 
 const BOLD_TAG = /^<\/?(?:b|strong)(?:\s[^>]*)?>$/i;
