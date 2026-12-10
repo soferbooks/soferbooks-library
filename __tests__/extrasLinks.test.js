@@ -51,9 +51,9 @@ describe('Otzaria\'s link files', () => {
     expect(linksPathFor('DictaToOtzaria/ערוך/ספרים/אוצריא/תלמוד בבלי/אבן העוזר על ברכות.txt'))
       .toBe('DictaToOtzaria/ערוך/links/אבן העוזר על ברכות_links.json');
     const cat = parseCatalog(JSON.stringify({
-      'KSK/ספרים/אוצריא/הלכה/א/ספר א.txt': {hash: '1'},
-      'KSK/links/ספר א_links.json': {hash: '2'},
-      'KSK/ספרים/אוצריא/הלכה/א/ספר ב.txt': {hash: '3'},
+      'National-LibraryToOtzaria/ספרים/אוצריא/הלכה/א/ספר א.txt': {hash: '1'},
+      'National-LibraryToOtzaria/links/ספר א_links.json': {hash: '2'},
+      'National-LibraryToOtzaria/ספרים/אוצריא/הלכה/א/ספר ב.txt': {hash: '3'},
     }), {restricted: [], permitted: {}, in_sefaria: []});
     expect(cat.map(e => [e.heTitle, e.links])).toEqual([['ספר א', true], ['ספר ב', false]]);
     expect(otzariaBookName('אוצריא\\הלכה\\הערות על X.txt')).toBe('הערות על X');
@@ -206,8 +206,8 @@ describe('the index: both ends of each link, by section', () => {
 
 describe('downloaded with the book', () => {
   const CATALOG = parseCatalog(JSON.stringify({
-    'KSK/ספרים/אוצריא/הלכה/מפרשים/פירוש בדיקה.txt': {hash: 'v1'},
-    'KSK/links/פירוש בדיקה_links.json': {hash: 'l1'},
+    'National-LibraryToOtzaria/ספרים/אוצריא/הלכה/מפרשים/פירוש בדיקה.txt': {hash: 'v1'},
+    'National-LibraryToOtzaria/links/פירוש בדיקה_links.json': {hash: 'l1'},
   }), {restricted: [], permitted: {}, in_sefaria: []});
   const TOC = [{category: 'Halakhah', heCategory: 'הלכה', contents: [
     {title: 'Mishneh Torah, Prayer', heTitle: 'משנה תורה, הלכות תפילה', categories: ['Halakhah']}]}];
@@ -232,7 +232,7 @@ describe('downloaded with the book', () => {
 
   test('the links file comes from Otzaria\'s server with the book; deleting the book deletes it', async () => {
     await extras.downloadBook('פירוש בדיקה');
-    expect(global.fetch.mock.calls[1][0]).toMatch(/^https:\/\/raw\.githubusercontent\.com\/Otzaria\/otzaria-library\/main\/KSK\/links\//);
+    expect(global.fetch.mock.calls[1][0]).toMatch(/^https:\/\/raw\.githubusercontent\.com\/Otzaria\/otzaria-library\/main\/National-LibraryToOtzaria\/links\//);
     const onSefaria = await extras.extraLinksFor('Mishneh Torah, Prayer 1');
     expect(onSefaria.map(l => [l.anchorRef, l.sourceRef, l.category])).toEqual([
       ['Mishneh Torah, Prayer 1:1', 'פירוש בדיקה, S1:1', 'Commentary'],

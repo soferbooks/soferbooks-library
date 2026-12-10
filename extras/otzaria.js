@@ -46,8 +46,12 @@ export const CREDIT_HE = "התכנים שלפניכם נאספו, מוינו, ס
  */
 export const COLLECTIONS = {
   'Ben-YehudaToOtzaria': {source: 'Ben-Yehuda', license: 'Public Domain', offered: true},
-  // Sofer: public domain (Sefaria lists On Your Way's texts so); README: "subject to the source's licence"
-  'OnYourWayToOtzaria': {source: 'OnYourWay', license: 'Public Domain', offered: true},
+  // Otzaria asked us (owner, 2026-12-10) to treat their books whose licence is unknown strictly: the
+  // collections whose README gives no licence of their own - "subject to the source's licence" with no
+  // source named (On Your Way, Orayta), or not listed at all (KSK) - are not offered until cleared.
+  // The non-commercial ones (Torat Emet, National Library) stay: this app is free (owner: "Obviously
+  // they can't make us remove sa nc books"). (On Your Way's label is Sofer's, kept as the website's importer has it.)
+  'OnYourWayToOtzaria': {source: 'OnYourWay', license: 'Public Domain', offered: false},
   // README: CC BY-NC-SA 2.5 (Sofer had public domain); non-commercial use: a free app may
   'ToratEmetToOtzaria': {source: 'ToratEmet', license: 'CC-BY-NC-SA 2.5', offered: true},
   'wikisourceToOtzaria': {source: 'wikiSource', license: 'CC-BY-SA', offered: true},
@@ -55,8 +59,8 @@ export const COLLECTIONS = {
   'pninimToOtzaria': {source: 'Pninim', license: 'GFDL 1.3', offered: true},
   // README: CC BY-NC-SA 4.0, "the rights are theirs"
   'National-LibraryToOtzaria': {source: 'National-Library', license: 'CC-BY-NC-SA 4.0', offered: true},
-  'OraytaToOtzaria': {source: 'Orayta', license: 'unknown', offered: true},
-  'KSK': {source: 'KSK', license: 'unknown', offered: true},
+  'OraytaToOtzaria': {source: 'Orayta', license: 'unknown', offered: false},
+  'KSK': {source: 'KSK', license: 'unknown', offered: false},
   // README: free Torah libraries may copy (all of it, with credit to Yam HaChochma and a link)
   'yam-HaHachmaToOtzaria': {
     source: 'yam-HaHachma', offered: true,

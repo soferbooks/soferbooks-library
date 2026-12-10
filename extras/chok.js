@@ -69,6 +69,8 @@ export function hashFromManifest(manifest) {
 }
 
 export async function fetchCatalog() {
+  // (not offered while its Otzaria collection is not - Orayta's licence is unknown: extras/otzaria.js)
+  if (!COLLECTION.offered) { return []; }
   let hash = null;
   try {
     const r = await fetch(CATALOG_URL);

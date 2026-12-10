@@ -345,6 +345,7 @@ const MANIFEST = {
   'MoreBooks/ספרים/אוצריא/שות/ספר ב.txt': {hash: 'o4'},
   'BeitAharonVeYisraelToOtzaria/ספרים/אוצריא/שות/ספר ב.txt': {hash: 'o5'},
   'KSK/ספרים/אוצריא/שות/ספר ב.txt': {hash: 'o6'},
+  'National-LibraryToOtzaria/ספרים/אוצריא/שות/ספר ב.txt': {hash: 'o7'},
   'DictaToOtzaria/ערוך/links/ספר א_links.json': {hash: 'x'},
 };
 const NO_RULES = {restricted: ['KSK|ספר ב'], permitted: {}, in_sefaria: []};
@@ -376,9 +377,10 @@ describe('Dicta catalogue', () => {
   test('Otzaria\'s copies: its layout of the book, and other collections the app offers', () => {
     const copies = otzariaCopies(MANIFEST, NO_RULES);
     expect(copies['ספר א'].otzaria).toEqual({path: 'DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/ספר א.txt', hash: 'o1', links: true});
-    // (not wiki Jewish books, Beit Aharon VeYisrael, MoreBooks without permission, or a restricted book)
+    // (not wiki Jewish books, Beit Aharon VeYisrael, MoreBooks without permission, a restricted book, or
+    //  Orayta and KSK, whose licence is unknown - Otzaria asked for its unknowns to be treated strictly, 2026-12-10)
     expect(copies['ספר ב'].copies).toEqual([
-      {collection: 'Orayta', path: 'OraytaToOtzaria/ספרים/אוצריא/שות/ספר ב.txt', hash: 'o2', links: false, license: 'unknown'}]);
+      {collection: 'National-Library', path: 'National-LibraryToOtzaria/ספרים/אוצריא/שות/ספר ב.txt', hash: 'o7', links: false, license: 'CC-BY-NC-SA 4.0'}]);
     const [a, b] = parseCatalog(BOOKS, MANIFEST, NO_RULES);
     expect(a.otzaria.path).toMatch(/^DictaToOtzaria\//);
     expect(b.copies).toHaveLength(1);
@@ -570,17 +572,17 @@ describe('downloading a Dicta book', () => {
 
   test('another collection\'s copy is fetched only when Dicta\'s own has no sections', async () => {
     const fx = load('synthetic_unknown_copy');
-    const p = 'OraytaToOtzaria/ספרים/אוצריא/שות/ספר בדיקה דיקטה ב.txt';
+    const p = 'National-LibraryToOtzaria/ספרים/אוצריא/שות/ספר בדיקה דיקטה ב.txt';
     const entry = setUp(fx, {[p]: {hash: 'h'}});
     serve({[bookUrlForPath(p)]: fx.otzaria[0].text});
     FileSystem.setRemote(fx.book.textFileURL, zipOf(fx.pages));
     await extras.downloadBook(entry.title);
     expect(bookFetches()).toEqual([bookUrlForPath(p)]);
     const index = JSON.parse(JSON.parse(await FileSystem.readAsStringAsync(`library/${entry.title}.zip`))[`${entry.title}_index.json`]);
-    expect(index.versions[0]).toMatchObject({versionTitle: 'Otzaria (Orayta)', license: 'CC-BY-SA', librarySource: 'dicta'});
+    expect(index.versions[0]).toMatchObject({versionTitle: 'Otzaria (National-Library)', license: 'CC-BY-NC-SA 4.0', librarySource: 'otzaria'});
 
     const withSections = load('synthetic_inline');
-    const e2 = setUp(withSections, {'OraytaToOtzaria/ספרים/אוצריא/שות/ספר בדיקה דיקטה א.txt': {hash: 'h'}});
+    const e2 = setUp(withSections, {'National-LibraryToOtzaria/ספרים/אוצריא/שות/ספר בדיקה דיקטה א.txt': {hash: 'h'}});
     serve({});
     FileSystem.setRemote(withSections.book.textFileURL, zipOf(withSections.pages));
     await extras.downloadBook(e2.title);

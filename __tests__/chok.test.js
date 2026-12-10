@@ -9,7 +9,8 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {cleanLine, chokTree, dayName, hashFromManifest, catalogEntry, VOLUMES, TITLE, INTRO_HE, PRAYERS_HE} from '../extras/chok';
 import {bookFiles} from '../extras/schema7';
 import {chooseBooks} from '../extras/catalog';
-import {entryForPath} from '../extras/otzaria';
+import {entryForPath, COLLECTIONS} from '../extras/otzaria';
+import {fetchCatalog as chokCatalog} from '../extras/chok';
 import * as extras from '../extras';
 import {
   weekParshiot, chokDayInfo, chokCalendarItem, chokDaySequence, partKind, dateLabel, PARSHIOT_EN, PARSHIOT_HE,
@@ -106,6 +107,20 @@ describe('the sefer from Otzaria (extras/chok.js)', () => {
     expect(sections).toContain(`${TITLE}, S2, S3, S8`);
   });
 
+  // (Orayta's licence is unknown and Otzaria asked for its unknowns to be treated strictly - owner, 2026-12-10:
+  //  not offered now. The converter is kept for when it is cleared, and tested with the collection on.)
+  test('not offered while Orayta\'s licence is unknown', async () => {
+    expect(COLLECTIONS.OraytaToOtzaria.offered).toBe(false);
+    expect(entryForPath(VOLUMES[0].path, 'x', {restricted: [], permitted: {}, in_sefaria: []})).toBeNull();
+    global.fetch = jest.fn();
+    expect(await chokCatalog()).toEqual([]);
+    expect(global.fetch).not.toHaveBeenCalled();
+  });
+
+  describe('once Orayta is cleared', () => {
+  beforeAll(() => { COLLECTIONS.OraytaToOtzaria.offered = true; });
+  afterAll(() => { COLLECTIONS.OraytaToOtzaria.offered = false; });
+
   test('the catalogue: one book, its hash from Otzaria\'s manifest, in place of Otzaria\'s five volumes', () => {
     const manifest = Object.fromEntries(VOLUMES.map((v, i) => [v.path, {hash: `h${i}`}]));
     expect(hashFromManifest(manifest)).toBe('h0,h1,h2,h3,h4');
@@ -137,6 +152,7 @@ describe('the sefer from Otzaria (extras/chok.js)', () => {
     expect(extras.booksToUpdate('chok')).toEqual([]);
     delete global.Sefaria;
   });
+});
 });
 
 describe("the week's parsha and the day (Hebrew calendar)", () => {

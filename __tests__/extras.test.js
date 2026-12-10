@@ -176,15 +176,15 @@ describe('Otzaria conversion = Sofer\'s importer (fixtures)', () => {
 
 describe('Otzaria catalogue', () => {
   const RULES = {
-    restricted: ['KSK|ספר מוגבל'],
+    restricted: ['National-Library|ספר מוגבל'],
     permitted: {'MoreBooks|ספר ברשות': 'By permission of Rav Yosef Peretz'},
     in_sefaria: ['National-Library|תורת משה'],
   };
   const manifest = {
     'Ben-YehudaToOtzaria/ספרים/אוצריא/מחשבת ישראל/ראשונים/ספר העצמים.txt': {hash: 'h1'},
     'Ben-YehudaToOtzaria/links/ספר העצמים_links.json': {hash: 'x'},
-    'KSK/ספרים/אוצריא/תלמוד בבלי/ראשונים/ספר מוגבל.txt': {hash: 'h2'},
-    'KSK/ספרים/אוצריא/תלמוד בבלי/ראשונים/ספר חופשי.txt': {hash: 'h3'},
+    'National-LibraryToOtzaria/ספרים/אוצריא/תלמוד בבלי/ראשונים/ספר מוגבל.txt': {hash: 'h2'},
+    'National-LibraryToOtzaria/ספרים/אוצריא/תלמוד בבלי/ראשונים/ספר חופשי.txt': {hash: 'h3'},
     'MoreBooks/ספרים/אוצריא/הלכה/אחרונים/ספר ברשות.txt': {hash: 'h4'},
     'MoreBooks/ספרים/אוצריא/הלכה/אחרונים/ספר אחר.txt': {hash: 'h5'},
     'DictaToOtzaria/ערוך/ספרים/אוצריא/שות/אחרונים/ספר של דיקטה.txt': {hash: 'h6'},
@@ -220,6 +220,12 @@ describe('Otzaria catalogue', () => {
       'MoreBooks', 'KSK', 'DictaToOtzaria', 'wikiJewishBooksToOtzaria', 'tashmaToOtzaria', 'BeitAharonVeYisraelToOtzaria']));
     expect(COLLECTIONS.wikiJewishBooksToOtzaria.offered).toBe(false);
     expect(COLLECTIONS.BeitAharonVeYisraelToOtzaria.offered).toBe(false);
+    // (Otzaria asked for its unknowns to be treated strictly - owner, 2026-12-10: the collections whose
+    //  README names no licence of their own are not offered; the non-commercial ones stay, the app is free)
+    for (const f of ['OraytaToOtzaria', 'OnYourWayToOtzaria', 'KSK']) { expect(COLLECTIONS[f].offered).toBe(false); }
+    for (const f of ['ToratEmetToOtzaria', 'National-LibraryToOtzaria']) { expect(COLLECTIONS[f].offered).toBe(true); }
+    const e = entryForPath('KSK/ספרים/אוצריא/הלכה/ספר.txt', 'h', RULES);
+    expect(e).toBeNull();
   });
 });
 
@@ -279,7 +285,7 @@ describe('one copy of each sefer, Sefaria first', () => {
 const BOOK_TEXT = fixture('synthetic_nested.txt');
 const CATALOG = parseCatalog(JSON.stringify({
   'Ben-YehudaToOtzaria/ספרים/אוצריא/הלכה/אחרונים/ספר בדיקה מקונן.txt': {hash: 'v1'},
-  'KSK/ספרים/אוצריא/הלכה/אחרונים/ספר שמור.txt': {hash: 'v1'},
+  'National-LibraryToOtzaria/ספרים/אוצריא/הלכה/אחרונים/ספר שמור.txt': {hash: 'v1'},
 }), {restricted: [], permitted: {}, in_sefaria: []});
 
 function serve(map) {
