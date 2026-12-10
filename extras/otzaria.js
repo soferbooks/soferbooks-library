@@ -51,6 +51,13 @@ export const COLLECTIONS = {
   // source named (On Your Way, Orayta), or not listed at all (KSK) - are not offered until cleared.
   // The non-commercial ones (Torat Emet, National Library) stay: this app is free (owner: "Obviously
   // they can't make us remove sa nc books"). (On Your Way's label is Sofer's, kept as the website's importer has it.)
+  // Checked at the sources themselves (2026-12-10): On Your Way is Roi Reshef's iPhone app ("ובלכתך
+  // בדרך"); its store page says only that the content is "taken from external sources", and a 2011
+  // interview names Wikisource and Torat Emet "and others" - no licence, and it includes Iggerot Moshe,
+  // which is under copyright. Orayta's books (github.com/MosheWagner/Orayta-Books) carry each its own
+  // notice: Kitzur Yalkut Yosef is Rav Yitzchak Yosef's own work, the Ramchal books are from the Ramchal
+  // community's site, the Zohar names no translator - none gives a licence. Only Chok LeYisrael carries
+  // one (CC 2.5, Torat Emet's), and it is offered on its own (extras/chok.js).
   'OnYourWayToOtzaria': {source: 'OnYourWay', license: 'Public Domain', offered: false},
   // README: CC BY-NC-SA 2.5 (Sofer had public domain); non-commercial use: a free app may
   'ToratEmetToOtzaria': {source: 'ToratEmet', license: 'CC-BY-NC-SA 2.5', offered: true},

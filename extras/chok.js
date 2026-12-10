@@ -18,9 +18,13 @@
  * section keys. This source has no switch in Settings: it is turned on by the Chok LeYisrael
  * learning schedule, and its one book is downloaded when the reader first opens it.
  *
- * Licence: Otzaria's Orayta collection (extras/otzaria.js COLLECTIONS: offered, licence
- * "unknown" - the texts themselves, Chok LeYisrael, Onkelos, Rashi, Bartenura and the Zohar,
- * are centuries old). Otzaria's credit line goes with it.
+ * Licence: its own, though the rest of Otzaria's Orayta collection is not offered (its licence
+ * is unknown - extras/otzaria.js). Orayta's own notice on this book (Orayta-Books,
+ * BooksSrc/005_mprsi_mkra/20_hok_lisral/y_hok10.conf ... y_hok50.conf) names Torat Emet's
+ * typists, R' Pinchas Reuven and R' Sagiv Machpud, and the J. Alan Groves Center, "under
+ * licence CC-2.5": Torat Emet's CC BY-NC-SA 2.5, which this free app keeps (owner, 2026-12-10:
+ * "Can u check on your way and orayta themselves to see if we can use them?").
+ * Otzaria's credit line goes with it.
  */
 import {Node, plain, splitLines} from './tree';
 import {RAW_BASE, CATALOG_URL, HOME_URL, CREDIT_HE, CATEGORY_HE, COLLECTIONS, bookUrlForPath, isRestricted as otzariaRestricted} from './otzaria';
@@ -37,6 +41,8 @@ export const VOLUMES = ['בראשית', 'שמות', 'ויקרא', 'במדבר', 
   path: `${FOLDER}/חק לישראל - ${b}.txt`,
 }));
 const COLLECTION = COLLECTIONS.OraytaToOtzaria;
+// (this book's own licence, from Orayta's notice on it - see above)
+export const LICENSE = 'CC-BY-NC-SA 2.5';
 
 // Names of the parts the book is laid out in (learningSchedules/chokDay.js finds them by these)
 export const INTRO_HE = 'הקדמות';
@@ -53,7 +59,7 @@ export function catalogEntry(hash = null) {
     categories: ['Reference', 'Otzaria', 'לימוד יומי'],
     heCategories: [CATEGORY_HE.Reference, CATEGORY_HE.Otzaria, 'לימוד יומי'],
     collection: COLLECTION.source,
-    license: COLLECTION.license,
+    license: LICENSE,
     via: 'otzaria',               // (the source named to the reader: its books come from Otzaria)
     // one copy of the sefer: this one, not also Otzaria's five volumes (extras/catalog.js)
     preferred: true,
@@ -69,8 +75,6 @@ export function hashFromManifest(manifest) {
 }
 
 export async function fetchCatalog() {
-  // (not offered while its Otzaria collection is not - Orayta's licence is unknown: extras/otzaria.js)
-  if (!COLLECTION.offered) { return []; }
   let hash = null;
   try {
     const r = await fetch(CATALOG_URL);
@@ -232,7 +236,7 @@ export function versionOf(entry) {
   return {
     versionTitle: `Otzaria (${COLLECTION.source})`,
     versionSource: `Otzaria library, from ${COLLECTION.source} (${HOME_URL})`,
-    license: entry.license || COLLECTION.license,
+    license: LICENSE,
     versionNotesInHebrew: CREDIT_HE,
     librarySource: ID,
   };

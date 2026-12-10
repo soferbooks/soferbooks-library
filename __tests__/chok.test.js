@@ -107,17 +107,16 @@ describe('the sefer from Otzaria (extras/chok.js)', () => {
     expect(sections).toContain(`${TITLE}, S2, S3, S8`);
   });
 
-  // (Orayta's licence is unknown and Otzaria asked for its unknowns to be treated strictly - owner, 2026-12-10:
-  //  not offered now. The converter is kept for when it is cleared, and tested with the collection on.)
-  test('not offered while Orayta\'s licence is unknown', async () => {
+  // (The rest of Orayta is not offered - its licence is unknown, and Otzaria asked for unknowns to be
+  //  treated strictly, owner 2026-12-10. This book carries its own notice: CC 2.5, Torat Emet's.)
+  test('offered under its own licence, though Otzaria\'s Orayta volumes are not', async () => {
     expect(COLLECTIONS.OraytaToOtzaria.offered).toBe(false);
     expect(entryForPath(VOLUMES[0].path, 'x', {restricted: [], permitted: {}, in_sefaria: []})).toBeNull();
-    global.fetch = jest.fn();
-    expect(await chokCatalog()).toEqual([]);
-    expect(global.fetch).not.toHaveBeenCalled();
+    global.fetch = jest.fn(async () => ({ok: true, text: async () => JSON.stringify(Object.fromEntries(VOLUMES.map((v, i) => [v.path, {hash: `h${i}`}])))}));
+    expect(await chokCatalog()).toEqual([expect.objectContaining({source: 'chok', hash: 'h0,h1,h2,h3,h4', license: 'CC-BY-NC-SA 2.5'})]);
   });
 
-  describe('once Orayta is cleared', () => {
+  describe('with Otzaria\'s Orayta volumes also listed', () => {
   beforeAll(() => { COLLECTIONS.OraytaToOtzaria.offered = true; });
   afterAll(() => { COLLECTIONS.OraytaToOtzaria.offered = false; });
 
@@ -129,7 +128,9 @@ describe('the sefer from Otzaria (extras/chok.js)', () => {
     expect(otzariaVolumes.every(Boolean)).toBe(true);
     const {books} = chooseBooks([], {otzaria: otzariaVolumes, chok: [catalogEntry('h')]});
     expect(Object.keys(books)).toEqual([TITLE]);
-    expect(books[TITLE]).toMatchObject({source: 'chok', via: 'otzaria', license: 'unknown'});
+    expect(books[TITLE]).toMatchObject({source: 'chok', via: 'otzaria', license: 'CC-BY-NC-SA 2.5'});
+  });
+
   });
 
   test('turned on and downloaded like any extra book: five files from Otzaria, one book, offline', async () => {
@@ -152,7 +153,6 @@ describe('the sefer from Otzaria (extras/chok.js)', () => {
     expect(extras.booksToUpdate('chok')).toEqual([]);
     delete global.Sefaria;
   });
-});
 });
 
 describe("the week's parsha and the day (Hebrew calendar)", () => {
