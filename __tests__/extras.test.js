@@ -227,6 +227,18 @@ describe('Otzaria catalogue', () => {
     const e = entryForPath('KSK/ספרים/אוצריא/הלכה/ספר.txt', 'h', RULES);
     expect(e).toBeNull();
   });
+
+  test('a book of a collection not offered, traced to Torat Emet or Wikisource, is offered under that licence', () => {
+    const zohar = entryForPath('OraytaToOtzaria/ספרים/אוצריא/קבלה/זהר/זהר מתורגם/הזהר המתורגם - בראשית.txt', 'h', RULES);
+    expect(zohar).toMatchObject({collection: 'Orayta', license: 'CC-BY-NC-SA 2.5', heTitle: 'הזהר המתורגם - בראשית'});
+    const tanya = entryForPath('OnYourWayToOtzaria/ספרים/אוצריא/חסידות/חבד/אגרת הקדש.txt', 'h', RULES);
+    expect(tanya).toMatchObject({collection: 'OnYourWay', license: 'CC-BY-SA'});
+    // (the rest of those collections stays off)
+    expect(entryForPath('OraytaToOtzaria/ספרים/אוצריא/קבלה/רמחל/ספר דרך חכמה.txt', 'h', RULES)).toBeNull();
+    expect(entryForPath('OnYourWayToOtzaria/ספרים/אוצריא/שות/מחברי זמננו/אגרות משה/אגרות משה אורח חיים א.txt', 'h', RULES)).toBeNull();
+    // (and a book's own notice still keeps it out)
+    expect(entryForPath('OnYourWayToOtzaria/ספרים/אוצריא/חסידות/חבד/אגרת הקדש.txt', 'h', {...RULES, restricted: ['OnYourWay|אגרת הקדש']})).toBeNull();
+  });
 });
 
 // ---------------------------------------------------------------- the library (catalog.js)

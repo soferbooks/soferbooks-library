@@ -42,6 +42,9 @@ export const CREDIT_HE = "התכנים שלפניכם נאספו, מוינו, ס
 /**
  * Collection folder -> {source (Sofer's name for it, as in SourcesBooks.csv), license, offered}.
  * offered: false - not listed at all; 'permitted' - only books in RULES.permitted.
+ * books: {Hebrew title: licence} - books of a collection not offered whose text was traced to a source
+ *   with a licence of its own, offered under it (Otzaria cannot make a CC BY-SA or CC BY-NC-SA text
+ *   stricter - owner, 2026-12-10: "If they're under ccbysa, then we can take them from otzaria").
  * A folder not listed here (a collection added later) is not offered until it is reviewed.
  */
 export const COLLECTIONS = {
@@ -56,9 +59,17 @@ export const COLLECTIONS = {
   // interview names Wikisource and Torat Emet "and others" - no licence, and it includes Iggerot Moshe,
   // which is under copyright. Orayta's books (github.com/MosheWagner/Orayta-Books) carry each its own
   // notice: Kitzur Yalkut Yosef is Rav Yitzchak Yosef's own work, the Ramchal books are from the Ramchal
-  // community's site, the Zohar names no translator - none gives a licence. Only Chok LeYisrael carries
-  // one (CC 2.5, Torat Emet's), and it is offered on its own (extras/chok.js).
-  'OnYourWayToOtzaria': {source: 'OnYourWay', license: 'Public Domain', offered: false},
+  // community's site - none gives a licence. Chok LeYisrael carries one (CC 2.5, Torat Emet's) and is
+  // offered on its own (extras/chok.js). Books whose text was traced, by comparing it, to Torat Emet's or
+  // Wikisource's are offered under that licence (books below; tools: the 2026-12-10 check, 6-word runs
+  // of the text against Sefaria's copies from those sites and Otzaria's own Torat Emet and Wikisource).
+  'OnYourWayToOtzaria': {
+    source: 'OnYourWay', license: 'Public Domain', offered: false,
+    books: {
+      // Wikisource's ספר התניא (Sefaria's copy from it: 21-68% of 6-word runs, the rest of these books ~0-1%)
+      'אגרת הקדש': 'CC-BY-SA', 'אגרת התשובה': 'CC-BY-SA', 'תניא שער היחוד והאמונה': 'CC-BY-SA',
+    },
+  },
   // README: CC BY-NC-SA 2.5 (Sofer had public domain); non-commercial use: a free app may
   'ToratEmetToOtzaria': {source: 'ToratEmet', license: 'CC-BY-NC-SA 2.5', offered: true},
   'wikisourceToOtzaria': {source: 'wikiSource', license: 'CC-BY-SA', offered: true},
@@ -66,7 +77,13 @@ export const COLLECTIONS = {
   'pninimToOtzaria': {source: 'Pninim', license: 'GFDL 1.3', offered: true},
   // README: CC BY-NC-SA 4.0, "the rights are theirs"
   'National-LibraryToOtzaria': {source: 'National-Library', license: 'CC-BY-NC-SA 4.0', offered: true},
-  'OraytaToOtzaria': {source: 'Orayta', license: 'unknown', offered: false},
+  'OraytaToOtzaria': {
+    source: 'Orayta', license: 'unknown', offered: false,
+    // Torat Emet's Zohar, Aramaic and Hebrew translation (Orayta's notice: R' Pinchas Reuven, Torat Emet's
+    // typist; the translation is the one Sefaria has from toratemetfreeware.com, line for line)
+    books: Object.fromEntries(['הקדמה', 'בראשית', 'שמות', 'ויקרא', 'במדבר', 'דברים', 'זוהר חדש', 'תקוני הזהר']
+      .map(v => [`הזהר המתורגם - ${v}`, 'CC-BY-NC-SA 2.5'])),
+  },
   'KSK': {source: 'KSK', license: 'unknown', offered: false},
   // README: free Torah libraries may copy (all of it, with credit to Yam HaChochma and a link)
   'yam-HaHachmaToOtzaria': {
@@ -110,7 +127,8 @@ export function entryForPath(path, hash, rules = RULES) {
   const he = parts.pop();
   if (!parts.length || NOT_BOOKS.has(parts[0])) { return null; }
   const coll = COLLECTIONS[folder];
-  if (!coll || !coll.offered) { return null; }
+  const traced = coll && coll.books && coll.books[he];
+  if (!coll || (!coll.offered && !traced)) { return null; }
   const key = `${coll.source}|${he}`;
   const permitted = (rules.permitted || {})[key];
   if (coll.offered === 'permitted' && !permitted) { return null; }
@@ -128,7 +146,7 @@ export function entryForPath(path, hash, rules = RULES) {
     categories: [top, 'Otzaria', sub],
     heCategories: [CATEGORY_HE[top] || top, CATEGORY_HE.Otzaria, CATEGORY_HE[sub] || sub],
     collection: coll.source,
-    license: permitted || coll.license,
+    license: permitted || traced || coll.license,
   };
 }
 
