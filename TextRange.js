@@ -14,6 +14,10 @@ import iPad from "./isIPad";
 import isMac from './isMac';
 import { useNakdan } from './reader/nakdan';
 import { boldDibbur as withBoldDibbur } from './reader/dibbur';
+
+/** The HTML without line breaks (and the spaces around them) at its very end */
+export const stripTrailingBreaks = html => (typeof html === 'string'
+  ? html.replace(/(?:\s|&nbsp;| )*(?:<br\s*\/?>(?:\s|&nbsp;| )*)+$/i, '') : html);
 import InlineCommentary from './reader/InlineCommentary';
 
 
@@ -62,6 +66,11 @@ const TextRange = React.memo(({
     let he = Sefaria.util.applyVocalizationSettings(dictaHe || rowData.content.he, vocalization, vowelToggleAvailable) || "";
     // a commentary: its dibbur hamaschil in bold, as SoferBooks prints it (reader/dibbur.js; at display, not stored)
     if (boldDibbur && !isSheet) { he = withBoldDibbur(he); }
+    // a line break at the very end of a verse ("... {פ}<br>", the Masorah text's paragraph mark) is
+    // an empty line in its own row here - a big gap under the verse (owner, 2026-12-10: "Why big gap
+    // after פ like Yehezkel 31.14"). The continuous view (TextRangeContinuous) keeps it: there it
+    // starts the next paragraph.
+    if (!isSheet) { he = stripTrailingBreaks(he); }
     return Sefaria.util.getDisplayableHTML(he, 'hebrew', isSheet, false);
   }, [dictaHe, rowData.content.he, vocalization, vowelToggleAvailable, boldDibbur, isSheet]);
   let numLinks = rowData.related?.links?.length || 0;
