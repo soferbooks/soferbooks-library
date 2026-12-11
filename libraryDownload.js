@@ -10,6 +10,7 @@ import {
   PackagesState, Tracker, downloadPackage, isDownloadAllowed, packageFits, lowSpaceNotification, doubleDownload,
 } from './DownloadControl';
 import { onPackageChosen, FULL_LIBRARY } from './fullLibrary';
+import { askForNotification } from './downloadNotification';
 
 export const packageDownloadLock = { locked: false };
 
@@ -43,6 +44,7 @@ export async function startPackageDownload(pkgName, { withExtras = true, downloa
     if (withExtras) { onPackageChosen(pkgName).catch(e => console.log('full library: extra sources', e)); }
     await Tracker.startDownloadSession(pkgName);
     if (onChosen) { onChosen(); }
+    askForNotification();   // (chosen just now: Android may ask whether to show its notification)
     try {
       await downloadPackage(pkgName, downloadNetworkSetting);
     } catch (e) {

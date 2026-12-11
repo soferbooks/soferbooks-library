@@ -23,6 +23,7 @@ import {
 } from './fullLibrary';
 import { freeBytes, sizeOf, MARGIN_BYTES } from './storage';
 import { useOnline, downloadNeedsConnection } from './connectivity';
+import { askForNotification } from './downloadNotification';
 
 const sefariaBytes = () => {
   const p = PackagesState && PackagesState[FULL_LIBRARY];
@@ -186,6 +187,7 @@ export const FullLibraryPanel = ({ langStyle, onDownloadSefaria }) => {
     if (chosen.includes(SEFARIA) && onDownloadSefaria) { await onDownloadSefaria(); }
     const others = chosen.filter(id => id !== SEFARIA);
     if (others.length) { await queue.start(others); }
+    askForNotification();
   };
   const cancel = async () => {
     const sefariaKept = sef.chosen ? sef.done : 0;

@@ -10,11 +10,16 @@ const BackgroundService = require('react-native-background-actions').default;
 const strings = require('../LocalizedStrings').default;
 const dn = require('../downloadNotification');
 
-beforeEach(() => {
+const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+
+beforeEach(async () => {
+  await AsyncStorage.clear();
   RN.Platform.OS = 'android';
   Object.defineProperty(RN.Platform, 'Version', {get: () => 34, configurable: true});
   RN.AppState.currentState = 'active';
   jest.spyOn(RN.PermissionsAndroid, 'request').mockResolvedValue('granted');
+  jest.spyOn(RN.PermissionsAndroid, 'check').mockResolvedValue(false);
+  jest.spyOn(RN.Alert, 'alert').mockImplementation(() => {});
   BackgroundService._reset();
   jest.clearAllMocks();
   dn._reset();
@@ -37,7 +42,7 @@ test('nothing downloading: no notification', async () => {
   expect(BackgroundService.start).not.toHaveBeenCalled();
 });
 
-test('a download runs: the service starts once, as "data sync", and asks for notifications on Android 13+', async () => {
+test('a download runs: the service starts once, as "data sync", without asking anything', async () => {
   queue.isQueueActive.mockReturnValue(true);
   queue.overallProgress.mockReturnValue({done: 3, total: 10});
   await dn.update();
@@ -47,7 +52,48 @@ test('a download runs: the service starts once, as "data sync", and asks for not
   expect(options.foregroundServiceType).toEqual(['dataSync']);
   expect(options.taskIcon).toEqual({name: 'ic_notification_download', type: 'drawable'});
   expect(options.progressBar).toEqual({max: 10, value: 3, indeterminate: false});
+  expect(RN.PermissionsAndroid.request).not.toHaveBeenCalled();
+  expect(RN.Alert.alert).not.toHaveBeenCalled();
+});
+
+// (owner, 2026-12-11: "Only all when the user selected download and explain why")
+const answer = label => {
+  const buttons = RN.Alert.alert.mock.calls[0][2];
+  return buttons.find(b => b.text === label).onPress();
+};
+
+test('a chosen download: says why first, and asks Android only after "Allow"', async () => {
+  const asking = dn.askForNotification();
+  await new Promise(r => setTimeout(r, 0));
+  expect(RN.Alert.alert).toHaveBeenCalledTimes(1);
+  expect(RN.Alert.alert.mock.calls[0][0]).toBe(strings.download.notification_why_title);
+  expect(RN.Alert.alert.mock.calls[0][1]).toBe(strings.download.notification_why_message);
+  expect(RN.PermissionsAndroid.request).not.toHaveBeenCalled();
+  await answer(strings.download.notification_allow);
+  await asking;
   expect(RN.PermissionsAndroid.request).toHaveBeenCalledWith('android.permission.POST_NOTIFICATIONS');
+});
+
+test('"Not now": Android is not asked, and the reader is not asked again', async () => {
+  const asking = dn.askForNotification();
+  await new Promise(r => setTimeout(r, 0));
+  await answer(strings.common.not_now);
+  await asking;
+  await dn.askForNotification();
+  expect(RN.Alert.alert).toHaveBeenCalledTimes(1);
+  expect(RN.PermissionsAndroid.request).not.toHaveBeenCalled();
+});
+
+test('not asked when allowed already, before Android 13, or on iOS', async () => {
+  RN.PermissionsAndroid.check.mockResolvedValue(true);
+  await dn.askForNotification();
+  RN.PermissionsAndroid.check.mockResolvedValue(false);
+  Object.defineProperty(RN.Platform, 'Version', {get: () => 32, configurable: true});
+  await dn.askForNotification();
+  RN.Platform.OS = 'ios';
+  Object.defineProperty(RN.Platform, 'Version', {get: () => 34, configurable: true});
+  await dn.askForNotification();
+  expect(RN.Alert.alert).not.toHaveBeenCalled();
 });
 
 test('not started from the background (Android does not allow it), nor on iOS', async () => {

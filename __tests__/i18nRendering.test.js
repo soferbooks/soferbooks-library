@@ -1184,6 +1184,34 @@ describe('Alerts', () => {
       markCovered(['download.notification_title', 'download.notification_sefaria', 'download.notification_books']);
     });
 
+    test('why the download notification is asked for (Android 13+, on a chosen download) is written in both languages', async () => {
+      const RN = require('react-native');
+      const AsyncStorage = require('@react-native-async-storage/async-storage').default;
+      const dn = require('../downloadNotification');
+      const os = RN.Platform.OS;
+      const check = jest.spyOn(RN.PermissionsAndroid, 'check').mockResolvedValue(false);
+      const request = jest.spyOn(RN.PermissionsAndroid, 'request').mockResolvedValue('granted');
+      RN.Platform.OS = 'android';
+      Object.defineProperty(RN.Platform, 'Version', {get: () => 34, configurable: true});
+      try {
+        await expectAlertLocalizes(
+          async () => {
+            dn._reset();
+            await AsyncStorage.removeItem(dn.ASKED_KEY);
+            const asking = dn.askForNotification();
+            await new Promise(r => setTimeout(r, 0));
+            pressAlertButton('download.notification_allow');
+            await asking;
+          },
+          ['download.notification_why_title', 'download.notification_why_message', 'download.notification_allow', 'common.not_now']
+        );
+      } finally {
+        RN.Platform.OS = os;
+        check.mockRestore();
+        request.mockRestore();
+      }
+    });
+
     test('the double-download warning renders in both languages', async () => {
       await expectAlertLocalizes(doubleDownload, ['download.double_download', 'common.ok']);
     });

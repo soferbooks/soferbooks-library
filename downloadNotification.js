@@ -9,7 +9,8 @@
 // stops by itself when both are done or paused. Tapping it opens the app. Android 15 lets such a
 // service run 6 hours a day; after that the watchdog goes on when the app is opened, as before.
 // iOS has no such service: there the downloads pause off screen and go on when the app is back.
-import { Platform, PermissionsAndroid, AppState } from 'react-native';
+import { Platform, PermissionsAndroid, AppState, Alert } from 'react-native';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 import strings from './LocalizedStrings';
 
 export const CHECK_MS = 3000;
@@ -49,15 +50,39 @@ export function notificationText(s) {
 }
 
 let starting = false;
-let asked = false;
+let asking = false;
+export const ASKED_KEY = 'downloadNotificationAsked';
+const PERMISSION = 'android.permission.POST_NOTIFICATIONS';
 
-// Android 13+ asks the reader once whether the app may show notifications (without it the download
-// still goes on; the notification is only not shown)
-async function askPermission() {
-  if (asked) { return; }
-  asked = true;
-  if (Platform.Version >= 33) {
-    try { await PermissionsAndroid.request('android.permission.POST_NOTIFICATIONS'); } catch (e) { /* not asked */ }
+/**
+ * Android 13+ lets the app show notifications only when the reader allows it. Asked only when the
+ * reader has just chosen a download, never by itself (owner, 2026-12-11: "Only all when the user
+ * selected download and explain why"), once, and first saying why: the notification lets the download
+ * go on when the app is left. Without it the download still goes on while the app is open.
+ */
+export async function askForNotification() {
+  if (Platform.OS !== 'android' || Platform.Version < 33 || asking || !service()) { return; }
+  asking = true;
+  try {
+    if (await PermissionsAndroid.check(PERMISSION)) { return; }
+    if (await AsyncStorage.getItem(ASKED_KEY)) { return; }
+    await AsyncStorage.setItem(ASKED_KEY, 'true');
+    await new Promise(resolve => Alert.alert(
+      strings.download.notification_why_title,
+      strings.download.notification_why_message,
+      [
+        { text: strings.common.not_now, style: 'cancel', onPress: resolve },
+        { text: strings.download.notification_allow, onPress: async () => {
+          try { await PermissionsAndroid.request(PERMISSION); } catch (e) { /* not asked */ }
+          resolve();
+        } },
+      ],
+      { cancelable: true, onDismiss: resolve },
+    ));
+  } catch (e) {
+    console.log('download notification: not asked', e && e.message);
+  } finally {
+    asking = false;
   }
 }
 
@@ -80,7 +105,6 @@ export async function update() {
   if (AppState.currentState !== 'active' || !downloadState().active) { return; }
   starting = true;
   try {
-    await askPermission();
     const t = notificationText(downloadState());
     await bs.start(task, {
       taskName: 'library-download',
@@ -111,4 +135,4 @@ export function startDownloadNotification() {
   check();
 }
 
-export function _reset() { started = false; starting = false; asked = false; BackgroundService = null; }
+export function _reset() { started = false; starting = false; asking = false; BackgroundService = null; }

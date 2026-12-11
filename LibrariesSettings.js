@@ -24,6 +24,7 @@ import { FULL_LIBRARY, SEFARIA, formatSize, partName, estimate } from './fullLib
 import { QueueStatus } from './FullLibraryPanel';
 import { freeBytes, sizeOf } from './storage';
 import { useOnline, downloadNeedsConnection } from './connectivity';
+import { askForNotification } from './downloadNotification';
 
 const kB = bytes => (bytes || 0) / 1024;
 
@@ -161,12 +162,13 @@ const ExtraLibrary = ({ source, langStyle, theme, isHebrew, open, onToggle }) =>
     if (choice === 'open') { if (!shownInLibrary) { run(() => extras.setSourceEnabled(id, true)); } return; }
     run(() => queue.choose(id, 'open'));
   };
-  const toAll = () => { setSome(false); run(() => queue.choose(id, 'all')); };
+  const toAll = () => { setSome(false); run(() => queue.choose(id, 'all')); askForNotification(); };
   const togglePick = key => {
     const unticking = picked.includes(key);
     const next = unticking ? picked.filter(k => k !== key) : [...picked, key];
     setPicked(next);
     run(() => (next.length ? queue.choose(id, 'some', next) : queue.choose(id, 'open')));
+    if (!unticking) { askForNotification(); }
     // (a category taken off: its downloaded books may go, to free the space)
     const onDevice = unticking ? queue.booksOfCategory(id, key).filter(b => extras.isDownloaded(b.title)) : [];
     if (onDevice.length) {

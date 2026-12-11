@@ -1387,7 +1387,10 @@ function promptLibraryUpdate(totalDownloads, newBooks, networkMode) {
     strings.download.update_library,
     updateString,
     [
-      {text: strings.download.download, onPress: () => downloadUpdate(networkMode, true, totalDownloads)},
+      {text: strings.download.download, onPress: () => {
+        downloadUpdate(networkMode, true, totalDownloads);
+        require('./downloadNotification').askForNotification();
+      }},
       {text: strings.common.not_now, onPress: onCancel}
     ]
   )
