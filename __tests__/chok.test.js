@@ -204,7 +204,7 @@ describe("the day's learning as one unit", () => {
 
   test('Thursday continues into Thursday night; Friday has the haftarah', () => {
     const thu = chokDaySequence(index(), chokCalendarItem(day(2026, 11, 12)));
-    expect(thu.items[thu.items.length - 1]).toMatchObject({he: 'ליל שישי: תורה', en: 'Thursday night: Torah', ref: `${TITLE}, S2, S6, S1`});
+    expect(thu.items[thu.items.length - 1]).toMatchObject({he: 'ליל שישי: תורה', en: "Friday's eve: Torah", ref: `${TITLE}, S2, S6, S1`});
     const fri = chokDaySequence(index(), chokCalendarItem(day(2026, 11, 13)));
     expect(fri.items.map(i => i.section)).toEqual([null, 'Torah', 'Haftarah', 'Mishnah', 'Musar']);
   });

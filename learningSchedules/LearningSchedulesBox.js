@@ -120,7 +120,7 @@ export const rowSubtitle = calendarItem => {
 };
 
 const LearningScheduleRow = ({ calendarItem, openRef }) => {
-    const { theme, interfaceLanguage } = useGlobalState();
+    const { theme } = useGlobalState();
     const { openScheduleItem } = useContext(ReaderAppContext);
     const hasRef = !!(calendarItem.refs && calendarItem.refs.length);
     // opens the first reading in the schedule's own tab; a day with several readings (Chok
@@ -130,9 +130,12 @@ const LearningScheduleRow = ({ calendarItem, openRef }) => {
     const { en, he } = rowSubtitle(calendarItem);
     return (
         <SefariaPressable onPress={onPress}>
-            <FlexFrame dir={"row"} justifyContent={"space-between"}>
-                <InterfaceText {...displayTitle} extraStyles={[styles.flex1, styles.fontSize16, theme.tertiaryText]} />
-                <ContentTextWithFallback en={en} he={he} extraStyles={[styles.flex1, {marginTop: interfaceLanguage === "english" ? 5 : 0}, theme.text]} />
+            {/* the schedule's name and the day's reading on one line: their first lines share a baseline
+                (the reading's book font sat lower than the name - owner, 2026-12-11: "the days learning
+                right side and left side aren't aligned"), with room between two rows when a name wraps */}
+            <FlexFrame dir={"row"} justifyContent={"space-between"} alignItems={"baseline"} paddingVertical={4}>
+                <InterfaceText {...displayTitle} extraStyles={[styles.flex1, styles.fontSize16, {marginEnd: 8}, theme.tertiaryText]} />
+                <ContentTextWithFallback en={en} he={he} extraStyles={[styles.flex1, theme.text]} />
             </FlexFrame>
         </SefariaPressable>
     );

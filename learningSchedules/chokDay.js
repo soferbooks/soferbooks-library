@@ -42,7 +42,8 @@ export const DAYS = [
   { key: 'fri', en: 'Friday', he: 'יום שישי' },
   { key: 'shabbat', en: 'Shabbat', he: 'שבת' },
 ];
-export const THURSDAY_NIGHT = { key: 'thu_night', en: 'Thursday night', he: 'ליל שישי' };
+// (owner, 2026-12-11: Thursday night's learning "should be called Friday's eve" - ליל שישי)
+export const THURSDAY_NIGHT = { key: 'thu_night', en: "Friday's eve", he: 'ליל שישי' };
 
 const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const midnight = date => new Date(date.getFullYear(), date.getMonth(), date.getDate());

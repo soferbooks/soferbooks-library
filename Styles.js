@@ -71,9 +71,12 @@ export default StyleSheet.create({
   homeFooterLearning: {
     marginTop: 25,
   },
+  // the links under "Today's learning": close under it, not a screen's gap away (owner, 2026-12-11:
+  // "Fix that whole area with the spacing too")
   homeFooter: {
     alignItems: 'center',
-    marginVertical: 30,
+    marginTop: 4,
+    marginBottom: 24,
   },
   aboutLogo: {
     alignSelf: 'center',

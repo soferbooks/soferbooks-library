@@ -193,7 +193,7 @@ const HomePageFooter = ({ openAbout, openRef, openLearningSchedules, openShiurim
             <View style={styles.homeFooter}>
                 {/* the shiurim converter (owner, 2026-12-04), beside About */}
                 {openShiurim ? (
-                    <SefariaPressable onPress={() => openShiurim()} extraStyles={[{marginBottom: 14}]}>
+                    <SefariaPressable onPress={() => openShiurim()} extraStyles={[{marginBottom: 10}]}>
                         <InterfaceText stringKey={"shiurim.title"} extraStyles={[styles.fontSize16, theme.secondaryText]}/>
                     </SefariaPressable>
                 ) : null}
