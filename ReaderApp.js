@@ -70,7 +70,8 @@ import {SOURCES} from "./sources";
 import {partLines} from "./FullLibraryPanel";
 import {downloadWholeLibrary} from "./libraryDownload";
 import {startDownloadWatchdog} from "./downloadWatchdog";
-import {fullLibraryParts, formatSize, knownBookSize, bookSizeText} from "./fullLibrary";
+import {startDownloadNotification} from "./downloadNotification";
+import {fullLibraryParts, formatSize, knownBookSize, bookSizeText, downloadKB, OPEN_WITHOUT_ASKING_KB} from "./fullLibrary";
 import {downloadNeedsConnection} from "./connectivity";
 import ActionToast from "./tabs/ActionToast";
 import { prewarmSection, prewarmCommentary, prewarmLinkedCommentaries } from "./reader/prewarm";
@@ -597,6 +598,7 @@ class ReaderApp extends React.PureComponent {
         extrasQueue.resumeIfRunning().catch(e => console.log('full library: resume', e));
         // (a download that stalls or stops goes on by itself: downloadWatchdog.js)
         startDownloadWatchdog(() => this.props.downloadNetworkSetting);
+        startDownloadNotification();   // (Android: the download goes on off screen, with a notification)
         // (the downloaded books' descriptions, for the library's lists: extras.descriptionOf)
         extras.fillDescriptions();
         if (!this._initDeepLinkURL) {
@@ -1584,11 +1586,15 @@ class ReaderApp extends React.PureComponent {
   };
 
   /**
-   * A book of an extra source (Otzaria ...) that is not downloaded: it has no online reader,
-   * so say so and offer to download it (from the source's own server; it is converted on the
-   * phone), then open it. Returns the alert's promise: true when the book was opened.
+   * A book of an extra source (Otzaria ...) that is not downloaded: it has no online reader
+   * (its source has no server sending a chapter at a time, as Sefaria's does), so it is
+   * downloaded (from the source's own server; it is converted on the phone), then opened.
+   * Online, a book under OPEN_WITHOUT_ASKING_KB is just downloaded and opened, as a Sefaria book
+   * is just read (owner, 2026-12-11: "Why don't our books work like sefaria and online without
+   * the download?"); a bigger one, or one the reader deleted (ask), first says so and asks.
+   * Returns a promise: true when the book was opened.
    */
-  extraBookAlert = (title, open) => {
+  extraBookAlert = (title, open, {ask = false} = {}) => {
     const book = extras.extraBook(title);
     const sourceId = book?.via || book?.source;     // (via: Chok LeYisrael's book comes from Otzaria)
     const sourceName = (SOURCES.find(s => s.id === sourceId) || {}).name || sourceId || '';
@@ -1597,7 +1603,7 @@ class ReaderApp extends React.PureComponent {
     return new Promise(resolve => {
       const download = async () => {
         // (how far it is, and Cancel, over the reader while it downloads: ExtraDownloadModal)
-        this.setState({extraDownload: {title, name: (isHe ? book?.heTitle : book?.title) || title}});
+        this.setState({extraDownload: {title, name: (isHe ? book?.heTitle : ((extras.englishTitleOf && extras.englishTitleOf(title)) || book?.title)) || title}});
         const downloading = extras.downloadBook(title);
         const unsubscribe = extras.subscribe ? extras.subscribe(() => {
           if (!extras.downloadProgress(title)) {
@@ -1645,7 +1651,9 @@ class ReaderApp extends React.PureComponent {
           {cancelable: true, onDismiss: () => resolve(false)});
         return;
       }
-      const size = bookSizeText(extras.approxSizeOf(title) || knownBookSize(book));
+      const known = extras.approxSizeOf(title) || knownBookSize(book);
+      if (!ask && !(downloadKB(known) > OPEN_WITHOUT_ASKING_KB)) { download(); return; }
+      const size = bookSizeText(known);
       const sizeLine = size ? `
 
 ${strings.formatString(strings.extras.download_size, size)}` : '';
@@ -1691,7 +1699,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     if (this._deletedExtraAlerted === title) { return; }
     this._deletedExtraAlerted = title;
     const ref = this.state.segmentRef || this.state.sectionArray?.[this.state.sectionIndexRef] || title;
-    this.extraBookAlert(title, first => this.openRef(Sefaria.textTitleForRef(ref) === title && ref !== title ? ref : first, 'tab', undefined, false))
+    this.extraBookAlert(title, first => this.openRef(Sefaria.textTitleForRef(ref) === title && ref !== title ? ref : first, 'tab', undefined, false), {ask: true})
       .then(opened => {
         this._deletedExtraAlerted = null;
         if (!opened && gone(this.state.textTitle) && !this.state.menuOpen) { this.openNav(false); }

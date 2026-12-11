@@ -21,7 +21,7 @@ const TOC = [
   ]},
 ];
 
-test('Sefaria adds the book: the library has ours in its place, and Sefaria\'s title opens ours', () => {
+test('Sefaria adds the book: the library has ours in its place, and Sefaria\'s title opens ours', async () => {
   jest.resetModules();
   const React = require('react');
   const renderer = require('react-test-renderer');
@@ -55,15 +55,24 @@ test('Sefaria adds the book: the library has ours in its place, and Sefaria\'s t
   const app = inst.root.findByType(ReaderApp).instance;
   const alert = jest.spyOn(RNAlert, 'alert').mockImplementation(() => {});
   app.showToast = jest.fn();
-  app.openRef(`${SEFARIAS} 1:2`, 'deep link');
-  expect(alert).toHaveBeenCalledTimes(1);           // (ours is not downloaded: offered for download)
-  expect(alert.mock.calls[0][0]).toBe(strings.extras.not_downloaded_title);
+  global.fetch = jest.fn(() => new Promise(() => {}));   // (the download does not finish here)
+  const stop = async () => {
+    await act(async () => {
+      ex.cancelDownload(OURS);
+      for (let i = 0; i < 100 && (app.state.extraDownload || ex.downloadProgress(OURS)); i++) { await new Promise(r => setTimeout(r, 20)); }
+    });
+  };
+  // (ours is not downloaded: online, it downloads and then opens, as a Sefaria book is read - owner, 2026-12-11)
+  act(() => { app.openRef(`${SEFARIAS} 1:2`, 'deep link'); });
+  expect(alert).not.toHaveBeenCalled();
+  expect(app.state.extraDownload.title).toBe(OURS);
   // (named by its English name in an English interface: the list gives it one - QA round 16)
-  expect(alert.mock.calls[0][1]).toContain('Rokeach on Song of Songs');
-  alert.mockClear();
-  app.openTextTocDirectly(SEFARIAS);
-  expect(alert).toHaveBeenCalledTimes(1);
-  expect(alert.mock.calls[0][0]).toBe(strings.extras.not_downloaded_title);
+  expect(app.state.extraDownload.name).toBe('Rokeach on Song of Songs');
+  await stop();
+  act(() => { app.openTextTocDirectly(SEFARIAS); });
+  expect(alert).not.toHaveBeenCalled();
+  expect(app.state.extraDownload.title).toBe(OURS);
+  await stop();
   alert.mockRestore();
   act(() => inst.unmount());
 }, 60000);

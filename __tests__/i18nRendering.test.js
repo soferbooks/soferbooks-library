@@ -1111,13 +1111,13 @@ describe('Alerts', () => {
       extras.applyToToc([]);
       app.showToast = noop;
       await expectAlertLocalizes(
-        () => { app.extraBookAlert('ספר בדיקה'); },
+        () => { app.extraBookAlert('ספר בדיקה', undefined, {ask: true}); },
         ['extras.not_downloaded_title', 'extras.not_downloaded_message', 'common.cancel', 'download.download']
       );
       // Download, and the source does not answer
       global.fetch = jest.fn(() => Promise.resolve({ok: false, status: 503, text: async () => ''}));
       await expectAlertLocalizes(
-        async () => { const done = app.extraBookAlert('ספר בדיקה'); pressAlertButton('download.download'); await done; },
+        async () => { const done = app.extraBookAlert('ספר בדיקה', undefined, {ask: true}); pressAlertButton('download.download'); await done; },
         ['download.download_error', 'extras.download_failed_message', 'common.ok']
       );
       // Download, and the book's own notice forbids it
@@ -1126,7 +1126,7 @@ describe('Alerts', () => {
           extras._reset({enabled: {otzaria: true}, catalogs: {otzaria: {entries}}});
           extras.applyToToc([]);
           global.fetch = jest.fn(() => Promise.resolve({ok: true, status: 200, text: async () => 'כל הזכויות שמורות'}));
-          const done = app.extraBookAlert('ספר בדיקה');
+          const done = app.extraBookAlert('ספר בדיקה', undefined, {ask: true});
           pressAlertButton('download.download');
           await done;
         },
@@ -1167,6 +1167,21 @@ describe('Alerts', () => {
          'download.new_books_available', 'download.updates_available_message',
          'download.update_later', 'download.how_to_update_library_message', 'common.ok']
       );
+    });
+
+    test('the download notification (Android) is written in both languages', () => {
+      const {notificationText} = require('../downloadNotification');
+      for (const lang of ['en', 'he']) {
+        strings.setLanguage(lang);
+        const books = notificationText({active: true, extras: true, done: 120, total: 4000});
+        const sefaria = notificationText({active: true, sefaria: true, extras: false, done: 0, total: 0});
+        expect(books.title).toBe(value(lang, 'download.notification_title'));
+        expect(sefaria.desc).toBe(value(lang, 'download.notification_sefaria'));
+        expect(books.desc).toContain('120');
+        expect(books.desc).not.toMatch(UNFILLED_PLACEHOLDER_RE);
+      }
+      strings.setLanguage('en');
+      markCovered(['download.notification_title', 'download.notification_sefaria', 'download.notification_books']);
     });
 
     test('the double-download warning renders in both languages', async () => {
@@ -1286,6 +1301,7 @@ describe('Strings with placeholders', () => {
     'download.downloading_progress': { percent: 42, size: 130 },
     'download.library_up_to_date_message': { platform: 'ios' },
     'download.new_books_available': { count: 3 },
+    'download.notification_books': { done: '120', total: '4,000' },
     'reader.category_commentary': { category: 'Talmud' },
     'reader.edition_note_chapter': { edition: 'Torat Emet 357', other: 'Version of the Gemara' },
     'reader.edition_note_section': { edition: 'Torat Emet 357', other: 'Version of the Gemara' },

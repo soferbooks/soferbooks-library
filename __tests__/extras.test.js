@@ -522,23 +522,18 @@ describe('opening a book that is not downloaded', () => {
     const alert = jest.spyOn(RNAlert, 'alert').mockImplementation(() => {});
     app.showToast = jest.fn();
 
-    const opened = app.openRef('ספר בדיקה מקונן', 'navigation');
-    expect(alert).toHaveBeenCalledTimes(1);
-    const [title, message, buttons] = alert.mock.calls[0];
-    expect(title).toBe(strings.extras.not_downloaded_title);
-    expect(message).toContain('ספר בדיקה מקונן');
-    expect(message.toLowerCase()).not.toContain('server');
-    expect(buttons.map(b => b.text)).toEqual([strings.common.cancel, strings.download.download]);
-
+    // online, a small book opens as a Sefaria book does: no question, it downloads (the box says how
+    // far, with Cancel) and opens (owner, 2026-12-11: "Why don't our books work like sefaria")
+    const realOpenRef = app.openRef.bind(app);
+    let opened;
+    act(() => { opened = realOpenRef('ספר בדיקה מקונן', 'navigation'); });
     app.openRef = jest.fn(async () => {});   // (the second open, after the download)
+    expect(alert).not.toHaveBeenCalled();
     const {ExtraDownloadModal, ExtraDownloadStatus} = require('../ExtraDownloadProgress');
-    let pending;
-    act(() => { pending = buttons[1].onPress(); });
     // (while it downloads: the book's name, how far it is - a spinner, Otzaria's size not known - and Cancel)
     expect(inst.root.findAllByType(ExtraDownloadModal)).toHaveLength(1);
     expect(inst.root.findByType(ExtraDownloadModal).props.title).toBe('ספר בדיקה מקונן');
-    await act(async () => { await pending; });
-    await opened;
+    await act(async () => { await opened; });
     expect(inst.root.findAllByType(ExtraDownloadModal)).toHaveLength(0);
     expect(ex.isDownloaded('ספר בדיקה מקונן')).toBe(true);
     expect(app.openRef).toHaveBeenCalledWith('ספר בדיקה מקונן, S0', 'navigation', undefined, true, false, false);
@@ -547,7 +542,12 @@ describe('opening a book that is not downloaded', () => {
     await act(async () => { await ex.deleteBook('ספר בדיקה מקונן'); });
     alert.mockClear();
     app.openRef.mockClear();
-    const again = app.extraBookAlert('ספר בדיקה מקונן', app.openRef);
+    // (asked - a book the reader deleted, or a big one: the warning, with Cancel and Download)
+    const again = app.extraBookAlert('ספר בדיקה מקונן', app.openRef, {ask: true});
+    expect(alert.mock.calls[0][0]).toBe(strings.extras.not_downloaded_title);
+    expect(alert.mock.calls[0][1]).toContain('ספר בדיקה מקונן');
+    expect(alert.mock.calls[0][2].map(b => b.text)).toEqual([strings.common.cancel, strings.download.download]);
+    let pending;
     act(() => { pending = alert.mock.calls[0][2][1].onPress(); });
     const status = inst.root.findByType(ExtraDownloadStatus);
     const cancel = status.findAll(n => n.props.accessibilityRole === 'button' && typeof n.props.onPress === 'function')[0];
@@ -564,8 +564,14 @@ describe('opening a book that is not downloaded', () => {
     alert.mockClear();
     ex._reset({enabled: {otzaria: true}, catalogs: {otzaria: {entries: CATALOG}}});
     ex.applyToToc(SEFARIA_TOC);
-    app.textUnavailableAlert('ספר בדיקה מקונן, S1, S1:2');
-    expect(alert.mock.calls[0][0]).toBe(strings.extras.not_downloaded_title);
+    act(() => { app.textUnavailableAlert('ספר בדיקה מקונן, S1, S1:2'); });
+    expect(alert).not.toHaveBeenCalled();                 // (it downloads, as above)
+    expect(app.state.extraDownload && app.state.extraDownload.title).toBe('ספר בדיקה מקונן');
+    await act(async () => {
+      ex.cancelDownload('ספר בדיקה מקונן');
+      for (let i = 0; i < 100 && (app.state.extraDownload || ex.downloadProgress('ספר בדיקה מקונן')); i++) { await new Promise(r => setTimeout(r, 20)); }
+    });
+    expect(app.state.extraDownload).toBeFalsy();
     alert.mockRestore();
     act(() => inst.unmount());
   }, READER_APP_TIMEOUT);
@@ -598,7 +604,7 @@ describe('opening a book that is not downloaded', () => {
     // opening the book saves the page it came from for Back, as openRef does - right after the
     // download, before React has applied "the download is over" to this.state
     const open = jest.fn(async () => { app.modifyHistory({dir: 'forward', state: app.state}); });
-    const done = app.extraBookAlert('ספר בדיקה מקונן', open);
+    const done = app.extraBookAlert('ספר בדיקה מקונן', open, {ask: true});
     let pending;
     act(() => { pending = alert.mock.calls[0][2][1].onPress(); });
     await act(async () => { await pending; });

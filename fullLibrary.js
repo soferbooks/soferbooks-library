@@ -80,6 +80,16 @@ export function formatBookSize(kB) {
   return formatSize(kB);
 }
 
+/** A book's download in kB, from knownBookSize or a source's own estimate; 0 when unknown */
+export function downloadKB(size) {
+  if (!size) { return 0; }
+  if (typeof size.downloadKB === 'number') { return size.downloadKB; }
+  return typeof size.downloadMB === 'number' ? (size.downloadMB * 1e6) / 1024 : 0;
+}
+
+/** A book this big or smaller is downloaded and opened without asking, when online (ReaderApp.extraBookAlert) */
+export const OPEN_WITHOUT_ASKING_KB = 25 * 1000;
+
 /** {download, stored} for the warning ("12 KB", "1.4 MB") of a size from knownBookSize or a source */
 export function bookSizeText(size) {
   if (!size) { return null; }

@@ -447,3 +447,14 @@ describe('space and speed', () => {
     expect(queue.getState().status).toBe('done');
   });
 });
+
+describe('opening a book without asking (owner, 2026-12-11)', () => {
+  const {downloadKB, OPEN_WITHOUT_ASKING_KB} = require('../fullLibrary');
+  test('a book\'s download in kB, from either kind of size', () => {
+    expect(downloadKB(null)).toBe(0);
+    expect(downloadKB({downloadKB: 12, storedKB: 30})).toBe(12);
+    expect(downloadKB({downloadMB: 8, storedMB: 26})).toBeCloseTo(8e6 / 1024);
+    expect(downloadKB({downloadMB: 8}) > OPEN_WITHOUT_ASKING_KB).toBe(false);    // (Chok LeYisrael opens at once)
+    expect(downloadKB({downloadKB: 40000}) > OPEN_WITHOUT_ASKING_KB).toBe(true);
+  });
+});
