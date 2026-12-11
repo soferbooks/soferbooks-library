@@ -234,7 +234,7 @@ describe('Otzaria catalogue', () => {
     const tanya = entryForPath('OnYourWayToOtzaria/ספרים/אוצריא/חסידות/חבד/אגרת הקדש.txt', 'h', RULES);
     expect(tanya).toMatchObject({collection: 'OnYourWay', license: 'CC-BY-SA'});
     // (the rest of those collections stays off)
-    expect(entryForPath('OraytaToOtzaria/ספרים/אוצריא/קבלה/רמחל/ספר דרך חכמה.txt', 'h', RULES)).toBeNull();
+    expect(entryForPath('OraytaToOtzaria/ספרים/אוצריא/קבלה/רמחל/ספר קנאת ה\' צבאות.txt', 'h', RULES)).toBeNull();
     expect(entryForPath('OnYourWayToOtzaria/ספרים/אוצריא/שות/מחברי זמננו/אגרות משה/אגרות משה אורח חיים א.txt', 'h', RULES)).toBeNull();
     // (and a book's own notice still keeps it out)
     expect(entryForPath('OnYourWayToOtzaria/ספרים/אוצריא/חסידות/חבד/אגרת הקדש.txt', 'h', {...RULES, restricted: ['OnYourWay|אגרת הקדש']})).toBeNull();

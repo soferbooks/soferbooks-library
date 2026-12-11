@@ -68,6 +68,11 @@ export const COLLECTIONS = {
     books: {
       // Wikisource's ספר התניא (Sefaria's copy from it: 21-68% of 6-word runs, the rest of these books ~0-1%)
       'אגרת הקדש': 'CC-BY-SA', 'אגרת התשובה': 'CC-BY-SA', 'תניא שער היחוד והאמונה': 'CC-BY-SA',
+      // Wikisource's page of the same name: 89-100% of its 6-word runs in Otzaria's copy (2026-12-10;
+      // מאמר על ההגדות, 65%, another typing, and the others with ~0-5%, stay off)
+      ...Object.fromEntries(['זמרת הארץ', 'זמרת הארץ לקוטי תנינא', 'עלים לתרופה', 'ספר שמות הצדיקים',
+        'ספר חיי העולם הבא', 'פירוש הרמק לספר יצירה', 'ספר הפליאה', 'ספר התמונה', 'ספר שושן סודות',
+        'ספר החשמל', 'ספר גלגולי נשמות', 'מאמר החכמה'].map(t => [t, 'CC-BY-SA'])),
     },
   },
   // README: CC BY-NC-SA 2.5 (Sofer had public domain); non-commercial use: a free app may
@@ -81,8 +86,10 @@ export const COLLECTIONS = {
     source: 'Orayta', license: 'unknown', offered: false,
     // Torat Emet's Zohar, Aramaic and Hebrew translation (Orayta's notice: R' Pinchas Reuven, Torat Emet's
     // typist; the translation is the one Sefaria has from toratemetfreeware.com, line for line)
-    books: Object.fromEntries(['הקדמה', 'בראשית', 'שמות', 'ויקרא', 'במדבר', 'דברים', 'זוהר חדש', 'תקוני הזהר']
+    books: {...Object.fromEntries(['הקדמה', 'בראשית', 'שמות', 'ויקרא', 'במדבר', 'דברים', 'זוהר חדש', 'תקוני הזהר']
       .map(v => [`הזהר המתורגם - ${v}`, 'CC-BY-NC-SA 2.5'])),
+      // Wikisource's דרך חכמה (95% of its 6-word runs in Otzaria's copy, 2026-12-10)
+      'ספר דרך חכמה': 'CC-BY-SA'},
   },
   'KSK': {source: 'KSK', license: 'unknown', offered: false},
   // README: free Torah libraries may copy (all of it, with credit to Yam HaChochma and a link)
