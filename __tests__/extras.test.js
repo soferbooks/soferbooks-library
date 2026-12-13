@@ -478,12 +478,12 @@ describe('the reader and the download controller', () => {
     const shomer = require('../shomer');
     const {configForPreset} = require('../shomer/presets');
     const alter = parseCatalog(JSON.stringify({
-      'Ben-YehudaToOtzaria/ספרים/אוצריא/תנך/פרשנות/תולדות ישו.txt': {hash: 'z'},
+      'Ben-YehudaToOtzaria/ספרים/אוצריא/משנה/פרשנות/משנת ארץ ישראל.txt': {hash: 'z'},
     }), {restricted: [], permitted: {}, in_sefaria: []});
     ex._reset({enabled: {otzaria: true}, catalogs: {otzaria: {entries: CATALOG.concat(alter)}}});
     shomer.setConfig(configForPreset('strict_charedi'));
     shomer.applyToToc(ex.applyToToc(SEFARIA_TOC));
-    expect(shomer.isBookHidden('תולדות ישו')).toBe(true);
+    expect(shomer.isBookHidden('משנת ארץ ישראל')).toBe(true);
     expect(shomer.isBookHidden('ספר בדיקה מקונן')).toBe(false);
     shomer.setConfig(null);
   });

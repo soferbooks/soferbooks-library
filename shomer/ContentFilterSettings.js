@@ -44,7 +44,6 @@ const GROUP_NAMES = {
   biblical_criticism: ['filter.group_biblical_criticism', 'filter.group_biblical_criticism_short'],
   christian_translations: ['filter.group_christian_translations', 'filter.group_christian_translations_short'],
   sefarim_chitzoniim: ['filter.group_sefarim_chitzoniim', 'filter.group_sefarim_chitzoniim_short'],
-  polemics: ['filter.group_polemics', 'filter.group_polemics_short'],
   non_orthodox_translations: ['filter.group_non_orthodox_translations', 'filter.group_non_orthodox_translations_short'],
   open_orthodox: ['filter.group_open_orthodox', 'filter.group_open_orthodox_short'],
   haskalah_secular: ['filter.group_haskalah_secular', 'filter.group_haskalah_secular_short'],

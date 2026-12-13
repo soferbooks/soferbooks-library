@@ -477,7 +477,7 @@ describe('Content filter', () => {
   // (no first-launch chooser any more: the default is RWMO, owner 2026-11-11; Settings shows
   //  each choice with what it adds)
   // (Just the choices: the groups' English example lists below them would read as leaks, e.g.
-  //  "Toldot Yeshu" is both an example and a short name.)
+  //  "Reform" is both an example and a short name.)
   const PresetChoices = () => CHOICES.map(p => (
     <PresetButton key={p.id} preset={p} selected={p.id === 'rwmo'} theme={{}} langStyle={{}} detail={presetDetail(p)} onPress={noop} />
   ));
@@ -490,7 +490,6 @@ describe('Content filter', () => {
         'filter.group_reconstructionist_short',
         'filter.group_conservative_short',
         'filter.group_sefarim_chitzoniim_short',
-        'filter.group_polemics_short',
         'filter.group_non_orthodox_translations_short',
         'filter.group_haskalah_secular_short',
         'filter.group_feminist_translations_short',
@@ -510,7 +509,6 @@ describe('Content filter', () => {
         'filter.group_reconstructionist',
         'filter.group_conservative',
         'filter.group_sefarim_chitzoniim',
-        'filter.group_polemics',
         'filter.group_non_orthodox_translations',
         'filter.group_haskalah_secular',
         'filter.group_feminist_translations',

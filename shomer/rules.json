@@ -780,25 +780,6 @@
     "group": "academic_orthodox"
   },
   {
-    "id": "toldot_yeshu",
-    "name": "Toldot Yeshu (Anti-Christian Polemic)",
-    "hebrewName": "תולדות ישו",
-    "sefariaSlugs": [
-      "toldot-yeshu",
-      "toldos-yeshu"
-    ],
-    "keywords": [
-      "Toldot Yeshu",
-      "Toledot Yeshu",
-      "תולדות ישו"
-    ],
-    "reason": "A polemical work outside the traditional canon, excluded by Sofer's not_offered list.",
-    "exampleWorks": [
-      "Toldot Yeshu"
-    ],
-    "group": "polemics"
-  },
-  {
     "id": "wessely_gan_naul",
     "name": "Wessely's Gan Naul",
     "hebrewName": "גן נעול (וייזל)",

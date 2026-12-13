@@ -23,7 +23,6 @@ export const GROUPS = [
   { id: 'conservative', short: 'Conservative', level: 1, name: 'Conservative movement', examples: 'Etz Hayim, CJLS, Dr. Joshua Kulp / Daf Shevui, Louis Jacobs' },
   { id: 'biblical_criticism', short: 'Bible criticism', level: 1, name: 'Academic Bible criticism', examples: 'Documentary Hypothesis, Anchor Bible, Hermeneia' },
   { id: 'christian_translations', short: 'Christian translations', level: 1, name: 'Christian Bible translations', examples: 'King James, American Standard, Douay-Rheims', translation: true },
-  { id: 'polemics', short: 'Toldot Yeshu', level: 1, name: 'Anti-Christian polemic', examples: 'Toldot Yeshu' },
   { id: 'feminist_translations', short: 'feminist translations', level: 1, name: "Women's / feminist translations", examples: 'Hadar (Dena Weiss), Rabbi Debra Robbins, Jen Taylor Friedman', translation: true },
 
   { id: 'non_orthodox_translations', short: 'non-Orthodox translations', level: 2, name: 'Non-Orthodox Tanakh translations', examples: 'Gender-sensitive JPS (Contemporary Torah), JPS 1985, Robert Alter, Everett Fox', translation: true },

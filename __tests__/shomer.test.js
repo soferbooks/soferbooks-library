@@ -160,7 +160,9 @@ describe('matcher', () => {
       }
     }
     // the other level-1 exclusions stay hidden everywhere
-    expect(bookMatch(cfg('centrist_mo'), { title: 'Toldot Yeshu' })).toMatchObject({ group: 'polemics' });
+    // (Toldot Yeshu is not hidden at all: owner, 2026-12-13, "i dont think we have to block toldot yeshu anywhere")
+    for (const p of ['centrist_mo', 'strict_charedi']) { expect(bookMatch(cfg(p), { title: 'Toldot Yeshu' })).toBeNull(); }
+    expect(GROUPS.some(g => g.id === 'polemics')).toBe(false);
     expect(versionMatch(cfg('centrist_mo'), { versionTitle: 'King James Version' })).toMatchObject({ group: 'christian_translations' });
     expect(GROUPS.some(g => g.id === 'historical_apocrypha')).toBe(false);
   });
