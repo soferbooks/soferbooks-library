@@ -1320,8 +1320,23 @@ async function downloadCoreFile(filename) {
   } catch(e) {
     log(getCrashlytics(), `failed to move file at ${tempPath} to app storage: ${e}`);
     await simpleDelete(tempPath, {idempotent: true});
+    return false
+  }
+  return true
+}
+
+// The server's stamp on last_updated.json (its ETag, else Last-Modified), asked for without the file
+// itself: under 1 KB, where the files below are about 8.5 MB. null when it cannot be told.
+export async function serverLibraryStamp(fetchFn = fetch) {
+  try {
+    const resp = await fetchFn(`${HOST_PATH}/last_updated.json`, {method: 'HEAD'});
+    if (!resp || !resp.ok) { return null; }
+    return resp.headers.get('etag') || resp.headers.get('last-modified') || null;
+  } catch (e) {
+    return null;
   }
 }
+export const LIBRARY_STAMP_KEY = 'lastUpdatedStamp';
 
 async function checkUpdatesFromServer() {
   // Test with Appium. Also worth timing this method to ensure it is responsive
@@ -1329,19 +1344,37 @@ async function checkUpdatesFromServer() {
   let timestamp = new Date().toJSON();
   await AsyncStorage.setItem('lastUpdateCheck', timestamp);
 
-  await Promise.all([
-    downloadCoreFile('last_updated.json'),
-    downloadCoreFile('toc.json').then(Sefaria._loadTOC),
-    downloadCoreFile('search_toc.json').then(Sefaria._loadSearchTOC),
-    downloadCoreFile('topic_toc.json'),  // topic toc doesn't need to be in ram
-    downloadCoreFile('hebrew_categories.json').then(Sefaria._loadHebrewCategories),
-    downloadCoreFile('people.json').then(Sefaria._loadPeople),
-    downloadCoreFile('packages.json').then(packageSetupProtocol),
-    downloadCoreFile('calendar.json').then(Sefaria._loadCalendar)
-  ]);
+  // Weekly still, but the small question first: the index files only when the library changed
+  // (owner, 2026-12-14: "Keep it weekly. You can do the few kb one first anyways")
+  const stamp = await serverLibraryStamp();
+  const unchanged = !!stamp && stamp === await AsyncStorage.getItem(LIBRARY_STAMP_KEY)
+    && await fileExists(`${FILE_DIRECTORY}/last_updated.json`);
+  if (unchanged) {
+    console.log('library update check: nothing new on the server');
+  } else {
+    // (the stamp kept only when every file came: else the next check would skip what is missing)
+    const allCame = await downloadCoreFiles();
+    if (stamp && allCame) { await AsyncStorage.setItem(LIBRARY_STAMP_KEY, stamp); }
+  }
   await repopulateBooksState();
   const allBooksToDownload = await calculateBooksToDownload(BooksState);
   return [allBooksToDownload, booksNotDownloaded(allBooksToDownload)]
+}
+
+async function downloadCoreFiles() {
+  // (each loaded after its download, called with nothing as before; the result says whether it came)
+  const get = (name, load = null) => downloadCoreFile(name).then(async ok => { if (load) { await load(); } return ok === true; });
+  const came = await Promise.all([
+    get('last_updated.json'),
+    get('toc.json', Sefaria._loadTOC),
+    get('search_toc.json', Sefaria._loadSearchTOC),
+    get('topic_toc.json'),  // topic toc doesn't need to be in ram
+    get('hebrew_categories.json', Sefaria._loadHebrewCategories),
+    get('people.json', Sefaria._loadPeople),
+    get('packages.json', packageSetupProtocol),
+    get('calendar.json', Sefaria._loadCalendar),
+  ]);
+  return came.every(Boolean);
 }
 
 async function autoUpdateCheck() {
