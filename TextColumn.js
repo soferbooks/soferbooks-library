@@ -42,6 +42,7 @@ import {
 } from './Misc.js';
 import { GlobalStateContext } from './StateManager';
 import { ErrorBoundary } from "react-error-boundary";
+import { headingAfter } from './reader/sectionHeading';
 
 const ROW_TYPES = {
   SEGMENT: 1,
@@ -861,11 +862,14 @@ class TextColumn extends React.PureComponent {
     const isHeb = Sefaria.util.get_menu_language(props.interfaceLanguage, props.textLanguage) == "hebrew";
     // an extra book's sections are named by keys in English ("S1"): their Hebrew names instead
     const keyed = !isHeb && refHasSectionKeys(section.ref) && !!section.heRef;
+    // (the chapter's name only on its first section: reader/sectionHeading.js)
+    const prevRef = props.sectionArray && section.sectionIndex > 0 ? props.sectionArray[section.sectionIndex - 1] : null;
+    const title = headingAfter(
+      isHeb || keyed ? this.inlineSectionHeader(section.heRef) : this.inlineSectionHeader(section.ref),
+      props.textToc || Sefaria.index(props.textTitle), props.textTitle, section.ref, prevRef, isHeb || keyed);
     const header = (
       <TextHeader
-        title={isHeb || keyed ?
-                this.inlineSectionHeader(section.heRef) :
-                this.inlineSectionHeader(section.ref)}
+        title={title}
         isHebrew={isHeb || keyed}
         theme={props.theme}
         outerStyle={styles.sectionHeaderBorder}

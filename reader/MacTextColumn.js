@@ -33,6 +33,7 @@ import { SCHEDULE_TITLE } from '../learningSchedules/chokDay';
 import { ANCHOR_TOP_INSET } from './scrollAnchor';
 import { VOCALIZATION } from '../VocalizationEnum';
 import { MAC_THEME_PALETTES, escapeHtml, loadFontFaceCSS, toJsLiteral } from './macWebFonts';
+import { headingAfter } from './sectionHeading';
 
 const LRM = String.fromCharCode(0x200E);
 const plainShvaDagesh = s => (typeof s === 'string' ? s.replace(/\u05c8/g, '\u05b0').replace(/\u05c9/g, '\u05bc') : s);
@@ -186,7 +187,10 @@ export function buildMacSectionsPayload({
     const sectionRef = safeSecArr[sectionIndex] || '';
     const sectionHeRef = safeSecHeArr[sectionIndex] || sectionRef;
     const keyed = !isMenuHeb && refHasSectionKeys(sectionRef) && !!sectionHeRef;
-    const headerTitle = (isMenuHeb || keyed) ? trimHeader(sectionHeRef) : trimHeader(sectionRef);
+    // (the chapter's name only on its first section: reader/sectionHeading.js)
+    const headerTitle = headingAfter((isMenuHeb || keyed) ? trimHeader(sectionHeRef) : trimHeader(sectionRef),
+      textToc || Sefaria.index(textTitle), textTitle, sectionRef, sectionIndex > 0 ? safeSecArr[sectionIndex - 1] : null,
+      isMenuHeb || keyed);
     const headerCls = (isMenuHeb || keyed) ? 'sec-header-text sec-header-he' : 'sec-header-text';
 
     let headerHtml = `<div class="sec-header"><div class="sec-header-inner"><span class="${headerCls}">${escapeHtml(headerTitle)}</span></div></div>`;
