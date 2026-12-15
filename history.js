@@ -14,6 +14,13 @@ const History = {
     const hasMigrated = await AsyncStorage.getItem('hasMigratedToHistoryJSONFiles');
     if (hasMigrated) { return; }
     await FileSystem.makeDirectoryAsync(`${FileSystem.documentDirectory}history`, { intermediates: true });
+    // (a new install has nothing to move; the phone's backup may have put the history files back already:
+    //  android/app/src/main/res/xml/backup_rules.xml)
+    const old = await AsyncStorage.getItem('history');
+    if (!old && (await FileSystem.getInfoAsync(Sefaria.history.getFilename('history'))).exists) {
+      await AsyncStorage.setItem('hasMigratedToHistoryJSONFiles', 'true');
+      return;
+    }
     try {
       const lastPlace = await AsyncStorage.getItem('lastPlace');
       Sefaria.history.setItem('lastPlace', lastPlace);

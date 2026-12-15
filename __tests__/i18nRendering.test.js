@@ -796,7 +796,7 @@ describe('Reader header', () => {
 describe('Footer tab bar', () => {
   test('renders every tab label in both languages', () => {
     expectScreenLocalizes(wrap(FooterTabBar, { selectedTabName: 'Texts', setTab: noop }), [
-      'nav.home', 'common.search', 'history.saved', 'common.settings',
+      'nav.home', 'common.search', 'tracker.tab', 'common.settings',
     ]);
   });
 });
@@ -962,7 +962,7 @@ describe('History and Saved page', () => {
 
   test('the saved tab renders its labels in both languages', () => {
     expectScreenLocalizes(wrap(HistorySavedPage, historyProps), [
-      'history.saved', 'history.history',
+      'history.saved', 'history.history', 'tracker.title',
     ]);
   });
 
@@ -1310,9 +1310,99 @@ describe('Truncated link previews', () => {
  * above catch only for strings that happen to be on a screen under test. These ten are every
  * string in the table that has a placeholder at all, checked directly in both languages.
  */
+describe('the Torah tracker', () => {
+  const store = require('../tracker/store');
+  const m = require('../tracker/model');
+  const { TrackerPage, _resetView } = require('../tracker/TrackerPage');
+  const { TrackForm, AddChooser } = require('../tracker/TrackForm');
+  const { TrackView } = require('../tracker/TrackView');
+  const { BackupView } = require('../tracker/BackupView');
+  const { SiyumView } = require('../tracker/SiyumView');
+  const { ReaderMark } = require('../tracker/ReaderMark');
+  const words = require('../tracker/text');
+  const { addDays } = require('../tracker/dates');
+  const TODAY = store.today();
+  const ELUL = { when: { h: { d: 29, m: 'Elul' } } };
+  const track = (fields) => m.newTrack(fields, TODAY);
+  const keep = async (...tracks) => { store._reset(); await store.update(() => ({ v: 1, tracks })); };
+  beforeEach(() => { store._reset(); _resetView(); });
+
+  test('the page with nothing yet, and with learning', async () => {
+    await keep();
+    await expectSettledScreenLocalizes(wrapInRenderLanguage(TrackerPage, { openRef: noop }), ['tracker.intro', 'tracker.add', 'tracker.backup']);
+    const beitzah = track({ scope: [{ b: 'Beitzah' }], review: [1], start: addDays(TODAY, -9) });
+    const marks = Object.fromEntries([1, 2, 3, 4].map(n => [`Beitzah|c${n}`, { t: [{ d: addDays(TODAY, -5) }] }]));
+    await keep({ ...beitzah, marks }, track({ kind: 'yomi', yomi: 'Daf Yomi', start: addDays(TODAY, -2), catchUp: 1 }), track({ scope: [{ b: 'Sukkah' }], archived: true }),
+      { ...track({ scope: [{ b: 'Makkot' }] }), marks: Object.fromEntries([1, 2, 3].map(n => [`Makkot|c${n}`, { t: [{ d: null }] }])) });
+    await expectSettledScreenLocalizes(wrapInRenderLanguage(TrackerPage, { openRef: noop }), ['tracker.today', 'tracker.my_learning', 'tracker.put_away', 'tracker.mark_done', 'tracker.done', 'tracker.finished',
+      'tracker.near_siyum', 'tracker.plan_siyum', 'tracker.make_up', 'tracker.make_up_today']);
+    await keep({ ...track({ kind: 'yomi', yomi: 'Daf Yomi', start: addDays(TODAY, -1) }) });
+    await expectSettledScreenLocalizes(wrapInRenderLanguage(TrackerPage, { openRef: noop }), ['tracker.missed_one']);
+  });
+
+  test('what to track, and the form', () => {
+    expectScreenLocalizes(wrapInRenderLanguage(AddChooser, { onChoose: noop, onFile: noop }), ['tracker.what_to_track', 'tracker.kind_yomi', 'tracker.kind_yomi_about', 'tracker.kind_sefarim',
+      'tracker.kind_chok', 'tracker.kind_chok_about', 'tracker.kind_other', 'tracker.kind_other_about', 'tracker.kind_file',
+      'tracker.group_bavli', 'tracker.group_mishnah', 'tracker.group_tanakh', 'tracker.group_rambam', 'tracker.group_halacha', 'tracker.group_yerushalmi']);
+    const form = (fields) => wrapInRenderLanguage(TrackForm, { track: track(fields), today: TODAY, onSave: noop });
+    const memory = { name: 'x', h: { d: 29, m: 'Elul' } };
+    expectScreenLocalizes(form({ unit: 'daf', scope: [{ b: 'Beitzah' }], goal: ELUL, remind: { h: 20, m: 0 }, memory }), ['tracker.name', 'tracker.count_by', 'tracker.by_perek', 'tracker.by_daf', 'tracker.by_amud', 'tracker.by_book',
+      'tracker.sefarim', 'tracker.all', 'tracker.only_dapim', 'tracker.what_learned', 'tracker.text_itself', 'tracker.meforashim', 'tracker.meforashim_about',
+      'tracker.goal', 'tracker.goal_none', 'tracker.goal_date', 'tracker.goal_pace', 'tracker.hebrew_date', 'tracker.english_date', 'tracker.by_yahrzeit', 'tracker.event_erev_rosh_hashana', 'tracker.event_erev_pesach',
+      'tracker.event_shavuos', 'tracker.event_simchas_torah', 'tracker.every_year', 'tracker.every_year_about', 'tracker.reminder', 'tracker.reminder_days', 'tracker.not_on_shabbos',
+      'tracker.review', 'tracker.review_about', 'tracker.in_memory', 'tracker.yahrzeit', 'tracker.save']);
+    expectScreenLocalizes(form({ unit: 'mishna', scope: [{ b: 'Mishnah Peah' }], goal: { pace: 1, per: 'day' } }), ['tracker.by_mishna', 'tracker.only_perakim', 'tracker.per_day', 'tracker.per_week']);
+    expectScreenLocalizes(form({ unit: 'siman', scope: [{ b: 'Kitzur Shulchan Arukh' }] }), ['tracker.by_siman', 'tracker.only_simanim']);
+    expectScreenLocalizes(form({ unit: 'halacha', scope: [{ b: 'Jerusalem Talmud Berakhot' }] }), ['tracker.by_halacha']);
+    expectScreenLocalizes(form({ scope: [{ name: 'x', parts: 3 }] }), ['tracker.how_many_parts']);
+    expectScreenLocalizes(form({ unit: 'perek', scope: require('../tracker/structure').booksOfGroup('bavli').map(b => ({ b: b.title })) }), ['tracker.none']);
+  });
+
+  test('a track, the siyum page and the backup', async () => {
+    const t = { ...track({ scope: [{ b: 'Beitzah' }], layers: [{ id: 't', name: '' }, { id: 'm:rashi', name: 'Rashi' }], review: [1], goal: ELUL, yearly: true, past: [{ start: '2025-09-23', end: '2026-09-11', done: 5, total: 5, marks: {} }] }),
+      marks: { 'Beitzah|c1': { t: [{ d: addDays(TODAY, -5) }] } } };
+    const view = (props) => wrapInRenderLanguage(TrackView, { today: TODAY, openRef: noop, onEdit: noop, onGone: noop, ...props });
+    expectScreenLocalizes(view({ track: t }), ['tracker.the_text', 'tracker.learned_on', 'tracker.when_today', 'tracker.when_yesterday', 'tracker.when_before', 'tracker.hold_hint', 'tracker.due_now', 'tracker.reviewed', 'tracker.past_years',
+      'tracker.edit', 'tracker.put_away_action', 'tracker.remove', 'tracker.on_time']);
+    expectScreenLocalizes(view({ track: { ...t, archived: true, goal: { when: { g: '2026-01-01' } } } }), ['tracker.bring_back', 'tracker.goal_passed']);
+    expectScreenLocalizes(view({ track: track({ kind: 'yomi', yomi: 'Daf Yomi' }) }), ['tracker.recent_days']);
+    expectScreenLocalizes(wrapInRenderLanguage(SiyumView, { state: { tracks: [t] }, today: TODAY, onGoal: noop }), ['tracker.plan_siyum', 'tracker.plan_siyum_about', 'tracker.set_goal']);
+    expectScreenLocalizes(wrapInRenderLanguage(BackupView, { state: { tracks: [t] }, today: TODAY, onSheet: noop }), ['tracker.backup', 'tracker.backup_about', 'tracker.save_file', 'tracker.save_excel', 'tracker.read_file']);
+    await keep({ ...t, yearly: false, goal: null, marks: {} });
+    await expectSettledScreenLocalizes(wrapInRenderLanguage(ReaderMark, { sectionRef: 'Beitzah 40b' }), []);
+  });
+
+  test('the units, one and many', () => {
+    const UNITS = ['perek', 'daf', 'amud', 'mishna', 'siman', 'halacha', 'book', 'part'];
+    const ids = UNITS.flatMap(u => [`tracker.one_${u}`, `tracker.many_${u}`]);
+    const read = lang => { strings.setLanguage(lang); return UNITS.flatMap(u => [words.unitWord(u, 1), words.unitWord(u, 2)]); };
+    markCovered(ids);
+    expect(read('en')).toEqual(ids.map(id => en[id]));
+    expect(read('he')).toEqual(ids.map(id => he[id]));
+  });
+});
+
 describe('Strings with placeholders', () => {
   const SUBSTITUTIONS = {
     'libraries.status_all': { size: '1.5 GB' },
+    'tracker.a_day': { n: '2.8', units: 'mishnayos' },
+    'tracker.a_week': { n: '0.9', units: 'dapim' },
+    'tracker.ahead': { n: 12, units: 'mishnayos' },
+    'tracker.behind': { n: 12, units: 'mishnayos' },
+    'tracker.done_of': { done: 119, total: 321, units: 'perakim' },
+    'tracker.file_saved_learning': { n: 3 },
+    'tracker.goal_at_this_pace': { date: '29 Elul 5787' },
+    'tracker.goal_by': { date: '29 Elul 5787' },
+    'tracker.learned_once': { date: 'Dec 15, 2026' },
+    'tracker.mark_learned': { name: 'Beitzah, Perek 2' },
+    'tracker.missed': { n: 4 },
+    'tracker.remove_confirm': { name: 'Shas' },
+    'tracker.sheet_found': { name: 'Sheet1', total: '321 perakim', done: 119 },
+    'tracker.sheet_unread': { names: 'Kinnim' },
+    'tracker.siyum_left': { name: 'Beitzah', n: 2, units: 'perakim' },
+    'tracker.siyum_message': { name: 'Beitzah' },
+    'tracker.times_learned': { n: 3, date: 'Dec 15, 2026' },
+    'tracker.to_review': { n: 5 },
     'libraries.status_some': { parts: 'Tanakh, Mishnah' },
     'libraries.status_books': { done: 12, total: 708, size: '40 MB' },
     'libraries.downloading': { done: 12, total: 708 },
@@ -2327,6 +2417,19 @@ const NOT_YET_COVERED = [
   // a free-space check the render tests here do not reach; its message is checked in "Strings with
   // placeholders", the checks themselves in __tests__/qaRound14.test.js.
   'storage.low_space_title',
+
+  // The tracker (tracker/): its alerts (Alert is not rendered) - the reason for reminders, the days missed, a
+  // sefer held, removing, a file read in, mazel tov - and the form's and files' warnings ...
+  'tracker.reminder_title', 'tracker.reminders_channel', 'tracker.reminder_why_title', 'tracker.reminder_why', 'tracker.allow',
+  'tracker.missed_title', 'tracker.missed_done', 'tracker.missed_spread', 'tracker.missed_skip', 'tracker.how_many_a_day',
+  'tracker.learned_again', 'tracker.unmark_last', 'tracker.open_in_reader', 'tracker.no_date', 'tracker.mazel_tov',
+  'tracker.lost_title', 'tracker.lost_message', 'tracker.change', 'tracker.name_needed', 'tracker.commentary_needed', 'tracker.date_wrong',
+  'tracker.file_unknown', 'tracker.file_failed', 'tracker.combine', 'tracker.replace', 'tracker.replace_confirm',
+  // ... the pages after a spreadsheet was chosen; a text box's placeholder; the headings of the Excel file
+  // (__tests__/trackerSheets.test.js writes and reads one)
+  'tracker.sheet_is', 'tracker.add_these', 'tracker.add_mefaresh', 'tracker.new_track',
+  'tracker.sheet_track', 'tracker.sheet_done', 'tracker.sheet_total', 'tracker.sheet_goal', 'tracker.sheet_per_day', 'tracker.sheet_ahead', 'tracker.sheet_all',
+  'tracker.sheet_day', 'tracker.sheet_learning', 'tracker.sheet_sefer', 'tracker.sheet_part', 'tracker.sheet_times',
 ];
 
 describe('Counts of one', () => {

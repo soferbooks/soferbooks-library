@@ -16,6 +16,7 @@ import strings from './LocalizedStrings';
 import {useGlobalState} from './Hooks.js';
 import Sefaria from './sefaria';
 import {displayHeRef} from './extras/schema7';
+import {TrackerPage} from './tracker/TrackerPage';
 
 // (a passage's preview: its first words, read from the book on the phone)
 const PREVIEW_CHARS = 280;
@@ -31,10 +32,20 @@ const useLoadLocalHistory = () => useCallback(async () => {
 }, []);
 
 
+// The part of this tab shown last - saved, history, or the Torah tracker (owner, 2026-12-15: "put this feature with
+// the bookmark feature") - for coming back to it; a reminder opens it at the tracker.
+let shownMode = 'saved';
+let onShow = null;
+export const showInSaved = mode => { shownMode = mode; if (onShow) { onShow(mode); } };
+
 export const HistorySavedPage = ({openRef, openMenu, hasInternet}) => {
     const loadLocalHistory = useLoadLocalHistory();
     const [loaded, setLoaded] = useState(false);
-    const [mode, setMode] = useState('saved');
+    const [mode, setMode] = useState(shownMode);
+    useEffect(() => {
+        onShow = setMode;
+        return () => { if (onShow === setMode) { onShow = null; } };
+    }, []);
 
 
     useEffect(() => {
@@ -46,6 +57,7 @@ export const HistorySavedPage = ({openRef, openMenu, hasInternet}) => {
 
 
     const changeMode = useCallback((newmode) => {
+        shownMode = newmode;
         setMode(prevMode => {
             if(newmode !== prevMode){
                 return newmode;
@@ -54,6 +66,9 @@ export const HistorySavedPage = ({openRef, openMenu, hasInternet}) => {
         });
     }, []);
 
+    if (mode === 'tracker') {
+        return <TrackerPage openRef={openRef} header={<HistorySavedPageHeader mode={mode} changeMode={changeMode} openMenu={openMenu} />} />;
+    }
     return(
         <View style={styles.menu}>
             {
@@ -84,14 +99,16 @@ const HistorySavedPageHeader = ({mode, changeMode, openMenu}) => {
     const {theme, readingHistory} = useGlobalState();
     const openSettings = () => openMenu('settings', 'HistorySavedPage');
     const changeToSaved = useCallback(() => changeMode('saved'), [changeMode]);
+    const changeToTracker = useCallback(() => changeMode('tracker'), [changeMode]);
     const changeToHistory = useCallback(() => changeMode('history'), [changeMode]);
     return(
         <View>
             <View style={[styles.navRePage, styles.navReHistoryItem, theme.lighterGreyBorder]}>
                 <PageHeader>
-                    <FlexFrame justifyContent={'flex-start'}>
+                    <FlexFrame justifyContent={'flex-start'} flexWrap={'wrap'}>
                         <StatefulHeader titleKey={'history.saved'} icon={'bookmark2'} active={mode === 'saved'} callbackFunc={changeToSaved}/>
                         <StatefulHeader titleKey={'history.history'} icon={'clock'} active={mode === 'history'} callbackFunc={changeToHistory}/>
+                        <StatefulHeader titleKey={'tracker.title'} icon={'sheet'} active={mode === 'tracker'} callbackFunc={changeToTracker}/>
                     </FlexFrame>
                 </PageHeader>
             </View>

@@ -24,9 +24,11 @@
     "entities": "^4.5.0",
     "events": "^3.0.0",
     "expo": "~54.0.0",
+    "expo-document-picker": "~14.0.8",
     "expo-file-system": "~19.0.0",
     "expo-keep-awake": "~15.0.8",
     "expo-navigation-bar": "~5.0.10",
+    "expo-sharing": "~14.0.8",
     "htmlparser2": "^9.1.0",
     "md5": "^2.3.0",
     "moment": "^2.24.0",
@@ -48,6 +50,7 @@
     "react-native-inappbrowser-reborn": "^3.7.0",
     "react-native-localization": "^2.3.1",
     "react-native-markdown-display": "^7.0.2",
+    "react-native-notify-kit": "^10.10.3",
     "react-native-render-html": "^6.1.0",
     "react-native-root-toast": "^3.2.1",
     "react-native-safe-area-context": "^5.6.0",
@@ -62,7 +65,8 @@
     "sanitize-html": "^1.20.1",
     "stream": "0.0.2",
     "url": "^0.11.0",
-    "url-parse": "^1.4.7"
+    "url-parse": "^1.4.7",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "devDependencies": {
     "@babel/core": "^7.25.2",

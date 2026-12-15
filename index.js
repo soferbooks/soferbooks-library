@@ -72,6 +72,9 @@ const Root = (initialProps) => {
 Root.whyDidYouRender = true;
 AppRegistry.registerComponent('ReaderApp', () => Root);
 
+// A learning reminder's "Mark as done", pressed with the app closed (tracker/reminders.js)
+require('./tracker/reminders').registerBackground();
+
 // Android's home-screen widget of the pinned tabs, drawn also with the app closed (widgets/)
 if (Platform.OS === 'android') {
   const { registerWidgetTaskHandler, registerWidgetConfigurationScreen } = require('react-native-android-widget');

@@ -50,7 +50,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import Toast from 'react-native-root-toast';
 import { TabHistory, TabMetadata } from './PageHistory';
 import DeepLinkRouter from "./DeepLinkRouter.js";
-import {HistorySavedPage} from "./HistorySavedPage";
+import {HistorySavedPage, showInSaved} from "./HistorySavedPage";
 import {AboutPage} from "./AboutPage";
 import {
   Tracker as DownloadTracker,
@@ -62,6 +62,8 @@ import {
   ConditionalProgressWrapper,
 } from './Misc.js';
 import {FooterTabBar} from "./FooterTabBar";
+import {ReaderMark} from "./tracker/ReaderMark";
+import {startReminders, onOpenTracker} from "./tracker/reminders";
 import {getSafeViewStyleAndStatusBarBackground} from "./getSafeViewStyles";
 import {correctionEmail, versionOnScreen} from "./reportError";
 import * as extras from "./extras";
@@ -392,6 +394,9 @@ class ReaderApp extends React.PureComponent {
       this.networkChangeListener
     );
     this.backHandlerListener = BackHandler.addEventListener('hardwareBackPress', this.onHardwareBack);
+    // the learning reminders, and the tracker when one is tapped (tracker/reminders.js)
+    startReminders();
+    this.offOpenTracker = onOpenTracker(() => { showInSaved('tracker'); if (this.state.menuOpen !== 'history') { this.setFooterTab('Saved'); } });
     this.dimensionsSubscription = Dimensions.addEventListener('change', ({ window }) => {
       this.setState({ windowWidth: window.width });
     });
@@ -439,6 +444,7 @@ class ReaderApp extends React.PureComponent {
 
   componentWillUnmount() {
     this.backHandlerListener.remove();
+    if (this.offOpenTracker) { this.offOpenTracker(); }
     this.NetInfoEventListener();  // calling the event listener unsubcribes
     this.linkingSubscription.remove();
     this.RNShakeSubscription.remove();
@@ -3657,6 +3663,9 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                 {showNakdanCredit ? <NakdanCredit theme={this.props.theme} /> : null}
                 {showNakdanAsk ?
                   <NakdanAskCard book={nakdanBook} theme={this.props.theme} interfaceLanguage={this.props.interfaceLanguage} /> : null}
+                {/* a tracked perek, daf or limud ending here: "Mark as learned" (tracker/ReaderMark.js) */}
+                <ReaderMark sectionRef={this.state.textReference}
+                  schedule={this.state.sheet && this.state.sheet.chok ? 'Chok LeYisrael' : (activeTab && activeTab.schedule ? activeTab.schedule.key : null)} />
             </View> }
 
             {this.state.textListVisible ?

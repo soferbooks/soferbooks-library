@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What Google's own backup of the phone keeps, Android 11 and older (data_extraction_rules.xml: 12 and on):
+     what was learned (tracker/store.js) and the reader's history and saved places. Not the library: with it
+     the backup passes Android's 25 MB and nothing at all is kept. Not the settings either (AsyncStorage): they
+     say which books are downloaded, which a new phone does not have. -->
+<full-backup-content>
+    <include domain="file" path="tracker/" />
+    <include domain="file" path="history/" />
+</full-backup-content>

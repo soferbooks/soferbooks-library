@@ -1,0 +1,177 @@
+// One track: how it stands, and its sefarim with a box for each perek, daf, mishna ... to mark
+import React, { useState } from 'react';
+import { Alert, Platform, View } from 'react-native';
+import strings from '../LocalizedStrings';
+import { T, Title, Row, Item, Button, Bar, Chip, Choice, Tick, Heading, Wrap, s } from './ui';
+import { change, toggleLimud } from './useTracker';
+import { booksOfTrack, catchUpToday, isDone, isWhole, limudDay, mark, markYomi, marksOf, missedDays, progress, removeTrack, reviewDue, skipDays, unmark, updateTrack } from './model';
+import { refOfUnit } from './structure';
+import { addDays, dayOfYear, hebrewDay } from './dates';
+import { limudOn } from './limud';
+import { trackColor } from './color';
+import { countText, dayText, englishDay, goalText, itemName, lang, layerName, shortItem, trackName, unitWord } from './text';
+
+// (Android shows three buttons at most, and closes with a tap beside them; an iPhone needs its own)
+const ask = (title, message, buttons) => Alert.alert(title, message, Platform.OS === 'ios' ? [...buttons, { text: strings.common.cancel, style: 'cancel' }] : buttons, { cancelable: true });
+
+/** The days missed: learned all the same, made up a few a day, or skipped */
+export function missedActions(track, today) {
+  const days = missedDays(track, today);
+  const few = () => ask(strings.tracker.how_many_a_day, '', [1, 2, 3].map(n => ({ text: String(n), onPress: () => change(x => updateTrack(x, track.id, { catchUp: n })) })));
+  ask(strings.tracker.missed_title, days.length === 1 ? strings.tracker.missed_one : strings.formatString(strings.tracker.missed, { n: days.length }), [
+    { text: strings.tracker.missed_skip, onPress: () => change(x => skipDays(x, track.id, days)) },
+    { text: strings.tracker.missed_spread, onPress: few },
+    { text: strings.tracker.missed_done, onPress: () => change(x => markYomi(x, track.id, days.map(day => ({ day, refs: (limudOn(track.yomi, day) || {}).refs })), today)) },
+  ]);
+}
+
+const Memory = ({ track }) => {
+  if (!track.memory || !track.memory.name) { return null; }
+  const { name, h } = track.memory;
+  return <T size={14} quiet>{`${strings.tracker.in_memory} ${name}${h ? ` · ${strings.tracker.yahrzeit}: ${lang(dayOfYear(h))}` : ''}`}</T>;
+};
+
+const Layers = ({ track, layer, setLayer }) => (track.layers.length < 2 ? null : (
+  <Choice value={layer} onChange={setLayer} options={track.layers.map(l => ({ value: l.id, text: layerName(track, l) }))} />
+));
+
+const Manage = ({ track, onEdit, onGone }) => (
+  <>
+    <View style={{ height: 14 }} />
+    <Button text={strings.tracker.edit} onPress={onEdit} />
+    <Button text={track.archived ? strings.tracker.bring_back : strings.tracker.put_away_action} onPress={() => { onGone(); change(x => updateTrack(x, track.id, { archived: !track.archived })); }} />
+    <Button text={strings.tracker.remove} onPress={() => Alert.alert(strings.tracker.remove, strings.formatString(strings.tracker.remove_confirm, { name: trackName(track) }), [
+      { text: strings.common.cancel, style: 'cancel' },
+      { text: strings.tracker.remove, style: 'destructive', onPress: () => { onGone(); change(x => removeTrack(x, track.id)); } },
+    ])} />
+  </>
+);
+
+const YomiView = ({ track, today, onEdit, onGone }) => {
+  const [layer, setLayer] = useState(track.layers[0].id);
+  const days = [];
+  for (let d = today, i = 0; i < 30 && limudDay(track, d) >= limudDay(track, track.start); i++, d = addDays(d, track.weekly ? -7 : -1)) { days.push(d); }
+  const makeUp = new Set(catchUpToday(track, today));
+  const missed = missedDays(track, today).length;
+  return (
+    <>
+      <Title>{trackName(track)}</Title>
+      <Memory track={track} />
+      <Layers track={track} layer={layer} setLayer={setLayer} />
+      {missed ? <Button text={`${strings.tracker.make_up} (${missed})`} onPress={() => missedActions(track, today)} /> : null}
+      <Heading>{strings.tracker.recent_days}</Heading>
+      {days.map(d => {
+        const of = limudDay(track, d);
+        const limud = limudOn(track.yomi, d);
+        const name = limud ? lang(limud) : lang(hebrewDay(of));
+        return (
+          <Item key={d}>
+            <Row>
+              <View style={s.grow}>
+                <Title size={19}>{name}</Title>
+                <T size={13} quiet>{`${dayText(of)}${makeUp.has(of) ? ` · ${strings.tracker.make_up_today}` : ''}`}</T>
+              </View>
+              <Tick state={isDone(track, of, layer) ? 1 : 0} label={name} onPress={() => toggleLimud(track, d, layer)} />
+            </Row>
+          </Item>
+        );
+      })}
+      <Manage track={track} onEdit={onEdit} onGone={onGone} />
+    </>
+  );
+};
+
+const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
+  const [layer, setLayer] = useState(track.layers[0].id);
+  const [when, setWhen] = useState('today');
+  const books = booksOfTrack(track);
+  const [open, setOpen] = useState(book || (books.length === 1 ? books[0].book : null));
+  const day = when === 'today' ? today : when === 'yesterday' ? addDays(today, -1) : null;
+  const p = progress(track);
+  const review = reviewDue(track, today);
+  const done = i => isDone(track, i.id, layer);
+  const set = (ids, on) => change(x => (on ? mark(x, track.id, ids, { day, layer }) : unmark(x, track.id, ids, { layer, all: true })), track.id);
+
+  const more = i => {
+    const m = marksOf(track, i.id, layer);
+    const last = m.length ? m[m.length - 1].d : null;
+    const date = last ? englishDay(last) : strings.tracker.no_date;
+    const ref = i.book.startsWith('x:') ? null : refOfUnit(i.id);
+    ask(itemName(i), !m.length ? '' : m.length === 1 ? strings.formatString(strings.tracker.learned_once, { date }) : strings.formatString(strings.tracker.times_learned, { n: m.length, date }), [
+      ...(ref ? [{ text: strings.tracker.open_in_reader, onPress: () => openRef(ref) }] : []),
+      ...(m.length ? [{ text: strings.tracker.unmark_last, onPress: () => change(x => unmark(x, track.id, [i.id], { layer })) }] : []),
+      { text: m.length ? strings.tracker.learned_again : strings.tracker.mark_done, onPress: () => change(x => mark(x, track.id, [i.id], { day, layer, again: true }), track.id) },
+    ]);
+  };
+  // (some of its layers learned, not all)
+  const some = i => !isWhole(track, i.id) && track.layers.some(l => isDone(track, i.id, l.id));
+  const chip = i => <Chip key={i.id} text={shortItem(i)} label={itemName(i)} on={done(i)} half={some(i)} onPress={() => set([i.id], !done(i))} onLongPress={() => more(i)} />;
+  const line = i => (
+    <Row key={i.id} style={{ paddingVertical: 3 }}>
+      <Tick state={done(i) ? 1 : 0} label={itemName(i)} onPress={() => set([i.id], !done(i))} />
+      <T style={s.grow} size={15}>{lang(i)}</T>
+      <Button small text="⋯" onPress={() => more(i)} />
+    </Row>
+  );
+  const sefer = b => {
+    const n = b.items.filter(done).length;
+    const all = n === b.items.length;
+    const single = b.items.length === 1;
+    const shown = open === b.book && !single;
+    const ids = b.items.map(i => i.id);
+    const toggle = () => {
+      if (single) { set(ids, !all); return; }
+      // (a whole sefer is not marked or unmarked by a slip)
+      Alert.alert(lang(b.title), `${n} / ${b.items.length}`, [
+        { text: strings.common.cancel, style: 'cancel' },
+        { text: all ? strings.tracker.unmark_last : strings.tracker.mark_done, onPress: () => set(ids, !all) },
+      ]);
+    };
+    return (
+      <Item key={b.book} onPress={single ? () => more(b.items[0]) : () => setOpen(shown ? null : b.book)} label={lang(b.title)}>
+        <Row>
+          <Tick state={all ? 1 : n ? 2 : 0} label={`${lang(b.title)}: ${strings.tracker.mark_done}`} onPress={toggle} />
+          <Title size={20} style={s.grow}>{lang(b.title)}</Title>
+          {single ? null : <T size={14} quiet>{`${n} / ${b.items.length} ${unitWord(b.items[0].unit || 'part', b.items.length)}`}</T>}
+          {single ? null : <T quiet>{shown ? '▴' : '▾'}</T>}
+        </Row>
+        {!shown ? null : b.items.some(i => i.en.includes('·')) ? b.items.map(line) : <Wrap>{b.items.map(chip)}</Wrap>}
+      </Item>
+    );
+  };
+
+  return (
+    <>
+      <Title>{trackName(track)}</Title>
+      <Memory track={track} />
+      <View style={{ height: 8 }} />
+      <Bar percent={p.percent} color={trackColor(track)} />
+      <View style={{ height: 6 }} />
+      <T quiet>{`${p.percent}% · ${countText(track, p)}`}</T>
+      {track.layers.length > 1 ? <T size={14} quiet>{track.layers.map(l => `${layerName(track, l)}: ${p.layers[l.id]}`).join(' · ')}</T> : null}
+      {track.goal ? <T quiet>{goalText(track, today).join(' · ')}</T> : null}
+
+      {review.length ? <Heading>{strings.tracker.due_now}</Heading> : null}
+      {review.map(i => (
+        <Row key={i.id} style={{ paddingVertical: 4 }}>
+          <T style={s.grow}>{itemName(i)}</T>
+          <Button small text={strings.tracker.reviewed} onPress={() => change(x => mark(x, track.id, [i.id], { day: today, again: true }))} />
+        </Row>
+      ))}
+
+      <Heading>{strings.tracker.learned_on}</Heading>
+      <Choice value={when} onChange={setWhen} options={[
+        { value: 'today', text: strings.tracker.when_today }, { value: 'yesterday', text: strings.tracker.when_yesterday }, { value: 'before', text: strings.tracker.when_before }]} />
+      <Layers track={track} layer={layer} setLayer={setLayer} />
+      <T size={13} quiet>{strings.tracker.hold_hint}</T>
+      <View style={{ height: 8 }} />
+      {books.map(sefer)}
+
+      {track.past.length ? <Heading>{strings.tracker.past_years}</Heading> : null}
+      {track.past.map(y => <T key={y.end} quiet>{`${dayText(y.end)}: ${y.done} / ${y.total}`}</T>)}
+      <Manage track={track} onEdit={onEdit} onGone={onGone} />
+    </>
+  );
+};
+
+export const TrackView = props => (props.track.kind === 'yomi' ? <YomiView {...props} /> : <BooksView {...props} />);

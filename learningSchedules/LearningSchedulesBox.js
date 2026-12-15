@@ -13,6 +13,7 @@ import {useGlobalState} from "../Hooks";
 import {useCalendarItems} from "./useCalendarItems";
 import styles from "../Styles";
 import {stringPair} from "../LocalizedStrings";
+import {LimudTick} from "../tracker/ReaderMark";
 
 /**
  * Learning schedules box to insert wherever a sidebar element can go on the site. A bit more modular than BasicLearningSchedulesBox.
@@ -134,6 +135,7 @@ const LearningScheduleRow = ({ calendarItem, openRef }) => {
                 (the reading's book font sat lower than the name - owner, 2026-12-11: "the days learning
                 right side and left side aren't aligned"), with room between two rows when a name wraps */}
             <FlexFrame dir={"row"} justifyContent={"space-between"} alignItems={"baseline"} paddingVertical={4}>
+                <LimudTick schedule={calendarItem.title.en} />
                 <InterfaceText {...displayTitle} extraStyles={[styles.flex1, styles.fontSize16, {marginEnd: 8}, theme.tertiaryText]} />
                 <ContentTextWithFallback en={en} he={he} extraStyles={[styles.flex1, theme.text]} />
             </FlexFrame>

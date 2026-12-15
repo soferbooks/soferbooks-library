@@ -93,7 +93,7 @@ export class TabMetadata {
   static _tabData = [
     {name: "Texts", stringKey: "nav.home", icon: "book", menu: "navigation" },
     {name: "Search", stringKey: "common.search", icon: "search", menu: "autocomplete"},
-    {name: "Saved", stringKey: "history.saved", icon: "bookmark-double", menu: "history"},
+    {name: "Saved", stringKey: "tracker.tab", icon: "bookmark-double", menu: "history"},
     {name: "Settings", stringKey: "common.settings", icon: "settings", menu: "settings"},
   ];
 
