@@ -3,6 +3,7 @@ import {SectionList, View, useWindowDimensions} from "react-native";
 import {useGlobalState} from "./Hooks";
 import {
     BackButtonRow,
+    ButtonToggleSet,
     CategoryButton, CategoryColorLine,
     ContentTextWithFallback,
     FlexFrame,
@@ -13,6 +14,7 @@ import Sefaria from "./sefaria";
 import {LearningSchedulesBoxFactory} from "./learningSchedules/LearningSchedulesBox";
 import strings, {stringPair} from "./LocalizedStrings";
 import * as extras from "./extras";
+import {chronological, hasOrder, setChronological, useChronological} from "./bookOrder";
 
 /**
  * Return modified categories for cases with category toggles
@@ -27,7 +29,7 @@ const getDisplayCategories = (categories) => {
             : categories;
 };
 
-const getCategoryTitle = (displayCategories) => {
+export const getCategoryTitle = (displayCategories) => {
     if ((displayCategories[0] === "Talmud" || displayCategories[0] === "Tosefta") && displayCategories.length === 2) {
         const tocItem = Sefaria.tocObjectByCategories([displayCategories[0]]);
         return {
@@ -106,6 +108,7 @@ class DisplayTocItem {
         this.children = children;
         if (!this.isCategory) {
             this.oref = this.getOref(tocItem);
+            this.bookTitle = tocItem.title;
         }
     }
 
@@ -157,10 +160,11 @@ class DisplayTocItem {
     isDescriptionLong = lang => this.description[lang].split(" ").length > 5;
 }
 
-const getDisplayTocItems = (displayCategories, nestLevel, contentLang) => {
+const getDisplayTocItems = (displayCategories, nestLevel, contentLang, page) => {
     const displayTocItems = [];
     const contents = Sefaria.tocItemsByCategories(displayCategories);
-    const sortedContents = contentLang === "hebrew" ? hebrewContentSort(contents) : contents;
+    page.canOrder = page.canOrder || hasOrder(contents);
+    const sortedContents = page.chrono ? chronological(contents) : contentLang === "hebrew" ? hebrewContentSort(contents) : contents;
 
     for (const tocItem of sortedContents) {
         if (tocItem.hidden) { continue; }
@@ -178,7 +182,7 @@ const getDisplayTocItems = (displayCategories, nestLevel, contentLang) => {
                     displayTocItems.push(new DisplayTocItem({ tocItem, categories: newCats }));
                 }
             } else {
-                const children = getDisplayTocItems(newCats, nestLevel + 1, contentLang);
+                const children = getDisplayTocItems(newCats, nestLevel + 1, contentLang, page);
                 displayTocItems.push(new DisplayTocItem({ tocItem, categories: newCats, children }));
             }
         } else if (tocItem.isCollection) {
@@ -192,8 +196,9 @@ const getDisplayTocItems = (displayCategories, nestLevel, contentLang) => {
     return displayTocItems;
 };
 
-const getSections = (displayCategories, nestLevel, textLanguage) => {
-    const displayTocItems = getDisplayTocItems(displayCategories, nestLevel, textLanguage);
+/** `page` ({chrono}) is told whether there is an order by years to offer (canOrder) */
+const getSections = (displayCategories, nestLevel, textLanguage, page) => {
+    const displayTocItems = getDisplayTocItems(displayCategories, nestLevel, textLanguage, page);
     const sections = [];
     let currentRun = [];
     for (const item of displayTocItems) {
@@ -215,13 +220,14 @@ const getSections = (displayCategories, nestLevel, textLanguage) => {
     return sections;
 }
 
-const useSectionsAndDisplayCategories = (categories) => {
+export const useSectionsAndDisplayCategories = (categories) => {
     const { menuLanguage } = useGlobalState();
+    const page = { chrono: useChronological(), canOrder: false };
     const displayCategories = getDisplayCategories(categories);
     const nestLevel   = displayCategories.slice(-1)[0] === "Commentary" ? 1 : 0;
-    const sections = getSections(displayCategories, nestLevel, menuLanguage);
+    const sections = getSections(displayCategories, nestLevel, menuLanguage, page);
 
-    return { sections, displayCategories };
+    return { sections, displayCategories, canOrder: page.canOrder };
 }
 
 const getTocItemOnPress = (displayTocItem, setCategories, openRef) => {
@@ -251,7 +257,18 @@ const getSubCategoryToggle = categories => {
     return toggleEnableMap[categories[0]];
 };
 
-const SubCategoryToggle = ({displayCategories, setCategories}) => {
+/** Alphabetical, or by when their authors lived (bookOrder.js) */
+export const OrderToggle = () => {
+    const chrono = useChronological();
+    const { interfaceLanguage } = useGlobalState();
+    const options = [
+        { name: 'usual', value: false, text: strings.nav.order_alphabetical, onPress: () => setChronological(false) },
+        { name: 'chronological', value: true, text: strings.nav.order_chronological, onPress: () => setChronological(true) },
+    ];
+    return <View style={{marginTop: 16}}><ButtonToggleSet active={chrono} options={interfaceLanguage === 'hebrew' ? options.reverse() : options} /></View>;
+};
+
+export const SubCategoryToggle = ({displayCategories, setCategories}) => {
     const { theme } = useGlobalState();
     const toggleData = getSubCategoryToggle(displayCategories);
     if (!toggleData) { return null; }
@@ -273,7 +290,7 @@ const SubCategoryToggle = ({displayCategories, setCategories}) => {
 };
 
 
-const TextCategoryHeader = ({ title, description, onBack, displayCategories, setCategories, openRef }) => {
+const TextCategoryHeader = ({ title, description, onBack, canOrder, displayCategories, setCategories, openRef }) => {
     const { theme } = useGlobalState();
     return (
         <FlexFrame dir={"column"}>
@@ -286,19 +303,21 @@ const TextCategoryHeader = ({ title, description, onBack, displayCategories, set
                 <SubCategoryToggle displayCategories={displayCategories} setCategories={setCategories} />
             </FlexFrame>
             <InterfaceText {...description} extraStyles={[theme.tertiaryText]}/>
+            {canOrder ? <OrderToggle /> : null}
             <LearningSchedulesBoxFactory categories={displayCategories} openRef={openRef} extraStyles={{marginTop: 30}}/>
         </FlexFrame>
     );
 };
 
-const SectionHeader = ({ displayTocItem }) => {
+export const SectionHeader = ({ displayTocItem, plain=false }) => {
     if (!displayTocItem) { return null; }
     const { theme, menuLanguage } = useGlobalState();
-    const { title, description } = displayTocItem;
+    const { title } = displayTocItem;
+    const description = plain ? { en: '', he: '' } : displayTocItem.description;
     const getTitleWithDescription = lang => {
         let str = title[lang];
         if (lang === 'en') { str = str.toUpperCase(); }
-        if (!description[lang] || displayTocItem.isDescriptionLong(lang)) {
+        if (plain || !description[lang] || displayTocItem.isDescriptionLong(lang)) {
             return str;
         }
         return `${str} (${description[lang]})`;
@@ -312,7 +331,7 @@ const SectionHeader = ({ displayTocItem }) => {
     return (
         <FlexFrame dir={"column"}>
             { titleComponent }
-            { displayTocItem.isDescriptionLong(currLangCode) ? (
+            { !plain && displayTocItem.isDescriptionLong(currLangCode) ? (
                 <InterfaceText {...description} lang={menuLanguage} extraStyles={[{fontSize: 14, marginBottom: 20}, theme.tertiaryText]}/>
             ) : null}
             <TextCategorySeparator />
@@ -320,7 +339,7 @@ const SectionHeader = ({ displayTocItem }) => {
     );
 };
 
-const TextCategorySeparator = () => {
+export const TextCategorySeparator = () => {
     const { theme } = useGlobalState();
     return <View style={[{height: 1}, theme.lighterGreyBackground]} />;
 };
@@ -340,7 +359,7 @@ export const TextCategoryPage = ({categories, setCategories, openRef, onBack}) =
     const { width } = useWindowDimensions();
     const isTablet = width >= 600;
     const isHeb = menuLanguage === 'hebrew';
-    const { sections, displayCategories } = useSectionsAndDisplayCategories(categories);
+    const { sections, displayCategories, canOrder } = useSectionsAndDisplayCategories(categories);
     const listSections = isTablet ? pairSectionsForTablet(sections) : sections;
     const categoryTitle = getCategoryTitle(displayCategories);
     const categoryDescription = getCategoryDescription(categories);
@@ -358,6 +377,7 @@ export const TextCategoryPage = ({categories, setCategories, openRef, onBack}) =
                         title={categoryTitle}
                         description={categoryDescription}
                         onBack={onBack}
+                        canOrder={canOrder}
                         displayCategories={displayCategories}
                         categories={categories}
                         setCategories={setCategories}

@@ -2,15 +2,16 @@
 import React, { useState } from 'react';
 import { Alert, Platform, TouchableOpacity, View } from 'react-native';
 import strings from '../LocalizedStrings';
-import { T, Title, Row, Item, Button, Bar, Chip, Choice, Tick, Heading, Wrap, s } from './ui';
+import { T, Title, Row, Item, Line, Button, Chip, Choice, Tick, Heading, Wrap, s } from './ui';
 import { change, toggleLimud } from './useTracker';
 import { booksOfTrack, catchUpToday, isDone, isWhole, limudDay, mark, markYomi, marksOf, missedDays, progress, removeTrack, reviewDue, skipDays, unmark, updateTrack } from './model';
-import { refOfUnit } from './structure';
+import { bookOf, groupOfScope, refOfUnit } from './structure';
+import { firstRef } from './library';
 import { addDays, dayOfYear, hebrewDay } from './dates';
 import { limudOn } from './limud';
 import { ranges } from './sheets';
 import { trackColor } from './color';
-import { countText, dayText, englishDay, goalText, itemName, lang, layerName, shortItem, trackName, unitWord } from './text';
+import { countText, dayText, englishDay, goalText, itemName, lang, layerName, sectionName, shelfName, shortItem, trackName, unitWord } from './text';
 
 // (Android shows three buttons at most, and closes with a tap beside them; an iPhone needs its own)
 const ask = (title, message, buttons) => Alert.alert(title, message, Platform.OS === 'ios' ? [...buttons, { text: strings.common.cancel, style: 'cancel' }] : buttons, { cancelable: true });
@@ -82,9 +83,13 @@ const YomiView = ({ track, today, onEdit, onGone }) => {
   );
 };
 
+// (so many sefarim have a choice of all, what is left, or what is done)
+const MANY = 8;
+
 const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
   const [layer, setLayer] = useState(track.layers[0].id);
   const books = booksOfTrack(track);
+  const [show, setShow] = useState('all');
   const [open, setOpen] = useState(book || (books.length === 1 ? books[0].book : null));
   // The day is today's, not asked (owner, 2026-12-15: "remove the when did u learn it"). With no goal and no
   // chazara to count from it, what is checked the day the list is made, or a whole sefer at once, was learned
@@ -93,13 +98,16 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
   const p = progress(track);
   const review = reviewDue(track, today);
   const done = i => isDone(track, i.id, layer);
-  const set = (ids, on) => change(x => (on ? mark(x, track.id, ids, { day: dayFor(ids.length > 1), layer }) : unmark(x, track.id, ids, { layer, all: true })), track.id);
+  // (filling in sefarim finished long ago: no mazel tov for each)
+  const quiet = ids => ids.every(id => id.endsWith('|*')) && !dayFor(ids.length > 1);
+  const set = (ids, on) => change(x => (on ? mark(x, track.id, ids, { day: dayFor(ids.length > 1), layer }) : unmark(x, track.id, ids, { layer, all: true })), quiet(ids) ? null : track.id);
 
   const more = i => {
     const m = marksOf(track, i.id, layer);
     const last = m.length ? m[m.length - 1].d : null;
     const date = last ? englishDay(last) : strings.tracker.no_date;
-    const ref = i.book.startsWith('x:') ? null : refOfUnit(i.id);
+    const mine = track.scope.find(x => !x.b && `x:${x.name}` === i.book);
+    const ref = mine ? i.ref || (mine.t ? firstRef(mine.t) : null) : refOfUnit(i.id);
     ask(itemName(i), !m.length ? '' : m.length === 1 ? strings.formatString(strings.tracker.learned_once, { date }) : strings.formatString(strings.tracker.times_learned, { n: m.length, date }), [
       ...(ref ? [{ text: strings.tracker.open_in_reader, onPress: () => openRef(ref) }] : []),
       ...(m.length ? [{ text: strings.tracker.unmark_last, onPress: () => change(x => unmark(x, track.id, [i.id], { layer })) }] : []),
@@ -146,14 +154,36 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
     );
   };
 
+  // By their shelves, each with how much of it is done (owner, 2026-12-15: "I would want that sorted that I can
+  // see what's done easily"): the subject in a mixed list, the seder in Shas
+  const mixed = !groupOfScope(track.scope);
+  const shelves = [];
+  for (const b of books) {
+    const x = track.scope.find(y => (y.b || `x:${y.name}`) === b.book);
+    const name = mixed ? shelfName(x) : sectionName((bookOf(b.book) || {}).section);
+    let shelf = shelves.find(y => y.name === name);
+    if (!shelf) { shelf = { name, books: [] }; shelves.push(shelf); }
+    shelf.books.push(b);
+  }
+  const whole = b => b.items.every(done);
+  const shown = b => show === 'all' || (show === 'done') === whole(b);
+  const part = shelf => {
+    const list = shelf.books.filter(shown);
+    if (!list.length) { return null; }
+    const heading = shelf.name && (shelves.length > 1 || mixed) && books.length > 1;
+    return (
+      <View key={shelf.name}>
+        {heading ? <Row style={{ marginTop: 22 }}><T bold quiet style={s.grow}>{shelf.name}</T><T size={14} quiet>{`${shelf.books.filter(whole).length} / ${shelf.books.length} ${strings.tracker.done}`}</T></Row> : null}
+        {list.map(sefer)}
+      </View>
+    );
+  };
   return (
     <>
       <Title>{trackName(track)}</Title>
       <Memory track={track} />
-      <View style={{ height: 8 }} />
-      <Bar percent={p.percent} color={trackColor(track)} />
-      <View style={{ height: 6 }} />
-      <T quiet>{`${p.percent}% · ${countText(track, p)}`}</T>
+      <Line percent={p.percent} color={trackColor(track)} />
+      <T quiet>{countText(track, p)}</T>
       {track.layers.length > 1 ? <T size={14} quiet>{track.layers.map(l => `${layerName(track, l)}: ${p.layers[l.id]}`).join(' · ')}</T> : null}
       {track.goal ? <T quiet>{goalText(track, today).join(' · ')}</T> : null}
 
@@ -167,7 +197,8 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
 
       <T style={{ marginTop: 16 }}>{strings.tracker.check_hint}</T>
       <Layers track={track} layer={layer} setLayer={setLayer} />
-      {books.map(sefer)}
+      {books.length > MANY ? <Choice value={show} onChange={setShow} options={[{ value: 'all', text: strings.tracker.all }, { value: 'left', text: strings.tracker.show_left }, { value: 'done', text: strings.tracker.done }]} /> : null}
+      {shelves.map(part)}
       <T size={13} quiet style={{ marginTop: 12 }}>{strings.tracker.hold_hint}</T>
 
       {track.past.length ? <Heading>{strings.tracker.past_years}</Heading> : null}

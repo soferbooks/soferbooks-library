@@ -1,7 +1,7 @@
 // The tracker's words: names of tracks, sefarim and meforashim, counts, and where a goal stands
 import strings from '../LocalizedStrings';
 import { bookOf, shortTitle, booksOfGroup, groupOfScope } from './structure';
-import { TEXT, progress, pace } from './model';
+import { TEXT, itemsOf, progress, pace } from './model';
 import { scheduleOf } from './limud';
 import { hebrewDay, fromIso } from './dates';
 
@@ -21,7 +21,13 @@ const KNOWN = new Map(Object.values(MEFORASHIM).flat());
 export const mefareshName = en => (isHeb() && KNOWN.get(en)) || en;
 /** The name a commentary is kept under, from either language's */
 export const mefareshId = name => { for (const [en, he] of KNOWN) { if (name === he || name.toLowerCase() === en.toLowerCase()) { return en; } } return name; };
-export const layerName = (track, layer) => (layer.id === TEXT ? strings.tracker.the_text : mefareshName(layer.name));
+export const nameOfLayer = layer => (layer.id === TEXT ? strings.tracker.the_text : (isHeb() && layer.he) || mefareshName(layer.name));
+export const layerName = (track, layer) => nameOfLayer(layer);
+const letters = s => String(s || '').replace(/["'׳״”“]/g, '').trim();
+/** A commentary of the library -> {name, he}: under the name it is offered by, when it is one of those */
+export const layerFrom = ({ en, he }) => { for (const [known, heb] of KNOWN) { if (letters(heb) === letters(he) || known.toLowerCase() === en.toLowerCase()) { return { name: known }; } } return { name: en, he }; };
+/** The shelf a sefer of a list is on: "Jewish Thought · Rishonim", "Gemara" */
+export const shelfName = x => (x.b && bookOf(x.b) ? groupName(bookOf(x.b).group) : x.cat && x.cat.length ? x.cat.slice(-2).map(lang).join(' · ') : strings.tracker.no_shelf);
 
 const id = key => strings.getString(key);
 export const GROUP_IDS = { bavli: 'tracker.group_bavli', mishnah: 'tracker.group_mishnah', tanakh: 'tracker.group_tanakh', rambam: 'tracker.group_rambam',
@@ -46,9 +52,10 @@ export const unitWord = (unit, n = 2) => id(UNIT_IDS[unit][n === 1 ? 0 : 1]);
 export function usualName(track) {
   if (track.kind === 'yomi') { return lang(scheduleOf(track.yomi)); }
   const books = track.scope;
-  const only = track.layers[0] && track.layers[0].id !== TEXT ? `${track.layers.map(l => mefareshName(l.name)).join(', ')} · ` : '';
+  const only = track.layers[0] && track.layers[0].id !== TEXT ? `${track.layers.map(nameOfLayer).join(', ')} · ` : '';
+  if (track.finished) { return strings.tracker.finished_list; }
   if (!books.length) { return strings.tracker.new_track; }
-  if (books.length === 1) { const b = books[0].b && bookOf(books[0].b); return only + (b ? lang(shortTitle(b)) : books[0].name); }
+  if (books.length === 1) { const b = books[0].b && bookOf(books[0].b); return only + lang(b ? shortTitle(b) : { en: books[0].name, he: books[0].he }); }
   const group = groupOfScope(books);
   if (group) {
     const all = booksOfGroup(group);
@@ -56,7 +63,8 @@ export function usualName(track) {
     const same = books.every(s => bookOf(s.b).section === section) && books.length === all.filter(b => b.section === section).length;
     return only + (same && books.length < all.length ? sectionName(section) : groupName(group));
   }
-  return only + lang(books[0].b ? shortTitle(bookOf(books[0].b)) : { en: books[0].name }) + ` +${books.length - 1}`;
+  const shelf = shelfName(books[0]);
+  return only + (books.every(x => x.cat || x.b) && books.every(x => shelfName(x) === shelf) ? shelf : strings.tracker.my_sefarim);
 }
 export const trackName = track => track.name || usualName(track);
 
@@ -70,7 +78,7 @@ export const sectionName = s => (isHeb() && SECTIONS[s]) || s || '';
 export const _SECTIONS = SECTIONS;
 
 const num = n => Number(n).toLocaleString('en-US', { maximumFractionDigits: 1 });
-const unitOf = track => (groupOfScope(track.scope) ? track.unit : 'part');
+const unitOf = track => (groupOfScope(track.scope) ? track.unit : itemsOf(track).every(i => i.unit === 'book') ? 'book' : 'part');
 /** "119 of 321 perakim · 922 of 2,696 dapim" */
 export function countText(track, p = progress(track), unitsOnly = false) {
   const line = (done, total, unit) => strings.formatString(strings.tracker.done_of, { done: num(done), total: num(total), units: unitWord(unit, total) });

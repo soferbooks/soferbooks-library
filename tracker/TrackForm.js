@@ -12,7 +12,9 @@ import { SCHEDULES } from './limud';
 import { chokMissingScope } from './chokMissing';
 import { perakimOf, ranges } from './sheets';
 import { EVENTS, goalDay, validIso } from './dates';
-import { byUnit, dayText, groupName, lang, mefareshName, MEFORASHIM, sectionName, usualName } from './text';
+import { byUnit, dayText, groupName, lang, layerFrom, mefareshName, MEFORASHIM, nameOfLayer, sectionName, shelfName, usualName } from './text';
+import { inOrder, keyOf, withParts } from './library';
+import { LibraryPicker, MefareshPicker } from './LibraryPicker';
 import { getState } from './store';
 import { askForReminders } from './reminders';
 
@@ -94,26 +96,59 @@ const Sefarim = ({ group, scope, setScope, unit, onChok }) => {
   );
 };
 
+/** Sefarim of any kind, by their shelves: from the library, or typed in */
+const Own = ({ scope, setScope, unit, start }) => {
+  const [open, setOpen] = useState(start);
+  const put = (x, fields) => setScope(scope.map(y => (y === x ? { ...y, ...fields } : y)));
+  return (
+    <>
+      <Heading>{strings.tracker.which}</Heading>
+      <Button main={!scope.length} text={strings.tracker.from_library} onPress={() => setOpen(true)} />
+      {scope.map((x, i) => (
+        <View key={keyOf(x)}>
+          {!i || shelfName(scope[i - 1]) !== shelfName(x) ? <T quiet style={{ marginTop: 12 }}>{shelfName(x)}</T> : null}
+          <Row style={{ paddingVertical: 5 }}>
+            <T style={s.grow}>{lang(x.b ? shortTitle(bookOf(x.b)) : { en: x.name, he: x.he })}</T>
+            {!x.b && !x.t && unit !== 'book' ? <><T size={13} quiet>{strings.tracker.parts_short}</T><Field number style={{ minWidth: 64 }} value={x.parts ? String(x.parts) : ''} placeholder="0" onChange={n => put(x, { parts: Math.min(2000, parseInt(n, 10) || 0) })} /></> : null}
+            <Button small text="✕" onPress={() => setScope(scope.filter(y => y !== x))} />
+          </Row>
+        </View>
+      ))}
+      {open ? <LibraryPicker scope={scope} onClose={() => setOpen(false)} onDone={list => { setOpen(false); setScope(inOrder(list)); }} /> : null}
+    </>
+  );
+};
+
 const layerId = name => `m:${name.trim().toLowerCase()}`;
-const Learned = ({ group, layers, setLayers }) => {
+const Learned = ({ group, titles, layers, setLayers }) => {
+  const [open, setOpen] = useState(false);
   const [other, setOther] = useState('');
   const known = (MEFORASHIM[group] || []).map(([en]) => en);
   const mine = layers.filter(l => l.id !== TEXT);
   const names = [...known, ...mine.map(l => l.name).filter(n => !known.includes(n))];
   const on = n => mine.some(l => l.name === n);
   const flip = n => setLayers(on(n) ? layers.filter(l => l.id === TEXT || l.name !== n) : [...layers, { id: layerId(n), name: n }]);
+  const named = n => (mine.find(l => l.name === n) ? nameOfLayer(mine.find(l => l.name === n)) : mefareshName(n));
+  const chosen = list => {
+    setOpen(false);
+    const fresh = list.map(layerFrom).filter(l => !on(l.name));
+    setLayers([...layers, ...fresh.map(l => ({ id: layerId(l.name), ...l }))]);
+  };
   const add = () => { const n = other.trim(); if (n && !on(n)) { flip(n); } setOther(''); };
   return (
     <>
       <Toggle text={strings.tracker.text_itself} value={layers.some(l => l.id === TEXT)} onChange={v => setLayers(v ? [{ id: TEXT, name: '' }, ...mine] : mine)} />
       <T>{strings.tracker.meforashim}</T>
       <T size={13} quiet>{strings.tracker.meforashim_about}</T>
-      <Wrap>{names.map(n => <Chip key={n} text={mefareshName(n)} on={on(n)} onPress={() => flip(n)} />)}</Wrap>
+      <Wrap>{names.map(n => <Chip key={n} text={named(n)} on={on(n)} onPress={() => flip(n)} />)}</Wrap>
+      {group || titles.length ? <Button text={strings.tracker.from_library} onPress={() => setOpen(true)} /> : null}
+      {open ? <MefareshPicker group={group} titles={titles} chosen={x => on(layerFrom(x).name)} onClose={() => setOpen(false)} onDone={chosen} /> : null}
       <Row><Field style={s.grow} value={other} placeholder={strings.tracker.add_mefaresh} onChange={setOther} onSubmit={add} /><Button small text="+" onPress={add} /></Row>
     </>
   );
 };
 
+const lang_ = x => lang({ en: x.name, he: x.he });
 const two = n => String(n).padStart(2, '0');
 const WEEK = [0, 1, 2, 3, 4, 5];
 const DAY_NAMES = [['Sun', 'א׳'], ['Mon', 'ב׳'], ['Tue', 'ג׳'], ['Wed', 'ד׳'], ['Thu', 'ה׳'], ['Fri', 'ו׳']];
@@ -157,7 +192,9 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
   const [name, setName] = useState(from.name);
   // (a new one begins with all of its sefarim: it can be started as it is)
   const [scope, setScope] = useState(!track && draft.group && !from.scope.length ? whole(draft.group) : from.scope);
-  const [unit, setUnit] = useState(from.unit);
+  const [picked, setUnit] = useState(!track && draft.other ? null : from.unit);
+  // (many sefarim: a box for each; one: its perakim, unless it is said otherwise)
+  const unit = picked || (scope.length === 1 ? 'perek' : 'book');
   const [layers, setLayers] = useState(from.layers);
   const [goal, setGoal] = useState(from.goal);
   const [yearly, setYearly] = useState(from.yearly);
@@ -165,22 +202,30 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
   const [review, setReview] = useState(from.review);
   const [memory, setMemory] = useState(from.memory);
   const yomi = from.kind === 'yomi';
-  const own = !yomi && (!!draft.other || from.scope.some(x => !x.b));
-  const [parts, setParts] = useState(own && from.scope[0] ? String(from.scope[0].parts || 0) : '0');
-  const [ownName, setOwnName] = useState(own && from.scope[0] ? from.scope[0].name : '');
+  // (sefarim of several kinds, or that are not of the tracker's own groups)
+  const own = !yomi && !draft.group && (!!draft.other || (from.scope.length > 0 && !groupOfScope(from.scope)));
+  const [busy, setBusy] = useState(false);
   const group = yomi || own ? null : draft.group || groupOfScope(from.scope) || 'bavli';
   const [chosen, setChosen] = useState('own');
   const kindOfGoal = !goal ? 'none' : goal.when ? 'date' : 'pace';
   const say = text => Alert.alert(strings.tracker.title, text);
 
-  const save = () => {
-    if (!yomi && (own ? !ownName.trim() : !scope.length)) { say(strings.tracker.name_needed); return; }
+  const save = async () => {
+    if (!yomi && !scope.length) { say(strings.tracker.name_needed); return; }
     if (!layers.length) { say(strings.tracker.commentary_needed); return; }
     if (goal && goal.when && !goal.when.h && !validIso(goal.when.g)) { say(strings.tracker.date_wrong); return; }
-    const mine = { name: ownName.trim(), parts: Math.min(2000, Math.max(0, parseInt(parts, 10) || 0)) };
+    let sefarim = scope;
+    if (own && unit !== 'book') {
+      // (a library sefer's perakim, from its contents)
+      setBusy(true);
+      const got = await withParts(scope);
+      setBusy(false);
+      sefarim = got.scope;
+      if (got.unread.length) { say(strings.formatString(strings.tracker.parts_unread, { names: got.unread.map(lang_).join(', ') })); }
+    }
     const fields = {
       name: name.trim(), unit, goal, remind, review,
-      scope: own ? [mine, ...from.scope.slice(1)] : scope,
+      scope: sefarim,
       // (the text, when it is learned, comes first: it says what is complete)
       layers: [...layers.filter(l => l.id === TEXT), ...layers.filter(l => l.id !== TEXT)],
       yearly: !!(yearly && goal && goal.when && goal.when.h),
@@ -188,7 +233,7 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
     };
     if (!track) { onSave({ ...from, ...fields }, {}); return; }
     const go = () => onSave(fields, { id: track.id });
-    if (group && lostBy(getState(), track.id, fields)) {
+    if (!yomi && lostBy(getState(), track.id, fields)) {
       Alert.alert(strings.tracker.lost_title, strings.tracker.lost_message, [{ text: strings.common.cancel, style: 'cancel' }, { text: strings.tracker.change, onPress: go }]);
     } else { go(); }
   };
@@ -200,17 +245,16 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
   };
   const none = strings.tracker.none;
   const goalSays = !goal ? none : goal.pace ? `${goal.pace} · ${goal.per === 'day' ? strings.tracker.per_day : strings.tracker.per_week}` : goal.when && (goal.when.h || validIso(goal.when.g)) ? dayText(goalDay(goal.when, today)) : '';
-  const layersSay = layers.length === 1 && layers[0].id === TEXT ? none : layers.map(l => (l.id === TEXT ? strings.tracker.the_text : mefareshName(l.name))).join(', ');
-  const usual = own ? ownName || strings.tracker.kind_other : yomi || scope.length ? usualName({ ...from, scope, layers, unit }) : groupName(group);
+  const layersSay = layers.length === 1 && layers[0].id === TEXT ? none : layers.map(nameOfLayer).join(', ');
+  const usual = own && !scope.length ? strings.tracker.kind_other : yomi || scope.length ? usualName({ ...from, scope, layers, unit }) : groupName(group);
   return (
     <>
       <Title>{name || usual}</Title>
       {own ? (
         <>
-          <Heading>{strings.tracker.name}</Heading>
-          <Field value={ownName} onChange={setOwnName} placeholder={strings.tracker.name} />
-          <T quiet style={{ marginTop: 10 }}>{strings.tracker.how_many_parts}</T>
-          <Field number value={parts} onChange={setParts} placeholder="0" />
+          <Own scope={scope} setScope={setScope} unit={unit} start={!track && !scope.length} />
+          <Heading>{strings.tracker.count_by}</Heading>
+          <Choice value={unit} onChange={setUnit} options={(groupOfScope(scope) ? UNITS[groupOfScope(scope)] : ['book', 'perek']).map(u => ({ value: u, text: byUnit(u) }))} />
         </>
       ) : null}
       {group ? (
@@ -240,9 +284,9 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
           <Fold title={strings.tracker.reminder} value={remind ? `${two(remind.h)}:${two(remind.m)}` : none}><Remind remind={remind} setRemind={setRemind} /></Fold>
         </>
       )}
-      <Fold title={strings.tracker.meforashim} value={layersSay}><Learned group={group || (yomi && /Daf/.test(from.yomi) ? 'bavli' : null)} layers={layers} setLayers={setLayers} /></Fold>
+      <Fold title={strings.tracker.meforashim} value={layersSay}><Learned group={group || (yomi ? (/Daf/.test(from.yomi) ? 'bavli' : /mishnah/i.test(from.yomi) ? 'mishnah' : null) : groupOfScope(scope))} titles={yomi ? [] : scope.map(x => x.b || x.t).filter(Boolean)} layers={layers} setLayers={setLayers} /></Fold>
       {yomi ? null : <Fold title={strings.tracker.review} value={review ? '✓' : none}><Toggle text={strings.tracker.review} about={strings.tracker.review_about} value={!!review} onChange={v => setReview(v ? REVIEW_AFTER : null)} /></Fold>}
-      {own ? null : <Fold title={strings.tracker.name} value={name || usual}><Field value={name} onChange={setName} placeholder={usual} /></Fold>}
+      <Fold title={strings.tracker.name} value={name || usual}><Field value={name} onChange={setName} placeholder={usual} /></Fold>
       <Fold title={strings.tracker.in_memory} value={memory && memory.name ? memory.name : none}>
         <Field value={(memory && memory.name) || ''} placeholder={strings.tracker.name} onChange={n => setMemory({ ...(memory || {}), name: n })} />
         {memory && (memory.name || memory.h) ? (
@@ -254,7 +298,7 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
       </Fold>
       </Fold>
       <View style={{ height: 20 }} />
-      <Button main text={track ? strings.tracker.save : strings.tracker.start} onPress={save} />
+      <Button main disabled={busy} text={busy ? strings.tracker.reading : track ? strings.tracker.save : strings.tracker.start} onPress={save} />
     </>
   );
 };

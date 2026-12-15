@@ -7,7 +7,7 @@ import ReaderAppContext from '../context';
 import { useGlobalState } from '../Hooks';
 import styles from '../Styles';
 import { BackButtonRow, LoadingView } from '../Misc';
-import { T, Title, Row, Item, DayBox, Button, Heading, s } from './ui';
+import { T, Title, Row, Item, Line, DayBox, Button, Heading, s } from './ui';
 import { trackColor } from './color';
 import { useTracker, toggleLimud, change } from './useTracker';
 import { progress, reviewDue, siyumim, isDone, limudDay, missedDays, catchUpToday, addTrack, mark, updateTrack, newTrack, trackOf } from './model';
@@ -57,11 +57,9 @@ const TrackCard = ({ track, today, onPress }) => {
   const p = progress(track);
   const goal = goalText(track, today);
   return (
-    <Item onPress={onPress} label={trackName(track)} color={trackColor(track)} percent={p.percent}>
-      <Row>
-        <Title size={24} style={s.grow}>{trackName(track)}</Title>
-        <T quiet>{p.left || !p.total ? `${p.percent}%` : `✓ ${strings.tracker.finished}`}</T>
-      </Row>
+    <Item onPress={onPress} label={trackName(track)}>
+      <Title size={24}>{trackName(track)}</Title>
+      <Line percent={p.percent} color={trackColor(track)} says={p.left || !p.total ? null : `✓ ${strings.tracker.finished}`} />
       <T size={14} quiet>{countText(track, p)}</T>
       {goal.length ? <T size={14} quiet>{goal.join(' · ')}</T> : null}
     </Item>
@@ -98,7 +96,7 @@ const Home = ({ state, today, go, openRef }) => {
       ))}
       {books.length || limudim.length ? <Heading>{strings.tracker.my_learning}</Heading> : null}
       {books.map(t => <TrackCard key={t.id} track={t} today={today} onPress={() => open(t)} />)}
-      {limudim.map(t => <Item key={t.id} color={trackColor(t)} onPress={() => open(t)}><Title size={24}>{trackName(t)}</Title><T size={14} quiet>{`${Object.keys(t.marks).length} ${strings.tracker.done}`}</T></Item>)}
+      {limudim.map(t => <Item key={t.id} onPress={() => open(t)}><Title size={24}>{trackName(t)}</Title><T size={14} quiet>{`${Object.keys(t.marks).length} ${strings.tracker.done}`}</T></Item>)}
       <View style={{ height: 8 }} />
       <Button main text={strings.tracker.add} onPress={() => go({ name: 'add' })} />
       {books.length ? <Button text={strings.tracker.plan_siyum} onPress={() => go({ name: 'siyum' })} /> : null}

@@ -6,7 +6,10 @@
 //     id, name, kind: 'books' | 'yomi',
 //     unit,                      how its sefarim are counted (structure.js UNITS)
 //     scope: [{b, only?}         a sefer, or only these perakim (dapim, when counted by daf or amud)
-//           | {name, parts}],    a sefer the tracker does not know, of so many parts (0: one whole)
+//           | {name, parts,      a sefer the tracker does not know, of so many parts (0: one whole);
+//              he, t, secs, cat}],  from the library: its title there and its parts [[en, he, ref]]; the shelf it
+//                                is on, [{en, he}] (library.js). Counted by 'book', each is one whole
+//     finished,                  the list the end of a sefer puts it in (SeferEnd.js)
 //     yomi, weekly,              the schedule's name in the calendar (kind 'yomi'), and whether it is by the week
 //     layers: [{id, name}],      what is learned of each: 't' the text itself, then the meforashim; a
 //                                track of a commentary alone has no 't'. The first says what is complete.
@@ -40,6 +43,8 @@ export const unitFor = (b, unit) => {
 
 // ---------- what a track is made of ----------
 
+// (the end of a sefer whose length is not known)
+const ALL = 1e9;
 const ITEMS = new WeakMap();
 /** [{id, book, en, he, title: {en, he}, spans: [{from, to}], weight}] */
 export function itemsOf(track) {
@@ -48,10 +53,14 @@ export function itemsOf(track) {
   const items = [];
   for (const s of track.scope) {
     if (!s.b) {
-      const title = { en: s.name, he: s.name };
+      const title = { en: s.name, he: s.he || s.name };
       const book = `x:${s.name}`;
-      if (!s.parts) { items.push({ id: `${book}|*`, book, title, en: s.name, he: s.name, spans: [], weight: 1 }); continue; }
-      for (let n = 1; n <= s.parts; n++) { items.push({ id: `${book}|${n}`, book, title, en: String(n), he: String(n), spans: [], weight: 1 }); }
+      const count = track.unit === 'book' ? 0 : s.secs ? s.secs.length : s.parts || 0;
+      if (!count) { items.push({ id: `${book}|*`, book, title, ...title, spans: [{ from: 0, to: ALL }], weight: 1, unit: 'book' }); continue; }
+      for (let n = 1; n <= count; n++) {
+        const [en, he, ref] = (s.secs && s.secs[n - 1]) || [String(n), String(n)];
+        items.push({ id: `${book}|${n}`, book, title, en, he: he || en, ...(ref ? { ref } : {}), n, spans: [{ from: n - 1, to: n === count ? ALL : n }], weight: 1 });
+      }
       continue;
     }
     const b = bookOf(s.b);
@@ -443,16 +452,37 @@ export function siyumPlan(state, day, today) {
 
 /** The units of the tracks that end in this section and are not marked: [{track, item}] */
 export function endingAt(state, sectionRef) {
-  const s = stretchOfRef(sectionRef);
-  if (!s) { return []; }
+  const s = stretchOfRef(sectionRef) || {};
   const out = [];
   for (const t of state.tracks) {
     if (t.archived || t.kind !== 'books') { continue; }
     for (const i of itemsOf(t)) {
+      if (i.ref && i.ref === sectionRef && !isDone(t, i.id)) { out.push({ track: t, item: i }); continue; }
       if (i.book !== s.book || !i.spans.length || isDone(t, i.id)) { continue; }
       const end = i.spans[i.spans.length - 1].to;
       if (end > s.from && end <= s.to) { out.push({ track: t, item: i }); }
     }
   }
   return out;
+}
+
+/** Where a whole sefer of the library stands: {track, left: [items], total, last} of the list that has it, or null */
+export function seferIn(state, title) {
+  let best = null;
+  for (const t of state.tracks) {
+    if (t.archived || t.kind !== 'books' || mainLayer(t) !== TEXT) { continue; }
+    const s = t.scope.find(x => (x.b || x.t) === title);
+    if (!s) { continue; }
+    const items = itemsOf(t).filter(i => i.book === (s.b || `x:${s.name}`));
+    const left = items.filter(i => !isDone(t, i.id));
+    const last = items.reduce((d, i) => { const m = marksOf(t, i.id); const x = m.length ? m[m.length - 1].d : null; return x && !(d > x) ? x : d; }, null);
+    if (items.length && (!best || left.length < best.left.length)) { best = { track: t, left, total: items.length, last }; }
+  }
+  return best;
+}
+/** A sefer finished that is in no list: put in the list of those finished, not yet marked -> {state, id, item} */
+export function addFinished(state, title, today) {
+  const had = state.tracks.find(t => t.finished && !t.archived);
+  const made = had ? { ...had, scope: [...had.scope.filter(x => x.b !== title), { b: title }] } : newTrack({ finished: true, unit: 'book', scope: [{ b: title }] }, today);
+  return { state: had ? put(state, made) : { ...state, tracks: [...state.tracks, made] }, id: made.id, item: `${title}|*` };
 }

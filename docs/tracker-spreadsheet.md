@@ -11,7 +11,8 @@ A sheet (tab) for each thing being learned, a row for each part of it:
 | Gemara | Beitzah | Perek 2 | done | | 1 |
 | Gemara | Beitzah | Perek 3 | | | |
 
-- **Type**: Gemara, Mishnah, Tanach, Rambam, Halacha, Yerushalmi. Anything else is a sefer of one's own.
+- **Type**: Gemara, Mishnah, Tanach, Rambam, Halacha, Yerushalmi. For any other sefer, the shelf it is
+  on: `Jewish Thought · Rishonim`, `Talmud · Bavli · Minor Tractates` (the library's own names), or anything.
 - **Part**: `Perek 2`, `Daf 5`, `5b`, `2:3` (a mishna or halacha), `Siman 8`, `Chapter 4`; `All` for a whole sefer, or
   `7-9` for a sefer counted as one of which only those perakim are learned.
 - **Learned on**: a date (year-month-day, or a date cell), `done` when the day is not known, empty when not learned.

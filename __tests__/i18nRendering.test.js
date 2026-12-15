@@ -1363,7 +1363,7 @@ describe('the Torah tracker', () => {
     expectScreenLocalizes(form({ unit: 'mishna', scope: [{ b: 'Mishnah Peah' }], goal: { pace: 1, per: 'day' } }), ['tracker.by_mishna', 'tracker.only_perakim', 'tracker.per_day', 'tracker.per_week'], { interact: openAll });
     expectScreenLocalizes(form({ unit: 'siman', scope: [{ b: 'Kitzur Shulchan Arukh' }] }), ['tracker.by_siman', 'tracker.only_simanim'], { interact: openAll });
     expectScreenLocalizes(form({ unit: 'halacha', scope: [{ b: 'Jerusalem Talmud Berakhot' }] }), ['tracker.by_halacha'], { interact: openAll });
-    expectScreenLocalizes(form({ scope: [{ name: 'x', parts: 3 }] }), ['tracker.how_many_parts'], { interact: openAll });
+    expectScreenLocalizes(form({ scope: [{ name: 'x', parts: 3 }] }), ['tracker.parts_short', 'tracker.from_library'], { interact: openAll });
   });
 
   test('a track, the siyum page and the backup', async () => {
@@ -1404,6 +1404,12 @@ describe('Strings with placeholders', () => {
     'tracker.goal_by': { date: '29 Elul 5787' },
     'tracker.learned_once': { date: 'Dec 15, 2026' },
     'tracker.mark_learned': { name: 'Beitzah, Perek 2' },
+    'tracker.choose_all': { n: 15 },
+    'tracker.end_add': { name: 'Beitzah' },
+    'tracker.end_mark': { name: 'Beitzah' },
+    'tracker.end_left': { left: '3 perakim' },
+    'tracker.parts_unread': { names: 'Kuzari' },
+    'tracker.type_in_shelf': { shelf: 'Musar · Rishonim' },
     'tracker.missed': { n: 4 },
     'tracker.remove_confirm': { name: 'Shas' },
     'tracker.sheet_found': { name: 'Sheet1', total: '321 perakim', done: 119 },
@@ -2442,6 +2448,9 @@ const NOT_YET_COVERED = [
   'tracker.sheet_type', 'tracker.sheet_learned', 'tracker.sheet_limud',
   // ... a Google Sheet's link and what may be wrong with it (__tests__/trackerSheets.test.js); its name is the same in both
   'tracker.google_title', 'tracker.google_placeholder', 'tracker.google_wrong_link', 'tracker.google_locked', 'tracker.reading',
+  // ... choosing from the library, a sefer's end and the library's order (__tests__/trackerLibrary.test.js)
+  'nav.order_alphabetical', 'nav.order_chronological', 'tracker.choose_sefarim', 'tracker.choose_done', 'tracker.type_in', 'tracker.type_in_about', 'tracker.sefer_name',
+  'tracker.no_shelf', 'tracker.my_sefarim', 'tracker.finished_list', 'tracker.show_left',
 ];
 
 describe('Counts of one', () => {

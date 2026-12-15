@@ -7,7 +7,8 @@ import strings from '../LocalizedStrings';
 import { isTracker } from './store';
 import { VERSION } from './model';
 import { trackName, usualName, layerName, isHeb, groupName, mefareshId } from './text';
-import { GROUPS } from './structure';
+import { GROUPS, groupOfScope } from './structure';
+import { scopeOf, shelfNamed, titleNamed } from './library';
 import { readTables, readWorkbook, writeWorkbook } from './sheets';
 
 export const KIND = 'soferbooks-torah-tracker';
@@ -33,6 +34,14 @@ export function excelText(state, today) {
 }
 export const shareExcel = (state, today) => share(`SoferBooks-tracker-${today}.xlsx`, excelText(state, today), 'base64', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'org.openxmlformats.spreadsheetml.sheet');
 
+/** A sefer named in a table, on the shelf its type names: the library's own, when it has it */
+const sefer = (name, type) => {
+  const shelf = shelfNamed(type);
+  const title = titleNamed(name, shelf);
+  const x = title ? scopeOf(title) : {};
+  return x.name ? x : { name, ...(shelf ? { cat: shelf } : {}) };
+};
+
 /** A file's contents: {tracks} of a backup, {sheets} of a spreadsheet, or {unknown: true} */
 export function readFile(name, { text, base64 }, today) {
   if (text !== undefined) {
@@ -42,7 +51,7 @@ export function readFile(name, { text, base64 }, today) {
   }
   try {
     // (one of the app's own tables: what it holds is known)
-    const tables = readTables(base64, today, mefareshId);
+    const tables = readTables(base64, today, mefareshId, sefer);
     if (tables.length) {
       const unread = tables.flatMap(x => x.track.unread || []);
       return { tracks: tables.map(({ name: title, track: { unread: _, ...t } }) => ({ ...t, name: [usualName(t), usualName(t).slice(0, 27)].includes(title) ? '' : title })), table: true, unread };
@@ -90,7 +99,7 @@ export async function readGoogleSheet(link, today) {
 
 /** Tracks of a table have no id: each is the one here of the same name, if there is one */
 export const sameAsHere = (state, tracks) => tracks.map(t => {
-  const here = state.tracks.find(x => x.kind === t.kind && trackName(x) === trackName(t) && (t.kind === 'yomi' ? x.yomi === t.yomi : x.unit === t.unit));
+  const here = state.tracks.find(x => x.kind === t.kind && trackName(x) === trackName(t) && (t.kind === 'yomi' ? x.yomi === t.yomi : (x.unit === t.unit || !groupOfScope(t.scope))));
   return here ? { ...t, id: here.id, start: here.start } : t;
 });
 

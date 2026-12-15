@@ -119,7 +119,7 @@ export function readRows(rows, { group, name = '' } = {}) {
 
 const low = c => String(c === null || c === undefined ? '' : c).split('·')[0].trim().toLowerCase();
 const is = (cell, key) => [EN[key], HE[key]].some(w => low(w) === low(cell));
-const groupOfType = cell => GROUPS.find(g => is(cell, GROUP_IDS[g])) || (MISHNAH.test(cell) ? 'mishnah' : GEMARA.test(cell) ? 'bavli' : null);
+const groupOfType = cell => (String(cell || '').includes(' · ') ? null : GROUPS.find(g => is(cell, GROUP_IDS[g])) || (MISHNAH.test(cell) ? 'mishnah' : GEMARA.test(cell) ? 'bavli' : null));
 const titleOf = (cell, group) => {
   const b = booksOfGroup(group).find(x => { const t = shortTitle(x); return [t.en, t.he, x.title, x.he].some(n => low(n) === low(cell)); });
   return b ? b.title : findBook(String(cell || ''), group);
@@ -148,8 +148,9 @@ const marksFrom = (r, columns, layers, times) => {
   return out;
 };
 
-/** One of the app's own tables -> a track, or null when it is not one. `mefaresh(name)`: a commentary's English name */
-export function readTable(rows, today, mefaresh = n => n) {
+/** One of the app's own tables -> a track, or null when it is not one. `mefaresh(name)`: a commentary's English name;
+ *  `own(name, type)`: a sefer of no group as it is kept, on the shelf its type names */
+export function readTable(rows, today, mefaresh = n => n, own = name => ({ name })) {
   const top = rows.slice(0, 10).findIndex(r => (r.some(c => is(c, 'tracker.sheet_sefer')) && r.some(c => is(c, 'tracker.sheet_part'))) || (r.some(c => is(c, 'tracker.sheet_limud')) && r.some(c => is(c, 'tracker.sheet_day'))));
   if (top < 0) { return null; }
   const head = rows[top];
@@ -185,7 +186,8 @@ export function readTable(rows, today, mefaresh = n => n) {
     if (low(r[at('tracker.sheet_sefer')])) { sefer = String(r[at('tracker.sheet_sefer')]).trim(); }
     if (!sefer || !r.some(c => low(c))) { continue; }
     const group = groupOfType(type);
-    list.push({ r, sefer, b: group ? titleOf(sefer, group) : null, part: r[at('tracker.sheet_part')] });
+    const b = group ? titleOf(sefer, group) : null;
+    list.push({ r, sefer, b, own: b ? null : own(sefer, type), part: r[at('tracker.sheet_part')] });
   }
   const mine = list.filter(x => x.b);
   const wholes = mine.filter(x => !low(x.part) || is(x.part, 'tracker.all') || rangesIn(x.part)).length;
@@ -199,7 +201,8 @@ export function readTable(rows, today, mefaresh = n => n) {
   const score = unit => mine.filter(x => unitIn(x, unit)).length;
   const best = ALL_UNITS.reduce((x, u) => (score(u) > score(x) ? u : x), 'perek');
   // (the halachos' simanim are found as perakim too: the sefarim's own word for it)
-  const unit = !mine.length ? 'perek' : wholes === mine.length ? 'book' : unitFor(bookOf(mine[0].b), best);
+  const ownWhole = list.every(x => x.b || !parseInt(x.part, 10));
+  const unit = !mine.length ? (ownWhole ? 'book' : 'perek') : wholes === mine.length && ownWhole ? 'book' : unitFor(bookOf(mine[0].b), best);
   const scope = []; const marks = {}; const unread = [];
   const parts = new Map();
   for (const x of list) {
@@ -207,9 +210,9 @@ export function readTable(rows, today, mefaresh = n => n) {
     let id = null;
     if (!x.b) {
       const n = parseInt(x.part, 10) || 0;
-      const had = scope.find(s => s.name === x.sefer);
-      if (had) { had.parts = Math.max(had.parts, n); } else { scope.push({ name: x.sefer, parts: n }); }
-      id = `x:${x.sefer}|${n || '*'}`;
+      const had = scope.find(s => s.name === x.own.name);
+      if (had) { had.parts = Math.max(had.parts, n); } else { scope.push({ ...x.own, parts: n }); }
+      id = `x:${x.own.name}|${n || '*'}`;
     } else if (unit === 'book') {
       const only = rangesIn(x.part);
       if (!scope.some(s => s.b === x.b)) { scope.push(only ? { b: x.b, only } : { b: x.b }); }
@@ -236,9 +239,9 @@ const rowsOf = (wb, name) => xlsx().utils.sheet_to_json(wb.Sheets[name], { heade
 // (a CSV is UTF-8, also with nothing at its start to say so)
 const opened = base64 => xlsx().read(base64, { type: 'base64', codepage: 65001 });
 /** The app's own tables in a file: [{name, track}] */
-export function readTables(base64, today, mefaresh) {
+export function readTables(base64, today, mefaresh, own) {
   const wb = opened(base64);
-  return wb.SheetNames.map(name => ({ name, track: readTable(rowsOf(wb, name), today, mefaresh) })).filter(x => x.track);
+  return wb.SheetNames.map(name => ({ name, track: readTable(rowsOf(wb, name), today, mefaresh, own) })).filter(x => x.track);
 }
 
 /** An Excel or CSV file (base64) of a person's own -> [{name, ...readRows}], the sheets that hold masechtos */
@@ -301,8 +304,10 @@ export function writeWorkbook(tracks, { text, nameOf, layerName, today, hebrew =
     const rows = [[text.type, text.sefer, text.part, ...layers, text.times]];
     for (const i of itemsOf(t)) {
       const group = bookOf(i.book) ? groupOfScope([{ b: i.book }]) : null;
-      const part = !i.id.endsWith('|*') ? lang(i) : only.has(i.book) ? ranges(only.get(i.book)) : text.all;
-      rows.push([group ? text.groups[group] : text.other, lang(i.title), part, ...cells(i.id), isDone(t, i.id) ? marksOf(t, i.id).length : null]);
+      const mine = group ? null : t.scope.find(x => `x:${x.name}` === i.book);
+      // (a part of a library sefer: its number, then its name)
+      const part = !i.id.endsWith('|*') ? (i.ref ? `${i.n} · ${lang(i)}` : lang(i)) : only.has(i.book) ? ranges(only.get(i.book)) : text.all;
+      rows.push([group ? text.groups[group] : mine && mine.cat && mine.cat.length ? mine.cat.map(lang).join(' · ') : text.other, lang(i.title), part, ...cells(i.id), isDone(t, i.id) ? marksOf(t, i.id).length : null]);
     }
     add(rows, [12, 26, 30, ...wide, 8], nameOf(t));
   }

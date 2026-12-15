@@ -18,7 +18,7 @@ const LONGEST_FIRST = [...BOOKS.keys()].sort((a, b) => b.length - a.length);
 
 export const bookOf = title => BOOKS.get(title) || null;
 
-export const GROUPS = ['bavli', 'mishnah', 'tanakh', 'rambam', 'halacha', 'yerushalmi'];
+export const GROUPS = ['tanakh', 'mishnah', 'bavli', 'yerushalmi', 'rambam', 'halacha'];
 export function booksOfGroup(group) {
   const list = [...BOOKS.values()].filter(b => b.group === group);
   if (group !== 'bavli') { return list; }

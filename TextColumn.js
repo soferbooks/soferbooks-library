@@ -28,6 +28,7 @@ import { createAnchor, isAnchorActive, anchorCorrection, renderedIndexRange, pic
 import { VOCALIZATION } from './VocalizationEnum';
 import { stringPair } from './LocalizedStrings';
 import ScheduleEndMarker from './learningSchedules/ScheduleEndMarker';
+import { SeferEnd } from './tracker/SeferEnd';
 import EditionNote from './reader/EditionNote';
 import { editionNotesFor, editionNotesKey, sectionsAreChapters } from './reader/editionNotes';
 import isMac from './isMac';
@@ -942,7 +943,10 @@ class TextColumn extends React.PureComponent {
     if (this.props.isSheet) { return null; }
     if (this.props.next) { return <LoadingView category={Sefaria.primaryCategoryForTitle(this.props.textTitle)}/>; }
     // the end of a day read as one unit (Chok LeYisrael): "Today's Chok LeYisrael - done"
-    return this.props.scheduleEnd ? <ScheduleEndMarker schedule={this.props.scheduleEnd} /> : null;
+    if (this.props.scheduleEnd) { return <ScheduleEndMarker schedule={this.props.scheduleEnd} />; }
+    // the end of a sefer: "Finished Beitzah? Add it to My Learning" (tracker/SeferEnd.js)
+    const sections = this.props.sectionArray || [];
+    return <SeferEnd title={this.props.textTitle} sectionRef={sections[sections.length - 1]} />;
   };
 
   getItemLayout = (data, index) => {

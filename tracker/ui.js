@@ -38,11 +38,10 @@ export const Heading = ({ children }) => {
   return <View style={[s.heading, theme.lighterGreyBorder]}><T size={18} style={theme.tertiaryText}>{children}</T></View>;
 };
 
-/** One thing in a list: under its category's coloured line - coloured as far as it is done (`percent`) - or with a hairline after it */
-export const Item = ({ children, onPress, label, color, percent = 100 }) => {
+/** One thing in a list, with a hairline after it */
+export const Item = ({ children, onPress, label }) => {
   const { theme } = useLook();
-  const look = color ? s.lined : [s.item, s.ruled, theme.lighterGreyBorder];
-  if (color) { children = <><Bar percent={percent} color={color} /><View style={s.item}>{children}</View></>; }
+  const look = [s.item, s.ruled, theme.lighterGreyBorder];
   return onPress ? <TouchableOpacity style={look} onPress={onPress} accessibilityRole="button" accessibilityLabel={label}>{children}</TouchableOpacity> : <View style={look}>{children}</View>;
 };
 
@@ -94,6 +93,11 @@ export const Bar = ({ percent, color }) => {
     </View>
   );
 };
+
+/** How far it is, under its name: the line, with the percentage at its end (owner, 2026-12-15) */
+export const Line = ({ percent, color, says }) => (
+  <Row style={s.line}><View style={s.grow}><Bar percent={percent} color={color} /></View><T size={14} quiet>{says || `${percent}%`}</T></Row>
+);
 
 /** An option kept out of the way: its name and what it is set to, opened by a tap */
 export const Fold = ({ title, value, children, start = false }) => {
@@ -154,7 +158,7 @@ export const s = StyleSheet.create({
   edge: { marginHorizontal: -15, marginTop: -15 },
   heading: { marginTop: 28, marginBottom: 6, paddingBottom: 6, borderBottomWidth: 1 },
   item: { paddingVertical: 14, gap: 4 },
-  lined: { marginTop: 4 },
+  line: { marginTop: -8, marginBottom: 2 },
   ruled: { borderBottomWidth: 1 },
   dayBox: { marginHorizontal: -15, marginBottom: 10 },
   choice: { marginVertical: 8 },
