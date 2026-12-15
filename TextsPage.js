@@ -1,5 +1,5 @@
 import React, {useCallback, useContext}  from 'react';
-import {View, FlatList, Platform, useWindowDimensions} from "react-native";
+import {View, FlatList, useWindowDimensions} from "react-native";
 import Sefaria from "./sefaria";
 import {displayRef, displayHeRef} from "./extras/schema7";
 import {
@@ -67,10 +67,10 @@ const OpenTabsHeader = () => <HomeSectionHeader titleKey={"tabs.open_tabs"} />;
 const OpenTabsSlot = () => <OpenTabsStrip Header={OpenTabsHeader} />;
 
 // Home-page headings are set in Cinzel in English; Hebrew keeps the interface font (Cinzel is
-// Latin-only). Cinzel is bundled as an Android asset font only, so iOS keeps the interface font.
+// Latin-only). The same on Android and iPhone (owner, 2026-12-15: "are the features aligned?").
 const useHeadingFont = () => {
     const { interfaceLanguage } = useGlobalState();
-    return interfaceLanguage === 'hebrew' || Platform.OS !== 'android' ? null : styles.homeHeadingFont;
+    return interfaceLanguage === 'hebrew' ? null : styles.homeHeadingFont;
 };
 
 const HomeSectionHeader = ({ titleKey, actionKey, onAction }) => {

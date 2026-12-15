@@ -193,7 +193,7 @@ platform :ios do
       metadata_path:              "./fastlane/metadata",
       app_review_attachment_file: (File.exist?("review/app-in-use.mp4") ? "./fastlane/review/app-in-use.mp4" : nil),
       submit_for_review:          false,   # (sent below: Apple keeps one open submission per app)
-      automatic_release:          false,
+      automatic_release:          true,   # (live as soon as Apple approves: owner, 2026-12-15)
       force:                      true,
       run_precheck_before_submit: false,
       submission_information: {

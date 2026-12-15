@@ -13,12 +13,13 @@ export const KIND = 'soferbooks-torah-tracker';
 
 export const backupText = (state, now = new Date()) => JSON.stringify({ kind: KIND, v: VERSION, exported: now.toISOString(), tracks: state.tracks }, null, 1);
 
+// (no spaces in the name: the iPhone takes the path as a URL)
 async function share(name, content, encoding, mimeType, UTI) {
   const uri = `${FileSystem.cacheDirectory}${name}`;
   await FileSystem.writeAsStringAsync(uri, content, { encoding });
   await require('expo-sharing').shareAsync(uri, { mimeType, UTI, dialogTitle: name });
 }
-export const shareBackup = (state, today) => share(`SoferBooks tracker ${today}.json`, backupText(state), 'utf8', 'application/json', 'public.json');
+export const shareBackup = (state, today) => share(`SoferBooks-tracker-${today}.json`, backupText(state), 'utf8', 'application/json', 'public.json');
 export function shareExcel(state, today) {
   const text = {
     track: strings.tracker.sheet_track, done: strings.tracker.sheet_done, total: strings.tracker.sheet_total, goal: strings.tracker.sheet_goal,
@@ -26,7 +27,7 @@ export function shareExcel(state, today) {
     learning: strings.tracker.sheet_learning, sefer: strings.tracker.sheet_sefer, part: strings.tracker.sheet_part, times: strings.tracker.sheet_times,
   };
   const base64 = writeWorkbook(state.tracks, { text, nameOf: trackName, layerName, today, hebrew: isHeb() });
-  return share(`SoferBooks tracker ${today}.xlsx`, base64, 'base64', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'org.openxmlformats.spreadsheetml.sheet');
+  return share(`SoferBooks-tracker-${today}.xlsx`, base64, 'base64', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'org.openxmlformats.spreadsheetml.sheet');
 }
 
 /** A file's contents: {tracks} of a backup, {sheets} of a spreadsheet, or {unknown: true} */

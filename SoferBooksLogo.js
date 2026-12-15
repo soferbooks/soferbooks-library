@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Platform } from 'react-native';
+import { View, Text } from 'react-native';
 import Svg, { Path, Defs, LinearGradient, Stop } from 'react-native-svg';
 import strings from './LocalizedStrings';
 
@@ -46,8 +46,8 @@ export const BookQuillMark = ({ size = 44, dark = false }) => {
   );
 };
 
-// Cinzel is bundled as an Android asset font only
-const cinzel = Platform.OS === 'android' ? { fontFamily: 'Cinzel', fontWeight: 'normal' } : { fontWeight: 'bold' };
+// (bundled on both: Android by its file's name, iOS by the font's family name, in Info.plist)
+const cinzel = { fontFamily: 'Cinzel', fontWeight: 'normal' };
 
 export const SoferBooksLogo = ({ dark = false, hebrew = false, size = 'small', style }) => {
   const markSize = size === 'large' ? 64 : 40;

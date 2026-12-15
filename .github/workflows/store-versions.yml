@@ -1,11 +1,8 @@
 # Google Play and the App Store on the same version (owner, 2026-12-15: "make sure they always stay aligned").
-# Every morning, and by hand from the Actions tab. A failed run (GitHub emails it) means there is something to do;
-# its message says what. It only reads the stores (scripts/store-versions.mjs); no build, no Mac minutes.
+# By hand from the Actions tab, around a release. A failed run means there is something to do; its message says what. It only reads the stores (scripts/store-versions.mjs); no build, no Mac minutes.
 name: Store versions aligned
 
 on:
-  schedule:
-    - cron: '17 13 * * *'
   workflow_dispatch:
 
 permissions:

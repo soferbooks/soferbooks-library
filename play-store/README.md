@@ -42,14 +42,26 @@ Everything Play Console asks for, in one place (prepared 2026-11-23):
    there too), write the release notes for both (`play-store/release-notes-<version>.txt`,
    `fastlane/metadata/en-US/release_notes.txt`), commit, and make **both** builds from that one commit.
 2. Send the iPhone build to Apple first (Actions: "Deploy iOS QA Build", then "iOS App Review notes and
-   recording" with submit ticked): Apple's review is the slower one, and an approved version waits there until
-   "Release this version" is pressed.
-3. When Apple has approved it, release it there and send the same version to Google Play the same day.
+   recording" with submit ticked): Apple's review is the slower one.
+3. Apple's version goes live by itself when approved (owner, 2026-12-15: "can u set it to release automatically?");
+   send the same version to Google Play that day.
 4. Never send a newer version to one store while the other still waits for the one before it.
 
-The workflow "Store versions aligned" (`scripts/store-versions.mjs`) looks every morning and fails, so GitHub
-emails, when the live versions have differed for more than 5 days, or when Apple rejected a version or approved
+The workflow "Store versions aligned" (`scripts/store-versions.mjs`) (run by hand, around a release) fails
+when the live versions have differed for more than 5 days, or when Apple rejected a version or approved
 one that waits to be released.
+
+**The same features in both** (checked 2026-12-15; nearly all of the app is one code for both). What Android has and
+an iPhone cannot, or does not yet:
+
+| Feature | iPhone |
+|---|---|
+| Downloads go on off screen, with a notification | Pause off screen, go on when the app is opened again |
+| "Add to home screen" in a tab's menu | Apple does not let an app do this; the one-tab widget and the icon's long-press list are there |
+| Settings: open Sefaria's links in this app | Only Sefaria could allow it on an iPhone |
+| Both edges of the text even (justified) | One edge: React Native sets justified Hebrew wrongly there |
+
+A new feature that is for one phone only is added to this table, with why.
 
 ## Good to know
 

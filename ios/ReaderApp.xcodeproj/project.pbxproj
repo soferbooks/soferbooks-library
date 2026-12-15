@@ -53,7 +53,7 @@
 		2DF0FFEE2056DD460020B375 /* libReact.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DAD3EA31DF850E9000B6D8A /* libReact.a */; };
 		56A1D8DC4A997E848562D4FE /* ExpoModulesProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = EE889AC8FA0386BF80DD32D3 /* ExpoModulesProvider.swift */; };
 		6AAC2794973DC351C07DA412 /* libPods-ReaderApp.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 531AFF7F26D80A42F21A8394 /* libPods-ReaderApp.a */; };
-		7E2BE6412EE079EE00A895F0 /* MiriamLibre-VariableFont_wght 2.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7E2BE6402EE079EE00A895F0 /* MiriamLibre-VariableFont_wght 2.ttf */; };
+		7E2BE6412EE079EE00A895F0 /* MiriamLibre-VariableFont_wght.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 7E2BE6402EE079EE00A895F0 /* MiriamLibre-VariableFont_wght.ttf */; };
 		ED2971652150620600B7C4FE /* JavaScriptCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = ED2971642150620600B7C4FE /* JavaScriptCore.framework */; };
 		ED4765627A2155B2A62C2DD4 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 07E16B242DC9F1D200472B94 /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
@@ -1295,7 +1295,7 @@
 		567C92906F44C1BF1BBD02A7 /* Pods-ReaderApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReaderApp.debug.xcconfig"; path = "Target Support Files/Pods-ReaderApp/Pods-ReaderApp.debug.xcconfig"; sourceTree = "<group>"; };
 		5E91572D1DD0AC6500FF2AA8 /* RCTAnimation.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTAnimation.xcodeproj; path = "../node_modules/react-native/Libraries/NativeAnimation/RCTAnimation.xcodeproj"; sourceTree = "<group>"; };
 		78C398B01ACF4ADC00677621 /* RCTLinking.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTLinking.xcodeproj; path = "../node_modules/react-native/Libraries/LinkingIOS/RCTLinking.xcodeproj"; sourceTree = "<group>"; };
-		7E2BE6402EE079EE00A895F0 /* MiriamLibre-VariableFont_wght 2.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MiriamLibre-VariableFont_wght 2.ttf"; sourceTree = "<group>"; };
+		7E2BE6402EE079EE00A895F0 /* MiriamLibre-VariableFont_wght.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "MiriamLibre-VariableFont_wght.ttf"; sourceTree = "<group>"; };
 		832341B01AAA6A8300B99B32 /* RCTText.xcodeproj */ = {isa = PBXFileReference; lastKnownFileType = "wrapper.pb-project"; name = RCTText.xcodeproj; path = "../node_modules/react-native/Libraries/Text/RCTText.xcodeproj"; sourceTree = "<group>"; };
 		A0637CD92AA60EB0363ED66F /* Pods-ReaderApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ReaderApp.release.xcconfig"; path = "Target Support Files/Pods-ReaderApp/Pods-ReaderApp.release.xcconfig"; sourceTree = "<group>"; };
 		ABDA403D250FB48500635791 /* TaameyFrank-taamim-fix.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "TaameyFrank-taamim-fix.ttf"; sourceTree = "<group>"; };
@@ -19408,7 +19408,7 @@
 				ABDA4055250FB48500635791 /* Amiri-Slanted.ttf */,
 				ABDA4056250FB48500635791 /* Pods */,
 				ABDA8C0F250FB4D200635791 /* Amiri-Regular.ttf */,
-				7E2BE6402EE079EE00A895F0 /* MiriamLibre-VariableFont_wght 2.ttf */,
+				7E2BE6402EE079EE00A895F0 /* MiriamLibre-VariableFont_wght.ttf */,
 				ABDA8C10250FB4D300635791 /* Crimson-Italic.ttf */,
 				ABDA8C11250FB4D300635791 /* sources */,
 				ABDA8C18250FB4D300635791 /* Launch Screen.storyboard */,
@@ -51900,7 +51900,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				7E2BE6412EE079EE00A895F0 /* MiriamLibre-VariableFont_wght 2.ttf in Resources */,
+				7E2BE6412EE079EE00A895F0 /* MiriamLibre-VariableFont_wght.ttf in Resources */,
 				2D02E4BD1E0B4A84006451C7 /* Images.xcassets in Resources */,
 				ED4765627A2155B2A62C2DD4 /* PrivacyInfo.xcprivacy in Resources */,
 			);
