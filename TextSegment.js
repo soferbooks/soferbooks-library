@@ -2,7 +2,7 @@
 
 import PropTypes from 'prop-types';
 
-import React, { useState, useEffect, useCallback, useRef, useContext } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef, useContext } from 'react';
 import {
   Platform,
   Share,
@@ -17,6 +17,8 @@ import Clipboard from "@react-native-clipboard/clipboard";
 import ReactNativeHapticFeedback from "react-native-haptic-feedback";
 import strings from './LocalizedStrings';
 import { SYSTEM_FONTS } from './Misc';
+import { NoteMark, isNoteMark } from './reader/NoteMark';
+import { markAtPoint, marksOf } from './reader/markAtPoint';
 import { useHTMLViewStyles } from './useHTMLViewStyles';
 import { ImgRenderer } from './reader/htmlImages';
 import { useGlobalState, useRenderersProps } from './Hooks';
@@ -46,10 +48,12 @@ const TextSegment = React.memo(({
   getDisplayedText,
   setHighlightedWord,
   highlightedWordID,
+  onNotePress,
 }) => {
   const source = useSource(data);
   const renderersProps = useRenderersProps(handleOpenURL);
   const { width } = useWindowDimensions();
+  const { fontSize, biLayout } = useGlobalState();
   const { textStyle, classesStyles, tagsStyles } = useHTMLViewStyles(bilingual, textType);
   const getTextWithUrl = useCallback((text, withUrl) => {
     return withUrl ? `${text}\n\n${Sefaria.refToFullUrl(segmentRef)}` : text;
@@ -87,19 +91,32 @@ const TextSegment = React.memo(({
       else if (buttonIndex === 1) { shareCurrentSegment(section, segment, segmentRef); }
     })
   }, [segmentRef]);
+  // (the open commentary's numbers in the passage: a tap on one, or a finger's breadth from it, goes to
+  //  its note - reader/markAtPoint.js)
+  const boxWidth = useRef(0);
+  const lines = useRef(null);
+  const marks = useMemo(() => (onNotePress ? marksOf(data) : []), [onNotePress, data]);
+  const textProps = useMemo(() => (marks.length
+    ? { ...textStyle, onTextLayout: e => { lines.current = e.nativeEvent.lines; } } : textStyle), [marks, textStyle]);
   const onPress = useCallback((e, onlyOpen) => {
-    onTextPress(onlyOpen);
-  }, [onTextPress]);
+    // (the touch's place in the text itself: the passage's place on the screen, measured, was off after a scroll)
+    const { locationX: x, locationY: y } = (e && e.nativeEvent) || {};
+    const at = marks.length && lines.current && !onlyOpen && Number.isFinite(x)
+      ? markAtPoint(lines.current, { x, y }, { width: boxWidth.current, hebrew: textType === 'hebrew',
+        justified: Platform.OS === 'android' && biLayout === 'stacked', count: marks.length }) : -1;
+    if (at >= 0) { onNotePress(marks[at]); } else { onTextPress(onlyOpen); }
+  }, [onTextPress, onNotePress, marks, textType, biLayout]);
 
   return (
     <TouchableOpacity
+      onLayout={marks.length ? e => { boxWidth.current = e.nativeEvent.layout.width; } : undefined}
       onPress={onPress}
       delayPressIn={200}
     >
       <RenderHTML
         source={source}
         contentWidth={width}
-        defaultTextProps={textStyle}
+        defaultTextProps={textProps}
         classesStyles={classesStyles}
         tagsStyles={tagsStyles}
         systemFonts={SYSTEM_FONTS}
@@ -123,7 +140,9 @@ const TextSegment = React.memo(({
           return (
             <TDefaultRenderer {...props} />
           );
-        }, a: LinkRenderer, img: ImgRenderer}}
+        }, sup: ({ TDefaultRenderer, ...props }) => (isNoteMark(props.tnode)
+          ? <NoteMark tnode={props.tnode} size={fontSize * (textType === 'hebrew' ? 1 : 0.8)} />
+          : <TDefaultRenderer {...props} />), a: LinkRenderer, img: ImgRenderer}}
       />
     </TouchableOpacity>
   );
@@ -137,6 +156,7 @@ TextSegment.propTypes = {
   bilingual:          PropTypes.bool,
   onTextPress:        PropTypes.func.isRequired,
   showToast:          PropTypes.func.isRequired,
+  onNotePress:        PropTypes.func,   // a commentary's number in the text tapped: ({note} | {ref})
 };
 
 /**

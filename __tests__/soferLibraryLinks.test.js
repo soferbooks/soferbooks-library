@@ -134,3 +134,25 @@ describe('the Sofer Library\'s own connections', () => {
     }
   });
 });
+
+describe('an edition\'s notes, linked from the sefer itself (owner, 2026-12-15: "i dont see the footnotes on shuvu")', () => {
+  const NOTES = 'הערות המהדיר על שובו לכם לאהליכם';
+  afterEach(() => { delete global.Sefaria; });
+  const related = base => {
+    global.Sefaria = {
+      textTitleForRef: ref => [NOTES, 'Shuvu Lachem LeOhaleichem', 'Rashi on Genesis'].find(t => ref.startsWith(t)) || null,
+      primaryCategoryForTitle: t => (t === 'Rashi on Genesis' ? 'Commentary' : 'Jewish Thought'),
+      categoriesForTitle: () => ['Jewish Thought'],
+      index: t => (t === NOTES ? {title: t, heTitle: t, base_text_titles: base} : {title: t, heTitle: t}),
+    };
+    const map = buildIndex([{title: 'Shuvu Lachem LeOhaleichem', heTitle: 'שובו לכם לאהליכם', pending: [],
+      links: [{a: 'Shuvu Lachem LeOhaleichem, Introduction:4', ah: 'הקדמה 4', t: `${NOTES}, S1 4`, th: `${NOTES}, הקדמה ד׳`, r: 'cite'}]}]);
+    return relatedFromIndex(map, 'Shuvu Lachem LeOhaleichem, Introduction');
+  };
+  it('are with the meforashim of that sefer', () => {
+    expect(related(['Shuvu Lachem LeOhaleichem'])).toEqual([expect.objectContaining({category: 'Commentary', sourceRef: `${NOTES}, S1 4`})]);
+  });
+  it('a book on another sefer, only quoted here, stays on its own shelf', () => {
+    expect(related(['Genesis'])).toEqual([expect.objectContaining({category: 'Jewish Thought'})]);
+  });
+});

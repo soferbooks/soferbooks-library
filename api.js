@@ -1,5 +1,6 @@
 'use strict';
 
+import { onlineText } from './reader/onlineMarks';
 import {
   Alert
 } from 'react-native';
@@ -217,6 +218,7 @@ var Api = {
       Sefaria.api._request(ref,'text', true, extra_args, failSilently)
       .then(data => {
         if (extra_args.context) {
+          data = {...data, text: onlineText(data.text), he: onlineText(data.he)};
           resolve({textContent: Sefaria.api._toMobileFormat(data, ref)});
         } else {
           const en_text = (data.text instanceof Array) ? data.text.join(' ') : data.text;
@@ -242,7 +244,8 @@ var Api = {
       // cache may be left in a state with text but without links.
       return cacheValue;
     }
-    return Sefaria.api._text(ref, { context, versions, stripItags: true }, failSilently);
+    // (the text being read keeps the commentaries' marks, as a downloaded book has them: reader/onlineMarks.js)
+    return Sefaria.api._text(ref, { context, versions, stripItags: !context }, failSilently);
   },
   translations: async function(ref) {
     return Sefaria.api._request(ref,'translations', true);

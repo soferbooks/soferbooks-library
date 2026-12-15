@@ -19,6 +19,7 @@ import { boldDibbur as withBoldDibbur } from './reader/dibbur';
 export const stripTrailingBreaks = html => (typeof html === 'string'
   ? html.replace(/(?:\s|&nbsp;| )*(?:<br\s*\/?>(?:\s|&nbsp;| )*)+$/i, '') : html);
 import InlineCommentary from './reader/InlineCommentary';
+import { markPassage, needsGlosses, passageLabels, useGlossVersion } from './reader/noteMarks';
 
 
 const TextRange = React.memo(({
@@ -43,6 +44,10 @@ const TextRange = React.memo(({
   commentaryNakdan,
   reportCommentaryError,
   renderBelow,
+  noteSource,
+  noteOffset,
+  inlineNotes,
+  onNotePress,
 }) => {
   const { themeStr, textLanguage, biLayout, fontSize, vocalization } = useContext(GlobalStateContext);
 
@@ -55,8 +60,12 @@ const TextRange = React.memo(({
   const dictaHe = useNakdan(rowData.content.he, !!nakdan && !isSheet);
   // (worked out once per text, not at every redraw of the row: the Hebrew is parsed and each word
   //  wrapped for the dictionary - QA round 16 saw redraws of a Hebrew-only Gemara page stall)
-  const enText = useMemo(() => Sefaria.util.getDisplayableHTML(rowData.content.text || "", 'english', isSheet, false),
-    [rowData.content.text, isSheet]);
+  // (the open commentary's numbers in it, where the print has them: reader/noteMarks.js)
+  const links = rowData.related?.links;
+  const glossVersion = useGlossVersion(!!noteSource && needsGlosses(noteSource));
+  const enText = useMemo(() => Sefaria.util.getDisplayableHTML(
+    markPassage(rowData.content.text || "", { source: noteSource, offset: noteOffset, hebrew: false }), 'english', isSheet, false),
+    [rowData.content.text, isSheet, noteSource, noteOffset]);
   // No word is a tap target for the dictionary (owner, 2026-11-22: "completely remove the word
   // wrapping dictionary ... then people can copy and paste too"): every word of every passage made
   // one took about 0.3 s a paragraph to draw on the 32-bit tablet - the siddur opened in 4 s, under 2
@@ -71,8 +80,12 @@ const TextRange = React.memo(({
     // after פ like Yehezkel 31.14"). The continuous view (TextRangeContinuous) keeps it: there it
     // starts the next paragraph.
     if (!isSheet) { he = stripTrailingBreaks(he); }
+    if (noteSource) { he = markPassage(he, { source: noteSource, links, offset: noteOffset }); }
     return Sefaria.util.getDisplayableHTML(he, 'hebrew', isSheet, false);
-  }, [dictaHe, rowData.content.he, vocalization, vowelToggleAvailable, boldDibbur, isSheet]);
+  }, [dictaHe, rowData.content.he, vocalization, vowelToggleAvailable, boldDibbur, isSheet, noteSource, noteOffset, links, glossVersion]);
+  const inlineLabels = useMemo(() => (inlineNotes && noteSource
+    ? passageLabels({ row: rowData.content, links, source: noteSource, offset: noteOffset, hebrew: textLanguage !== 'english', passageRef: segmentRef }) : null),
+    [inlineNotes, noteSource, noteOffset, rowData.content, links, textLanguage, segmentRef]);
   let numLinks = rowData.related?.links?.length || 0;
 
   const textLanguageWithContent = Sefaria.util.getTextLanguageWithContent(textLanguage, enText, heText);
@@ -115,6 +128,10 @@ const TextRange = React.memo(({
     let segment = parseInt(key.split(":")[1]);
     textSegmentPressed(section, segment, segmentRef, onlyOpen);
   }, [refSection, segmentRef]);
+  const onNote = useCallback(mark => {
+    onNotePress(parseInt(refSection.split(":")[0]), parseInt(refSection.split(":")[1]), segmentRef, mark);
+  }, [refSection, segmentRef, onNotePress]);
+  const notePress = noteSource && onNotePress ? onNote : null;
   return (
     <View
       style={styles.verseContainer}
@@ -148,6 +165,7 @@ const TextRange = React.memo(({
                   getDisplayedText={getDisplayedText}
                   setHighlightedWord={setHighlightedWord}
                   highlightedWordID={rowData.highlightedWordID}
+                  onNotePress={notePress}
                 />
               </View>
             ) : null
@@ -172,13 +190,14 @@ const TextRange = React.memo(({
                   getDisplayedText={getDisplayedText}
                   setHighlightedWord={setHighlightedWord}
                   highlightedWordID={rowData.highlightedWordID}
+                  onNotePress={notePress}
                 />
               </View>
             ) : null
           }
         </View>
         {inlineCommentary ?
-          <InlineCommentary links={rowData.related?.links} sourceKey={inlineCommentary} nakdan={!!commentaryNakdan} inside onReport={reportCommentaryError} /> : null}
+          <InlineCommentary links={rowData.related?.links} sourceKey={inlineCommentary} nakdan={!!commentaryNakdan} inside noteLabels={inlineLabels} onReport={reportCommentaryError} /> : null}
         {renderBelow ? renderBelow({ data: rowData }) : null}
         </View>
         { bulletMargin }
@@ -203,6 +222,10 @@ TextRange.propTypes = {
   inlineCommentary:   PropTypes.string, // the source shown under the passage (reader/InlineCommentary.js)
   commentaryNakdan:   PropTypes.bool,   // ... with Dicta's nikud where it has none
   reportCommentaryError: PropTypes.func, // (ref, text): "Report Error" on a comment under the passage
+  noteSource:         PropTypes.object, // the open commentary whose numbers are drawn in the text (reader/noteMarks.js)
+  noteOffset:         PropTypes.number,
+  inlineNotes:        PropTypes.bool,   // ... it is the one shown under the passage
+  onNotePress:        PropTypes.func,   // (section, segment, ref, mark): a number tapped
   renderBelow:        PropTypes.func,   // ({data}) => a sheet's targum under its verse, inside the highlight
 };
 

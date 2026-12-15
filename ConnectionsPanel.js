@@ -165,6 +165,8 @@ class ConnectionsPanel extends React.PureComponent {
               inlineCommentary={this.props.inlineCommentary}
               inlineKeyFor={this.props.inlineKeyFor}
               nakdan={!!this.props.commentaryNakdan}
+              noteLabels={this.props.connectionsMode === 'filter' ? this.props.noteLabels : null}
+              noteFocus={this.props.connectionsMode === 'filter' ? this.props.noteFocus : null}
               reportError={this.props.reportCommentaryError}
               connectionsMode={this.props.connectionsMode}
               loadContent={loadContent}

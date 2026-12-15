@@ -34,6 +34,7 @@ import { OPINIONS as SHIURIM_OPINIONS } from './shiurim/shiurim';
 import { setShiurimOpinion } from './shiurim/shiurimPrefs';
 import { useShiurimOpinion } from './shiurim/ShiurCard';
 import { useQuotesBold, setQuotesBold } from './reader/quoteBoldPrefs';
+import { useNoteNumbers, setNoteNumbers } from './reader/noteNumbersPrefs';
 import {
   PackagesState,
   Tracker as DownloadTracker,
@@ -364,6 +365,31 @@ export const QuoteBoldSetting = ({ langStyle }) => {
   );
 };
 
+/**
+ * "Note numbers in the text: Shown / Hidden" - the numbers of the open commentary's notes in the main
+ * text, where the print has them (reader/noteNumbers.js; owner, 2026-12-15). Shown until changed.
+ */
+export const NoteNumbersSetting = ({ langStyle }) => {
+  const globalState = useContext(GlobalStateContext);
+  const theme = getTheme(globalState.themeStr);
+  const on = useNoteNumbers();
+  return (
+    <View style={styles.settingsSection} testID="note-numbers-setting">
+      <Text style={[langStyle, styles.settingsSectionHeader, theme.tertiaryText]}>{strings.settings.note_numbers}</Text>
+      <ButtonToggleSet
+        options={[
+          { name: 'shown', text: strings.settings.note_numbers_on, onPress: () => setNoteNumbers(true) },
+          { name: 'hidden', text: strings.settings.note_numbers_off, onPress: () => setNoteNumbers(false) },
+        ]}
+        lang={globalState.interfaceLanguage}
+        active={on ? 'shown' : 'hidden'} />
+      <Text style={[langStyle, theme.secondaryText, { fontSize: 13, marginTop: 6, marginHorizontal: 4 }]}>
+        {strings.settings.note_numbers_note}
+      </Text>
+    </View>
+  );
+};
+
 export const KeepScreenOnSetting = ({ langStyle }) => {
   const globalState = useContext(GlobalStateContext);
   const theme = getTheme(globalState.themeStr);
@@ -512,6 +538,7 @@ const SettingsPage = ({ close, openUri }) => {
           <ContentFilterSettings langStyle={langStyle} />
           <NakdanSettings langStyle={langStyle} />
           <QuoteBoldSetting langStyle={langStyle} />
+          <NoteNumbersSetting langStyle={langStyle} />
           <AppIconShortcutsSettings langStyle={langStyle} />
 
           <View style={[styles.readerDisplayOptionsMenuDivider, styles.settingsDivider, theme.readerDisplayOptionsMenuDivider]}/>

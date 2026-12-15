@@ -26,6 +26,7 @@
 		A20000022EE1000000000002 /* VilnaSofer_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000022EE1000000000002 /* VilnaSofer_bold.ttf */; };
 		A20000032EE1000000000003 /* Hadassah.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000032EE1000000000003 /* Hadassah.ttf */; };
 		A20000042EE1000000000004 /* Hadassah_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000042EE1000000000004 /* Hadassah_bold.ttf */; };
+		A20000092EE1000000000009 /* NoteNumbers.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000092EE1000000000009 /* NoteNumbers.ttf */; };
 		A20000052EE1000000000005 /* MekorotRashi.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000052EE1000000000005 /* MekorotRashi.ttf */; };
 		A20000062EE1000000000006 /* MekorotRashi_bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000062EE1000000000006 /* MekorotRashi_bold.ttf */; };
 		A20000072EE1000000000007 /* Cinzel.ttf in Resources */ = {isa = PBXBuildFile; fileRef = A10000072EE1000000000007 /* Cinzel.ttf */; };
@@ -1263,6 +1264,7 @@
 		A10000022EE1000000000002 /* VilnaSofer_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = VilnaSofer_bold.ttf; sourceTree = "<group>"; };
 		A10000032EE1000000000003 /* Hadassah.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Hadassah.ttf; sourceTree = "<group>"; };
 		A10000042EE1000000000004 /* Hadassah_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Hadassah_bold.ttf; sourceTree = "<group>"; };
+		A10000092EE1000000000009 /* NoteNumbers.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = NoteNumbers.ttf; sourceTree = "<group>"; };
 		A10000052EE1000000000005 /* MekorotRashi.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MekorotRashi.ttf; sourceTree = "<group>"; };
 		A10000062EE1000000000006 /* MekorotRashi_bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = MekorotRashi_bold.ttf; sourceTree = "<group>"; };
 		A10000072EE1000000000007 /* Cinzel.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Cinzel.ttf; sourceTree = "<group>"; };
@@ -19195,6 +19197,7 @@
 				A10000022EE1000000000002 /* VilnaSofer_bold.ttf */,
 				A10000032EE1000000000003 /* Hadassah.ttf */,
 				A10000042EE1000000000004 /* Hadassah_bold.ttf */,
+				A10000092EE1000000000009 /* NoteNumbers.ttf */,
 				A10000052EE1000000000005 /* MekorotRashi.ttf */,
 				A10000062EE1000000000006 /* MekorotRashi_bold.ttf */,
 				A10000072EE1000000000007 /* Cinzel.ttf */,
@@ -51888,6 +51891,7 @@
 				A20000022EE1000000000002 /* VilnaSofer_bold.ttf in Resources */,
 				A20000032EE1000000000003 /* Hadassah.ttf in Resources */,
 				A20000042EE1000000000004 /* Hadassah_bold.ttf in Resources */,
+				A20000092EE1000000000009 /* NoteNumbers.ttf in Resources */,
 				A20000052EE1000000000005 /* MekorotRashi.ttf in Resources */,
 				A20000062EE1000000000006 /* MekorotRashi_bold.ttf in Resources */,
 				A20000072EE1000000000007 /* Cinzel.ttf in Resources */,

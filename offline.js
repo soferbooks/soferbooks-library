@@ -221,7 +221,11 @@ export const textFromRefData = function(data) {
             if (typeof item.text === "string") enText += item.text + " ";
             if (typeof item.he === "string") heText += item.he + " ";
         }
-        return new LinkContent(enText, heText, data.sectionRef);
+        const result = new LinkContent(enText, heText, data.sectionRef);
+        // (an edition's notes of one paragraph, one by one: each is shown with its number - reader/noteMarks.js)
+        const heParts = data.content.map(item => item.he).filter(he => typeof he === 'string' && he);
+        if (heParts.length > 1) { result.heParts = heParts; }
+        return result;
     } else {
         let segmentNumber = data.requestedRef.slice(data.ref.length+1);
         let toSegmentNumber = -1;

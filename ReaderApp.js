@@ -130,6 +130,8 @@ import {
   getInlineCommentary,
   effectiveInlineCommentary,
   inlineKeyForRef,
+  isConnectionKey,
+  linkSourceKey,
   clearSessionInlineCommentary,
   setInlineCommentary,
   loadInlineCommentaryPrefs,
@@ -137,6 +139,8 @@ import {
   availableInlineSources,
   availableInlineConnections,
 } from "./reader/inlineCommentaryPrefs";
+import { noteOffset, noteSourceOf, passageLabels, refOfMark } from "./reader/noteMarks";
+import { getNoteNumbers, loadNoteNumbers, subscribeNoteNumbers } from "./reader/noteNumbersPrefs";
 import {
   getNakdanPrefs,
   loadNakdanPrefs,
@@ -198,6 +202,22 @@ const chokInlineFor = content => {
 // start the optional linked-commentary warm-up while opening Resources.
 const isLowMemoryAndroid = Platform.OS === 'android'
   && NativeModules.SoferDeviceProfile?.isLowMemoryAndroid !== false;
+
+/**
+ * The comments of the open filter (a category, or one sefer) on the passage now shown. A sefer can be
+ * under two headings: the Mishnah Berurah on this se'if under Commentary, and a comment of it elsewhere
+ * that quotes the se'if under Quoting Commentary. The heading it was opened from is kept (else the first
+ * that has it) - the last one was taken, so its own comments disappeared when the panel was opened
+ * again or moved to another se'if (found 2026-12-15).
+ */
+export const refsForFilter = (linkSummary, name, category) => {
+  const asCategory = linkSummary.find(cat => cat.category == name);
+  if (asCategory) { return { refList: asCategory.refList, heRefList: asCategory.heRefList, isCategoryFilter: true }; }
+  const having = linkSummary.filter(cat => cat.books.some(book => book.title == name));
+  const cat = having.find(c => c.category == category) || having[0];
+  const book = cat && cat.books.find(b => b.title == name);
+  return { refList: book ? book.refList : [], heRefList: book ? book.heRefList : [], isCategoryFilter: false };
+};
 
 /**
  * Is the tapped passage (section, segment) another one than the passage the connections panel
@@ -276,7 +296,7 @@ const TAB_PLACE_STATE_KEYS = ['menuOpen', 'loaded', 'textTitle', 'textReference'
 // extraDownload: a book opened right after its download is saved for Back before React applies
 // "the download is over", so the snapshot still has it; restoring it brought back a "Downloading"
 // box with no download behind it (no progress, no Cancel, stuck).
-const NON_HISTORY_STATE_KEYS = ['readerTabs', 'inlineCommentaryPrefs', 'nakdanPrefs', 'splitView', 'splitTabId', 'windowWidth',
+const NON_HISTORY_STATE_KEYS = ['noteFocus', 'readerTabs', 'inlineCommentaryPrefs', 'nakdanPrefs', 'splitView', 'splitTabId', 'windowWidth',
   'textListFlexPreference', 'hasInternet', 'extraDownload', 'actionToast'];
 const SPLIT_VIEW_STORAGE_KEY = 'readerSplitView';
 const SPLIT_VIEW_MIN_WIDTH = 600;  // dp: tablets and large foldables
@@ -370,6 +390,7 @@ class ReaderApp extends React.PureComponent {
         currentTranslations: [],
         readerTabs: emptyTabsState(),
         inlineCommentaryPrefs: {},
+        noteFocus: null,   // {ref, part, at}: the note the panel is to go to (a number tapped in the text)
         nakdanPrefs: getNakdanPrefs(),
         scheduleBarHeight: 0,
         splitView: false,
@@ -383,6 +404,8 @@ class ReaderApp extends React.PureComponent {
   componentDidMount() {
     startKeepScreenOn();   // (the screen kept on while reading, as chosen in Settings)
     matchNavigationBar(this.props.themeStr);   // (Android's button bar in the theme's background)
+    this.offNoteNumbers = subscribeNoteNumbers(() => this.forceUpdate());   // (Settings' "Note numbers in the text")
+    loadNoteNumbers();
     // add handleOpenURL listener before running initFiles so that _initDeepLinkURL will be set in time
     // the link that started the app (a sefaria.org link tapped elsewhere) counts as from outside
     Linking.getInitialURL().then(url => { this.handleOpenURLNamedParam({ url, fromOutside: true }); }).catch(err => {
@@ -445,6 +468,7 @@ class ReaderApp extends React.PureComponent {
   componentWillUnmount() {
     this.backHandlerListener.remove();
     if (this.offOpenTracker) { this.offOpenTracker(); }
+    if (this.offNoteNumbers) { this.offNoteNumbers(); }
     this.NetInfoEventListener();  // calling the event listener unsubcribes
     this.linkingSubscription.remove();
     this.RNShakeSubscription.remove();
@@ -1580,6 +1604,58 @@ class ReaderApp extends React.PureComponent {
   // tab" (as before), "Show underneath" (the source under each passage: setInlineCommentaryForBook)
   openRefHereFromPanel = (ref, versions) => this.openRef(ref, "text list", versions);
 
+  /** The commentary whose numbers are drawn in the text (reader/noteMarks.js): the one open in the panel,
+   *  else the one shown under each passage. {source, inline} */
+  openNoteSource = inlineCommentary => {
+    if (!getNoteNumbers() || this.state.sheet) { return { source: null, inline: false }; }
+    const filter = this.state.textListVisible && this.state.connectionsMode === 'filter' && this.state.linkRecentFilters[this.state.filterIndex];
+    if (filter && filter.name) {
+      return { source: noteSourceOf(filter.collectiveTitle || null, filter.name, filter.heCollectiveTitle || filter.heName || null), inline: false };
+    }
+    if (!inlineCommentary || isConnectionKey(inlineCommentary)) { return { source: null, inline: false }; }
+    return { source: noteSourceOf(inlineCommentary, null, this._inlineHeName(inlineCommentary)), inline: true };
+  };
+
+  // (an edition's notes are known by their Hebrew name: "הערות ...")
+  _inlineHeName = key => {
+    const section = (this.state.relatedBySectionRef || {})[this.state.sectionArray && this.state.sectionArray[this.state.sectionIndexRef]];
+    for (const seg of (Array.isArray(section) ? section : [])) {
+      const link = ((seg && seg.links) || []).find(l => l && linkSourceKey(l) === key);
+      if (link) { return link.heCollectiveTitle || null; }
+    }
+    return null;
+  };
+
+  _notePassage = (section, segment, segmentRef, source) => {
+    const sectionRef = this.state.sectionArray && this.state.sectionArray[section];
+    const data = this.state.data && this.state.data[section];
+    const related = this.state.relatedBySectionRef && this.state.relatedBySectionRef[sectionRef];
+    return {
+      row: data && data[segment], links: related && related[segment] && related[segment].links,
+      source, offset: noteOffset(data, source, segment), passageRef: segmentRef,
+    };
+  };
+
+  /** The numbers of the panel's comments, as drawn in the passage they are on: {ref: number} */
+  panelNoteLabels = source => {
+    if (!source) { return null; }
+    const passage = this._notePassage(this.state.sectionIndexRef, this.state.segmentIndexRef, this.state.segmentRef, source);
+    const had = this._noteLabels;
+    const hebrew = this.props.textLanguage !== 'english';
+    if (had && had.row === passage.row && had.links === passage.links && had.source === source && had.hebrew === hebrew) { return had.labels; }
+    this._noteLabels = { ...passage, hebrew, labels: passageLabels({ ...passage, hebrew }) };
+    return this._noteLabels.labels;
+  };
+
+  /** A number in the text tapped: the panel goes to that note (on another passage, it moves there first) */
+  onNotePress = (section, segment, segmentRef, mark) => {
+    const { source, inline } = this.openNoteSource(this._inlineCommentaryShown);
+    if (inline || !source) { this.textSegmentPressed(section, segment, segmentRef, true); return; }
+    const ref = refOfMark(this._notePassage(section, segment, segmentRef, source), mark);
+    if (isOtherPassage(this.state, section, segment)) { this.textSegmentPressed(section, segment, segmentRef, true); }
+    if (ref) { this.setState({ noteFocus: { ref, part: mark.note || 0, at: Date.now() } }); }
+  };
+
   inlineKeyForRef = ref => inlineKeyForRef(this.state.relatedBySectionRef, ref, r => Sefaria.textTitleForRef(r),
     t => (Sefaria.primaryCategoryForTitle(t) === 'Commentary' && Sefaria.collectiveTitlesDict[t]
       ? Sefaria.collectiveTitlesDict[t].en : null));
@@ -2099,24 +2175,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
       if (linkSummary == null) linkSummary = this.state.linkSummary;
       if (filterIndex == null) filterIndex = this.state.filterIndex;
       const { name, heName, category, collectiveTitle, heCollectiveTitle } = this.state.linkRecentFilters[filterIndex];
-      let nextRefList = [];
-      let nextHeRefList = [];
-      let isCategoryFilter = false;
-      for (let cat of linkSummary) {
-          if (cat.category == name) {
-            nextRefList = cat.refList;
-            nextHeRefList = cat.heRefList;
-            isCategoryFilter = true;
-            break;
-          }
-          for (let book of cat.books) {
-            if (book.title == name) {
-              nextRefList = book.refList;
-              nextHeRefList = book.heRefList;
-              break;
-            }
-          }
-      }
+      const { refList: nextRefList, heRefList: nextHeRefList, isCategoryFilter } = refsForFilter(linkSummary, name, category);
       if (!isCategoryFilter && nextRefList.length > 0 && Sefaria.textTitleForRef) {
         const commTitle = Sefaria.textTitleForRef(nextRefList[0]);
         const curSection = (this.state.sectionArray && this.state.sectionArray[this.state.sectionIndexRef]) || this.state.textReference;
@@ -3541,6 +3600,8 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     const showSplit = splitViewAvailable && this.state.splitView;
     const inlineCommentary = (!isSheet && this.state.textFlow !== 'continuous') ?
       effectiveInlineCommentary(this.state.inlineCommentaryPrefs, this.state.textTitle) : null;
+    this._inlineCommentaryShown = inlineCommentary;
+    const { source: noteSource, inline: inlineNotes } = this.openNoteSource(inlineCommentary);
     // Nikud by computer (Dicta) for texts without nikud, as the owner's extension adds it: only while
     // vowels are shown, when the sefer's switch (or "Always add nikud") is on; else a card asks.
     const nakdanBook = (!isSheet && this.state.textFlow !== 'continuous') ? this.state.textTitle : null;
@@ -3656,6 +3717,9 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                   highlightedWordSegmentRef={this.state.highlightedWordSegmentRef}
                   setHighlightedWord={this.setHighlightedWord}
                   inlineCommentary={inlineCommentary}
+                  noteSource={noteSource}
+                  inlineNotes={inlineNotes}
+                  onNotePress={this.onNotePress}
                   nakdan={nakdanOn}
                   commentaryNakdan={commentaryNakdanOn}
                   reportCommentaryError={this.reportCommentaryError}
@@ -3697,6 +3761,8 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                 commentaryNakdan={commentaryNakdanOn}
                 reportCommentaryError={this.reportCommentaryError}
                 inlineCommentary={inlineCommentary}
+                noteLabels={inlineNotes ? null : this.panelNoteLabels(noteSource)}
+                noteFocus={this.state.noteFocus}
                 measurements={this._measurementsOnScreen()}
                 openShiurim={this.openShiurim}
                 setConnectionsMode={this.setConnectionsMode}

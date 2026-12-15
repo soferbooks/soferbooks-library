@@ -136,6 +136,9 @@ export const makeLightTheme = Colors => StyleSheet.create({
     backgroundColor: Colors.mainBackground,
     borderColor: Colors.border
   },
+  noteNumber: {
+    color: '#2B5C99'
+  },
   verseNumber: {
     color: Colors.secondaryText
   },

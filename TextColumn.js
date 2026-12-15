@@ -21,6 +21,7 @@ import TextRangeContinuous from './TextRangeContinuous';
 import TextHeightMeasurer from './TextHeightMeasurer';
 import InlineCommentary from './reader/InlineCommentary';
 import { linkSourceKey } from './reader/inlineCommentaryPrefs';
+import { noteOffset } from './reader/noteMarks';
 import { isCommentaryBook } from './reader/dibbur';
 import { commentaryTitles } from './extras/links';
 import { refHasSectionKeys } from './extras/schema7';
@@ -98,6 +99,9 @@ class TextColumn extends React.PureComponent {
     biLayout:           PropTypes.oneOf(["stacked", "sidebyside", "sidebysiderev"]),
     textUnavailableAlert: PropTypes.func.isRequired,
     vowelToggleAvailable: PropTypes.oneOf([VOCALIZATION.TAAMIM_AND_NIKKUD, VOCALIZATION.NIKKUD, VOCALIZATION.NONE]),
+    noteSource:         PropTypes.object,  // the open commentary whose numbers are drawn in the text (reader/noteMarks.js)
+    inlineNotes:        PropTypes.bool,    // ... it is the one under each passage, not the panel's
+    onNotePress:        PropTypes.func,
     inlineCommentary:   PropTypes.string,  // "show under each passage": source key (reader/inlineCommentaryPrefs.js) or null
     nakdan:             PropTypes.bool,    // nikud by computer (Dicta) for texts without nikud (reader/nakdanPrefs.js)
     readingEditions:    PropTypes.object,  // {en, he}: the editions being read (reader/editionNotes.js)
@@ -538,6 +542,7 @@ class TextColumn extends React.PureComponent {
     if (isMac() && !this.props.isSheet) { return; }
     if (this.props.textLanguage !== prevProps.textLanguage ||
         this.props.inlineCommentary !== prevProps.inlineCommentary ||
+        (this.props.noteSource !== prevProps.noteSource && this.props.textListVisible === prevProps.textListVisible) ||
         this.props.nakdan !== prevProps.nakdan ||
         this.props.fontSize !== prevProps.fontSize ||
         this.props.biLayout !== prevProps.biLayout) {
@@ -818,6 +823,10 @@ class TextColumn extends React.PureComponent {
           nakdan={!!this.props.nakdan}
           boldDibbur={this.isCommentary() && !item.data?.noAutoDibbur}
           inlineCommentary={this.props.inlineCommentary && item.type === ROW_TYPES.SEGMENT && !this.props.isSheet ? this.props.inlineCommentary : null}
+          noteSource={this.props.isSheet ? null : this.props.noteSource}
+          noteOffset={this.props.noteSource && !this.props.isSheet ? noteOffset(this.props.data[item.data.sectionIndex], this.props.noteSource, item.data.rowIndex) : 0}
+          inlineNotes={!!this.props.inlineNotes}
+          onNotePress={this.props.onNotePress}
           commentaryNakdan={!!this.props.commentaryNakdan}
           reportCommentaryError={this.props.reportCommentaryError}
           // (a sheet's targum under its verse - the Chok's Onkelos - inside the verse's highlight, as the
@@ -1180,6 +1189,9 @@ class TextColumn extends React.PureComponent {
               biLayout={this.props.biLayout}
               vowelToggleAvailable={this.props.vowelToggleAvailable}
               inlineCommentary={this.props.inlineCommentary}
+              noteSource={this.props.noteSource}
+              inlineNotes={!!this.props.inlineNotes}
+              onNotePress={this.props.onNotePress}
               nakdan={!!this.props.nakdan}
               commentaryNakdan={!!this.props.commentaryNakdan}
               readingEditions={this.props.readingEditions}
@@ -1223,7 +1235,7 @@ class TextColumn extends React.PureComponent {
               onScrollEndDrag={this.handleScrollEnd}
               onMomentumScrollEnd={this.handleScrollEnd}
               onContentSizeChange={this._scheduleReanchor}
-              extraData={`${this.props.fontSize}|${this.props.inlineCommentary}|${!!this.props.nakdan}|${this.context && this.context.hebrewFont}|${this.context && this.context.commentaryFont}`}
+              extraData={`${this.props.fontSize}|${this.props.noteSource ? this.props.noteSource.id : ''}|${!!this.props.inlineNotes}|${this.props.inlineCommentary}|${!!this.props.nakdan}|${this.context && this.context.hebrewFont}|${this.context && this.context.commentaryFont}`}
               scrollEventThrottle={100}
               onViewableItemsChanged={this.onViewableItemsChanged}
               onScrollToIndexFailed={this.onScrollToIndexFailed}

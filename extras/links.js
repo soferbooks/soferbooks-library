@@ -1033,6 +1033,16 @@ function dafRef(ref, title) {
   return cats && cats[0] === 'Talmud' && /^\d+$/.test(ref.slice(title.length).trim()) ? `${ref}a` : ref;
 }
 
+/** Is the book `title` a commentary on the book this section is of? (an edition's notes, linked from the
+ *  sefer itself: they were put under the notes' own shelf, "Jewish Thought", and not with the meforashim -
+ *  owner, 2026-12-15: "i dont see the footnotes on shuvu, is that a bug?") */
+function isOn(title, sectionRef) {
+  const idx = typeof Sefaria !== 'undefined' && Sefaria.index ? Sefaria.index(title) : null;
+  return !!idx && Array.isArray(idx.base_text_titles) && idx.base_text_titles
+    .map(b => (typeof b === 'string' ? b : b && b.en)).filter(Boolean)
+    .some(b => sectionRef === b || sectionRef.startsWith(`${b} `) || sectionRef.startsWith(`${b},`));
+}
+
 /**
  * The extra books' links of a section, as the links API gives them (offline.loadLinksOffline's
  * shape): [{sourceRef, sourceHeRef, index_title, category, anchorRef, sourceHasEn}]
@@ -1042,7 +1052,7 @@ export function relatedFromIndex(map, sectionRef) {
   for (const l of (map && map.get(sectionRef)) || []) {
     const title = typeof Sefaria !== 'undefined' ? Sefaria.textTitleForRef(l.other) : null;
     if (!title) { continue; }          // (not in the library: hidden by the content filter, or not there)
-    const category = l.quoting ? 'Quoting Commentary' : l.commentary ? 'Commentary'
+    const category = l.quoting ? 'Quoting Commentary' : (l.commentary || isOn(title, sectionRef)) ? 'Commentary'
       : ((typeof Sefaria !== 'undefined' && Sefaria.primaryCategoryForTitle(title)) || 'Other');
     let collectiveTitle;
     let heCollectiveTitle;

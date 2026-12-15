@@ -27,6 +27,7 @@ import { commentaryTitles } from '../extras/links';
 import { refHasSectionKeys } from '../extras/schema7';
 import { editionNotesFor, editionNoteText, sectionsAreChapters } from './editionNotes';
 import { itemsForSource } from './inlineCommentaryPrefs';
+import { markPassage, needsGlosses, noteOffset, useGlossVersion } from './noteMarks';
 import { loadCommentTexts, commentRuns } from './InlineCommentary';
 import { nakdan as defaultNakdanQueue, prepareNakdan, mergeNakdan } from './nakdan';
 import { SCHEDULE_TITLE } from '../learningSchedules/chokDay';
@@ -160,6 +161,7 @@ export function buildMacSectionsPayload({
   parashaDict = {},
   readingEditions = null,
   inlineCommentary = null,
+  noteSource = null,
   inlineCache = null,
   showSegmentNumbers = true,
   segmentRef = null,
@@ -261,8 +263,11 @@ export function buildMacSectionsPayload({
         let heProcessed = Sefaria.util.applyVocalizationSettings(dictaHe || seg.he, vocalization, vowelToggleAvailable) || '';
         if (isCommentary && !sectionHasExplicitBold) { heProcessed = withBoldDibbur(heProcessed); }
         // Dictionary word wrapping disabled on Mac (`clickableWords = false`) so mouse drag selects freely.
+        // (the open commentary's numbers: reader/noteMarks.js)
+        const offset = noteSource ? noteOffset(segList, noteSource, segmentIndex) : 0;
+        heProcessed = markPassage(heProcessed, { source: noteSource, links: relatedObj?.links, offset });
         const heHtml = Sefaria.util.getDisplayableHTML(heProcessed, 'hebrew', false, false);
-        const enHtml = Sefaria.util.getDisplayableHTML(seg.text || '', 'english', false, false);
+        const enHtml = Sefaria.util.getDisplayableHTML(markPassage(seg.text || '', { source: noteSource, offset, hebrew: false }), 'english', false, false);
         const segLang = Sefaria.util.getTextLanguageWithContent(textLanguage, enHtml, heHtml);
         const showHe = segLang === 'hebrew' || segLang === 'bilingual';
         const showEn = segLang === 'english' || segLang === 'bilingual';
@@ -495,6 +500,7 @@ const MAC_READER_SHELL_HTML = `<!DOCTYPE html>
     text-align: right;
     unicode-bidi: isolate;
   }
+  sup.noteNumber { font-weight: bold; color: var(--link); cursor: pointer; padding: 0 2px; vertical-align: super; line-height: 0; }
   .bi-sidebyside .he-wrap { flex: 4.5 1 0%; padding-right: 10px; }
   .bi-sidebysiderev .he-wrap { flex: 4.5 1 0%; padding-left: 10px; }
   .en-wrap {
@@ -786,6 +792,12 @@ const MAC_READER_SHELL_HTML = `<!DOCTYPE html>
       return;
     }
 
+    var noteEl = e.target.closest('sup.noteNumber');
+    if (noteEl) {
+      post({ type: 'note', sectionIndex: secIdx, rowIndex: rowIdx, segmentRef: segRef, note: noteEl.getAttribute('data-note'), ref: noteEl.getAttribute('data-ref') });
+      return;
+    }
+
     var linkEl = e.target.closest('a[href]');
     var sel = window.getSelection();
     var hasSel = !!(sel && !sel.isCollapsed && sel.toString().length > 0);
@@ -891,6 +903,8 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     showAliyot,
     biLayout,
     vowelToggleAvailable,
+    noteSource,
+    onNotePress,
     inlineCommentary,
     nakdan,
     readingEditions,
@@ -1014,6 +1028,7 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     '--comm-he-scale': commHeScale,
   }), [palette, fontSize, activeHebFont, heScale, activeCommFont, commFontPx, commHeScale]);
 
+  const glossVersion = useGlossVersion(!!noteSource && needsGlosses(noteSource));
   const payload = useMemo(() => buildMacSectionsPayload({
     data,
     sectionArray,
@@ -1033,6 +1048,7 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     showAliyot,
     parashaDict,
     readingEditions,
+    noteSource,
     inlineCommentary,
     inlineCache: inlineCacheRef.current,
     showSegmentNumbers: Sefaria.showSegmentNumbers(textTitle),
@@ -1064,6 +1080,8 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     showAliyot,
     parashaDict,
     readingEditions,
+    noteSource,
+    glossVersion,
     inlineCommentary,
     inlineRev,
     segmentRef,
@@ -1174,6 +1192,12 @@ const MacTextColumn = React.forwardRef((props, ref) => {
       }
       return;
     }
+    if (msg.type === 'note') {
+      if (onNotePress && msg.segmentRef && Number.isInteger(msg.sectionIndex) && Number.isInteger(msg.rowIndex)) {
+        onNotePress(msg.sectionIndex, msg.rowIndex, msg.segmentRef, msg.ref ? { ref: msg.ref } : { note: parseInt(msg.note, 10) });
+      }
+      return;
+    }
     if (msg.type === 'link' && msg.href) {
       if (msg.newTab && openURLInNewTab) { openURLInNewTab(msg.href); }
       else if (handleOpenURL) { handleOpenURL(msg.href); }
@@ -1208,6 +1232,7 @@ const MacTextColumn = React.forwardRef((props, ref) => {
   }, [
     handleReady,
     textSegmentPressed,
+    onNotePress,
     openURLInNewTab,
     handleOpenURL,
     prev,
@@ -1275,6 +1300,8 @@ MacTextColumn.propTypes = {
   showAliyot:           PropTypes.bool,
   biLayout:             PropTypes.string,
   vowelToggleAvailable: PropTypes.number,
+  noteSource:           PropTypes.object,   // the open commentary whose numbers are drawn in the text
+  onNotePress:          PropTypes.func,
   inlineCommentary:     PropTypes.string,
   nakdan:               PropTypes.bool,
   readingEditions:      PropTypes.object,

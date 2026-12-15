@@ -98,28 +98,35 @@ export const commentRuns = (t, he, dibbur) => {
   return boldRuns(displayHe, t.heDibburBold);
 };
 
-const BoldRunsText = ({ runs, style }) => (
+const NUMBERED = /^\s*[([]\s*[^\s()[\]]{1,6}\s*[)\]]/;    // (a note that opens with its number: "(1)")
+const InlineLabel = ({ label }) => {
+  const { theme } = useGlobalState();
+  return <Text style={[localStyles.label, theme.noteNumber]}>{`${label} `}</Text>;
+};
+
+const BoldRunsText = ({ runs, style, label }) => (
   <Text selectable={Platform.OS !== 'android'} style={style}>
+    {label ? <InlineLabel label={label} /> : null}
     {runs.map((r, i) => (r.bold ? <Text key={i} style={localStyles.bold}>{r.text}</Text> : r.text))}
   </Text>
 );
 
-const InlineCommentaryHe = ({ t, he, dibbur, nakdan, style }) => {
+const InlineCommentaryHe = ({ t, he, dibbur, nakdan, style, label }) => {
   const displayHe = plainShvaDagesh(he);
   // (bold only in a commentary's comment, as before for a targum or a connection's text)
   const flags = t && dibbur ? t.heDibburBold : null;
-  if (!flags || !flags.some(Boolean)) {
+  if (!label && (!flags || !flags.some(Boolean))) {
     return <NakdanText text={displayHe} on={!!nakdan} style={style} />;
   }
-  return <NakdanBoldText t={t} he={displayHe} dibbur={dibbur} nakdan={nakdan} style={style} />;
+  return <NakdanBoldText t={t} he={displayHe} dibbur={dibbur} nakdan={nakdan} style={style} label={label} />;
 };
 
-const NakdanBoldText = ({ t, he, dibbur, nakdan, style }) => {
+const NakdanBoldText = ({ t, he, dibbur, nakdan, style, label }) => {
   const vowelled = useNakdan(he, !!nakdan);
-  return <BoldRunsText runs={commentRuns(t, vowelled || he, dibbur)} style={style} />;
+  return <BoldRunsText runs={commentRuns(t, vowelled || he, dibbur)} style={style} label={label} />;
 };
 
-const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, inside = false, onReport = null }) => {
+const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, inside = false, onReport = null, noteLabels = null }) => {
   const { theme, textLanguage, interfaceLanguage, fontSize: readerFontSize, commentaryFontScale, commentaryFont } = useGlobalState();
   // (the commentary's own text size: the Aa menu's "Commentary Size")
   const scale = commentaryFontSize(1, commentaryFontScale);
@@ -173,18 +180,23 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     const he = (showHe || !t.en) ? (activeT.heText != null ? activeT.heText : activeT.he) : '';
     const en = (showEn || !t.he) ? t.en : '';
     const name = items[i] && items[i].he;
+    // (its number in the text: reader/noteMarks.js)
+    const ownLabel = noteLabels && items[i] ? noteLabels[items[i].ref] : null;
+    const range = Array.isArray(ownLabel) && ownLabel.length > 1 ? `${ownLabel[0]}\u2013${ownLabel[ownLabel.length - 1]}` : null;
+    const number = range || (Array.isArray(ownLabel) ? ownLabel[0] : ownLabel);
+    const label = number && !NUMBERED.test(he || en || '') ? number : null;   // (R' Hartman's notes open with theirs)
     if (name && (he || en)) {
       // (a connection: its name first, in the language shown)
       const heName = textLanguage !== 'english';
       parts.push(<Text key={`name${i}`} style={[heName ? localStyles.nameHe : localStyles.nameEn, color, { fontSize: size * 0.85 }]}>{heName ? name : items[i].ref}</Text>);
     }
     // (a commentary's comment: its dibbur hamaschil in bold, as SoferBooks prints it)
-    if (he) { parts.push(<InlineCommentaryHe key={`he${i}`} t={activeT} he={he} dibbur={dibbur || ownBold} nakdan={nakdan} style={[localStyles.he, { fontFamily: hebFont }, color, { fontSize: size * 1.1 * hebScale, lineHeight: size * 1.6 }]} />); }
+    if (he) { parts.push(<InlineCommentaryHe key={`he${i}`} label={label} t={activeT} he={he} dibbur={dibbur || ownBold} nakdan={nakdan} style={[localStyles.he, { fontFamily: hebFont }, color, { fontSize: size * 1.1 * hebScale, lineHeight: size * 1.6 }]} />); }
     // (shown as text, its English in the translation's lighter colour - owner, 2026-12-04: "the english on
     //  commentaries seems darker than english on translation")
     // (LRM first: English Rashi opens with the Hebrew words it explains, and Android then laid the
     // whole paragraph out right to left - its closing period at the start of the line, ".daytime")
-    if (en) { parts.push(<Text selectable={Platform.OS !== 'android'} key={`en${i}`} style={[localStyles.en, color, asText ? theme.bilingualEnglishText : null, { fontSize: size, lineHeight: size * 1.45 }]}>{LRM + en}</Text>); }
+    if (en) { parts.push(<Text selectable={Platform.OS !== 'android'} key={`en${i}`} style={[localStyles.en, color, asText ? theme.bilingualEnglishText : null, { fontSize: size, lineHeight: size * 1.45 }]}>{LRM + (label && !he ? `${label}  ` : '') + en}</Text>); }
     // (a comment tapped: Copy and Report Error on that comment - owner, 2026-11-27: "have a report
     //  error on commentary button when someone has commentary showing inline")
     const ref = items[i] && items[i].ref;
@@ -219,6 +231,7 @@ InlineCommentary.propTypes = {
   nakdan:    PropTypes.bool,
   asText:    PropTypes.bool,
   inside:    PropTypes.bool,
+  noteLabels: PropTypes.object, // {ref: its number in the text}
   onReport:  PropTypes.func,   // (ref, text): Report Error on a comment, offered when it is tapped
 };
 
@@ -230,6 +243,7 @@ const isCommentaryItem = (ref, links) => {
 
 const localStyles = StyleSheet.create({
   bold: { fontWeight: 'bold' },
+  label: { fontWeight: 'bold', fontSize: 13 },
   // (no line between the passage and the commentary under it: owner, 2026-12-09 "Remove line in between the
   //  main text and inline commentary")
   box: { marginHorizontal: 32, marginBottom: 10, paddingTop: 4 },

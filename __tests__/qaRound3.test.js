@@ -8,7 +8,7 @@ import renderer, { act } from 'react-test-renderer';
 import { Text } from 'react-native';
 import Sefaria from '../sefaria';
 import { getLibraryNavButtonPropsList } from '../ConnectionsPanel';
-import ReaderApp, { isOtherPassage } from '../ReaderApp';
+import ReaderApp, { isOtherPassage, refsForFilter } from '../ReaderApp';
 import { CategoryAttribution } from '../Misc';
 import TestContextWrapper from '../TestContextWrapper';
 import { displayRef, displayHeRef, dedupeHeRef } from '../extras/schema7';
@@ -202,5 +202,22 @@ describe('Everett Fox is listed under one filter group', () => {
         expect(n).not.toMatch(/, by Everett Fox$/);
       }
     }
+  });
+});
+
+describe('a sefer under two headings (Mishnah Berurah: the se\'if\'s own, and one elsewhere that quotes it)', () => {
+  const book = (title, ...refList) => ({ title, refList, heRefList: refList });
+  const summary = [
+    { category: 'Commentary', refList: ['a', 'b'], heRefList: ['a', 'b'], books: [book('Mishnah Berurah', 'Mishnah Berurah 2:9', 'Mishnah Berurah 2:10')] },
+    { category: 'Quoting Commentary', refList: ['c'], heRefList: ['c'], books: [book('Mishnah Berurah', 'Mishnah Berurah 301:62')] },
+  ];
+  it('keeps the heading it was opened from', () => {
+    expect(refsForFilter(summary, 'Mishnah Berurah', 'Commentary').refList).toEqual(['Mishnah Berurah 2:9', 'Mishnah Berurah 2:10']);
+    expect(refsForFilter(summary, 'Mishnah Berurah', 'Quoting Commentary').refList).toEqual(['Mishnah Berurah 301:62']);
+  });
+  it('where that heading has none of it, the one that does; a whole heading; nothing', () => {
+    expect(refsForFilter(summary.slice(1), 'Mishnah Berurah', 'Commentary').refList).toEqual(['Mishnah Berurah 301:62']);
+    expect(refsForFilter(summary, 'Commentary', 'Commentary')).toEqual({ refList: ['a', 'b'], heRefList: ['a', 'b'], isCategoryFilter: true });
+    expect(refsForFilter(summary, 'Turei Zahav', 'Commentary').refList).toEqual([]);
   });
 });

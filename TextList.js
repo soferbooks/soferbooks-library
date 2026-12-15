@@ -1,4 +1,4 @@
-import React, { useContext } from 'react';
+import React, { useContext, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import {
   View,
@@ -29,6 +29,8 @@ import isMac from './isMac';
 import MacTextList from './reader/MacTextList';
 import { useNakdan } from './reader/nakdan';
 import { imageRenderers } from './reader/htmlImages';
+import { withLabel } from './reader/noteMarks';
+import { NoteMark, isNoteMark } from './reader/NoteMark';
 
 
 /*
@@ -93,10 +95,42 @@ class TextList extends React.Component {
       scrollViewHeight: 0,
     };
     this._onScrollViewLayout = makeScrollViewLayoutHandler(this);
+    this._focusSeen = props.noteFocus ? props.noteFocus.at : 0;
   }
+
+  componentWillUnmount() { clearTimeout(this._focusTimer); }
+
+  /* A number tapped in the text (reader/noteMarks.js): its note brought to the top of the list. The notes
+     above it may still be loading, so it is brought there again as they come, for a few seconds - unless
+     the reader scrolls. */
+  _getList = ref => { this._list = ref; };
+  _partTops = {};   // {ref: [where each of its notes begins in its item]}
+  _onPartLayout = (ref, part, y) => { (this._partTops[ref] = this._partTops[ref] || [])[part] = y; };
+  _goToNote = () => {
+    clearTimeout(this._focusTimer);
+    const focus = this._focus;
+    if (!focus || Date.now() > focus.until) { this._focus = null; return; }
+    const index = this.state.dataSource.findIndex(item => item.ref === focus.ref);
+    if (index >= 0 && this._list) {
+      // (several notes of one paragraph are one item: down to the one tapped)
+      const y = (this._partTops[focus.ref] || [])[focus.part] || 0;
+      this._list.scrollToIndex({ index, viewPosition: 0, viewOffset: -y, animated: false });
+    }
+    this._focusTimer = setTimeout(this._goToNote, 350);
+  };
+  _onScrollToIndexFailed = ({ index, averageItemLength }) => {
+    if (this._list) { this._list.scrollToOffset({ offset: averageItemLength * index, animated: false }); }
+  };
+  _dropFocus = () => { this._focus = null; };
 
 
   componentDidUpdate(prevProps, prevState) {
+    const focus = this.props.noteFocus;
+    if (focus && focus.at !== this._focusSeen) {
+      this._focusSeen = focus.at;
+      this._focus = { ref: focus.ref, part: focus.part, until: Date.now() + 2500 };
+      this._focusTimer = setTimeout(this._goToNote, 50);
+    }
     if (this.props.segmentRef !== prevProps.segmentRef ||
         this.props.recentFilters !== prevProps.recentFilters ||
         this.props.connectionsMode !== prevProps.connectionsMode ||
@@ -193,6 +227,8 @@ class TextList extends React.Component {
         anchorRef={this.props.segmentRef}
         nakdan={!!this.props.nakdan}
         reportError={this.props.reportError}
+        noteLabel={this.props.noteLabels ? this.props.noteLabels[item.ref] : null}
+        onPartLayout={this._onPartLayout}
       />
     );
   };
@@ -274,6 +310,8 @@ class TextList extends React.Component {
           themeStr={this.props.themeStr}
           textLanguage={this.props.textLanguage}
           interfaceLanguage={this.props.interfaceLanguage}
+          noteLabels={this.props.noteLabels}
+          noteFocus={this.props.noteFocus}
           onVisiblePositions={this.handleMacVisiblePositions}
         />
       );
@@ -281,9 +319,12 @@ class TextList extends React.Component {
     return (
       <FlatList
         key={this.state.updateScrollPosKey}
+        ref={this._getList}
+        onScrollToIndexFailed={this._onScrollToIndexFailed}
+        onScrollBeginDrag={this._dropFocus}
         style={styles.scrollViewPaddingInOrderToScroll}
         data={this.state.dataSource}
-        extraData={`${this.props.fontSize}|${this.props.themeStr}|${this.context && this.context.commentaryFontScale}|${this.context && this.context.hebrewFont}|${this.context && this.context.commentaryFont}|${this.props.inlineCommentary}|${!!this.props.nakdan}`}
+        extraData={`${this.props.fontSize}|${this.props.themeStr}|${this.context && this.context.commentaryFontScale}|${this.context && this.context.hebrewFont}|${this.context && this.context.commentaryFont}|${this.props.inlineCommentary}|${!!this.props.nakdan}|${this.props.noteLabels ? JSON.stringify(this.props.noteLabels) : ''}`}
         renderItem={this.renderItem}
         contentContainerStyle={[{justifyContent: "center"}, { paddingBottom: this.state.scrollViewHeight * SCROLL_PADDING_BOTTOM_FRACTION }]}
         onLayout={this._onScrollViewLayout}
@@ -334,6 +375,8 @@ const ListItem = ({
   anchorRef,
   nakdan,
   reportError,
+  noteLabel,
+  onPartLayout,
 }) => {
   const { themeStr, fontSize: readerFontSize, commentaryFontScale, interfaceLanguage, textLanguage, hebrewFont, commentaryFont } = useContext(GlobalStateContext);
   // (the commentary's own text size: the Aa menu's "Commentary Size")
@@ -387,8 +430,12 @@ const ListItem = ({
   }
   // (the Aa menu's "Commentary Vowels (Dicta)": nikud by computer for a source without its own)
   const vowelledHe = useNakdan(typeof heHtml === 'string' ? heHtml : '', !!nakdan && !loading);
-  const he = Sefaria.util.getDisplayableHTML(vowelledHe || heHtml, "hebrew");
-  const en = Sefaria.util.getDisplayableHTML(lco.en, "english");
+  // (its number, as in the text: reader/noteMarks.js. Several notes of one paragraph, each with its own;
+  //  with nikud added, or a long one cut short, the first and last before them all)
+  const parts = !vowelledHe && lco.heParts && String(lco.he).length <= 3500 ? lco.heParts : null;
+  const numberedHe = withLabel(vowelledHe || heHtml, noteLabel, parts);
+  const he = Sefaria.util.getDisplayableHTML(numberedHe, "hebrew");
+  const en = Sefaria.util.getDisplayableHTML(lang === 'english' ? withLabel(lco.en, noteLabel) : lco.en, "english");
   const lineHeightMultiplierHe = Platform.OS === 'android' ? 1.3 : 1.2;
   const smallEnSheet = {
     small: {
@@ -401,6 +448,17 @@ const ListItem = ({
     }
   };
 
+  const noteRenderers = useMemo(() => ({ ...imageRenderers, span: ({ TDefaultRenderer, ...props }) => (isNoteMark(props.tnode)
+    ? <NoteMark tnode={props.tnode} size={fontSize} /> : <TDefaultRenderer {...props} />),
+  div: ({ TDefaultRenderer, ...props }) => {
+    const part = props.tnode.attributes && props.tnode.attributes['data-part'];
+    return part === undefined || !onPartLayout ? <TDefaultRenderer {...props} /> : (
+      <View onLayout={e => onPartLayout(refStr, Number(part), e.nativeEvent.layout.y)}>
+        <TDefaultRenderer {...props} />
+      </View>
+    );
+  } }), [fontSize, refStr, onPartLayout]);
+
   const hebrewElem = (
     <RenderHTML
       key={"he"}
@@ -411,7 +469,7 @@ const ListItem = ({
       tagsStyles={heTags}
       systemFonts={SYSTEM_FONTS}
       bypassAnonymousTPhrasingNodes={false}
-      renderers={imageRenderers}
+      renderers={noteRenderers}
     />
   );
   const englishElem = (
@@ -424,7 +482,7 @@ const ListItem = ({
       tagsStyles={enTags}
       systemFonts={SYSTEM_FONTS}
       bypassAnonymousTPhrasingNodes={false}
-      renderers={imageRenderers}
+      renderers={noteRenderers}
     />
   );
 
@@ -460,7 +518,9 @@ ListItem.propTypes = {
   versionLanguage:   PropTypes.oneOf(["en", "he"]),
   linkContentObj:    PropTypes.object, /* of the form {en,he} */
   loading:           PropTypes.bool,
-  displayRef:        PropTypes.bool
+  displayRef:        PropTypes.bool,
+  noteLabel:         PropTypes.oneOfType([PropTypes.string, PropTypes.array]),   // its number in the text
+  onPartLayout:      PropTypes.func,
 };
 
 export default TextList;

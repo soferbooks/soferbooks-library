@@ -138,6 +138,9 @@ export default StyleSheet.create({
     backgroundColor: Colors.mainBackground,
     borderColor: Colors.border
   },
+  noteNumber: {
+    color: '#8FB7EA'
+  },
   verseNumber: {
     color: Colors.secondaryText
   },

@@ -9,6 +9,7 @@ import Sefaria from '../sefaria';
 import strings from '../LocalizedStrings';
 import { GlobalStateContext, commentaryFontSize } from '../StateManager';
 import { CSS_CLASS_STYLES, openActionSheet, openLinkActionSheet } from '../Misc';
+import { withLabel } from './noteMarks';
 import { boldDibbur, stripLeadingVerseMarker, isCommentaryBook, isCommentaryCategory } from './dibbur';
 import { commentaryTitles } from '../extras/links';
 import { MAC_THEME_PALETTES, escapeHtml, loadFontFaceCSS, toJsLiteral } from './macWebFonts';
@@ -28,7 +29,7 @@ const isCommentaryEntry = (category, refStr) =>
 /**
  * Build pure HTML item payloads for the Mac continuous commentary WebView.
  */
-export function buildMacListItemsPayload({ dataSource, textLanguage, interfaceLanguage }) {
+export function buildMacListItemsPayload({ dataSource, textLanguage, interfaceLanguage, noteLabels = null }) {
   const list = Array.isArray(dataSource) ? dataSource : [];
   const isMenuHeb = Sefaria.util.get_menu_language(interfaceLanguage, textLanguage) === 'hebrew';
   const items = [];
@@ -51,8 +52,10 @@ export function buildMacListItemsPayload({ dataSource, textLanguage, interfaceLa
       const cleaned = stripLeadingVerseMarker(lco.he);
       heHtmlRaw = item.noAutoDibbur ? cleaned : boldDibbur(cleaned);
     }
-    const he = Sefaria.util.getDisplayableHTML(heHtmlRaw, 'hebrew');
-    const en = Sefaria.util.getDisplayableHTML(lco.en, 'english');
+    // (its number in the text: reader/noteMarks.js)
+    const noteLabel = !loading && noteLabels ? noteLabels[item.ref] : null;
+    const he = Sefaria.util.getDisplayableHTML(withLabel(heHtmlRaw, noteLabel, lco.heParts), 'hebrew');
+    const en = Sefaria.util.getDisplayableHTML(lang === 'english' ? withLabel(lco.en, noteLabel) : lco.en, 'english');
 
     const titleText = isMenuHeb ? (item.heRef || item.ref) : item.ref;
     const citationHtml = item.displayRef
@@ -95,6 +98,7 @@ const MAC_LIST_SHELL_HTML = `<!DOCTYPE html>
     --fg: #000000;
     --secondary: #999999;
     --tertiary: #666666;
+    --link: #1F3366;
     --border: #666666;
     --bi-en: #666666;
     --font-size: 16px;
@@ -190,6 +194,7 @@ const MAC_LIST_SHELL_HTML = `<!DOCTYPE html>
   small { font-size: 0.8em; }
   big { font-size: 1em; }
   sup, sub { font-size: 0.6em; }
+  .noteLabel { font-weight: bold; color: var(--link); }
 </style>
 </head>
 <body>
@@ -274,6 +279,12 @@ const MAC_LIST_SHELL_HTML = `<!DOCTYPE html>
     reportVisible();
   };
 
+  window.__soferGoTo = function(pos, part) {
+    var el = document.querySelector('[data-item-pos="' + pos + '"]');
+    el = (el && part && el.querySelector('[data-part="' + part + '"]')) || el;
+    if (el) { window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY); }
+  };
+
   var downX = 0, downY = 0, hadSel = false;
   document.addEventListener('mousedown', function(e) {
     downX = e.clientX;
@@ -343,6 +354,8 @@ const MacTextList = ({
   themeStr,
   textLanguage,
   interfaceLanguage,
+  noteLabels,
+  noteFocus,
   onVisiblePositions,
 }) => {
   const { commentaryFontScale, hebrewFont, commentaryFont } = useContext(GlobalStateContext);
@@ -372,6 +385,7 @@ const MacTextList = ({
     '--secondary': palette.secondary,
     '--tertiary': palette.tertiary,
     '--border': palette.border,
+    '--link': palette.link,
     '--bi-en': palette.biEn,
     '--font-size': `${fontSize}px`,
     '--he-font': `'${activeHebFont}'`,
@@ -384,7 +398,8 @@ const MacTextList = ({
     dataSource,
     textLanguage,
     interfaceLanguage,
-  }), [dataSource, textLanguage, interfaceLanguage]);
+    noteLabels,
+  }), [dataSource, textLanguage, interfaceLanguage, noteLabels]);
 
   const firstKey = dataSource?.[0]?.key || null;
 
@@ -421,6 +436,14 @@ const MacTextList = ({
     prevFirstKeyRef.current = firstKey;
     inject(`window.__soferSetItems(${toJsLiteral(payload)}, ${resetScroll ? 'true' : 'false'});`);
   }, [payload, firstKey, readySeq, inject]);
+
+  // a number tapped in the text (reader/noteMarks.js): its note brought to the top, and again as the notes
+  // above it load
+  useEffect(() => {
+    if (!noteFocus || Date.now() - noteFocus.at > 2500) { return; }
+    const at = (Array.isArray(dataSource) ? dataSource : []).findIndex(item => item.ref === noteFocus.ref);
+    if (at >= 0) { inject(`window.__soferGoTo(${at}, ${Number(noteFocus.part) || 0});`); }
+  }, [noteFocus, payload, dataSource, inject]);
 
   const handleReady = useCallback(() => {
     readyRef.current = true;
@@ -533,6 +556,8 @@ MacTextList.propTypes = {
   themeStr:           PropTypes.string.isRequired,
   textLanguage:       PropTypes.string.isRequired,
   interfaceLanguage:  PropTypes.string.isRequired,
+  noteLabels:         PropTypes.object,   // {ref: its number in the text}
+  noteFocus:          PropTypes.object,   // {ref, part, at}: the note to go to
   onVisiblePositions: PropTypes.func,
 };
 
