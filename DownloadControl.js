@@ -26,7 +26,8 @@ let PackagesState = {};  // maps package titles to Package objects
 
 async function simpleDelete(filePath) {
 try{
-  await FileSystem.deleteAsync(encodeURI(filePath));
+  // (encodeURI leaves "?" and "#", where a file address ends)
+  await FileSystem.deleteAsync(encodeURI(filePath).replace(/\?/g, '%3F').replace(/#/g, '%23'));
   } catch (e) { console.warn(e) }
 }
 
