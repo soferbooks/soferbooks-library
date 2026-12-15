@@ -3,6 +3,7 @@ import React from 'react';
 import { Alert, Text } from 'react-native';
 import renderer, { act } from 'react-test-renderer';
 import * as FileSystem from 'expo-file-system/legacy';
+import en from '../i18n/en.json';
 import Sefaria from '../sefaria';
 import TestContextWrapper from '../TestContextWrapper';
 import * as kit from 'react-native-notify-kit';
@@ -172,6 +173,16 @@ describe('the page', () => {
     await press(inst, 'Back');
     await press(inst, 'Mark as done');
     expect(m.isDone(store.getState().tracks[0], TODAY)).toBe(true);
+    await act(async () => { inst.unmount(); });
+  });
+  test('planning a siyum: no date is offered, one is picked', async () => {
+    await store.update(s => m.addTrack(s, shas()));
+    const inst = await page();
+    await press(inst, 'Plan a siyum');
+    expect(texts(inst).some(x => /Erev/.test(x))).toBe(false);
+    expect(button(inst, en['tracker.set_goal']).length).toBe(0);
+    await press(inst, 'Nisan');
+    expect(button(inst, en['tracker.set_goal']).length).toBeGreaterThan(0);
     await act(async () => { inst.unmount(); });
   });
   test('finishing a masechta says mazel tov', async () => {

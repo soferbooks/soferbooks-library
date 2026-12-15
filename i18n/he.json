@@ -631,7 +631,7 @@
     "tracker.mazel_tov": "מזל טוב!",
     "tracker.siyum_message": "סיימת את {name}.",
     "tracker.plan_siyum": "תכנון סיום",
-    "tracker.plan_siyum_about": "מה אפשר לסיים עד תאריך - יארצייט, ערב פסח. מה שכבר התחלת מופיע ראשון.",
+    "tracker.plan_siyum_about": "יש לבחור תאריך, כגון יארצייט, כדי לראות מה אפשר לסיים עד אז. מה שכבר התחלת מופיע ראשון.",
     "tracker.set_goal": "לקבוע כיעד",
     "tracker.backup": "גיבוי וייצוא",
     "tracker.backup_about": "מה שלמדת נשמר בטלפון הזה, וגם בגיבוי של הטלפון ב־Google או ב־iCloud כשהוא פעיל. קובץ שמור נפתח באפליקציה הזאת באנדרואיד ובאייפון.",

@@ -1366,7 +1366,8 @@ describe('the Torah tracker', () => {
       'tracker.edit', 'tracker.put_away_action', 'tracker.remove', 'tracker.on_time']);
     expectScreenLocalizes(view({ track: { ...t, archived: true, goal: { when: { g: '2026-01-01' } } } }), ['tracker.bring_back', 'tracker.goal_passed']);
     expectScreenLocalizes(view({ track: track({ kind: 'yomi', yomi: 'Daf Yomi' }) }), ['tracker.recent_days']);
-    expectScreenLocalizes(wrapInRenderLanguage(SiyumView, { state: { tracks: [t] }, today: TODAY, onGoal: noop }), ['tracker.plan_siyum', 'tracker.plan_siyum_about', 'tracker.set_goal']);
+    expectScreenLocalizes(wrapInRenderLanguage(SiyumView, { state: { tracks: [t] }, today: TODAY, onGoal: noop }), ['tracker.plan_siyum', 'tracker.plan_siyum_about', 'tracker.set_goal'],
+      { interact: inst => act(() => { inst.root.findAll(n => ['Nisan', 'ניסן'].includes(n.props.accessibilityLabel) && n.props.onPress)[0].props.onPress(); }) });
     expectScreenLocalizes(wrapInRenderLanguage(BackupView, { state: { tracks: [t] }, today: TODAY, onSheet: noop }), ['tracker.backup', 'tracker.backup_about', 'tracker.save_file', 'tracker.save_excel', 'tracker.read_file']);
     await keep({ ...t, yearly: false, goal: null, marks: {} });
     await expectSettledScreenLocalizes(wrapInRenderLanguage(ReaderMark, { sectionRef: 'Beitzah 40b' }), []);

@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import strings from '../LocalizedStrings';
+import appStyles from '../Styles';
 import { T, Tick, useLook } from './ui';
 import { change, limudTrack, toggleLimud, useTracker } from './useTracker';
 import { endingAt, isDone, limudDay, mainLayer, mark, TEXT } from './model';
@@ -25,16 +26,16 @@ export function markable(state, { sectionRef, schedule, today }) {
 
 export const ReaderMark = ({ sectionRef, schedule }) => {
   const { state, today } = useTracker();
-  const { accent, onAccent, row } = useLook();
+  const { row } = useLook();
   const [hidden, setHidden] = useState(null);
   const m = state.tracks.length ? markable(state, { sectionRef, schedule, today }) : null;
   if (!m || hidden === m.key) { return null; }
   const text = strings.formatString(strings.tracker.mark_learned, { name: m.name });
   return (
     <View style={styles.place} pointerEvents="box-none">
-      <View style={[styles.pill, row, { backgroundColor: accent }]}>
-        <TouchableOpacity onPress={m.act} accessibilityRole="button" accessibilityLabel={text} style={styles.main}><T size={14} style={{ color: onAccent }} lines={2}>{`✓ ${text}`}</T></TouchableOpacity>
-        <TouchableOpacity onPress={() => setHidden(m.key)} accessibilityRole="button" accessibilityLabel={strings.common.not_now} hitSlop={8} style={styles.close}><T size={16} style={{ color: onAccent }}>✕</T></TouchableOpacity>
+      <View style={[styles.pill, row, appStyles.choiceButtonActive]}>
+        <TouchableOpacity onPress={m.act} accessibilityRole="button" accessibilityLabel={text} style={styles.main}><T size={14} style={{ color: '#fff' }} lines={2}>{`✓ ${text}`}</T></TouchableOpacity>
+        <TouchableOpacity onPress={() => setHidden(m.key)} accessibilityRole="button" accessibilityLabel={strings.common.not_now} hitSlop={8} style={styles.close}><T size={16} style={{ color: '#fff' }}>✕</T></TouchableOpacity>
       </View>
     </View>
   );
@@ -50,7 +51,7 @@ export const LimudTick = ({ schedule }) => {
 
 const styles = StyleSheet.create({
   place: { position: 'absolute', left: 0, right: 0, bottom: 14, alignItems: 'center' },
-  pill: { borderRadius: 22, alignItems: 'center', maxWidth: '88%', elevation: 4, shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
+  pill: { borderRadius: 5, alignItems: 'center', maxWidth: '88%', elevation: 4, shadowColor: '#000', shadowOpacity: 0.25, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   main: { paddingVertical: 11, paddingHorizontal: 16, flexShrink: 1 },
   close: { paddingVertical: 11, paddingHorizontal: 14 },
 });

@@ -196,6 +196,22 @@ export default StyleSheet.create({
   textInput: {
     fontSize: 20,
   },
+  // several to choose from, over more than one line (Chok's days, the tracker's sefarim): as the settings' buttons
+  // (owner, 2026-12-15: "the pill doesnt seem to be the app design")
+  choiceButton: {
+    borderRadius: 5,
+    borderWidth: 1,
+    minHeight: 34,
+    minWidth: 38,
+    paddingHorizontal: 11,
+    paddingVertical: 4,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  choiceButtonActive: {
+    backgroundColor: BRAND_NAVY,
+    borderColor: BRAND_NAVY,
+  },
   systemButton: {
     borderRadius: 5,
     padding: 14,

@@ -929,7 +929,7 @@ class TextColumn extends React.PureComponent {
             accessibilityRole="button"
             accessibilityState={{ selected: !!d.active }}
             onPress={() => { if (!d.active) { this.props.openSheetDay(d.ref); } }}
-            style={[dayStyles.chip, d.active ? dayStyles.active : null]}
+            style={[styles.choiceButton, styles.boxShadow, this.props.theme.mainTextPanel, this.props.theme.lighterGreyBorder, dayStyles.day, d.active ? styles.choiceButtonActive : null]}
           >
             <Text style={[dayStyles.label, this.props.theme.text, d.active ? dayStyles.activeLabel : null]}>{d.he}</Text>
           </TouchableOpacity>
@@ -1375,8 +1375,7 @@ module.exports = TextColumn;
 
 const dayStyles = {
   row: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', marginHorizontal: 12, marginBottom: 14 },
-  chip: { borderWidth: 1, borderColor: '#C49A3C', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 3, margin: 3 },
-  active: { backgroundColor: '#1F3366', borderColor: '#1F3366' },
+  day: { margin: 4 },
   label: { fontFamily: 'FrankSofer', fontSize: 16 },
   activeLabel: { color: '#FFFFFF' },
 };

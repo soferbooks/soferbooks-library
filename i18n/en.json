@@ -631,7 +631,7 @@
     "tracker.mazel_tov": "Mazel tov!",
     "tracker.siyum_message": "You finished {name}.",
     "tracker.plan_siyum": "Plan a siyum",
-    "tracker.plan_siyum_about": "What you could finish by a date - a yahrzeit, erev Pesach. Those you began come first.",
+    "tracker.plan_siyum_about": "Pick a date, such as a yahrzeit, to see what you could finish by then. Those you began come first.",
     "tracker.set_goal": "Set as a goal",
     "tracker.backup": "Backup and export",
     "tracker.backup_about": "What you learned is kept on this phone, and in the phone’s own Google or iCloud backup when that is on. A saved file opens in this app on Android and iPhone.",

@@ -1,6 +1,6 @@
 // The small pieces the tracker's pages are made of, in the look of the app's own pages (owner, 2026-12-15: "try to
 // make this page adhere to the visuals of the rest of the app"): the categories' coloured lines and book-font
-// titles, hairlines, the settings' buttons and switches, the gold-edged pills of Chok's days, the checkboxes of
+// titles, hairlines, the settings' buttons and switches, the choice buttons of Chok's days, the checkboxes of
 // the downloads.
 import React from 'react';
 import { StyleSheet, Text, TextInput, TouchableOpacity, View, Switch } from 'react-native';
@@ -62,16 +62,16 @@ export const Button = ({ text, onPress, main, small, disabled }) => {
 
 /** One of several to choose, or a small box to mark. `half`: some of it */
 export const Chip = ({ text, on, half, onPress, onLongPress, label, role = 'checkbox' }) => {
-  const { accent, onAccent } = useLook();
+  const { accent, theme } = useLook();
   return (
     <TouchableOpacity onPress={onPress} onLongPress={onLongPress} accessibilityRole={role} accessibilityState={role === 'checkbox' ? { checked: half && !on ? 'mixed' : !!on } : undefined} accessibilityLabel={label || text}
-      style={[s.chip, half && { borderColor: accent, borderWidth: 2 }, on && { backgroundColor: accent, borderColor: accent }]}>
-      <T size={14} style={on ? { color: onAccent } : null}>{text}</T>
+      style={[styles.choiceButton, styles.boxShadow, theme.mainTextPanel, theme.lighterGreyBorder, half && { borderColor: accent, borderWidth: 2 }, on && styles.choiceButtonActive]}>
+      <T size={14} style={on ? { color: '#fff' } : null}>{text}</T>
     </TouchableOpacity>
   );
 };
 export const Wrap = ({ children, style }) => { const { row } = useLook(); return <View style={[row, s.wrap, style]}>{children}</View>; };
-/** One of a few: the settings' row of buttons, or pills when they are many or long */
+/** One of a few: the settings' row of buttons, or single buttons when they are many or long */
 export const Choice = ({ options, value, onChange }) => {
   const { heb } = useLook();
   if (options.length > 4 || options.some(o => o.text.length > 17)) { return <Wrap>{options.map(o => <Chip key={String(o.value)} text={o.text} on={o.value === value} onPress={() => onChange(o.value)} />)}</Wrap>; }
@@ -135,7 +135,6 @@ export const s = StyleSheet.create({
   ruled: { borderBottomWidth: 1 },
   dayBox: { marginHorizontal: -15, marginBottom: 10 },
   choice: { marginVertical: 8 },
-  chip: { borderWidth: 1, borderColor: BRAND_GOLD, borderRadius: 16, minWidth: 38, minHeight: 32, paddingHorizontal: 12, paddingVertical: 4, alignItems: 'center', justifyContent: 'center' },
   wrap: { flexWrap: 'wrap', gap: 7, marginVertical: 6 },
   tick: { padding: 4 },
   bar: { height: 4 },

@@ -37,7 +37,7 @@ const ChokContents = ({ currentRef, close, openDay }) => {
             <TouchableOpacity
               key={k}
               onPress={() => openDay(chokSheetRef([key]))}
-              style={[local.day, active ? local.dayActive : null]}
+              style={[styles.choiceButton, styles.boxShadow, theme.mainTextPanel, theme.lighterGreyBorder, local.day, active ? styles.choiceButtonActive : null]}
               accessibilityRole="button"
               testID={`chok-day-${key}`}
             >
@@ -67,14 +67,13 @@ const ChokContents = ({ currentRef, close, openDay }) => {
   );
 };
 
-const ROW_HEIGHT = 112;
+const ROW_HEIGHT = 126;
 const local = StyleSheet.create({
   parsha: { height: ROW_HEIGHT, paddingHorizontal: 20, paddingVertical: 10, borderBottomWidth: 1 },
   parshaName: { fontSize: 22, textAlign: 'right', writingDirection: 'rtl' },
   days: { flexDirection: 'row-reverse', flexWrap: 'wrap', marginTop: 6 },
   // (as the day page's own day buttons: TextColumn dayStyles)
-  day: { borderWidth: 1, borderColor: '#C49A3C', borderRadius: 14, paddingHorizontal: 10, paddingVertical: 3, marginLeft: 6, marginBottom: 6 },
-  dayActive: { backgroundColor: '#1F3366', borderColor: '#1F3366' },
+  day: { minHeight: 30, paddingHorizontal: 9, paddingVertical: 2, marginLeft: 7, marginBottom: 7 },
   dayText: { fontFamily: 'FrankSofer', fontSize: 16 },
   dayTextActive: { color: '#FFFFFF' },
 });
