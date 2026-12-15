@@ -106,7 +106,7 @@ const AboutBox = ({ textToc, currVersionObjects, openFilter, sheet, openUri, seg
           { hei ? d.heTitle : d.title }
         </Text>
         {/* "Order a printed copy" when Sofer sells the book (soferPrint.js) */}
-        <PrintCopyLink title={d.title} heTitle={d.heTitle} />
+        <PrintCopyLink title={d.title} heTitle={d.heTitle} currentRef={segmentRef} />
         { authorsEn && authorsEn.length ?
           <Text style={[styles.aboutSubtitle, hei ? styles.heInt : styles.enInt, theme.secondaryText]}>
             { hei ? authorsHe : authorsEn}

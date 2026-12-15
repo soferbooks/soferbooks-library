@@ -11,9 +11,9 @@ import styles from './Styles';
 import {useGlobalState} from './Hooks';
 import {orderUrl, usePrintableTitle} from './soferPrint';
 
-const PrintCopyLink = ({title, heTitle, style}) => {
+const PrintCopyLink = ({title, heTitle, currentRef, style}) => {
   const {theme, interfaceLanguage} = useGlobalState();
-  const sofer = usePrintableTitle(title, heTitle);
+  const sofer = usePrintableTitle(title, heTitle, currentRef);
   if (!sofer) { return null; }
   const langStyle = interfaceLanguage === 'hebrew' ? styles.heInt : styles.enInt;
   // (the phone's browser, not the in-app one: an order needs the site's sign-in)
@@ -34,6 +34,7 @@ const localStyles = StyleSheet.create({
 PrintCopyLink.propTypes = {
   title: PropTypes.string,
   heTitle: PropTypes.string,
+  currentRef: PropTypes.string,   // the place being read: of a sefer sold in parts (the Tur), the part ordered
   style: PropTypes.any,
 };
 

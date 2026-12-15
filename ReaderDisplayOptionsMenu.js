@@ -62,6 +62,7 @@ class ReaderDisplayOptionsMenu extends React.Component {
     // the book being read: "Order a printed copy" when Sofer sells it (PrintCopyLink.js)
     bookTitle:                       PropTypes.string,
     bookHeTitle:                     PropTypes.string,
+    bookRef:                         PropTypes.string,
   };
   constructor(props) {
     super(props);
@@ -354,7 +355,7 @@ class ReaderDisplayOptionsMenu extends React.Component {
           <ScrollView style={{flexGrow: 0}} keyboardShouldPersistTaps="handled" testID="readerDisplayOptionsScroll">
             {rows}
             {/* before "Under each passage", whose long list pushed it out of sight */}
-            {this.props.bookTitle ? <PrintCopyLink title={this.props.bookTitle} heTitle={this.props.bookHeTitle} /> : null}
+            {this.props.bookTitle ? <PrintCopyLink title={this.props.bookTitle} heTitle={this.props.bookHeTitle} currentRef={this.props.bookRef} /> : null}
             {this.renderInlineSources()}
           </ScrollView>
         </Animated.View>

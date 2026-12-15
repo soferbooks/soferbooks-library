@@ -123,7 +123,7 @@ const ReaderTextTableOfContents = ({
 
             { extras.isDownloaded(title) ? <ExtraBookInfo textToc={textToc} /> : null }
 
-            <PrintCopyLink title={title} heTitle={heTitle} />
+            <PrintCopyLink title={title} heTitle={heTitle} currentRef={currentRef} />
 
             { textToc && "dedication" in textToc ?
             (<View>

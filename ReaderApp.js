@@ -3864,6 +3864,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                 splitView={this.state.splitView}
                 setSplitView={this.setSplitView}
                 bookTitle={isSheet ? null : this.state.textTitle}
+                bookRef={isSheet ? null : this.state.textReference}
                 bookHeTitle={isSheet ? null : Sefaria.index(this.state.textTitle)?.heTitle}
                 topOffset={displayMenuTop(showTabBar ? READER_TAB_BAR_HEIGHT : 0, activeSchedule ? this.state.scheduleBarHeight : 0)}
               />) : null
