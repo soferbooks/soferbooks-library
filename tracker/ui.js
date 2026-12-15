@@ -95,6 +95,29 @@ export const Bar = ({ percent, color }) => {
   );
 };
 
+/** An option kept out of the way: its name and what it is set to, opened by a tap */
+export const Fold = ({ title, value, children, start = false }) => {
+  const { theme } = useLook();
+  const [open, setOpen] = React.useState(start);
+  return (
+    <View style={[s.ruled, theme.lighterGreyBorder]}>
+      <TouchableOpacity onPress={() => setOpen(!open)} accessibilityRole="button" accessibilityState={{ expanded: open }} accessibilityLabel={title} style={s.fold}>
+        <Row>
+          <T style={s.grow}>{title}</T>
+          {value ? <T size={14} quiet lines={1} style={s.foldValue}>{value}</T> : null}
+          <T quiet>{open ? '▴' : '▾'}</T>
+        </Row>
+      </TouchableOpacity>
+      {open ? <View style={s.folded}>{children}</View> : null}
+    </View>
+  );
+};
+
+/** A quiet line to tap */
+export const TextLink = ({ text, onPress }) => (
+  <TouchableOpacity onPress={onPress} accessibilityRole="button" accessibilityLabel={text} style={s.link}><T size={14} quiet style={s.underline}>{text}</T></TouchableOpacity>
+);
+
 export const Field = ({ value, onChange, placeholder, number, style, onSubmit }) => {
   const { theme, align } = useLook();
   return <TextInput value={value} onChangeText={onChange} placeholder={placeholder} placeholderTextColor="#999" keyboardType={number ? 'number-pad' : 'default'} onSubmitEditing={onSubmit}
@@ -135,6 +158,12 @@ export const s = StyleSheet.create({
   ruled: { borderBottomWidth: 1 },
   dayBox: { marginHorizontal: -15, marginBottom: 10 },
   choice: { marginVertical: 8 },
+  fold: { paddingVertical: 14 },
+  foldValue: { maxWidth: '55%' },
+  folded: { paddingBottom: 14 },
+  link: { paddingVertical: 12 },
+  underline: { textDecorationLine: 'underline' },
+  under: { marginTop: 10, marginBottom: 18 },
   wrap: { flexWrap: 'wrap', gap: 7, marginVertical: 6 },
   tick: { padding: 4 },
   bar: { height: 4 },

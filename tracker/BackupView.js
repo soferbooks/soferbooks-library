@@ -43,7 +43,7 @@ export const BackupView = ({ state, today, onSheet }) => {
     const chok = x.group === 'mishnah' && JSON.stringify(x.scope) === JSON.stringify(chokMissingScope());
     onSheet({
       group: x.group, unit: x.unit, scope: x.scope, done: x.done, unread: x.unread,
-      ...(chok ? { name: strings.tracker.kind_chok, goal: { when: { h: EVENTS.erev_rosh_hashana } }, yearly: true } : {}),
+      ...(chok ? { name: strings.tracker.chok_name, goal: { when: { h: EVENTS.erev_rosh_hashana } }, yearly: true } : {}),
     });
   };
   return (

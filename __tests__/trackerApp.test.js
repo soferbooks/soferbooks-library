@@ -140,12 +140,15 @@ describe('words', () => {
 describe('the page', () => {
   test('adding Beitzah by daf with Rashi, then marking a daf', async () => {
     const inst = await page();
-    await press(inst, 'Add something to track');
+    await press(inst, 'Sefarim I learn or finished');
     await press(inst, 'Gemara');
     await press(inst, 'By daf');
+    await press(inst, 'I will choose');
     await press(inst, 'Beitzah');
+    await press(inst, 'More options');
+    await press(inst, 'Meforashim');
     await press(inst, 'Rashi');
-    await press(inst, 'Save');
+    await press(inst, 'Start');
     const t = store.getState().tracks[0];
     expect(t).toMatchObject({ unit: 'daf', scope: [{ b: 'Beitzah' }], layers: [{ id: 't' }, { name: 'Rashi' }] });
     await press(inst, 'Beitzah, Daf 2');
@@ -155,21 +158,36 @@ describe('the page', () => {
     expect(m.isDone(store.getState().tracks[0], 'Beitzah|d2')).toBe(false);
     await act(async () => { inst.unmount(); });
   });
-  test('the mishnayos missing from Chok in two taps', async () => {
+  test('all of Shas, as it comes: two choices and Start', async () => {
     const inst = await page();
-    await press(inst, 'Add something to track');
-    await press(inst, 'Mishnayos missing from Chok');
-    await press(inst, 'Save');
+    expect(texts(inst).some(x => /Chok/.test(x))).toBe(false);
+    await press(inst, 'Sefarim I learn or finished');
+    await press(inst, 'Gemara');
+    await press(inst, 'Start');
+    expect(m.progress(store.getState().tracks[0]).total).toBe(321);
+    await press(inst, 'Berakhot');
+    await press(inst, `Berakhot, ${m.itemsOf(store.getState().tracks[0])[0].en}`);
+    // (what is filled in first was learned before: no date)
+    expect(m.marksOf(store.getState().tracks[0], 'Berakhot|c1')).toEqual([{ d: null }]);
+    await act(async () => { inst.unmount(); });
+  });
+  test('the mishnayos missing from Chok, under Mishnah', async () => {
+    const inst = await page();
+    await press(inst, 'Sefarim I learn or finished');
+    await press(inst, 'Mishnah');
+    expect(button(inst, en['tracker.kind_chok']).length).toBe(0);
+    await press(inst, 'I will choose');
+    await press(inst, en['tracker.kind_chok']);
+    await press(inst, 'Start');
     expect(store.getState().tracks[0]).toMatchObject({ unit: 'book', yearly: true, goal: { when: { h: { d: 29, m: 'Elul' } } } });
     expect(store.getState().tracks[0].scope).toHaveLength(34);
     await act(async () => { inst.unmount(); });
   });
   test('a limud yomi: marked from the page', async () => {
     const inst = await page();
-    await press(inst, 'Add something to track');
     await press(inst, 'A daily or weekly limud');
     await press(inst, 'Daf Yomi');
-    await press(inst, 'Save');
+    await press(inst, 'Start');
     await press(inst, 'Back');
     await press(inst, 'Mark as done');
     expect(m.isDone(store.getState().tracks[0], TODAY)).toBe(true);

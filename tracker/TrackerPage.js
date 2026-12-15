@@ -76,9 +76,9 @@ const Home = ({ state, today, go, openRef }) => {
   const due = books.map(t => ({ t, n: reviewDue(t, today).length })).filter(x => x.n);
   const near = books.flatMap(t => siyumim(t).near.map(b => ({ t, b })));
   const open = t => go({ name: 'track', id: t.id });
+  if (!state.tracks.length) { return <AddChooser onChoose={draft => go({ name: 'edit', draft })} onFile={() => go({ name: 'backup' })} />; }
   return (
     <>
-      {!state.tracks.length ? <T quiet>{strings.tracker.intro}</T> : null}
       {limudim.length || due.length ? (
         <DayBox>
           <T bold quiet>{strings.tracker.today}</T>

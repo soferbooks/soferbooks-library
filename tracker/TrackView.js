@@ -1,6 +1,6 @@
 // One track: how it stands, and its sefarim with a box for each perek, daf, mishna ... to mark
 import React, { useState } from 'react';
-import { Alert, Platform, View } from 'react-native';
+import { Alert, Platform, TouchableOpacity, View } from 'react-native';
 import strings from '../LocalizedStrings';
 import { T, Title, Row, Item, Button, Bar, Chip, Choice, Tick, Heading, Wrap, s } from './ui';
 import { change, toggleLimud } from './useTracker';
@@ -83,7 +83,8 @@ const YomiView = ({ track, today, onEdit, onGone }) => {
 
 const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
   const [layer, setLayer] = useState(track.layers[0].id);
-  const [when, setWhen] = useState('today');
+  // (a new list is first filled with what was learned before)
+  const [when, setWhen] = useState(track.goal || Object.keys(track.marks).length ? 'today' : 'before');
   const books = booksOfTrack(track);
   const [open, setOpen] = useState(book || (books.length === 1 ? books[0].book : null));
   const day = when === 'today' ? today : when === 'yesterday' ? addDays(today, -1) : null;
@@ -110,7 +111,7 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
     <Row key={i.id} style={{ paddingVertical: 3 }}>
       <Tick state={done(i) ? 1 : 0} label={itemName(i)} onPress={() => set([i.id], !done(i))} />
       <T style={s.grow} size={15}>{lang(i)}</T>
-      <Button small text="⋯" onPress={() => more(i)} />
+      <TouchableOpacity onPress={() => more(i)} hitSlop={10} accessibilityRole="button" accessibilityLabel={`${itemName(i)} ⋯`}><T quiet style={{ paddingHorizontal: 8 }}>⋯</T></TouchableOpacity>
     </Row>
   );
   const sefer = b => {
@@ -159,13 +160,13 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
         </Row>
       ))}
 
+      <T style={{ marginTop: 16 }}>{strings.tracker.check_hint}</T>
       <Heading>{strings.tracker.learned_on}</Heading>
       <Choice value={when} onChange={setWhen} options={[
         { value: 'today', text: strings.tracker.when_today }, { value: 'yesterday', text: strings.tracker.when_yesterday }, { value: 'before', text: strings.tracker.when_before }]} />
       <Layers track={track} layer={layer} setLayer={setLayer} />
-      <T size={13} quiet>{strings.tracker.hold_hint}</T>
-      <View style={{ height: 8 }} />
       {books.map(sefer)}
+      <T size={13} quiet style={{ marginTop: 12 }}>{strings.tracker.hold_hint}</T>
 
       {track.past.length ? <Heading>{strings.tracker.past_years}</Heading> : null}
       {track.past.map(y => <T key={y.end} quiet>{`${dayText(y.end)}: ${y.done} / ${y.total}`}</T>)}
