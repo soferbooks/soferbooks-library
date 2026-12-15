@@ -34,6 +34,23 @@ Everything Play Console asks for, in one place (prepared 2026-11-23):
    build): countries (all), release notes, Review release -> Send for review. Google's first review usually
    takes a few days.
 
+## Both stores, always the same version
+
+(Owner, 2026-12-15: "make sure they always stay aligned".) A version goes to both stores or to neither:
+
+1. Raise the version and `VERSION_BUILD` in `android/app/build.gradle` (the iPhone build takes its version from
+   there too), write the release notes for both (`play-store/release-notes-<version>.txt`,
+   `fastlane/metadata/en-US/release_notes.txt`), commit, and make **both** builds from that one commit.
+2. Send the iPhone build to Apple first (Actions: "Deploy iOS QA Build", then "iOS App Review notes and
+   recording" with submit ticked): Apple's review is the slower one, and an approved version waits there until
+   "Release this version" is pressed.
+3. When Apple has approved it, release it there and send the same version to Google Play the same day.
+4. Never send a newer version to one store while the other still waits for the one before it.
+
+The workflow "Store versions aligned" (`scripts/store-versions.mjs`) looks every morning and fails, so GitHub
+emails, when the live versions have differed for more than 5 days, or when Apple rejected a version or approved
+one that waits to be released.
+
 ## Good to know
 
 - **Phones that installed the APK from the website or by cable** (your tablet among them) have the app signed
