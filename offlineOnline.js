@@ -327,6 +327,8 @@ export const loadRelated = async function(ref, online) {
 };
 
 const _textToc = {};
+/** The books' contents read so far (a book updated while the app is open has others) */
+export const forgetTextToc = () => { for (const k of Object.keys(_textToc)) { delete _textToc[k]; } };
 
 export const textToc = function(title) {
     return new Promise((resolve, reject) => {

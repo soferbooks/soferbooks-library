@@ -48,6 +48,25 @@ export function leafStems(index) {
   return out;
 }
 
+/**
+ * A book's index whose contents name its sections otherwise than its files do, put right: the
+ * schema says "S2, S5" where the files are "Chapter 1 - ..., What is a Praiseworthy Wife?" (the
+ * sections' English names, which the schema has too), so every line of the contents page led
+ * nowhere (Shuvu Lachem LeOhaleichem, 2026-12-15). The index itself when its own names are right.
+ */
+export function withFileNames(index, fileNames) {
+  const stems = (fileNames || []).filter(n => n.endsWith('.metadata.json')).map(n => n.slice(0, -'.metadata.json'.length));
+  const found = ix => leafStems(ix).filter(({stem}) => stems.some(s => s === stem || s.startsWith(`${stem} `))).length;
+  if (!index || !index.schema || !Array.isArray(index.schema.nodes) || !stems.length || found(index)) { return index; }
+  const rename = node => {
+    const en = (node.titles || []).find(t => t && t.lang === 'en' && t.primary);
+    return {...node, ...(en && en.text ? {title: en.text} : {}),
+      ...(Array.isArray(node.nodes) ? {nodes: node.nodes.map(rename)} : {})};
+  };
+  const renamed = {...index, schema: {...index.schema, nodes: index.schema.nodes.map(rename)}};
+  return found(renamed) ? renamed : index;
+}
+
 const ADDRESS = /^[\d ab:]+$/;
 /** "12" -> [12], "2a" -> [3], "3:4" -> [3, 4] (a daf's amud b after its a) */
 function addressKey(rest) {

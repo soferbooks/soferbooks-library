@@ -23,7 +23,7 @@
  * stays responsive.  A filter change re-runs this in the background (watchContentFilter).
  */
 import * as FileSystem from 'expo-file-system/legacy';
-import {safeUnzip as unzip, WORK_DIR, hasRoom, LOW_SPACE_BYTES} from './storage';
+import {safeUnzip as unzip, WORK_DIR, hasRoom, LOW_SPACE_BYTES, uriName} from './storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import md5 from 'md5';
 import {decodeHTML} from 'entities';
@@ -190,7 +190,7 @@ async function buildBook(title, zipUri, isVersionHidden) {
     await unzip(zipUri, dir);
     const names = await listDir(dir);
     const seen = new Set();
-    const lines = await bookLines(names, name => FileSystem.readAsStringAsync(`${dir}${name}`),
+    const lines = await bookLines(names, name => FileSystem.readAsStringAsync(`${dir}${uriName(name)}`),
         {isVersionHidden, seen});
     if (lines.length) {
       await FileSystem.makeDirectoryAsync(LOCAL_SEARCH_DIR, {intermediates: true}).catch(() => {});

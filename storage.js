@@ -79,7 +79,10 @@ export async function cleanWork(name = null) {
 
 /** Unzip `zipPath` into `dest`, after checking it is there and not empty. Throws UnzipError. */
 // (the zip library takes a path as it is, without undoing uriName's escapes)
-export const plainPath = p => String(p).replace(/%3F/g, '?').replace(/%23/g, '#').replace(/%25/g, '%');
+export const plainPath = p => String(p).split('/').map(part => {
+  if (!/%(?:3F|23|25)/.test(part)) { return part; }
+  try { return decodeURIComponent(part); } catch (e) { return part; }
+}).join('/');
 
 export async function safeUnzip(zipPath, dest) {
   let info = null;
@@ -134,11 +137,14 @@ export async function safeExtractPrefix(zipPath, dest, prefix) {
  * the new one is in place (put back if the move fails).
  */
 /**
- * A file name as part of a file address: "?", "#" and "%" escaped. Without this a book whose title
+ * A file name as part of a file address: one with "?", "#" or "%" is escaped. Without this a book whose title
  * has a "?" ("Will We Have Jewish Grandchildren? ...") was read as an address with a query, so it
  * was never moved into the library and the download retried for ever (tablet, 2026-11-20).
+ * The same for a section's file: "..., What is a Praiseworthy Wife?.metadata.json" in Shuvu Lachem
+ * LeOhaleichem could not be read, so the sefer never downloaded (owner, 2026-12-15). Such a name is
+ * encoded whole: iPhone encodes an address again when only part of it is ("%3F" beside a space).
  */
-export const uriName = name => String(name).replace(/%/g, '%25').replace(/\?/g, '%3F').replace(/#/g, '%23');
+export const uriName = name => (/[?#%]/.test(String(name)) ? encodeURIComponent(String(name)) : String(name));
 
 export async function replaceFile(from, to) {
   const aside = `${to}.old`;

@@ -60,7 +60,7 @@ import {chooseBooks, addToToc, categoryNames, replacementForRef, redirectNameRes
 import {bookLines} from '../localSearch';
 import {clearOfflineSearchCache} from '../offlineSearch';
 import * as shomer from '../shomer';
-import {WORK_DIR, ensureRoom, replaceFile, MB, safeUnzip, safeExtractPrefix} from '../storage';
+import {WORK_DIR, ensureRoom, replaceFile, MB, safeUnzip, safeExtractPrefix, uriName} from '../storage';
 import {loadOfflineSearch} from '../searchPrefs';
 
 // (chok: Chok LeYisrael, one book from Otzaria's library, turned on by its learning schedule - no
@@ -481,7 +481,7 @@ async function removeFiles(title, {keepZip = false} = {}) {
   const DELETE_BATCH = 128;
   for (let i = 0; i < unpacked.length; i += DELETE_BATCH) {
     await Promise.all(unpacked.slice(i, i + DELETE_BATCH).map(name =>
-      FileSystem.deleteAsync(`${FileSystem.documentDirectory}${name}`, {idempotent: true}).catch(() => {})));
+      FileSystem.deleteAsync(`${FileSystem.documentDirectory}${uriName(name)}`, {idempotent: true}).catch(() => {})));
   }
 }
 
@@ -495,6 +495,14 @@ function forgetCaches() {
     Sefaria._jsonData = {};
     Sefaria._commentatorListBySection = {};
   }
+  // (its contents page too: an updated book showed its old one, whose lines opened nothing, until the
+  //  app was started again - 2026-12-15)
+  try {
+    const {forgetTextToc} = require('../offlineOnline');      // (lazily: it imports this module)
+    const {_forgetCountedSchemas} = require('../offline');
+    if (forgetTextToc) { forgetTextToc(); }
+    if (_forgetCountedSchemas) { _forgetCountedSchemas(); }
+  } catch (e) { console.log('extras: the contents kept', e && e.message); }
   clearOfflineSearchCache();
 }
 
@@ -547,7 +555,7 @@ async function writeBook(title, files, job = null) {
       const batch = entries.slice(i, i + BATCH);
       await Promise.all(batch.map(([name, data]) => {
         if (job) { job.check(); }
-        return FileSystem.writeAsStringAsync(`${dir}${name}`, JSON.stringify(data));
+        return FileSystem.writeAsStringAsync(`${dir}${uriName(name)}`, JSON.stringify(data));
       }));
       if (showSteps) {
         job.progress(20 + Math.round((60 * Math.min(entries.length, i + BATCH)) / entries.length), 100, 'percent');
@@ -598,7 +606,7 @@ export function makeMissingSearchFiles({isCancelled = () => false} = {}) {
           await safeUnzip(`${LIBRARY_DIR}${title}.zip`, dir);
           const files = {};
           for (const name of (await FileSystem.readDirectoryAsync(dir)).filter(n => n.endsWith('.json'))) {
-            files[name] = JSON.parse(await FileSystem.readAsStringAsync(`${dir}${name}`));
+            files[name] = JSON.parse(await FileSystem.readAsStringAsync(`${dir}${uriName(name)}`));
           }
           const lines = await searchLines(files);
           if (lines.length) { await FileSystem.writeAsStringAsync(out, `${lines.join('\n')}\n`); made += 1; }
@@ -652,6 +660,25 @@ export async function applyDefaultSources() {
 
 /** The books made with `title` (its editors' notes) */
 const companionsOf = title => Object.keys(state.installed).filter(t => state.installed[t].companionOf === title);
+
+/**
+ * The editors' notes an update deleted (until 2026-12-15: installConverted): their book is offered
+ * again by "Check for updates", and they come back with it. Returns the books. Never throws.
+ */
+export async function findLostNotes() {
+  const lost = new Set();
+  try {
+    await loadExtras();
+    for (const [title, rec] of Object.entries(state.installed)) {
+      const main = rec.companionOf && state.installed[rec.companionOf];
+      if (!main || !main.hash) { continue; }
+      const zipInfo = await FileSystem.getInfoAsync(`${LIBRARY_DIR}${title}.zip`);
+      if (!zipInfo.exists) { main.hash = null; lost.add(rec.companionOf); }
+    }
+    if (lost.size) { await saveState(); notify(); }
+  } catch (e) { console.log('extras: the lost notes', e && e.message); }
+  return [...lost];
+}
 
 /** The offline search lines of a converted book (localSearch.js's format) */
 export async function searchLines(files, job = null) {
@@ -857,7 +884,12 @@ async function installConverted(title, entry, source, text, job, { triggerInferr
     firstSection, at, ...(source.installRecord ? source.installRecord(entry, text) : {}),
     desc,
   };
-  for (const old of companionsOf(title)) { await removeFiles(old); delete state.installed[old]; }
+  // (the notes it no longer has. Those just written above stay: an update deleted them - 2026-12-15)
+  const written = new Set((companions || []).map(c => c.entry.title));
+  for (const old of companionsOf(title)) {
+    if (!written.has(old)) { await removeFiles(old); }
+    delete state.installed[old];
+  }
   for (const c of companions || []) {
     state.installed[c.entry.title] = {
       source: entry.source, id: `${entry.id}#${c.entry.title}`, companionOf: title, entry: c.entry,
@@ -1109,7 +1141,7 @@ export function repairReadyMadeLinks(titles) {
           const files = {};
           const wantJson = name => needsCommRepair ? (name.endsWith('.json') && !name.endsWith('_index.json')) : name.endsWith('.metadata.json');
           for (const name of (await FileSystem.readDirectoryAsync(dir)).filter(wantJson)) {
-            files[name] = JSON.parse(await FileSystem.readAsStringAsync(`${dir}${name}`));
+            files[name] = JSON.parse(await FileSystem.readAsStringAsync(`${dir}${uriName(name)}`));
           }
           const where = soferLibrary.linksOf(entry, {book: {files}}) || {};
           await links.collect({title, heTitle: entry.heTitle, tree: null, where});

@@ -26,9 +26,10 @@
  * passage, in its Commentary and "Under each passage".
  */
 import * as FileSystem from 'expo-file-system/legacy';
-import {safeUnzip as unzip, WORK_DIR} from '../storage';
+import {safeUnzip as unzip, WORK_DIR, uriName} from '../storage';
 import {withRetry, mapLimit, CONCURRENCY} from '../downloadPool';
 import md5 from 'md5';
+import {withFileNames} from '../reader/sectionOrder';
 import {safe, Node} from './tree';
 
 export const ID = 'sofer_library';
@@ -273,7 +274,7 @@ export async function readZipFiles(zipPath, title, expectedMd5 = null) {
     await unzip(zipPath, filesDir);
     const files = {};
     for (const name of (await FileSystem.readDirectoryAsync(filesDir)).filter(n => n.endsWith('.json'))) {
-      files[name] = JSON.parse(await FileSystem.readAsStringAsync(`${filesDir}${name}`));
+      files[name] = JSON.parse(await FileSystem.readAsStringAsync(`${filesDir}${uriName(name)}`));
     }
     if (!files[`${title}_index.json`]) { throw new Error(`sofer library: ${title} has no index`); }
     return files;
@@ -396,8 +397,8 @@ export async function fetchBook(entry, job = null, urlOf = bookUrl) {
  */
 export function withSource(files, title, id = ID, edition = {}) {
   const name = `${title}_index.json`;
-  const index = files[name];
-  if (!index) { return files; }
+  if (!files[name]) { return files; }
+  const index = withFileNames(files[name], Object.keys(files));
   return {
     ...files,
     [name]: {...index, librarySource: id, versions: (index.versions || []).map(v => ({...v, ...edition, librarySource: id}))},

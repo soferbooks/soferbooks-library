@@ -322,6 +322,21 @@ describe('downloading a Sofer Library book', () => {
     expect(extras.isDownloaded('Tur, Test Part')).toBe(false);
   });
 
+  test('an updated book keeps the notes that come with it; notes lost before are offered again', async () => {
+    await extras.setSourceEnabled(ID, true);
+    await extras.downloadBook(POEMS);
+    await extras.downloadBook(POEMS);      // (the update)
+    expect(extras.isDownloaded(NOTES)).toBe(true);
+    const zips = async () => (await FileSystem.readDirectoryAsync('')).filter(n => n === `${NOTES}.zip`);
+    expect(await zips()).toHaveLength(1);
+    expect(await extras.findLostNotes()).toEqual([]);
+    await FileSystem.deleteAsync(`library/${NOTES}.zip`, {idempotent: true});
+    await FileSystem.deleteAsync(`/library/${NOTES}.zip`, {idempotent: true});
+    expect(await zips()).toHaveLength(0);
+    expect(await extras.findLostNotes()).toEqual([POEMS]);
+    expect(extras.booksToUpdate(ID)).toContain(POEMS);
+  });
+
   test('installHostedBundle installs all books from sofer-library-all.zip in one download, and returns false when bundle is missing or fails', async () => {
     const bundleFiles = {};
     for (const [title, files] of Object.entries(BOOKS)) {

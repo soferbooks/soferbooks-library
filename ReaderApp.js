@@ -606,6 +606,7 @@ class ReaderApp extends React.PureComponent {
         startDownloadWatchdog(() => this.props.downloadNetworkSetting);
         startDownloadNotification();   // (Android: the download goes on off screen, with a notification)
         // (the downloaded books' descriptions, for the library's lists: extras.descriptionOf)
+        extras.findLostNotes();
         extras.fillDescriptions();
         if (!this._initDeepLinkURL) {
 
