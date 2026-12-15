@@ -1370,13 +1370,13 @@ describe('the Torah tracker', () => {
     const t = { ...track({ scope: [{ b: 'Beitzah' }], layers: [{ id: 't', name: '' }, { id: 'm:rashi', name: 'Rashi' }], review: [1], goal: ELUL, yearly: true, past: [{ start: '2025-09-23', end: '2026-09-11', done: 5, total: 5, marks: {} }] }),
       marks: { 'Beitzah|c1': { t: [{ d: addDays(TODAY, -5) }] } } };
     const view = (props) => wrapInRenderLanguage(TrackView, { today: TODAY, openRef: noop, onEdit: noop, onGone: noop, ...props });
-    expectScreenLocalizes(view({ track: t }), ['tracker.the_text', 'tracker.learned_on', 'tracker.when_today', 'tracker.when_yesterday', 'tracker.when_before', 'tracker.hold_hint', 'tracker.check_hint', 'tracker.due_now', 'tracker.reviewed', 'tracker.past_years',
+    expectScreenLocalizes(view({ track: t }), ['tracker.the_text', 'tracker.hold_hint', 'tracker.check_hint', 'tracker.due_now', 'tracker.reviewed', 'tracker.past_years',
       'tracker.edit', 'tracker.put_away_action', 'tracker.remove', 'tracker.on_time']);
     expectScreenLocalizes(view({ track: { ...t, archived: true, goal: { when: { g: '2026-01-01' } } } }), ['tracker.bring_back', 'tracker.goal_passed']);
     expectScreenLocalizes(view({ track: track({ kind: 'yomi', yomi: 'Daf Yomi' }) }), ['tracker.recent_days']);
     expectScreenLocalizes(wrapInRenderLanguage(SiyumView, { state: { tracks: [t] }, today: TODAY, onGoal: noop }), ['tracker.plan_siyum', 'tracker.plan_siyum_about', 'tracker.set_goal'],
       { interact: inst => act(() => { inst.root.findAll(n => ['Nisan', 'ניסן'].includes(n.props.accessibilityLabel) && n.props.onPress)[0].props.onPress(); }) });
-    expectScreenLocalizes(wrapInRenderLanguage(BackupView, { state: { tracks: [t] }, today: TODAY, onSheet: noop }), ['tracker.backup', 'tracker.backup_about', 'tracker.save_file', 'tracker.save_excel', 'tracker.read_file']);
+    expectScreenLocalizes(wrapInRenderLanguage(BackupView, { state: { tracks: [t] }, today: TODAY, onSheet: noop }), ['tracker.backup', 'tracker.backup_about', 'tracker.save_file', 'tracker.save_excel', 'tracker.read_file', 'tracker.export_title', 'tracker.import_title', 'tracker.save_excel_about', 'tracker.save_file_about', 'tracker.google_about', 'tracker.google_read']);
     await keep({ ...t, yearly: false, goal: null, marks: {} });
     await expectSettledScreenLocalizes(wrapInRenderLanguage(ReaderMark, { sectionRef: 'Beitzah 40b' }), []);
   });
@@ -2439,6 +2439,9 @@ const NOT_YET_COVERED = [
   'tracker.sheet_is', 'tracker.chok_name', 'tracker.add_these', 'tracker.add_mefaresh', 'tracker.new_track',
   'tracker.sheet_track', 'tracker.sheet_done', 'tracker.sheet_total', 'tracker.sheet_goal', 'tracker.sheet_per_day', 'tracker.sheet_ahead', 'tracker.sheet_all',
   'tracker.sheet_day', 'tracker.sheet_learning', 'tracker.sheet_sefer', 'tracker.sheet_part', 'tracker.sheet_times',
+  'tracker.sheet_type', 'tracker.sheet_learned', 'tracker.sheet_limud',
+  // ... a Google Sheet's link and what may be wrong with it (__tests__/trackerSheets.test.js); its name is the same in both
+  'tracker.google_title', 'tracker.google_placeholder', 'tracker.google_wrong_link', 'tracker.google_locked', 'tracker.reading',
 ];
 
 describe('Counts of one', () => {

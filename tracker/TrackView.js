@@ -8,6 +8,7 @@ import { booksOfTrack, catchUpToday, isDone, isWhole, limudDay, mark, markYomi, 
 import { refOfUnit } from './structure';
 import { addDays, dayOfYear, hebrewDay } from './dates';
 import { limudOn } from './limud';
+import { ranges } from './sheets';
 import { trackColor } from './color';
 import { countText, dayText, englishDay, goalText, itemName, lang, layerName, shortItem, trackName, unitWord } from './text';
 
@@ -83,15 +84,16 @@ const YomiView = ({ track, today, onEdit, onGone }) => {
 
 const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
   const [layer, setLayer] = useState(track.layers[0].id);
-  // (a new list is first filled with what was learned before)
-  const [when, setWhen] = useState(track.goal || Object.keys(track.marks).length ? 'today' : 'before');
   const books = booksOfTrack(track);
   const [open, setOpen] = useState(book || (books.length === 1 ? books[0].book : null));
-  const day = when === 'today' ? today : when === 'yesterday' ? addDays(today, -1) : null;
+  // The day is today's, not asked (owner, 2026-12-15: "remove the when did u learn it"). With no goal and no
+  // chazara to count from it, what is checked the day the list is made, or a whole sefer at once, was learned
+  // before: no date
+  const dayFor = many => (!track.goal && !track.review && (track.start === today || many) ? null : today);
   const p = progress(track);
   const review = reviewDue(track, today);
   const done = i => isDone(track, i.id, layer);
-  const set = (ids, on) => change(x => (on ? mark(x, track.id, ids, { day, layer }) : unmark(x, track.id, ids, { layer, all: true })), track.id);
+  const set = (ids, on) => change(x => (on ? mark(x, track.id, ids, { day: dayFor(ids.length > 1), layer }) : unmark(x, track.id, ids, { layer, all: true })), track.id);
 
   const more = i => {
     const m = marksOf(track, i.id, layer);
@@ -101,7 +103,7 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
     ask(itemName(i), !m.length ? '' : m.length === 1 ? strings.formatString(strings.tracker.learned_once, { date }) : strings.formatString(strings.tracker.times_learned, { n: m.length, date }), [
       ...(ref ? [{ text: strings.tracker.open_in_reader, onPress: () => openRef(ref) }] : []),
       ...(m.length ? [{ text: strings.tracker.unmark_last, onPress: () => change(x => unmark(x, track.id, [i.id], { layer })) }] : []),
-      { text: m.length ? strings.tracker.learned_again : strings.tracker.mark_done, onPress: () => change(x => mark(x, track.id, [i.id], { day, layer, again: true }), track.id) },
+      { text: m.length ? strings.tracker.learned_again : strings.tracker.mark_done, onPress: () => change(x => mark(x, track.id, [i.id], { day: m.length ? today : dayFor(false), layer, again: true }), track.id) },
     ]);
   };
   // (some of its layers learned, not all)
@@ -114,6 +116,8 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
       <TouchableOpacity onPress={() => more(i)} hitSlop={10} accessibilityRole="button" accessibilityLabel={`${itemName(i)} ⋯`}><T quiet style={{ paddingHorizontal: 8 }}>⋯</T></TouchableOpacity>
     </Row>
   );
+  // (a sefer counted whole, of which only some perakim are learned: which)
+  const only = b => ranges((track.scope.find(x => x.b === b) || {}).only);
   const sefer = b => {
     const n = b.items.filter(done).length;
     const all = n === b.items.length;
@@ -133,6 +137,7 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
         <Row>
           <Tick state={all ? 1 : n ? 2 : 0} label={`${lang(b.title)}: ${strings.tracker.mark_done}`} onPress={toggle} />
           <Title size={20} style={s.grow}>{lang(b.title)}</Title>
+          {single && only(b.book) ? <T size={14} quiet>{`${unitWord('perek', 2)} ${only(b.book)}`}</T> : null}
           {single ? null : <T size={14} quiet>{`${n} / ${b.items.length} ${unitWord(b.items[0].unit || 'part', b.items.length)}`}</T>}
           {single ? null : <T quiet>{shown ? '▴' : '▾'}</T>}
         </Row>
@@ -161,9 +166,6 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
       ))}
 
       <T style={{ marginTop: 16 }}>{strings.tracker.check_hint}</T>
-      <Heading>{strings.tracker.learned_on}</Heading>
-      <Choice value={when} onChange={setWhen} options={[
-        { value: 'today', text: strings.tracker.when_today }, { value: 'yesterday', text: strings.tracker.when_yesterday }, { value: 'before', text: strings.tracker.when_before }]} />
       <Layers track={track} layer={layer} setLayer={setLayer} />
       {books.map(sefer)}
       <T size={13} quiet style={{ marginTop: 12 }}>{strings.tracker.hold_hint}</T>

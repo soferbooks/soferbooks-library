@@ -6,8 +6,9 @@ import * as FileSystem from 'expo-file-system/legacy';
 import strings from '../LocalizedStrings';
 import { isTracker } from './store';
 import { VERSION } from './model';
-import { trackName, layerName, isHeb } from './text';
-import { readWorkbook, writeWorkbook } from './sheets';
+import { trackName, usualName, layerName, isHeb, groupName, mefareshId } from './text';
+import { GROUPS } from './structure';
+import { readTables, readWorkbook, writeWorkbook } from './sheets';
 
 export const KIND = 'soferbooks-torah-tracker';
 
@@ -20,24 +21,32 @@ async function share(name, content, encoding, mimeType, UTI) {
   await require('expo-sharing').shareAsync(uri, { mimeType, UTI, dialogTitle: name });
 }
 export const shareBackup = (state, today) => share(`SoferBooks-tracker-${today}.json`, backupText(state), 'utf8', 'application/json', 'public.json');
-export function shareExcel(state, today) {
+export function excelText(state, today) {
   const text = {
     track: strings.tracker.sheet_track, done: strings.tracker.sheet_done, total: strings.tracker.sheet_total, goal: strings.tracker.sheet_goal,
     per_day: strings.tracker.sheet_per_day, ahead: strings.tracker.sheet_ahead, all_tracks: strings.tracker.sheet_all, day: strings.tracker.sheet_day,
     learning: strings.tracker.sheet_learning, sefer: strings.tracker.sheet_sefer, part: strings.tracker.sheet_part, times: strings.tracker.sheet_times,
+    type: strings.tracker.sheet_type, learned: strings.tracker.sheet_learned, limud: strings.tracker.sheet_limud, all: strings.tracker.all,
+    other: strings.tracker.kind_other, groups: Object.fromEntries(GROUPS.map(g => [g, groupName(g)])),
   };
-  const base64 = writeWorkbook(state.tracks, { text, nameOf: trackName, layerName, today, hebrew: isHeb() });
-  return share(`SoferBooks-tracker-${today}.xlsx`, base64, 'base64', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'org.openxmlformats.spreadsheetml.sheet');
+  return writeWorkbook(state.tracks, { text, nameOf: trackName, layerName, today, hebrew: isHeb() });
 }
+export const shareExcel = (state, today) => share(`SoferBooks-tracker-${today}.xlsx`, excelText(state, today), 'base64', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', 'org.openxmlformats.spreadsheetml.sheet');
 
 /** A file's contents: {tracks} of a backup, {sheets} of a spreadsheet, or {unknown: true} */
-export function readFile(name, { text, base64 }) {
+export function readFile(name, { text, base64 }, today) {
   if (text !== undefined) {
     let d = null;
     try { d = JSON.parse(text.replace(/^﻿/, '')); } catch (e) { return { unknown: true }; }
     return isTracker(d) ? { tracks: d.tracks, newer: (d.v || 1) > VERSION } : { unknown: true };
   }
   try {
+    // (one of the app's own tables: what it holds is known)
+    const tables = readTables(base64, today, mefareshId);
+    if (tables.length) {
+      const unread = tables.flatMap(x => x.track.unread || []);
+      return { tracks: tables.map(({ name: title, track: { unread: _, ...t } }) => ({ ...t, name: [usualName(t), usualName(t).slice(0, 27)].includes(title) ? '' : title })), table: true, unread };
+    }
     const again = group => readWorkbook(base64, { file: name, group });      // (read as Gemara or as Mishnah, when it was taken for the other)
     const sheets = again();
     return sheets.length ? { sheets, again } : { unknown: true };
@@ -45,15 +54,45 @@ export function readFile(name, { text, base64 }) {
 }
 
 /** Choose a file and read it; null when none was chosen */
-export async function pickFile() {
+export async function pickFile(today) {
   const picked = await require('expo-document-picker').getDocumentAsync({ type: '*/*', copyToCacheDirectory: true });
   if (!picked || picked.canceled || !picked.assets || !picked.assets.length) { return null; }
   const { uri, name = '' } = picked.assets[0];
   const sheet = /\.(xlsx?|xlsm|xlsb|ods|csv|tsv)$/i.test(name);
   const content = await FileSystem.readAsStringAsync(uri, { encoding: sheet ? 'base64' : 'utf8' });
   FileSystem.deleteAsync(uri, { idempotent: true }).catch(() => {});
-  return { name, ...readFile(name, sheet ? { base64: content } : { text: content }) };
+  return { name, ...readFile(name, sheet ? { base64: content } : { text: content }, today) };
 }
+
+/** A Google Sheet's link -> where Google gives it as an Excel file; null for any other address */
+export function googleSheetFile(link) {
+  const m = /^\s*(?:https?:\/\/)?docs\.google\.com\/spreadsheets\/(?:u\/\d+\/)?d\/(e\/)?([\w-]{20,})/i.exec(String(link || ''));
+  if (!m) { return null; }
+  return m[1] ? `https://docs.google.com/spreadsheets/d/e/${m[2]}/pub?output=xlsx` : `https://docs.google.com/spreadsheets/d/${m[2]}/export?format=xlsx`;
+}
+/**
+ * A Google Sheet, read by its link (owner, 2026-12-15: "have it be able to import from a google sheet"): one that
+ * anyone with the link may see. {locked: true} when Google asks for a sign-in instead, {wrongLink: true}.
+ */
+export async function readGoogleSheet(link, today) {
+  const url = googleSheetFile(link);
+  if (!url) { return { wrongLink: true }; }
+  const path = `${FileSystem.cacheDirectory}google-sheet.xlsx`;
+  try {
+    const { status } = await FileSystem.downloadAsync(url, path);
+    const content = status === 200 ? await FileSystem.readAsStringAsync(path, { encoding: 'base64' }) : '';
+    // (an Excel file is a zip, "PK"; the sign-in page is not)
+    if (status === 200 && content.startsWith('UEs')) { return { name: '', ...readFile('', { base64: content }, today) }; }
+    if (status === 200 || [401, 403, 404, 410].includes(status)) { return { locked: true }; }
+    throw new Error(`Google Sheets: ${status}`);
+  } finally { FileSystem.deleteAsync(path, { idempotent: true }).catch(() => {}); }
+}
+
+/** Tracks of a table have no id: each is the one here of the same name, if there is one */
+export const sameAsHere = (state, tracks) => tracks.map(t => {
+  const here = state.tracks.find(x => x.kind === t.kind && trackName(x) === trackName(t) && (t.kind === 'yomi' ? x.yomi === t.yomi : x.unit === t.unit));
+  return here ? { ...t, id: here.id, start: here.start } : t;
+});
 
 const joined = (a = [], b = []) => {
   const seen = new Set(); const out = [];

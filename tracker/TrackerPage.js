@@ -137,7 +137,7 @@ export const TrackerPage = ({ openRef, header = null }) => {
   else if (view.name === 'track' && track) { page = <TrackView key={track.id} track={track} today={today} book={view.book} due={view.due} openRef={openRef} onEdit={() => go({ name: 'edit', id: track.id })} onGone={() => go(HOME)} />; }
   else if (view.name === 'add') { page = <AddChooser onChoose={draft => go({ name: 'edit', draft })} onFile={() => go({ name: 'backup' })} />; }
   else if (view.name === 'edit' && (track || view.draft)) { page = <TrackForm track={track} draft={view.draft} today={today} onSave={save} />; }
-  else if (view.name === 'backup') { page = <BackupView state={state} today={today} onSheet={draft => go({ name: 'edit', draft })} />; }
+  else if (view.name === 'backup') { page = <BackupView state={state} today={today} onSheet={save} />; }
   else if (view.name === 'siyum') {
     page = <SiyumView state={state} today={today} onGoal={(p, when) => {
       const from = trackOf(state, p.track);

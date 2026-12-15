@@ -3,6 +3,7 @@ import React from 'react';
 import { Alert, Text } from 'react-native';
 import renderer, { act } from 'react-test-renderer';
 import * as FileSystem from 'expo-file-system/legacy';
+import * as XLSX from 'xlsx';
 import en from '../i18n/en.json';
 import Sefaria from '../sefaria';
 import TestContextWrapper from '../TestContextWrapper';
@@ -16,7 +17,7 @@ import { countText, goalText, trackName, _SECTIONS } from '../tracker/text';
 import { booksOfGroup, GROUPS, refOfUnit, stretchOfRef, unitsOf, UNITS } from '../tracker/structure';
 import { TrackerPage, _resetView } from '../tracker/TrackerPage';
 import { ReaderMark, markable } from '../tracker/ReaderMark';
-import { ranges } from '../tracker/TrackForm';
+import { ranges } from '../tracker/sheets';
 
 Sefaria.calendar = {};
 Sefaria.getCalendars = () => [{ title: { en: 'Daf Yomi', he: 'דף יומי' }, subs: [{ en: 'Arakhin 28', he: 'ערכין כ״ח' }], refs: ['Arakhin 28a-28b'] }];
@@ -169,6 +170,38 @@ describe('the page', () => {
     await press(inst, `Berakhot, ${m.itemsOf(store.getState().tracks[0])[0].en}`);
     // (what is filled in first was learned before: no date)
     expect(m.marksOf(store.getState().tracks[0], 'Berakhot|c1')).toEqual([{ d: null }]);
+    expect(texts(inst)).not.toContain('When did you learn it?');
+    await act(async () => { inst.unmount(); });
+  });
+  test('checked another day, or with a goal, it is today\'s learning', async () => {
+    const t = shas({ start: addDays(TODAY, -3) }); const g = shas({ name: 'Goal', goal: { pace: 1, per: 'day' } });
+    for (const x of [t, g]) {
+      await store.update(() => m.addTrack(m.emptyState(), x));
+      _resetView();
+      const inst = await page();
+      await press(inst, trackName(x));
+      await press(inst, 'Beitzah');
+      await press(inst, `Beitzah, ${unitsOf('Beitzah', 'perek')[0].en}`);
+      expect(m.marksOf(store.getState().tracks[0], 'Beitzah|c1')).toEqual([{ d: TODAY }]);
+      await act(async () => { inst.unmount(); });
+    }
+  });
+  test('a Google Sheet, from its link to its list', async () => {
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, XLSX.utils.aoa_to_sheet([[null, 'Masechet', 'Chapter(s)', 'Status'], [null, 'Erchin', '7-9', 'done'], [null, 'Nazir', null, null]]), 'Mishnayos');
+    const base64 = XLSX.write(wb, { type: 'base64', bookType: 'xlsx' });
+    const spy = jest.spyOn(FileSystem, 'downloadAsync').mockImplementation(async (u, path) => { await FileSystem.writeAsStringAsync(path, base64, { encoding: 'base64' }); return { status: 200, uri: path }; });
+    const inst = await page();
+    await press(inst, en['tracker.kind_file']);
+    const box = inst.root.findAll(n => n.props.accessibilityLabel === en['tracker.google_placeholder'] && n.props.onChangeText)[0];
+    await act(async () => { box.props.onChangeText('https://docs.google.com/spreadsheets/d/1AbC_dEfGhIjKlMnOpQrStUvWxYz/edit'); });
+    await press(inst, en['tracker.google_read']);
+    await press(inst, en['tracker.add_these']);
+    const t = store.getState().tracks[0];
+    expect(t).toMatchObject({ unit: 'perek', scope: [{ b: 'Mishnah Arakhin', only: [7, 8, 9] }, { b: 'Mishnah Nazir' }] });
+    expect(m.progress(t)).toMatchObject({ done: 3, total: 12 });
+    expect(texts(inst).some(x => x.includes('3 of 12 perakim'))).toBe(true);
+    spy.mockRestore();
     await act(async () => { inst.unmount(); });
   });
   test('the mishnayos missing from Chok, under Mishnah', async () => {
@@ -179,7 +212,7 @@ describe('the page', () => {
     await press(inst, 'I will choose');
     await press(inst, en['tracker.kind_chok']);
     await press(inst, 'Start');
-    expect(store.getState().tracks[0]).toMatchObject({ unit: 'book', yearly: true, goal: { when: { h: { d: 29, m: 'Elul' } } } });
+    expect(store.getState().tracks[0]).toMatchObject({ unit: 'perek', yearly: true, goal: { when: { h: { d: 29, m: 'Elul' } } } });
     expect(store.getState().tracks[0].scope).toHaveLength(34);
     await act(async () => { inst.unmount(); });
   });

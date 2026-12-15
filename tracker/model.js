@@ -33,7 +33,7 @@ export const newTrack = (fields, today) => ({
   ...fields,
 });
 
-const unitFor = (b, unit) => {
+export const unitFor = (b, unit) => {
   const allowed = b.title === SHEKALIM ? [...UNITS.bavli, 'halacha'] : UNITS[b.group];
   return allowed.includes(unit) ? unit : allowed[0];
 };

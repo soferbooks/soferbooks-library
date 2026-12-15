@@ -19,10 +19,12 @@ export const MEFORASHIM = {
 };
 const KNOWN = new Map(Object.values(MEFORASHIM).flat());
 export const mefareshName = en => (isHeb() && KNOWN.get(en)) || en;
+/** The name a commentary is kept under, from either language's */
+export const mefareshId = name => { for (const [en, he] of KNOWN) { if (name === he || name.toLowerCase() === en.toLowerCase()) { return en; } } return name; };
 export const layerName = (track, layer) => (layer.id === TEXT ? strings.tracker.the_text : mefareshName(layer.name));
 
 const id = key => strings.getString(key);
-const GROUP_IDS = { bavli: 'tracker.group_bavli', mishnah: 'tracker.group_mishnah', tanakh: 'tracker.group_tanakh', rambam: 'tracker.group_rambam',
+export const GROUP_IDS = { bavli: 'tracker.group_bavli', mishnah: 'tracker.group_mishnah', tanakh: 'tracker.group_tanakh', rambam: 'tracker.group_rambam',
   halacha: 'tracker.group_halacha', yerushalmi: 'tracker.group_yerushalmi' };
 // (a unit: one, many, "By ...")
 const UNIT_IDS = {

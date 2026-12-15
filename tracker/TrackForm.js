@@ -10,7 +10,7 @@ import { bookOf, booksOfGroup, groupOfScope, GROUPS, sectionsOfGroup, shortTitle
 import { lostBy, newTrack, REVIEW_AFTER, TEXT } from './model';
 import { SCHEDULES } from './limud';
 import { chokMissingScope } from './chokMissing';
-import { perakimOf } from './sheets';
+import { perakimOf, ranges } from './sheets';
 import { EVENTS, goalDay, validIso } from './dates';
 import { byUnit, dayText, groupName, lang, mefareshName, MEFORASHIM, sectionName, usualName } from './text';
 import { getState } from './store';
@@ -44,12 +44,6 @@ export const AddChooser = ({ onChoose, onFile }) => {
   );
 };
 
-/** [4, 5, 6, 9] -> "4-6, 9" */
-export const ranges = list => {
-  const out = [];
-  for (const n of list || []) { const last = out[out.length - 1]; if (last && last[1] === n - 1) { last[1] = n; } else { out.push([n, n]); } }
-  return out.map(([a, b]) => (a === b ? String(a) : `${a}-${b}`)).join(', ');
-};
 const onlyId = (group, unit) => (unit === 'daf' || unit === 'amud' ? 'tracker.only_dapim' : group === 'halacha' ? 'tracker.only_simanim' : 'tracker.only_perakim');
 
 const whole = group => booksOfGroup(group).map(b => ({ b: b.title }));
@@ -155,9 +149,9 @@ const Remind = ({ remind, setRemind }) => {
 };
 
 // (what a draft says to the form, not to the track)
-const NOT_FIELDS = ['group', 'other', 'done', 'unread'];
+const NOT_FIELDS = ['group', 'other'];
 
-/** `track`: the one to change, or `draft`: what a new one begins from ({group?, other?, done?, unread?, ...fields}) */
+/** `track`: the one to change, or `draft`: what a new one begins from ({group?, other?, ...fields}) */
 export const TrackForm = ({ track, draft = {}, today, onSave }) => {
   const from = useMemo(() => track || newTrack(Object.fromEntries(Object.entries(draft).filter(([k]) => !NOT_FIELDS.includes(k))), today), [track, draft, today]);
   const [name, setName] = useState(from.name);
@@ -192,16 +186,16 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
       yearly: !!(yearly && goal && goal.when && goal.when.h),
       memory: memory && (memory.name || memory.h) ? memory : null,
     };
-    if (!track) { onSave({ ...from, ...fields }, { done: draft.done }); return; }
+    if (!track) { onSave({ ...from, ...fields }, {}); return; }
     const go = () => onSave(fields, { id: track.id });
     if (group && lostBy(getState(), track.id, fields)) {
       Alert.alert(strings.tracker.lost_title, strings.tracker.lost_message, [{ text: strings.common.cancel, style: 'cancel' }, { text: strings.tracker.change, onPress: go }]);
     } else { go(); }
   };
 
-  // the perakim Chok does not have: by sefer, by every erev Rosh Hashana
+  // the perakim Chok does not have: by every erev Rosh Hashana
   const chok = () => {
-    setScope(chokMissingScope()); setUnit('book'); setName(strings.tracker.chok_name);
+    setScope(chokMissingScope()); setUnit('perek'); setName(strings.tracker.chok_name);
     setGoal({ when: { h: EVENTS.erev_rosh_hashana } }); setYearly(true); setChosen('chok');
   };
   const none = strings.tracker.none;
@@ -211,7 +205,6 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
   return (
     <>
       <Title>{name || usual}</Title>
-      {draft.unread && draft.unread.length ? <T size={14} quiet>{strings.formatString(strings.tracker.sheet_unread, { names: draft.unread.join(', ') })}</T> : null}
       {own ? (
         <>
           <Heading>{strings.tracker.name}</Heading>
