@@ -1,5 +1,8 @@
+import VersionNumber from 'react-native-version-number';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {pickMatch, lookUp, printable, partFor, orderUrl, _reset} from '../soferPrint';
+
+jest.mock('react-native-version-number', () => ({appVersion: '1.0.4'}));
 
 // soferbooks.com's /api/library/search answers (as the live site answered, 2026-11-11)
 const SITE = {
@@ -13,7 +16,10 @@ const SITE = {
 
 const sold = async (...a) => { const got = await printable(...a); return got && got.sofer; };
 
+const siteHas = results => { global.fetch = jest.fn(async () => ({ok: true, json: async () => ({results})})); };
+
 beforeEach(async () => {
+  VersionNumber.appVersion = '1.0.4';
   _reset();
   await AsyncStorage.clear();
   global.fetch = jest.fn(async url => {
@@ -45,24 +51,37 @@ describe('asking the site', () => {
     expect(await lookUp('עוד יוסף חי (1)', 'עוד יוסף חי')).toEqual({sofer: 'Od Yosef Chai'});
     expect(global.fetch).toHaveBeenCalledTimes(2);
   });
-  test('the answer is kept on the phone for a day', async () => {
-    const now = Date.now();
-    expect(await sold('Genesis', 'בראשית', now)).toBe('Genesis');
+  test('the site is asked once about a book: sold or not, the answer stays after a restart', async () => {
+    expect(await sold('Genesis', 'בראשית')).toBe('Genesis');
+    expect(await sold('Book of Jubilees', 'ספר היובלים')).toBe(null);
     _reset();                                      // (as after the app restarts)
     global.fetch.mockClear();
-    expect(await sold('Genesis', 'בראשית', now + 1000)).toBe('Genesis');
+    const clock = jest.spyOn(Date, 'now').mockReturnValue(Date.now() + 400 * 24 * 3600 * 1000);
+    expect(await sold('Genesis', 'בראשית')).toBe('Genesis');
+    expect(await sold('Book of Jubilees', 'ספר היובלים')).toBe(null);
+    clock.mockRestore();
     expect(global.fetch).not.toHaveBeenCalled();
-    expect(await sold('Genesis', 'בראשית', now + 25 * 3600 * 1000)).toBe('Genesis');
-    expect(global.fetch).toHaveBeenCalled();
+    expect(await sold('עוד יוסף חי', 'עוד יוסף חי')).toBe('Od Yosef Chai');   // (a new book is asked about)
+    expect(global.fetch).toHaveBeenCalledTimes(1);
   });
-  test('a "not sold" is kept for a day only, so a book the site adds shows up the next day', async () => {
-    const now = Date.now();
-    global.fetch = jest.fn(async () => ({ok: true, json: async () => ({results: []})}));
-    expect(await sold('Genesis', 'בראשית', now)).toBe(null);
-    global.fetch = jest.fn(async () => ({ok: true, json: async () => ({results: SITE.Genesis})}));
-    expect(await sold('Genesis', 'בראשית', now + 3600 * 1000)).toBe(null);
+  test('a new version of the app asks afresh: a sefer added shows, one withdrawn goes', async () => {
+    siteHas([]);
+    expect(await sold('Genesis', 'בראשית')).toBe(null);
+    siteHas(SITE.Tur);
+    expect(await sold('Tur', 'טור')).toBe('Tur, Orach Chayim');
+    _reset();
+    VersionNumber.appVersion = '1.0.5';
+    siteHas(SITE.Genesis);
+    expect(await sold('Genesis', 'בראשית')).toBe('Genesis');
+    expect(await sold('Tur', 'טור')).toBe(null);
+  });
+  test('two books asked about at once are both kept', async () => {
+    await Promise.all([sold('Genesis', 'בראשית'), sold('Tur', 'טור')]);
+    _reset();
+    global.fetch.mockClear();
+    expect(await sold('Genesis', 'בראשית')).toBe('Genesis');
+    expect(await sold('Tur', 'טור')).toBe('Tur, Orach Chayim');
     expect(global.fetch).not.toHaveBeenCalled();
-    expect(await sold('Genesis', 'בראשית', now + 25 * 3600 * 1000)).toBe('Genesis');
   });
   test('answers kept by the first builds (a "not sold" for a week) are not used', async () => {
     await AsyncStorage.setItem('soferPrintable:v1', JSON.stringify({Genesis: {sofer: null, at: Date.now()}}));
@@ -81,16 +100,14 @@ describe('asking the site', () => {
   test('a sefer sold whole does not need a place', async () => {
     expect(partFor(await printable('Genesis', 'בראשית'))).toBe('Genesis');
   });
-  test('withdrawn from sale: gone the next day', async () => {
-    const now = Date.now();
-    expect(await sold('Genesis', 'בראשית', now)).toBe('Genesis');
-    global.fetch = jest.fn(async () => ({ok: true, json: async () => ({results: []})}));
-    expect(await sold('Genesis', 'בראשית', now + 25 * 3600 * 1000)).toBe(null);
-  });
-  test('offline: no link, and nothing kept', async () => {
+  test('offline or an error from the site: no link, nothing kept, and asked again the next time', async () => {
     global.fetch = jest.fn(async () => { throw new Error('offline'); });
     expect(await sold('Genesis', 'בראשית')).toBe(null);
-    expect(await AsyncStorage.getItem('soferPrintable:v3')).toBe(null);
+    global.fetch = jest.fn(async () => ({ok: false, status: 503}));
+    expect(await sold('Genesis', 'בראשית')).toBe(null);
+    expect(await AsyncStorage.getItem('soferPrintable:v4')).toBe(null);
+    siteHas(SITE.Genesis);
+    expect(await sold('Genesis', 'בראשית')).toBe('Genesis');
   });
 });
 

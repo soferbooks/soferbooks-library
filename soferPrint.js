@@ -14,9 +14,10 @@
  * book's contents opened without reading it). (2026-12-15: the first part found was taken, and the site
  * lists Even HaEzer first, so the link from any part of the Tur opened Even HaEzer.)
  *
- * The answer is kept on the phone (AsyncStorage) for a day, so a book Sofer adds or withdraws is right
- * the next day. Offline or on any error the last answer stands, and with none the link is not shown.
- * (v3: earlier builds' answers, kept for a week and with only a book's first part, are dropped.)
+ * The site is asked once about a book, and its answer kept on the phone (AsyncStorage) with no time limit
+ * (owner, 2026-12-15: "no need to check that often. App can just check new books"). A new version of the
+ * app asks afresh, so a book Sofer has added or withdrawn since is right after an update. Offline or on
+ * any error nothing is kept: the link is not shown, and the book is asked about again the next time.
  *
  * The extension (Sefaria Customizer, tools/print_list.mjs) uses pickMatch from here and normTitle from
  * extras/tree.js: tell its chat before either moves or changes.
@@ -26,11 +27,11 @@
  */
 import {useEffect, useState} from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import VersionNumber from 'react-native-version-number';
 import {normTitle} from './extras/tree';
 
 export const SOFER_SITE = 'https://soferbooks.com';
-const CACHE_KEY = 'soferPrintable:v3';
-const KEEP_MS = 24 * 3600 * 1000;
+const CACHE_KEY = 'soferPrintable:v4';   // {app: the app's version that asked, books: {title: answer}}
 
 /** The site's address that opens its book editor on this sefer */
 export const orderUrl = soferTitle => `${SOFER_SITE}/?tab=new&book=${encodeURIComponent(soferTitle)}`;
@@ -92,26 +93,30 @@ export async function lookUp(title, heTitle) {
   return found;
 }
 
-let memory = null;
+const appVersion = () => VersionNumber.appVersion || '';
+
+let memory = null;   // {title: answer}
 async function cache() {
   if (memory) { return memory; }
-  try { memory = JSON.parse(await AsyncStorage.getItem(CACHE_KEY)) || {}; } catch (e) { memory = {}; }
-  ['v1', 'v2'].forEach(v => AsyncStorage.removeItem(`soferPrintable:${v}`).catch(() => {}));   // (earlier builds' answers)
+  let kept = null;
+  try { kept = JSON.parse(await AsyncStorage.getItem(CACHE_KEY)); } catch (e) { /* asked again */ }
+  if (!memory) { memory = (kept && kept.app === appVersion() && kept.books) || {}; }   // (two may have been reading)
+  ['v1', 'v2', 'v3'].forEach(v => AsyncStorage.removeItem(`soferPrintable:${v}`).catch(() => {}));   // (earlier builds' answers)
   return memory;
 }
 
 const pending = {};
-/** lookUp, kept on the phone for a day. null: unknown (offline). */
-export async function printable(title, heTitle, now = Date.now()) {
+/** lookUp, asked once and kept on the phone. null: unknown (offline). */
+export async function printable(title, heTitle) {
   if (!title) { return null; }
-  const kept = (await cache())[title];
-  if (kept && now - kept.at < KEEP_MS) { return kept; }
+  const books = await cache();
+  if (books[title]) { return books[title]; }
   if (!pending[title]) {
     pending[title] = lookUp(title, heTitle).then(async found => {
-      const answer = (await cache())[title] = {...found, at: now};
-      try { await AsyncStorage.setItem(CACHE_KEY, JSON.stringify(memory)); } catch (e) { /* kept in memory */ }
-      return answer;
-    }).catch(() => kept || null).finally(() => { delete pending[title]; });
+      books[title] = found;
+      try { await AsyncStorage.setItem(CACHE_KEY, JSON.stringify({app: appVersion(), books})); } catch (e) { /* kept in memory */ }
+      return found;
+    }).catch(() => null).finally(() => { delete pending[title]; });
   }
   return pending[title];
 }
