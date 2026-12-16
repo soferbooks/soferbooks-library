@@ -93,6 +93,14 @@ describe('the commentary under each passage: plain text with its bold words', ()
     expect(boldRuns('א ב', [false, false])).toEqual([{text: 'א ב', bold: false}]);
     expect(boldRuns('', [])).toEqual([]);
   });
+  test("a word bold in part: the comment's own prefix or ending plain, with nikud added too", () => {
+    const got = plainWithBold('אלא ד<b>שמאי והלל</b> כ<b>שאינה</b> <b>תורת</b>ו "<b>הבית</b>".');
+    expect(got.text).toBe('אלא דשמאי והלל כשאינה תורתו "הבית".');
+    expect(got.bold).toEqual([false, [1, 5], true, [1, 6], [0, 4], true]);
+    const shown = text => boldRuns(text, got.bold).map(r => (r.bold ? `<b>${r.text}</b>` : r.text)).join('');
+    expect(shown(got.text)).toBe('אלא ד<b>שמאי והלל</b> כ<b>שאינה תורת</b>ו <b>"הבית".</b>');
+    expect(shown('אֶלָּא דְּשַׁמַּאי וְהִלֵּל')).toBe('אֶלָּא דְּ<b>שַׁמַּאי וְהִלֵּל</b>');
+  });
 });
 
 describe('which texts are commentaries', () => {

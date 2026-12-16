@@ -67,10 +67,43 @@ export const forDicta = s => s.replace(/(?<=[א-ת֑-ׇ])''|''(?=[א-ת])|(?<=[�
 const TAG = /^<\s*(\/)?\s*([a-zA-Z][a-zA-Z0-9]*)([^>]*)>$/;
 const isFootnoteOpen = (name, attrs) => name === 'sup' || (name === 'i' && /class\s*=\s*["'][^"']*footnote/i.test(attrs));
 
+// (bold that starts or ends inside a word - "ד<b>שמאי</b>", owner 2026-12-16 - does not make it two words)
+const BOLD = /^<\s*\/?\s*(?:b|strong)\b[^>]*>$/i;
+const ENDS_IN_WORD = /[א-ת][֑-ׇ]*$/;
+const STARTS_IN_WORD = /^[א-ת]/;
+
+/** The text parts sent, those of one word together: [[index, ...], ...] */
+const piecesOf = (parts, send) => {
+  const out = [];
+  send.forEach((idx, k) => {
+    const before = k ? send[k - 1] : -1;
+    const joined = k && ENDS_IN_WORD.test(parts[before]) && STARTS_IN_WORD.test(parts[idx])
+      && parts.slice(before + 1, idx).every((p, n) => (n % 2 ? !p : BOLD.test(p)));
+    if (joined) { out[out.length - 1].push(idx); } else { out.push([idx]); }
+  });
+  return out;
+};
+
+/** `text` cut after each of these numbers of characters (marks not counted: they go with their letter) */
+const cutAt = (text, sizes) => {
+  const out = [];
+  let pos = 0;
+  sizes.forEach((size, k) => {
+    let end = pos;
+    if (k === sizes.length - 1) { end = text.length; } else {
+      for (let n = 0; end < text.length && (n < size || bare(text[end]) === ''); end++) { n += bare(text[end]).length; }
+    }
+    out.push(text.slice(pos, end));
+    pos = end;
+  });
+  return out;
+};
+
 /**
- * What would be sent for a passage (HTML or plain text): {parts, send, text}, or null when it has
+ * What would be sent for a passage (HTML or plain text): {parts, send, pieces, text}, or null when it has
  * nikud already, is too short, or too long. `parts` is the HTML split into tags (odd) and text
- * (even); `send` the indices of the text parts sent (not those inside a footnote).
+ * (even); `send` the indices of the text parts sent (not those inside a footnote); `pieces` the same, the
+ * parts of one word together.
  */
 export const prepareNakdan = html => {
   if (typeof html !== 'string' || !html) { return null; }
@@ -98,17 +131,21 @@ export const prepareNakdan = html => {
   }
   if (!send.length) { return null; }
   if (!lacksNikud(send.map(i => parts[i]).join(''))) { return null; }
-  const text = send.map(i => forDicta(parts[i])).join(SPLIT);
-  return text.length < MAX_LETTERS ? { parts, send, text } : null;
+  const pieces = piecesOf(parts, send);
+  const text = pieces.map(p => p.map(i => forDicta(parts[i])).join('')).join(SPLIT);
+  return text.length < MAX_LETTERS ? { parts, send, pieces, text } : null;
 };
 
 /** The passage with Dicta's answer in place of its text pieces, or null if the answer does not fit */
 export const mergeNakdan = (item, done) => {
   if (!item || typeof done !== 'string') { return null; }
   const pieces = done.split(SPLIT);
-  if (pieces.length !== item.send.length) { return null; }
+  if (pieces.length !== item.pieces.length) { return null; }
   const parts = item.parts.slice();
-  item.send.forEach((idx, k) => { parts[idx] = pieces[k]; });
+  item.pieces.forEach((idxs, k) => {
+    const cut = idxs.length === 1 ? [pieces[k]] : cutAt(pieces[k], idxs.map(i => bare(forDicta(item.parts[i])).length));
+    idxs.forEach((idx, n) => { parts[idx] = cut[n]; });
+  });
   return parts.join('');
 };
 

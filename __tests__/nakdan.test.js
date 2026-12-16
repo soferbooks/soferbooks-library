@@ -299,3 +299,11 @@ describe('nikud shows quickly on a page just opened', () => {
     expect(q._waiting()).toEqual(['ואת הארץ']);
   });
 });
+
+test('bold that starts or ends inside a word: the word is sent whole, and its bold comes back in its place', () => {
+  const item = prepareNakdan("אלא ד<b>שמאי והלל</b> כ<b>שאינה</b> <b>תורת</b>ו <i>אמר</i>רב");
+  expect(item.text).toBe(['אלא דשמאי והלל', ' כשאינה', ' ', 'תורתו ', 'אמר', 'רב'].join(SPLIT));
+  const done = ['אֶלָּא דְּשַׁמַּאי וְהִלֵּל', ' כְּשֶׁאֵינָהּ', ' ', 'תּוֹרָתוֹ ', 'אָמַר', 'רַב'].join(SPLIT);
+  expect(mergeNakdan(item, done)).toBe(
+    'אֶלָּא דְּ<b>שַׁמַּאי וְהִלֵּל</b> כְּ<b>שֶׁאֵינָהּ</b> <b>תּוֹרָת</b>וֹ <i>אָמַר</i>רַב');
+});

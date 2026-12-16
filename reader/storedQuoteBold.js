@@ -8,12 +8,16 @@
  *   {"title", "v": 1, "code", "comments": {"<comment ref>": [guard, [[words, n], ...]]
  *                                          | [[guard, [[words, n], ...]], ...]}}
  *
+ * A stretch may have a third item, what is bold of each of its words, where the comment's own prefix or
+ * ending stays plain: ["דשמאי והלל", 0, "שמאי והלל"] (owner, 2026-12-16: "Shammai should be bold, ד no").
+ *
  * An entry is used only when its guard - md5 of the comment's plain words and the text it is compared
  * with - is this comment's and this text's now; otherwise (and for a comment not stored) quoteBold.js
  * works it out as before.
  */
 import md5 from 'md5';
 import * as FileSystem from 'expo-file-system/legacy';
+import { letterSpan } from './dibbur';
 
 export const QUOTEBOLD_DIR = `${FileSystem.documentDirectory}library/_quotebold`;
 export const FORMAT = 1;
@@ -69,11 +73,15 @@ function tokensOf(html) {
   return out;
 }
 
+/** Where the bold part of a stored word starts in it: after the comment's own prefix, or before its ending */
+const partAt = (whole, part) => (whole.endsWith(part) || compared(whole).endsWith(compared(part))
+  ? whole.lastIndexOf(part) : whole.indexOf(part));
+
 /**
  * `html` (the comment as the app shows it: its verse marker taken off, its dibbur bold) with each
  * stretch in <b>: the n-th place (0-based, overlapping ones counted) where its words follow one
  * another among the comment's words (compared as letters only; words with none skipped), from the first
- * letter of its first word to the last of its last; never across a tag, never again where it is bold.
+ * letter of its first word (of what is bold of it) to the last of its last; never across a tag, never again where it is bold.
  * A stretch not found is left out.
  */
 export function applyStretches(html, stretches) {
@@ -81,16 +89,20 @@ export function applyStretches(html, stretches) {
   const toks = tokensOf(html);
   const seq = toks.filter(t => compared(t.word));
   const keys = seq.map(t => compared(t.word));
-  const wrap = new Map();   // token -> {stretch: its number, part: the words of it to be bold, as stored}
+  // token -> {stretch: its number, whole: the word as stored, part: what is bold of it when not all}
+  const wrap = new Map();
   stretches.forEach((s, id) => {
     if (!Array.isArray(s) || typeof s[0] !== 'string' || !Number.isInteger(s[1]) || s[1] < 0) { return; }
     const parts = s[0].split(' ').filter(w => compared(w));
     const want = parts.map(compared);
     if (!want.length) { return; }
+    // (what is bold of each, word for word; one that does not fit them is not used)
+    let bolds = typeof s[2] === 'string' ? s[2].split(' ').filter(w => compared(w)) : null;
+    if (bolds && (bolds.length !== parts.length || bolds.some((b, k) => !want[k].includes(compared(b))))) { bolds = null; }
     let seen = -1;
     for (let p = 0; p + want.length <= keys.length; p++) {
       if (want.every((w, k) => keys[p + k] === w) && ++seen === s[1]) {
-        want.forEach((w, k) => { if (!wrap.has(seq[p + k])) { wrap.set(seq[p + k], { stretch: id, part: parts[k] }); } });
+        want.forEach((w, k) => { if (!wrap.has(seq[p + k])) { wrap.set(seq[p + k], { stretch: id, whole: parts[k], part: bolds && bolds[k] !== parts[k] ? bolds[k] : null }); } });
         break;
       }
     }
@@ -101,11 +113,23 @@ export function applyStretches(html, stretches) {
   let last = null;
   for (const t of toks) {
     const w = wrap.get(t);
+    if (!w && !compared(t.word)) { continue; }   // (a dash between two words of a stretch is bold with them)
     if (!w || t.bold) { last = null; continue; }
     // the part of the word Sofer made bold (a quotation mark outside, a geresh inside: ה'); else its letters
-    let a = t.word.indexOf(w.part);
-    let b = a + w.part.length;
-    if (a < 0) {
+    let a = t.word.indexOf(w.whole);
+    let b = a + w.whole.length;
+    const inWhole = w.part ? partAt(w.whole, w.part) : -1;
+    if (a >= 0 && inWhole >= 0) {
+      a += inWhole;
+      b = a + w.part.length;
+    } else if (w.part) {
+      // (the word shown with other nikud than stored: by its letters)
+      const all = compared(w.whole);
+      const some = compared(w.part);
+      const lo = all.endsWith(some) ? all.length - some.length : all.indexOf(some);
+      [a, b] = letterSpan(t.word, lo, lo + some.length);
+      while (b > a && !LETTER.test(t.word[b - 1]) && !MARK.test(t.word[b - 1])) { b--; }
+    } else if (a < 0) {
       a = 0;
       while (a < t.word.length && !LETTER.test(t.word[a])) { a++; }
       b = t.word.length;

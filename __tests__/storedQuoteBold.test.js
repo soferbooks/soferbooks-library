@@ -61,6 +61,25 @@ describe('the stretches made bold', () => {
     expect(applyStretches('על לאו של נשך. בכסף ועל', [['נשך', 0], ['בכסף', 0]])).toBe('על לאו של <b>נשך</b>. <b>בכסף</b> ועל');
   });
 
+  // (owner, 2026-12-16, Rashi on Niddah 4a: "Shammai should be bold, ד no ... Same with כשאינה"; the stretches
+  //  as Sofer's test_stored_quote_bold.py has them)
+  test("a third item: the comment's own prefix or ending stays plain", () => {
+    expect(applyStretches('אלא דשמאי והלל כשאינה מכוסה', [['דשמאי והלל', 0, 'שמאי והלל'], ['כשאינה מכוסה', 0, 'שאינה מכוסה']]))
+      .toBe('אלא ד<b>שמאי והלל</b> כ<b>שאינה מכוסה</b>');
+    expect(applyStretches('היא תורתו וכל', [['תורתו', 0, 'תורת']])).toBe('היא <b>תורת</b>ו וכל');
+    expect(applyStretches('אמר "דשמאי" כן', [['"דשמאי"', 0, 'שמאי']])).toBe('אמר "ד<b>שמאי</b>" כן');
+    // (the prefix is the same letter as the word's own first; and a middle only)
+    expect(applyStretches('ששמר ובידו', [['ששמר', 0, 'שמר'], ['ובידו', 0, 'ביד']])).toBe('ש<b>שמר</b> ו<b>ביד</b>ו');
+  });
+  test('a third item where the comment is shown with other nikud than stored: by its letters', () => {
+    expect(applyStretches('אֶלָּא דְּשַׁמַּאי וְהִלֵּל.', [['דשמאי והלל', 0, 'שמאי והלל']])).toBe('אֶלָּא דְּ<b>שַׁמַּאי וְהִלֵּל</b>.');
+    expect(applyStretches('תּוֹרָתוֹ הִיא', [['תורתו', 0, 'תורת']])).toBe('<b>תּוֹרָת</b>וֹ הִיא');
+  });
+  test('a third item that does not fit its words is not used', () => {
+    expect(applyStretches('דשמאי והלל', [['דשמאי והלל', 0, 'שמאי']])).toBe('<b>דשמאי והלל</b>');
+    expect(applyStretches('דשמאי והלל', [['דשמאי והלל', 0, 'רבי והלל']])).toBe('<b>דשמאי והלל</b>');
+  });
+
   test('the n-th place counts overlapping ones', () => {
     expect(applyStretches('א א א ב', [['א א', 1]])).toBe('א <b>א א</b> ב');
   });

@@ -232,11 +232,21 @@ export function booksUsingOwnBold(entries, titleOf) {
 
 /* ---------- plain text with its bold (the commentary under each passage) ---------- */
 
+const LETTER = /[א-תA-Za-z0-9]/;
 const BOLD_TAG = /^<\/?(?:b|strong)(?:\s[^>]*)?>$/i;
+
+/** [start, end] in `word` of its letters number `lo` up to `hi` (nikud stays with its letter) */
+export function letterSpan(word, lo, hi) {
+  const at = [];
+  for (let i = 0; i < word.length; i++) { if (LETTER.test(word[i])) { at.push(i); } }
+  return [lo < at.length ? at[lo] : word.length, hi < at.length ? at[hi] : word.length];
+}
 
 /**
  * A comment's HTML as plain text (as the inline commentary shows it: tags dropped, <br> a space,
- * spaces collapsed) with its bold words: {text, bold: [true|false per word]}.
+ * spaces collapsed) with its bold words: {text, bold: [true | false | [lo, hi] per word]} - [lo, hi]: only
+ * its letters number lo up to hi are bold, the comment's own prefix or ending plain ("ד<b>שמאי</b>":
+ * [1, 5]; owner, 2026-12-16). A stop or a quotation mark left outside the bold is bold with its word.
  */
 export function plainWithBold(html) {
   if (typeof html !== 'string' || !html) { return {text: '', bold: []}; }
@@ -245,7 +255,13 @@ export function plainWithBold(html) {
   let depth = 0;
   let cur = '';
   let curBold = false;
-  const flush = () => { if (cur) { words.push(cur); bold.push(curBold); } cur = ''; curBold = false; };
+  let letters = 0;       // (of this word; and the first and last of them that are bold)
+  let lo = -1;
+  let hi = -1;
+  const flush = () => {
+    if (cur) { words.push(cur); bold.push(curBold && lo >= 0 && (lo > 0 || hi < letters) ? [lo, hi] : curBold); }
+    cur = ''; curBold = false; letters = 0; lo = -1; hi = -1;
+  };
   for (const m of html.match(TOKEN) || []) {
     if (m.length > 1 && m[0] === '<' && m[1] !== '!') {
       if (BOLD_TAG.test(m)) { depth = Math.max(0, depth + (m[1] === '/' ? -1 : 1)); }
@@ -257,6 +273,10 @@ export function plainWithBold(html) {
       const ch = u[0] === '&' ? decodeEntity(u) : u;
       if (/^\s+$/.test(ch)) { flush(); continue; }
       cur += ch;
+      if (LETTER.test(ch)) {
+        if (depth > 0) { if (lo < 0) { lo = letters; } hi = letters + 1; }
+        letters += 1;
+      }
       if (depth > 0) { curBold = true; }
     }
   }
@@ -270,21 +290,38 @@ export function plainWithBold(html) {
  * by Dicta, which keeps its words.
  */
 export function boldRuns(text, bold) {
+  // (a word bold in part: its bold reaches its start, its end, or neither)
+  const fromStart = f => f === true || (Array.isArray(f) && f[0] === 0);
+  const toEnd = (f, word) => f === true || (Array.isArray(f) && letterSpan(word, f[0], f[1])[1] === word.length);
   if (!text) { return []; }
   if (!bold || !bold.some(Boolean)) { return [{text, bold: false}]; }
   const parts = text.split(/(\s+)/);
   const runs = [];
+  const add = (piece, b) => {
+    if (!piece) { return; }
+    const last = runs[runs.length - 1];
+    if (last && last.bold === b) { last.text += piece; } else { runs.push({text: piece, bold: b}); }
+  };
   let w = 0;
   for (let i = 0; i < parts.length; i++) {
     const piece = parts[i];
     if (!piece) { continue; }
-    let b;
-    if (i % 2 === 0) { b = !!bold[w]; w++; } else {
+    if (i % 2 === 0) {
+      const f = bold[w];
+      w++;
+      if (Array.isArray(f)) {
+        const [at, e] = letterSpan(piece, f[0], f[1]);
+        const s = f[0] === 0 ? 0 : at;
+        add(piece.slice(0, s), false);
+        add(piece.slice(s, e), true);
+        add(piece.slice(e), false);
+      } else {
+        add(piece, !!f);
+      }
+    } else {
       // a space between two bold words is bold, else not
-      b = !!bold[w - 1] && !!bold[w];
+      add(piece, toEnd(bold[w - 1], parts[i - 1]) && fromStart(bold[w]));
     }
-    const last = runs[runs.length - 1];
-    if (last && last.bold === b) { last.text += piece; } else { runs.push({text: piece, bold: b}); }
   }
   return runs;
 }
