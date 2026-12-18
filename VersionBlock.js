@@ -178,7 +178,7 @@ const CAL_CREDIT = 'The bold made with the help of word-pair data from the Compr
 const CAL_URL = 'https://cal.huc.edu';
 
 const VersionMetadata = ({version, showVersionTitle, openUri, greyBackground}) => {
-    const {theme} = useGlobalState();
+    const {theme, interfaceLanguage} = useGlobalState();
     const textAlign = useTextAlign();
     const shortVersionSource = Sefaria.util.parseURLhost(version.versionSource).replace("www.", "");
     const textStyle = [styles.textTocVersionInfoText];
@@ -198,7 +198,13 @@ const VersionMetadata = ({version, showVersionTitle, openUri, greyBackground}) =
                     openUri={openUri}
                 />
             }
-            {version.versionTitle === SOFER_ONKELOS &&
+            {version.soferEdition && !version.calCredit && version.credit && (version.credit.en || version.credit.he) &&
+                // (Sofer's own edition's credit - soferEditions.js: Guggenheimer's English of Shekalim, Dicta's nikud ...)
+                <Text style={[textStyle, theme.tertiaryText, textAlign]}>
+                    {(interfaceLanguage === 'hebrew' && version.credit.he) || version.credit.en || version.credit.he}
+                </Text>
+            }
+            {(version.calCredit || version.versionTitle === SOFER_ONKELOS) &&
                 // (CAL's condition: "mention prominently that this is a resource from CAL" - owner, 2026-12-17)
                 <Text style={[textStyle, theme.tertiaryText, textAlign]} onPress={() => { openUri(CAL_URL); }}>{CAL_CREDIT}</Text>
             }

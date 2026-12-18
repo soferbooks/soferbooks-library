@@ -9,6 +9,7 @@ import {fileExists} from './DownloadControl';
 import * as shomer from './shomer';
 import {isEnglishTranslation, preferredEnglishVersion} from './translationLanguage';
 import {applyCorrections} from './corrections';
+import {indexWithEditions, sectionVersionsWithEditions, editionSectionPath, readEditionSection} from './soferEditions';
 import {defaultAlias, withoutDefault, orderStems, sectionsOfFile} from './reader/sectionOrder';
 import {needsCounts, withCountsFromRefs, sectionStemOf} from './contentCounts';
 
@@ -86,6 +87,8 @@ export const loadTextIndexOffline = async function(ref) {
                 console.log('the chapters of', title, 'could not be worked out', e);
             }
         }
+        // (Sofer's own editions of the book, after Sefaria's: soferEditions.js)
+        try { index = await indexWithEditions(index, title); } catch (e) { /* Sefaria's alone */ }
         return index;
     } catch (err) {
         console.error('Error loading offline index. Message:', err);
@@ -408,11 +411,17 @@ const loadOfflineSection = async function(ref, versions, fallbackOnDefaultVersio
             content: Array.isArray(cached.content) ? cached.content.map(seg => ({...seg})) : [],
         };
     }
-    const [metadata, fileNameStem] = await loadOfflineSectionMetadataWithCache(ref);
+    let [metadata, fileNameStem] = await loadOfflineSectionMetadataWithCache(ref);
     if (!metadata || !metadata.sectionRef) {
         // (not a section of this file: read it elsewhere - Sefaria's API - rather than show nothing)
         throw ERRORS.MISSING_OFFLINE_DATA;
     }
+    // (Sofer's own editions that have this section, after Sefaria's versions: soferEditions.js)
+    try {
+        const withEds = await sectionVersionsWithEditions(metadata.versions, metadata.indexTitle || _titleForStem(fileNameStem),
+            fileNameStem, _sectionFileName);
+        if (withEds !== metadata.versions) { metadata = {...metadata, versions: withEds}; }
+    } catch (e) { /* Sefaria's alone */ }
     const textByLang = await loadOfflineSectionByVersions(versions, metadata.versions, metadata.sectionRef, fileNameStem,
         fallbackOnDefaultVersions, metadata._fileSectionRef || metadata.sectionRef);
     let segmentOffset = 0;
@@ -659,11 +668,14 @@ const loadOfflineSectionByVersion = async function(fileNameStem, lang, vtitle) {
      * Assumption is zip file was already unzipped in loading of metadata
      * We also already know the fileNameStem from loading of metadata
      */
-    const jsonPath = _JSONSectionPath(fileNameStem, vtitle, lang);
-    const data = await _loadJSON(jsonPath);
+    const title = _titleForStem(fileNameStem);
+    // (one of Sofer's own editions: read from its own folder - soferEditions.js)
+    const editionPath = await editionSectionPath(title, vtitle, lang, _sectionFileName(fileNameStem, vtitle, lang)).catch(() => null);
+    const data = editionPath ? await readEditionSection(editionPath) : await _loadJSON(_JSONSectionPath(fileNameStem, vtitle, lang));
+    if (editionPath && !data) { throw ERRORS.MISSING_OFFLINE_DATA; }
     // Sofer's text corrections (corrections.js), re-applied on every read, so they hold
     // after each download and update of the book
-    return await applyCorrections(_titleForStem(fileNameStem), _sectionFileName(fileNameStem, vtitle, lang), data);
+    return await applyCorrections(title, _sectionFileName(fileNameStem, vtitle, lang), data);
 };
 
 const _titleForStem = function(fileNameStem) {

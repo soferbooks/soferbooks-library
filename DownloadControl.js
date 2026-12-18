@@ -1209,7 +1209,7 @@ function packageHasHiddenBooks(packageName) {
   return titles.some(t => shomer.isBookHidden(t));
 }
 
-async function syncSoferBooksPacks(networkSetting) {
+async function syncSoferBooksPacks(networkSetting, {smallOnly = false} = {}) {
   /*
    * Offline search packs and Sofer's corrections for the chosen packages (packs.js), from
    * the SoferBooks GitHub Release. Only what changed is downloaded; any failure leaves the
@@ -1218,7 +1218,7 @@ async function syncSoferBooksPacks(networkSetting) {
   try {
     const netState = await NetInfo.fetch();
     if (!isDownloadAllowed(netState, networkSetting)) { return null }
-    return await syncPacks(Object.keys(selectedPackages()), {isHidden: t => shomer.isBookHidden(t)});
+    return await syncPacks(Object.keys(selectedPackages()), {isHidden: t => shomer.isBookHidden(t), smallOnly});
   } catch (e) {
     log(getCrashlytics(), `SoferBooks packs: ${e}`);
     return null
@@ -1238,8 +1238,10 @@ async function downloadUpdate(networkSetting, triggeredByUser=true, booksToDownl
     booksToDownload = await calculateBooksToDownload(BooksState);
   }
   if (!booksToDownload.length) {
-    // no books to update, but the SoferBooks release (search, corrections) may be newer
-    if (triggeredByUser) { await syncSoferBooksPacks(networkSetting); }
+    // no books to update, but the SoferBooks release (search, corrections) may be newer; checked by itself, only
+    // its small files (corrections, bold quotes, Sofer's editions - the bold Onkelos reached a phone that downloads
+    // nothing new only then), never the search files
+    await syncSoferBooksPacks(networkSetting, {smallOnly: !triggeredByUser});
     return
   }
   console.log('requesting new bundle');

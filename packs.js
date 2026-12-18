@@ -16,6 +16,9 @@
  *                                of the text each comment explains, as Sofer worked them out
  *                                (reader/storedQuoteBold.js); only the shelves of commentaries
  *                                on the phone
+ *   sofer_editions               sofer-editions.zip -> library/_sofer_editions/<Title>/: Sofer's own editions of
+ *                                Sefaria's books (the bold Onkelos, Shekalim's English ...; soferEditions.js); while
+ *                                one of its books is on the phone
  *
  * After a package download (or update) finishes, syncPacks() fetches the manifest and
  * downloads only what the chosen packages need and the phone does not have yet (assets
@@ -32,6 +35,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {releasesBaseUrl} from './sources';
 import {CORRECTIONS_DIR, clearCorrectionsCache} from './corrections';
 import {QUOTEBOLD_DIR, clearStoredQuoteBold} from './reader/storedQuoteBold';
+import {EDITIONS_DIR, clearSoferEditions} from './soferEditions';
 import {clearOfflineSearchCache} from './offlineSearch';
 import {syncLocalSearch} from './localSearch';
 import {loadOfflineSearch} from './searchPrefs';
@@ -74,7 +78,8 @@ const assetsKey = assets => (assets || []).map(a => a.sha256 || `${a.name}:${a.s
 export function planPacks(manifest, selected, state = {}, present = {}) {
   const plan = {
     shards: [], indexes: [], removeIndexes: [], corrections: null, quoteBold: [], removeQuoteBold: [],
-    keep: {shards: {}, indexes: {}, corrections: null, quoteBold: {}},
+    soferEditions: null,
+    keep: {shards: {}, indexes: {}, corrections: null, quoteBold: {}, soferEditions: null},
   };
   if (!manifest || manifest.format !== MANIFEST_FORMAT) { return plan; }
   const probes = present.probes || new Set();
@@ -147,6 +152,18 @@ export function planPacks(manifest, selected, state = {}, present = {}) {
       // (no longer wanted, or replaced: its files go - the new one's come after)
       plan.removeQuoteBold.push(...(had.titles || []));
     }
+  }
+
+  // Sofer's own editions: one file, while one of its books is on the phone
+  const eds = manifest.sofer_editions;
+  if (eds && eds.name && Object.keys(eds.books || {}).some(t => books.has(t))) {
+    if (state.soferEditions === eds.sha256 && present.soferEditions) {
+      plan.keep.soferEditions = state.soferEditions;
+    } else {
+      plan.soferEditions = eds;
+    }
+  } else if (state.soferEditions && present.soferEditions) {
+    plan.keep.soferEditions = state.soferEditions;
   }
   return plan;
 }
@@ -249,7 +266,8 @@ async function presentOnDisk(manifest) {
   const anyBooks = [...names].some(n => n.endsWith('.zip'));
   const books = new Set([...names].filter(n => n.endsWith('.zip')).map(n => n.slice(0, -4)));
   const quoteBold = new Set(await listDir(QUOTEBOLD_DIR));
-  return {probes, indexes, corrections, anyBooks, books, quoteBold};
+  const soferEditions = (await listDir(EDITIONS_DIR)).length > 0;
+  return {probes, indexes, corrections, anyBooks, books, quoteBold, soferEditions};
 }
 
 let running = null;
@@ -265,14 +283,15 @@ export function syncPacks(selected, options = {}) {
   return running;
 }
 
-async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl()} = {}) {
+async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl(), smallOnly = false} = {}) {
   const manifest = await fetchManifest(base);
   if (!manifest) { return null; }
   const state = await loadPackState();
   // (offline search off - searchPrefs.js: only the corrections; search goes online)
   const searchOn = await loadOfflineSearch();
   const plan = planPacks(manifest, selected, state, await presentOnDisk(manifest));
-  if (!searchOn) { plan.shards = []; plan.indexes = []; plan.removeIndexes = []; }
+  // (smallOnly: an update check by itself - the small files only, the search files when the reader asks)
+  if (!searchOn || smallOnly) { plan.shards = []; plan.indexes = []; plan.removeIndexes = []; }
   const assetBase = assetBaseUrl(base, manifest);
   const next = {
     tag: manifest.tag,
@@ -280,6 +299,7 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl()} 
     indexes: {...plan.keep.indexes},
     corrections: plan.keep.corrections,
     quoteBold: {...plan.keep.quoteBold},
+    soferEditions: plan.keep.soferEditions,
   };
   const downloaded = [];
   const failed = [];
@@ -321,6 +341,27 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl()} 
       await remove(file);
     }
     clearStoredQuoteBold();
+    await save();
+  }
+
+  // Sofer's own editions (the bold Onkelos ...): they matter for reading
+  if (plan.soferEditions) {
+    const asset = plan.soferEditions;
+    const file = await downloadAsset(assetBase, asset);
+    if (file) {
+      await remove(EDITIONS_DIR);  // (an edition withdrawn loses its files)
+      try {
+        await unzip(file, LIBRARY_DIR);
+        next.soferEditions = asset.sha256;
+        downloaded.push(asset.name);
+      } catch (e) {
+        failed.push(asset.name);
+      }
+      await remove(file);
+      clearSoferEditions();
+    } else {
+      failed.push(asset.name);
+    }
     await save();
   }
 
@@ -376,6 +417,6 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl()} 
   clearOfflineSearchCache();
   // the versions the release may not host: their search lines are made on the phone, from
   // its own Sefaria zips, in the background (localSearch.js)
-  if (searchOn) { syncLocalSearch((manifest.search && manifest.search.local_titles) || [], {isHidden}).catch(() => {}); }
+  if (searchOn && !smallOnly) { syncLocalSearch((manifest.search && manifest.search.local_titles) || [], {isHidden}).catch(() => {}); }
   return {tag: manifest.tag, downloaded, failed};
 }
