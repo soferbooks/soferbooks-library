@@ -1,5 +1,5 @@
 // Chazara in the tracker (owner, 2026-12-18): each time through a sefer is a round, its siyum after as many as the
-// list says, and a limud yomi begun again keeps the cycle that ended
+// list says; only sefarim, not a limud yomi ("Chok isn't a siyum")
 import * as m from '../tracker/model';
 import { mergeTracks } from '../tracker/transfer';
 
@@ -37,17 +37,6 @@ test('the siyum after one time through, or after four', () => {
     s = m.startRound(after, four.id, 'Beitzah', TODAY);
   }
   expect(m.roundOf(m.trackOf(s, four.id), 'Beitzah')).toBe(5);
-});
-
-test('a limud yomi begun again: the cycle that ended kept, the new one from today', () => {
-  const chok = m.newTrack({ kind: 'yomi', yomi: 'Chok LeYisrael', scope: [], start: '2026-01-01' }, '2026-01-01');
-  let s = m.markYomi(withTracks(chok), chok.id, [{ day: '2026-06-01', refs: [] }, { day: '2026-06-02', refs: [] }], '2026-06-02');
-  s = m.startCycle(s, chok.id, TODAY);
-  const t = m.trackOf(s, chok.id);
-  expect(t.start).toBe(TODAY);
-  expect(t.marks).toEqual({});
-  expect(t.past).toEqual([expect.objectContaining({ start: '2026-01-01', end: '2026-12-17', done: 2 })]);
-  expect(m.missedDays(t, TODAY)).toEqual([]);
 });
 
 test('a backup read in keeps the copy with more rounds', () => {

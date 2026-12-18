@@ -4,7 +4,7 @@ import { Alert, Platform, TouchableOpacity, View } from 'react-native';
 import strings from '../LocalizedStrings';
 import { T, Title, Row, Item, Line, Button, Chip, Choice, Tick, Heading, Wrap, s } from './ui';
 import { change, toggleLimud } from './useTracker';
-import { booksOfTrack, catchUpToday, isDone, isWhole, limudDay, mark, markYomi, marksOf, missedDays, progress, removeTrack, reviewDue, roundOf, roundsOf, siyumAfter, skipDays, startCycle, startRound, unmark, updateTrack } from './model';
+import { booksOfTrack, catchUpToday, isDone, isWhole, limudDay, mark, markYomi, marksOf, missedDays, progress, removeTrack, reviewDue, roundOf, roundsOf, siyumAfter, skipDays, startRound, unmark, updateTrack } from './model';
 import { bookOf, groupOfScope, refOfUnit } from './structure';
 import { firstRef } from './library';
 import { addDays, dayOfYear, hebrewDay } from './dates';
@@ -55,16 +55,9 @@ const YomiView = ({ track, today, onEdit, onGone }) => {
   for (let d = today, i = 0; i < 30 && limudDay(track, d) >= limudDay(track, track.start); i++, d = addDays(d, track.weekly ? -7 : -1)) { days.push(d); }
   const makeUp = new Set(catchUpToday(track, today));
   const missed = missedDays(track, today).length;
-  // (a limud yomi begun again - a new cycle of Chok LeYisrael: owner, 2026-12-18)
-  const cycles = track.past || [];
-  const newCycle = () => Alert.alert(strings.tracker.start_cycle, strings.tracker.start_cycle_about, [
-    { text: strings.common.cancel, style: 'cancel' },
-    { text: strings.tracker.start_cycle, onPress: () => change(x => startCycle(x, track.id, today)) },
-  ]);
   return (
     <>
       <Title>{trackName(track)}</Title>
-      {cycles.length ? <T quiet>{strings.formatString(strings.tracker.cycle, { n: cycles.length + 1 })}</T> : null}
       <Memory track={track} />
       <Layers track={track} layer={layer} setLayer={setLayer} />
       {missed ? <Button text={`${strings.tracker.make_up} (${missed})`} onPress={() => missedActions(track, today)} /> : null}
@@ -85,10 +78,6 @@ const YomiView = ({ track, today, onEdit, onGone }) => {
           </Item>
         );
       })}
-      <View style={{ height: 14 }} />
-      <Button text={strings.tracker.start_cycle} onPress={newCycle} />
-      {cycles.length ? <Heading>{strings.tracker.past_cycles}</Heading> : null}
-      {cycles.map((c, n) => <T key={`${c.start}${n}`} quiet>{`${strings.formatString(strings.tracker.cycle, { n: n + 1 })}: ${dayText(c.start)} – ${dayText(c.end)} · ${c.done}`}</T>)}
       <Manage track={track} onEdit={onEdit} onGone={onGone} />
     </>
   );

@@ -15,7 +15,7 @@
 //                                track of a commentary alone has no 't'. The first says what is complete.
 //     goal: {when: {h: {d, m}} | {g}} | {pace: n, per: 'day' | 'week'} | null,
 //     yearly, start,             begins again after its day each year; the day this round began
-//     past: [{start, end, done, total, marks}],   years (yearly) or cycles (a limud yomi begun again) that ended
+//     past: [{start, end, done, total, marks}],   the years that ended (yearly)
 //     rounds: {book: [{end, marks}]},   each sefer's rounds learned before this one (chazara: owner, 2026-12-18)
 //     siyumAfter,                after how many times through a sefer its siyum is (1, or 4 ...; default 1)
 //     memory: {name, h: {d, m}}, remind: {h, m} | null, review: [days] | null,
@@ -408,8 +408,8 @@ export function reviewDue(track, today) {
 // ---------- rounds (chazara) ----------
 // Owner, 2026-12-18: "How should chazara work? Some people do the 4x schedule before making a siyum? What about
 // when someone finished like me the chok cycles and is starting it again fresh?" - "Yes, build it": each time
-// through a sefer is a round; its siyum after the first, or after as many as the list says; a limud yomi begun again
-// keeps the cycle that ended.
+// through a sefer is a round; its siyum after the first, or after as many as the list says. Only sefarim, which have
+// a siyum: not a limud yomi (owner, same day: "Just siyumim need new cycle. Chok isn't a siyum").
 
 export const SIYUM_AFTER = [1, 2, 3, 4, 7, 10];
 export const roundsOf = (track, book) => ((track.rounds || {})[book] || []);
@@ -436,14 +436,6 @@ export function startRound(state, trackId, book, today) {
   return put(state, { ...t, marks: left, rounds });
 }
 
-/** A limud yomi begun again (a new cycle of Chok LeYisrael ...): the cycle that ended kept, the new one from today */
-export function startCycle(state, trackId, today) {
-  const t = trackOf(state, trackId);
-  if (!t || t.kind !== 'yomi') { return state; }
-  const done = Object.keys(t.marks).filter(d => isDone(t, d)).length;
-  const cycle = { start: t.start, end: addDays(today, -1), done, total: Math.max(done, daysBetween(t.start, today)), marks: t.marks };
-  return put(state, { ...t, past: [...(t.past || []), cycle], marks: {}, skipped: {}, catchUp: 0, start: today });
-}
 
 // ---------- siyumim ----------
 
