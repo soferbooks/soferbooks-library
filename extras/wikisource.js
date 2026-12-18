@@ -43,6 +43,7 @@
  * Licence: CC BY-SA (the site's texts); the edition names the page, the site, the date it was
  * fetched and the page history (the contributors), as the licence asks.
  */
+import {releaseTag} from '../releaseTags';
 import {pLimit, CONCURRENCY} from '../downloadPool';
 import md5 from 'md5';
 import {Node, safe} from './tree';
@@ -79,6 +80,8 @@ export const BATCH = 50;                    // titles in one query (the API's li
 export const HOSTED_TAG = 'wikisource-2026-11-11';
 export const HOSTED_REPO = 'soferbooks/soferbooks-library-data';
 export const HOSTED_URL = `https://github.com/${HOSTED_REPO}/releases/download/${HOSTED_TAG}`;
+// (the release named by the nightly manifest when newer - releaseTags.js; this one built in)
+export const hostedUrl = () => `https://github.com/${HOSTED_REPO}/releases/download/${releaseTag('wikisource', HOSTED_TAG)}`;
 export const HOSTED_INDEX = 'wikisource-index.json';
 export const HOSTED_FORMAT = 1;
 
@@ -398,7 +401,7 @@ export function versionOf(entry, book) {
 
 /** The installed book's record: its pages and the newest revision among them (the update check) */
 export function installRecord(entry, book) {
-  if (book && book.hosted) { return {hash: book.hash, pages: book.pages, hosted: HOSTED_TAG}; }
+  if (book && book.hosted) { return {hash: book.hash, pages: book.pages, hosted: releaseTag('wikisource', HOSTED_TAG)}; }
   const revids = book.pages.map(p => p.revid || 0);
   return {hash: String(Math.max(0, ...revids)), pages: book.pages.map(p => p.page)};
 }
@@ -455,7 +458,7 @@ let hostedBundleInfo = null;
 export function hostedIndex(fetchFn = (...a) => fetch(...a)) {
   if (!hostedIndexPromise) {
     hostedIndexPromise = (async () => {
-      const response = await fetchFn(`${HOSTED_URL}/${HOSTED_INDEX}`);
+      const response = await fetchFn(`${hostedUrl()}/${HOSTED_INDEX}`);
       if (!response || !response.ok) { throw new Error(`Wikisource release: HTTP ${response && response.status}`); }
       const data = await response.json();
       if (!data || data.format !== HOSTED_FORMAT || data.converterVersion !== CONVERTER_VERSION || !data.books) {
@@ -481,7 +484,7 @@ export async function fetchBundleDocs(entries, {onBook, isCancelled = () => fals
   let unpacked;
   try {
     unpacked = await downloadBundleArchive(
-      `${HOSTED_URL}/${encodeURIComponent(hostedBundleInfo.file)}`,
+      `${hostedUrl()}/${encodeURIComponent(hostedBundleInfo.file)}`,
       hostedBundleInfo.md5 || null,
       {isCancelled},
     );
@@ -522,7 +525,7 @@ export async function fetchHosted(entry, hosted, job = null) {
   if (job) { job.progress(0, 100, 'percent'); }
   const share = f => { if (job) { job.progress(Math.round(100 * f), 100, 'percent'); } };
   const files = await bookZipFiles({title: entry.title, file: hosted.file, md5: hosted.md5 || null},
-    {job, share, url: `${HOSTED_URL}/${encodeURIComponent(hosted.file)}`});
+    {job, share, url: `${hostedUrl()}/${encodeURIComponent(hosted.file)}`});
   return {hosted: true, title: hosted.title || entry.id, fetched: hosted.fetched, hash: String(hosted.hash),
     pages: hosted.pages || [], files, firstSection: hosted.firstSection, companions: hosted.companions || []};
 }
@@ -589,6 +592,7 @@ export async function loadCatalog({installed = [], client = apiClient(), data = 
 
 export default {
   id: ID,
+  release: () => releaseTag('wikisource', HOSTED_TAG),
   converterVersion: CONVERTER_VERSION,
   catalogUrl: null,
   currentEntry: entry => withBundledNames(entry),

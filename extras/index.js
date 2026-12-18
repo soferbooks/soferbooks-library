@@ -41,6 +41,7 @@
  * Sefaria's books are read online; these have no online reader, so a book that is not
  * downloaded opens a warning with a Download button (ReaderApp.extraBookAlert).
  */
+import {loadReleaseTags} from '../releaseTags';
 import * as FileSystem from 'expo-file-system/legacy';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {InteractionManager} from 'react-native';
@@ -310,6 +311,7 @@ async function reloadToc() {
 
 export async function refreshCatalog(id) {
   const source = EXTRA_SOURCES[id];
+  await loadReleaseTags();
   let entries;
   if (source.fetchCatalog) {           // (a source whose catalogue needs more than one file)
     entries = await source.fetchCatalog();
@@ -320,7 +322,8 @@ export async function refreshCatalog(id) {
     if (!response.ok) { throw new Error(`${id} catalogue: HTTP ${response.status}`); }
     entries = source.parseCatalog(await response.text());
   }
-  catalogs[id] = {fetchedAt: Date.now(), entries};
+  // (the release it was read from: a newer one named by the nightly manifest makes it stale - releaseTags.js)
+  catalogs[id] = {fetchedAt: Date.now(), entries, ...(source.release ? {release: source.release()} : {})};
   await writeJSON(catalogFile(id), catalogs[id]);
   return entries;
 }
@@ -362,7 +365,8 @@ export async function refreshStaleCatalogs(now = Date.now()) {
   for (const id of Object.keys(enabled)) {
     if (!EXTRA_SOURCES[id]) { continue; }
     const c = catalogs[id];
-    if (!c || !c.fetchedAt || now - c.fetchedAt > CATALOG_MAX_AGE) {
+    const newRelease = !!(c && EXTRA_SOURCES[id].release && c.release !== EXTRA_SOURCES[id].release());
+    if (!c || !c.fetchedAt || now - c.fetchedAt > CATALOG_MAX_AGE || newRelease) {
       try { await refreshCatalog(id); changed = true; } catch (e) { console.log('extras: catalogue', e); }
     }
   }

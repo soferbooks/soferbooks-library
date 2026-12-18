@@ -25,6 +25,7 @@
  * extra books' (linksOf, extras/links.js), so they show on the other end too - under the Gemara's
  * passage, in its Commentary and "Under each passage".
  */
+import {releaseTag} from '../releaseTags';
 import * as FileSystem from 'expo-file-system/legacy';
 import {safeUnzip as unzip, WORK_DIR, uriName} from '../storage';
 import {withRetry, mapLimit, CONCURRENCY} from '../downloadPool';
@@ -40,6 +41,9 @@ export const RELEASE_TAG = 'sofer-library-2026-11-17';
 export const RELEASE_URL = `https://github.com/${REPO}/releases/download/${RELEASE_TAG}`;
 export const CATALOG_NAME = 'sofer-library-catalog.json';
 export const CATALOG_URL = `${RELEASE_URL}/${CATALOG_NAME}`;
+// (the release named by the nightly manifest when newer - releaseTags.js; this one built in)
+export const releaseUrl = () => `https://github.com/${REPO}/releases/download/${releaseTag('sofer-library', RELEASE_TAG)}`;
+export const catalogUrl = () => `${releaseUrl()}/${CATALOG_NAME}`;
 export const CATALOG_FORMAT = 1;
 export const HOME_URL = `https://github.com/${REPO}`;
 // (a book of an older release is downloaded again as an update when its sha256 changes; this
@@ -236,7 +240,7 @@ export function soferContentsExtras(json, tree, refs) {
 export async function hostedBundle(fetchFn = (...a) => fetch(...a)) {
   if (lastBundle) { return lastBundle; }
   try {
-    const res = await fetchFn(CATALOG_URL);
+    const res = await fetchFn(catalogUrl());
     if (!res || !res.ok) { return null; }
     parseCatalog(await res.json());
     return lastBundle;
@@ -247,7 +251,7 @@ export async function hostedBundle(fetchFn = (...a) => fetch(...a)) {
 
 export const _resetBundleCache = () => { lastBundle = null; };
 
-export const fileUrl = file => `${RELEASE_URL}/${encodeURIComponent(file)}`;
+export const fileUrl = file => `${releaseUrl()}/${encodeURIComponent(file)}`;
 export const bookUrl = entry => fileUrl(entry.file);
 
 /** The zip at url saved at path; share(0..1) as it comes; stopped by job's Cancel */
@@ -528,7 +532,8 @@ export default {
   APP_BOOKS,
   currentEntry,
   converterVersion: CONVERTER_VERSION,
-  catalogUrl: CATALOG_URL,
+  get catalogUrl() { return catalogUrl(); },
+  release: () => releaseTag('sofer-library', RELEASE_TAG),
   parseCatalog,
   bookUrl,
   fetchBook,

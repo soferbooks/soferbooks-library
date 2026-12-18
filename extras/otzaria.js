@@ -21,6 +21,7 @@
  * Otzaria's copies of Dicta's books (DictaToOtzaria) belong to the Dicta source (one copy of
  * each sefer: Dicta's, laid out by Otzaria - credited to Dicta); bookUrlForPath lets it fetch them.
  */
+import {releaseTag} from '../releaseTags';
 import {Node, plain, splitLines, inlineSections, safe, restricted, permission} from './tree';
 import RULES from './otzariaRules.json';
 
@@ -293,6 +294,8 @@ export function versionOf(entry, text) {
 export const HOSTED_REPO = 'soferbooks/soferbooks-library-data';
 export const HOSTED_TAG = 'otzaria-2026-12-07';
 export const HOSTED_URL = `https://github.com/${HOSTED_REPO}/releases/download/${HOSTED_TAG}`;
+// (the release named by the nightly manifest when newer - releaseTags.js; this one built in)
+export const hostedUrl = () => `https://github.com/${HOSTED_REPO}/releases/download/${releaseTag('otzaria', HOSTED_TAG)}`;
 export const HOSTED_INDEX = 'otzaria-index.json';
 
 let hostedIndex = null;
@@ -300,7 +303,7 @@ let hostedIndex = null;
 export async function hostedOtzariaIndex(fetchFn = (...a) => fetch(...a)) {
   if (hostedIndex) { return hostedIndex; }
   try {
-    const res = await fetchFn(`${HOSTED_URL}/${HOSTED_INDEX}`);
+    const res = await fetchFn(`${hostedUrl()}/${HOSTED_INDEX}`);
     if (!res || !res.ok) { return null; }
     const index = await res.json();
     if (!index || index.format !== 1 || !index.books) { return null; }
@@ -333,7 +336,7 @@ export async function fetchBundleDocs(entries, {onBook, isCancelled = () => fals
   if (!(await hasRoom((index.size || 0) * 4.5))) { return false; }
   let unpacked;
   try {
-    unpacked = await downloadBundleArchive(`${HOSTED_URL}/${index.file}`, index.md5 || null, {isCancelled});
+    unpacked = await downloadBundleArchive(`${hostedUrl()}/${index.file}`, index.md5 || null, {isCancelled});
   } catch (e) {
     console.log('otzaria: bundle fallback to per-book downloads:', e && e.message);
     return false;
@@ -361,6 +364,7 @@ const textOf = doc => (doc && typeof doc === 'object' ? doc.text : doc);
 
 export default {
   id: ID,
+  release: () => releaseTag('otzaria', HOSTED_TAG),
   currentEntry,
   converterVersion: CONVERTER_VERSION,
   catalogUrl: CATALOG_URL,

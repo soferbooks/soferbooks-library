@@ -154,3 +154,22 @@ describe('downloaded from the release', () => {
     expect(result.downloaded).toEqual([]);
   });
 });
+
+test('an edition the website team marks the default is opened first, Hebrew or English; else as before', () => {
+  const { withPreferredHebrew, _resetPreferredMissing } = require('../offlineOnline');
+  _resetPreferredMissing();
+  const saved = Sefaria._index;
+  const savedBooks = Sefaria.booksDict;
+  Sefaria._index = {...saved, 'Jerusalem Talmud Shekalim': {title: 'Jerusalem Talmud Shekalim', categories: ['Talmud', 'Yerushalmi']}};
+  Sefaria.booksDict = {...savedBooks, 'Jerusalem Talmud Shekalim': 1};
+  try {
+    const defs = [{language: 'en', versionTitle: 'Ours in English', default: true}];
+    expect(withPreferredHebrew('Jerusalem Talmud Shekalim 1:1', {}, defs)).toEqual({en: 'Ours in English'});
+    expect(withPreferredHebrew('Jerusalem Talmud Shekalim 1:1', {en: 'Chosen'}, defs)).toEqual({en: 'Chosen'});
+    const none = {};
+    expect(withPreferredHebrew('Jerusalem Talmud Shekalim 1:1', none, [])).toBe(none);
+  } finally {
+    Sefaria._index = saved;
+    Sefaria.booksDict = savedBooks;
+  }
+});

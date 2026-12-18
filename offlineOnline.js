@@ -3,6 +3,7 @@
  * Prefers offline library data
  */
 
+import {editionsOf} from './soferEditions';
 import {ERRORS} from "./errors";
 import {
     loadTextIndexOffline,
@@ -41,13 +42,25 @@ export const PREFERRED_HEBREW = [
 // (a book's preferred edition that turned out to be missing: the next one, else Sefaria's default, from then on)
 const _preferredMissing = new Set();   // "title|version"
 const titleOfRef = ref => { try { return Sefaria.textTitleForRef(ref); } catch (e) { return null; } };
-export const withPreferredHebrew = (ref, versions) => {
-    if (versions && versions.he) { return versions; }
+// Also an edition of Sofer's the website team marked the default in its file ("default": true in
+// sofer-editions.zip's <Title>_versions.json - soferEditions.js), Hebrew or English: so a new default edition needs
+// no app update (owner, 2026-12-18: "make sure that all text we will do can be added easily"). `defs`: those entries.
+export const withPreferredHebrew = (ref, versions, defs = []) => {
     const title = titleOfRef(ref);
-    const rule = title && PREFERRED_HEBREW.find(r => r.book.test(title));
-    const version = rule && rule.versions.find(v => !_preferredMissing.has(`${title}|${v}`));
-    return version ? { ...(versions || {}), he: version } : versions;
+    if (!title) { return versions; }
+    const ok = v => !_preferredMissing.has(`${title}|${v}`);
+    let out = versions;
+    for (const lang of ['he', 'en']) {
+        if (out && out[lang]) { continue; }
+        const marked = (defs || []).find(e => e && e.language === lang && ok(e.versionTitle));
+        const rule = lang === 'he' && PREFERRED_HEBREW.find(r => r.book.test(title));
+        const version = (marked && marked.versionTitle) || (rule && rule.versions.find(ok));
+        if (version) { out = { ...(out || {}), [lang]: version }; }
+    }
+    return out;
 };
+const markedDefaults = title => (title ? editionsOf(title) : Promise.resolve([]))
+    .then(eds => eds.filter(e => e.default === true), () => []);
 export const _resetPreferredMissing = () => _preferredMissing.clear();
 
 export const loadText = function(ref, context, versions, fallbackOnDefaultVersions=true, failSilently=false) {
@@ -70,21 +83,26 @@ const withShvaNa = (ref, data) => {
 
 const loadTextPreferred = function(ref, context, versions, fallbackOnDefaultVersions=true, failSilently=false) {
     const asked = versions;
-    versions = withPreferredHebrew(ref, versions);
-    if (versions !== asked) {
-        // the preferred edition, or (when this section lacks it) the book's default
-        return loadTextAsAsked(ref, context, versions, fallbackOnDefaultVersions, failSilently)
+    const title = titleOfRef(ref);
+    return markedDefaults(title).then(defs => {
+        const chosen = withPreferredHebrew(ref, asked, defs);
+        if (chosen === asked) { return loadTextAsAsked(ref, context, asked, fallbackOnDefaultVersions, failSilently); }
+        // the preferred edition, or (when this section lacks it) the next, else the book's default
+        const picked = ['he', 'en'].filter(l => chosen[l] && !(asked && asked[l]));
+        const missed = langs => { langs.forEach(l => _preferredMissing.add(`${title}|${chosen[l]}`)); };
+        return loadTextAsAsked(ref, context, chosen, fallbackOnDefaultVersions, failSilently)
             .then(data => {
-                const missing = data?.textContent?.nonExistantVersions?.he || (context && data?.textContent && !data.textContent.content?.length);
-                if (!missing) { return data; }
-                _preferredMissing.add(`${titleOfRef(ref)}|${versions.he}`);
+                const tc = data?.textContent;
+                const gone = picked.filter(l => tc?.nonExistantVersions?.[l]);
+                const empty = context && tc && !tc.content?.length;
+                if (!gone.length && !empty) { return data; }
+                missed(gone.length ? gone : picked);
                 return loadTextPreferred(ref, context, asked, fallbackOnDefaultVersions, failSilently);
             }, error => {
-                _preferredMissing.add(`${titleOfRef(ref)}|${versions.he}`);
+                missed(picked);
                 return loadTextPreferred(ref, context, asked, fallbackOnDefaultVersions, failSilently);
             });
-    }
-    return loadTextAsAsked(ref, context, versions, fallbackOnDefaultVersions, failSilently);
+    });
 };
 
 const loadTextAsAsked = function(ref, context, versions, fallbackOnDefaultVersions=true, failSilently=false) {

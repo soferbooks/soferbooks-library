@@ -36,6 +36,7 @@ import {releasesBaseUrl} from './sources';
 import {CORRECTIONS_DIR, clearCorrectionsCache} from './corrections';
 import {QUOTEBOLD_DIR, clearStoredQuoteBold} from './reader/storedQuoteBold';
 import {EDITIONS_DIR, clearSoferEditions} from './soferEditions';
+import {rememberReleaseTags} from './releaseTags';
 import {clearOfflineSearchCache} from './offlineSearch';
 import {syncLocalSearch} from './localSearch';
 import {loadOfflineSearch} from './searchPrefs';
@@ -206,7 +207,10 @@ export async function fetchManifest(base = releasesBaseUrl()) {
     const response = await fetch(`${base}/manifest.json`, {cache: 'no-store'});
     if (!response.ok) { return null; }
     const manifest = await response.json();
-    return manifest && manifest.format === MANIFEST_FORMAT ? manifest : null;
+    if (!manifest || manifest.format !== MANIFEST_FORMAT) { return null; }
+    // (the newest release of each book collection it names: releaseTags.js)
+    await rememberReleaseTags(manifest).catch(() => {});
+    return manifest;
   } catch (e) {
     return null;  // offline, or the release is not published yet
   }

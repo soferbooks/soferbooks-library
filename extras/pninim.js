@@ -13,6 +13,7 @@
  * notice go with the text: each edition carries it (versionNotesInHebrew, shown under the edition
  * in the book's contents). Errors go to Pninim (reportError.js: contact@pninim.org, as they ask).
  */
+import {releaseTag} from '../releaseTags';
 import * as sofer from './sofer';
 
 export const ID = 'pninim';
@@ -22,6 +23,9 @@ export const ID = 'pninim';
 export const RELEASE_TAG = 'pninim-2026-11-20b';
 export const RELEASE_URL = `https://github.com/${sofer.REPO}/releases/download/${RELEASE_TAG}`;
 export const CATALOG_URL = `${RELEASE_URL}/pninim-catalog.json`;
+// (the release named by the nightly manifest when newer - releaseTags.js; this one built in)
+export const releaseUrl = () => `https://github.com/${sofer.REPO}/releases/download/${releaseTag('pninim', RELEASE_TAG)}`;
+export const catalogUrl = () => `${releaseUrl()}/pninim-catalog.json`;
 export const HOME_URL = 'https://pninim.org';
 export const LICENSE = 'GFDL 1.3';
 export const CONVERTER_VERSION = 1;
@@ -64,7 +68,7 @@ export function parseCatalog(text) {
 export async function hostedBundle(fetchFn = (...a) => fetch(...a)) {
   if (lastBundle) { return lastBundle; }
   try {
-    const res = await fetchFn(CATALOG_URL);
+    const res = await fetchFn(catalogUrl());
     if (!res || !res.ok) { return null; }
     parseCatalog(await res.json());
     return lastBundle;
@@ -74,7 +78,7 @@ export async function hostedBundle(fetchFn = (...a) => fetch(...a)) {
 }
 
 export const _resetBundleCache = () => { lastBundle = null; };
-export const fileUrl = file => `${RELEASE_URL}/${encodeURIComponent(file)}`;
+export const fileUrl = file => `${releaseUrl()}/${encodeURIComponent(file)}`;
 export const bookUrl = entry => fileUrl(entry.file);
 
 /** What each edition carries: their name, site, licence and notice */
@@ -88,7 +92,8 @@ export const versionOf = entry => ({...editionOf(entry), librarySource: ID});
 export default {
   id: ID,
   converterVersion: CONVERTER_VERSION,
-  catalogUrl: CATALOG_URL,
+  get catalogUrl() { return catalogUrl(); },
+  release: () => releaseTag('pninim', RELEASE_TAG),
   parseCatalog,
   currentEntry,
   bookUrl,

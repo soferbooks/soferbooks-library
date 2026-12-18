@@ -36,6 +36,7 @@
  * found theirs; not when its text is another collection's under its own licence (Eitz Hadar...:
  * not Dicta's text). The plain edition stays, as the second.
  */
+import {releaseTag} from '../releaseTags';
 import * as FileSystem from 'expo-file-system/legacy';
 import {safeUnzip as unzip, WORK_DIR} from '../storage';
 import {withRetry, mapLimit, CONCURRENCY} from '../downloadPool';
@@ -53,6 +54,8 @@ export const HOME_URL = 'https://library.dicta.org.il';
 export const HOSTED_REPO = 'soferbooks/soferbooks-library-data';
 export const HOSTED_TAG = 'dicta-2026-11-17';
 export const HOSTED_URL = `https://github.com/${HOSTED_REPO}/releases/download/${HOSTED_TAG}`;
+// (the release named by the nightly manifest when newer - releaseTags.js; this one built in)
+export const hostedUrl = () => `https://github.com/${HOSTED_REPO}/releases/download/${releaseTag('dicta', HOSTED_TAG)}`;
 export const HOSTED_MANIFEST = 'dicta-manifest.json';
 // (2: the edition with nikud; 3: the book's connections; 4: only the nikud edition, no plain text
 //  beside it. Books converted by an older one are converted again, as an update)
@@ -709,7 +712,7 @@ let hostedManifestPromise = null;
 export function hostedManifest(fetchFn = (...a) => fetch(...a)) {
   if (!hostedManifestPromise) {
     hostedManifestPromise = (async () => {
-      const res = await fetchFn(`${HOSTED_URL}/${HOSTED_MANIFEST}`);
+      const res = await fetchFn(`${hostedUrl()}/${HOSTED_MANIFEST}`);
       if (!res || !res.ok) { return null; }
       const data = await res.json();
       if (!data || data.format !== 1 || data.converterVersion !== CONVERTER_VERSION || !Array.isArray(data.shards)) {
@@ -727,6 +730,7 @@ export const _forgetHostedManifest = () => { hostedManifestPromise = null; };
 
 export default {
   id: ID,
+  release: () => releaseTag('dicta', HOSTED_TAG),
   converterVersion: CONVERTER_VERSION,
   catalogUrl: CATALOG_URL,
   fetchCatalog,
@@ -734,7 +738,7 @@ export default {
   bookUrl,
   fetchBook,
   hostedManifest,
-  hostedBaseUrl: HOSTED_URL,
+  get hostedBaseUrl() { return hostedUrl(); },
   toTree: (doc, entry) => [choose(doc).tree, (entry && entry.author) || ''],
   // (Dicta's own text has no notice; Otzaria's copies are checked when chosen)
   isRestricted: () => false,
