@@ -1,4 +1,8 @@
-- Shiurim: area measures (beis se'ah, beis kor and more), about 40 more Torah measures, every modern unit both ways, a note with sources on each measure, and saved and recent conversions.
-- The words a commentary quotes from the text are shown in bold.
-- Updated fonts: Vilna Sofer's dagesh, spacing and letter tops; vowels under resh, dalet and vav clear of kuf.
-- Safer links and downloads.
+- My Learning: a Torah tracker - what you learned and what is left, goals, reminders, review, chazara rounds, and the siyum after one time through or after four; spreadsheets in and out.
+- Author pages: each author's life in short and his books in the library; authors in search.
+- Chok LeYisrael: last week and next week with the arrows by the title, and today in one tap.
+- Onkelos with the words it adds to the pasuk in bold.
+- Note numbers in the text while a commentary printed with them is open.
+- A long comment opens in full when its "Tap to read more" is tapped.
+- New texts and editions now arrive without an app update.
+- Fixes: Shuvu Lachem LeOhaleichem downloads again; going back to a Chok day; gaps after {פ}.
