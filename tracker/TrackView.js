@@ -4,7 +4,7 @@ import { Alert, Platform, TouchableOpacity, View } from 'react-native';
 import strings from '../LocalizedStrings';
 import { T, Title, Row, Item, Line, Button, Chip, Choice, Tick, Heading, Wrap, s } from './ui';
 import { change, toggleLimud } from './useTracker';
-import { booksOfTrack, catchUpToday, isDone, isWhole, limudDay, mark, markYomi, marksOf, missedDays, progress, removeTrack, reviewDue, skipDays, unmark, updateTrack } from './model';
+import { booksOfTrack, catchUpToday, isDone, isWhole, limudDay, mark, markYomi, marksOf, missedDays, progress, removeTrack, reviewDue, roundOf, roundsOf, siyumAfter, skipDays, startCycle, startRound, unmark, updateTrack } from './model';
 import { bookOf, groupOfScope, refOfUnit } from './structure';
 import { firstRef } from './library';
 import { addDays, dayOfYear, hebrewDay } from './dates';
@@ -55,9 +55,16 @@ const YomiView = ({ track, today, onEdit, onGone }) => {
   for (let d = today, i = 0; i < 30 && limudDay(track, d) >= limudDay(track, track.start); i++, d = addDays(d, track.weekly ? -7 : -1)) { days.push(d); }
   const makeUp = new Set(catchUpToday(track, today));
   const missed = missedDays(track, today).length;
+  // (a limud yomi begun again - a new cycle of Chok LeYisrael: owner, 2026-12-18)
+  const cycles = track.past || [];
+  const newCycle = () => Alert.alert(strings.tracker.start_cycle, strings.tracker.start_cycle_about, [
+    { text: strings.common.cancel, style: 'cancel' },
+    { text: strings.tracker.start_cycle, onPress: () => change(x => startCycle(x, track.id, today)) },
+  ]);
   return (
     <>
       <Title>{trackName(track)}</Title>
+      {cycles.length ? <T quiet>{strings.formatString(strings.tracker.cycle, { n: cycles.length + 1 })}</T> : null}
       <Memory track={track} />
       <Layers track={track} layer={layer} setLayer={setLayer} />
       {missed ? <Button text={`${strings.tracker.make_up} (${missed})`} onPress={() => missedActions(track, today)} /> : null}
@@ -78,6 +85,10 @@ const YomiView = ({ track, today, onEdit, onGone }) => {
           </Item>
         );
       })}
+      <View style={{ height: 14 }} />
+      <Button text={strings.tracker.start_cycle} onPress={newCycle} />
+      {cycles.length ? <Heading>{strings.tracker.past_cycles}</Heading> : null}
+      {cycles.map((c, n) => <T key={`${c.start}${n}`} quiet>{`${strings.formatString(strings.tracker.cycle, { n: n + 1 })}: ${dayText(c.start)} – ${dayText(c.end)} · ${c.done}`}</T>)}
       <Manage track={track} onEdit={onEdit} onGone={onGone} />
     </>
   );
@@ -132,24 +143,34 @@ const BooksView = ({ track, today, book, openRef, onEdit, onGone }) => {
     const single = b.items.length === 1;
     const shown = open === b.book && !single;
     const ids = b.items.map(i => i.id);
+    const round = roundOf(track, b.book);
+    const of = siyumAfter(track);
+    const earlier = roundsOf(track, b.book);
+    const nextRound = { text: strings.formatString(strings.tracker.start_round, { n: round + 1 }), onPress: () => change(x => startRound(x, track.id, b.book, today)) };
     const toggle = () => {
-      if (single) { set(ids, !all); return; }
-      // (a whole sefer is not marked or unmarked by a slip)
-      Alert.alert(lang(b.title), `${n} / ${b.items.length}`, [
-        { text: strings.common.cancel, style: 'cancel' },
+      if (single && !(all && !track.finished)) { set(ids, !all); return; }
+      // (a whole sefer is not marked or unmarked by a slip; one finished may be begun again - its next round)
+      ask(lang(b.title), `${n} / ${b.items.length}`, [
         { text: all ? strings.tracker.unmark_last : strings.tracker.mark_done, onPress: () => set(ids, !all) },
+        ...(all && !track.finished ? [nextRound] : []),
       ]);
     };
+    const roundText = of > 1 ? strings.formatString(strings.tracker.round_of, { n: round, of }) : round > 1 ? strings.formatString(strings.tracker.round, { n: round }) : null;
     return (
       <Item key={b.book} onPress={single ? () => more(b.items[0]) : () => setOpen(shown ? null : b.book)} label={lang(b.title)}>
         <Row>
           <Tick state={all ? 1 : n ? 2 : 0} label={`${lang(b.title)}: ${strings.tracker.mark_done}`} onPress={toggle} />
-          <Title size={20} style={s.grow}>{lang(b.title)}</Title>
+          <View style={s.grow}>
+            <Title size={20}>{lang(b.title)}</Title>
+            {roundText ? <T size={13} quiet>{roundText}</T> : null}
+          </View>
           {single && only(b.book) ? <T size={14} quiet>{`${unitWord('perek', 2)} ${only(b.book)}`}</T> : null}
           {single ? null : <T size={14} quiet>{`${n} / ${b.items.length} ${unitWord(b.items[0].unit || 'part', b.items.length)}`}</T>}
           {single ? null : <T quiet>{shown ? '▴' : '▾'}</T>}
         </Row>
         {!shown ? null : b.items.some(i => i.en.includes('·')) ? b.items.map(line) : <Wrap>{b.items.map(chip)}</Wrap>}
+        {shown && earlier.length ? <T size={13} quiet style={{ marginTop: 8 }}>{strings.tracker.earlier_rounds}</T> : null}
+        {shown ? earlier.map((r, k) => <T key={k} size={13} quiet>{strings.formatString(strings.tracker.round_finished, { n: k + 1, date: englishDay(r.end) })}</T>) : null}
       </Item>
     );
   };

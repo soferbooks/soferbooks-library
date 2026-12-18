@@ -5,7 +5,7 @@ import strings from '../LocalizedStrings';
 import Sefaria from '../sefaria';
 import { useGlobalState } from '../Hooks';
 import * as store from './store';
-import { newlyFinished, trackOf, markYomi, unmark, isDone, limudDay } from './model';
+import { newlyFinished, trackOf, markYomi, unmark, isDone, limudDay, siyumAfter, startRound } from './model';
 import { setCalendarPrefs, limudOn } from './limud';
 import { trackName, lang } from './text';
 
@@ -33,9 +33,27 @@ export async function change(fn, trackId) {
   const { books, track } = newlyFinished(before, after, trackId);
   const t = trackOf(after, trackId);
   const all = track && t.scope.length > 1;
-  if (all || books.length) {
-    Alert.alert(strings.tracker.mazel_tov, strings.formatString(strings.tracker.siyum_message, { name: all ? trackName(t) : books.map(b => lang(b.title)).join(', ') }));
+  if (!all && !books.length) { return after; }
+  // Each time through is a round; the siyum after as many as the list says (owner, 2026-12-18, chazara: "Yes, build
+  // it"), and the next round offered (not in the list of sefarim finished, which only records them)
+  const of = siyumAfter(t);
+  const names = list => list.map(b => lang(b.title)).join(', ');
+  const siyum = books.filter(b => b.siyum);
+  const rounds = books.filter(b => !b.siyum);
+  const lines = [];
+  if (all && !books.length) { lines.push(strings.formatString(strings.tracker.siyum_message, { name: trackName(t) })); }
+  if (siyum.length) {
+    lines.push(of > 1 ? strings.formatString(strings.tracker.siyum_rounds, { name: names(siyum), n: siyum[0].round })
+      : strings.formatString(strings.tracker.siyum_message, { name: all ? trackName(t) : names(siyum) }));
   }
+  for (const b of rounds) { lines.push(strings.formatString(strings.tracker.round_done, { name: lang(b.title), n: b.round, of })); }
+  const next = t.finished ? [] : books;
+  const again = () => change(x => next.reduce((y, b) => startRound(y, trackId, b.book, store.today()), x));
+  if (!next.length) { Alert.alert(strings.tracker.mazel_tov, lines.join('\n')); return after; }
+  Alert.alert(strings.tracker.mazel_tov, lines.join('\n'), [
+    { text: strings.common.not_now, style: 'cancel' },
+    { text: strings.formatString(strings.tracker.start_round, { n: next.length === 1 ? next[0].round + 1 : '' }).replace(/\s+$/, ''), onPress: again },
+  ]);
   return after;
 }
 

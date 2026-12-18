@@ -1360,7 +1360,8 @@ describe('the Torah tracker', () => {
       'tracker.all', 'tracker.only_dapim', 'tracker.text_itself', 'tracker.meforashim', 'tracker.meforashim_about',
       'tracker.goal', 'tracker.goal_none', 'tracker.goal_date', 'tracker.goal_pace', 'tracker.hebrew_date', 'tracker.english_date', 'tracker.by_yahrzeit', 'tracker.event_erev_rosh_hashana', 'tracker.event_erev_pesach',
       'tracker.event_shavuos', 'tracker.event_simchas_torah', 'tracker.every_year', 'tracker.every_year_about', 'tracker.reminder', 'tracker.reminder_days', 'tracker.not_on_shabbos',
-      'tracker.review', 'tracker.review_about', 'tracker.in_memory', 'tracker.yahrzeit', 'tracker.save'], { interact: openAll });
+      'tracker.review', 'tracker.review_about', 'tracker.in_memory', 'tracker.yahrzeit', 'tracker.save',
+      'tracker.siyum_after', 'tracker.siyum_after_about', 'tracker.times_through', 'tracker.once_through'], { interact: openAll });
     expectScreenLocalizes(form({ unit: 'mishna', scope: [{ b: 'Mishnah Peah' }], goal: { pace: 1, per: 'day' } }), ['tracker.by_mishna', 'tracker.only_perakim', 'tracker.per_day', 'tracker.per_week'], { interact: openAll });
     expectScreenLocalizes(form({ unit: 'siman', scope: [{ b: 'Kitzur Shulchan Arukh' }] }), ['tracker.by_siman', 'tracker.only_simanim'], { interact: openAll });
     expectScreenLocalizes(form({ unit: 'halacha', scope: [{ b: 'Jerusalem Talmud Berakhot' }] }), ['tracker.by_halacha'], { interact: openAll });
@@ -1374,7 +1375,12 @@ describe('the Torah tracker', () => {
     expectScreenLocalizes(view({ track: t }), ['tracker.the_text', 'tracker.hold_hint', 'tracker.check_hint', 'tracker.due_now', 'tracker.reviewed', 'tracker.past_years',
       'tracker.edit', 'tracker.put_away_action', 'tracker.remove', 'tracker.on_time']);
     expectScreenLocalizes(view({ track: { ...t, archived: true, goal: { when: { g: '2026-01-01' } } } }), ['tracker.bring_back', 'tracker.goal_passed']);
-    expectScreenLocalizes(view({ track: track({ kind: 'yomi', yomi: 'Daf Yomi' }) }), ['tracker.recent_days']);
+    expectScreenLocalizes(view({ track: track({ kind: 'yomi', yomi: 'Daf Yomi' }) }), ['tracker.recent_days', 'tracker.start_cycle']);
+    // (chazara: a sefer's rounds, and a limud yomi's cycles)
+    const rounds = { Beitzah: [{ end: '2026-06-01', marks: {} }] };
+    expectScreenLocalizes(view({ track: { ...t, siyumAfter: 4, rounds } }), ['tracker.round_of', 'tracker.earlier_rounds', 'tracker.round_finished']);
+    expectScreenLocalizes(view({ track: { ...t, rounds } }), ['tracker.round']);
+    expectScreenLocalizes(view({ track: track({ kind: 'yomi', yomi: 'Chok LeYisrael', past: [{ start: '2025-10-15', end: '2026-10-03', done: 300, total: 354, marks: {} }] }) }), ['tracker.cycle', 'tracker.past_cycles']);
     expectScreenLocalizes(wrapInRenderLanguage(SiyumView, { state: { tracks: [t] }, today: TODAY, onGoal: noop }), ['tracker.plan_siyum', 'tracker.plan_siyum_about', 'tracker.set_goal'],
       { interact: inst => act(() => { inst.root.findAll(n => ['Nisan', 'ניסן'].includes(n.props.accessibilityLabel) && n.props.onPress)[0].props.onPress(); }) });
     expectScreenLocalizes(wrapInRenderLanguage(BackupView, { state: { tracks: [t] }, today: TODAY, onSheet: noop }), ['tracker.backup', 'tracker.backup_about', 'tracker.save_file', 'tracker.save_excel', 'tracker.read_file', 'tracker.export_title', 'tracker.import_title', 'tracker.save_excel_about', 'tracker.save_file_about', 'tracker.google_about', 'tracker.google_read']);
@@ -1417,6 +1423,14 @@ describe('Strings with placeholders', () => {
     'tracker.sheet_unread': { names: 'Kinnim' },
     'tracker.siyum_left': { name: 'Beitzah', n: 2, units: 'perakim' },
     'tracker.siyum_message': { name: 'Beitzah' },
+    'tracker.siyum_rounds': { name: 'Beitzah', n: 4 },
+    'tracker.round_done': { name: 'Beitzah', n: 2, of: 4 },
+    'tracker.start_round': { n: 2 },
+    'tracker.round': { n: 2 },
+    'tracker.round_of': { n: 2, of: 4 },
+    'tracker.round_finished': { n: 1, date: 'Dec 15, 2026' },
+    'tracker.times_through': { n: 4 },
+    'tracker.cycle': { n: 2 },
     'tracker.times_learned': { n: 3, date: 'Dec 15, 2026' },
     'tracker.to_review': { n: 5 },
     'libraries.status_some': { parts: 'Tanakh, Mishnah' },
@@ -2439,6 +2453,8 @@ const NOT_YET_COVERED = [
   'tracker.reminder_title', 'tracker.reminders_channel', 'tracker.reminder_why_title', 'tracker.reminder_why', 'tracker.allow',
   'tracker.missed_title', 'tracker.missed_done', 'tracker.missed_spread', 'tracker.missed_skip', 'tracker.how_many_a_day',
   'tracker.learned_again', 'tracker.unmark_last', 'tracker.open_in_reader', 'tracker.no_date', 'tracker.mazel_tov',
+  // ... a round finished and the next begun, a new cycle (chazara, __tests__/trackerRounds.test.js)
+  'tracker.start_cycle_about',
   'tracker.lost_title', 'tracker.lost_message', 'tracker.change', 'tracker.name_needed', 'tracker.commentary_needed', 'tracker.date_wrong',
   'tracker.file_unknown', 'tracker.file_failed', 'tracker.combine', 'tracker.replace', 'tracker.replace_confirm',
   // ... the pages after a spreadsheet was chosen; a text box's placeholder; the headings of the Excel file

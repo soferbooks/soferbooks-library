@@ -918,8 +918,9 @@ class TextColumn extends React.PureComponent {
     if (this.props.isSheet) {
       return (
         <View>
-          <Text style={[styles.sheetTitle, this.props.theme.text]}><HebrewInEnglishText text={this.props.sheetMeta.title} stylesHe={[styles.heInEn]} stylesEn={[]}/></Text>
-          <Text style={[styles.sheetAuthor, this.props.theme.tertiaryText]}>{this.props.sheetMeta.ownerName}</Text>
+          {this.renderSheetTitle()}
+          {/* (a Chok day: no second line naming Chok again - owner, 2026-12-18: "theres too much in the chok on top. remove the second chok") */}
+          {this.props.sheetMeta.days ? null : <Text style={[styles.sheetAuthor, this.props.theme.tertiaryText]}>{this.props.sheetMeta.ownerName}</Text>}
           {this.renderSheetDays()}
         </View>
       )
@@ -927,23 +928,48 @@ class TextColumn extends React.PureComponent {
     return null;
   }
 
-  // the week's days (Chok LeYisrael: the day page's sheetMeta.days), to open another
+  // The title; on a Chok day, the week before and after as small arrows beside it (owner, 2026-12-18: "have a way to
+  // put next week and last week somewhere that it doesnt take a whole line, maybe buttons without the words")
+  renderSheetTitle = () => {
+    // (a Chok day: the bar above already says Chok LeYisrael - only the parsha and the day here)
+    const text = this.props.sheetMeta.days ? String(this.props.sheetMeta.title || '').replace(/^[^·]*·\s*/, '') : this.props.sheetMeta.title;
+    const title = <Text style={[styles.sheetTitle, this.props.theme.text, dayStyles.title]}><HebrewInEnglishText text={text} stylesHe={[styles.heInEn]} stylesEn={[]}/></Text>;
+    const nav = (this.props.sheetMeta.days && this.props.openSheetDay && this.props.sheetMeta.nav) || null;
+    if (!nav || (!nav.prev && !nav.next)) { return title; }
+    const he = this.props.interfaceLanguage === 'hebrew';
+    const arrow = (ref, glyph, label) => (
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityLabel={label}
+        disabled={!ref}
+        hitSlop={10}
+        onPress={() => this.props.openSheetDay(ref)}
+        style={[dayStyles.arrow, this.props.theme.lighterGreyBorder, ref ? null : dayStyles.off]}
+      >
+        <Text style={[dayStyles.arrowText, this.props.theme.text]}>{glyph}</Text>
+      </TouchableOpacity>
+    );
+    // (the week before on the right, as the days go right to left)
+    return (
+      <View style={dayStyles.titleRow}>
+        {arrow(nav.next, '‹', he ? 'שבוע הבא' : 'Next week')}
+        {title}
+        {arrow(nav.prev, '›', he ? 'שבוע קודם' : 'Last week')}
+      </View>
+    );
+  };
+
+  // the week's days (Chok LeYisrael: the day page's sheetMeta.days), to open another; and today's, when this is not it
   renderSheetDays = () => {
     const days = this.props.sheetMeta && this.props.sheetMeta.days;
     if (!days || !days.length || !this.props.openSheetDay) { return null; }
     const nav = this.props.sheetMeta.nav || {};
     const he = this.props.interfaceLanguage === 'hebrew';
-    const goes = [
-      // (right to left, as the days: the week before on the right)
-      nav.prev && { key: 'prev', ref: nav.prev, label: he ? 'שבוע קודם' : '‹ Last week' },
-      nav.today && { key: 'today', ref: nav.today, label: he ? 'היום' : 'Today' },
-      nav.next && { key: 'next', ref: nav.next, label: he ? 'שבוע הבא' : 'Next week ›' },
-    ].filter(Boolean);
-    const button = (key, onPress, label, active, selected) => (
+    const button = (key, onPress, label, active) => (
       <TouchableOpacity
         key={key}
         accessibilityRole="button"
-        accessibilityState={{ selected: !!selected }}
+        accessibilityState={{ selected: !!active }}
         onPress={onPress}
         style={[styles.choiceButton, styles.boxShadow, this.props.theme.mainTextPanel, this.props.theme.lighterGreyBorder, dayStyles.day, active ? styles.choiceButtonActive : null]}
       >
@@ -951,25 +977,9 @@ class TextColumn extends React.PureComponent {
       </TouchableOpacity>
     );
     return (
-      <View>
-      {goes.length ? (
-        <View style={[dayStyles.row, he ? null : dayStyles.ltr]}>
-          {goes.map(g => button(g.key, () => this.props.openSheetDay(g.ref), g.label, false, false))}
-        </View>
-      ) : null}
       <View style={dayStyles.row}>
-        {days.map(d => (
-          <TouchableOpacity
-            key={d.key}
-            accessibilityRole="button"
-            accessibilityState={{ selected: !!d.active }}
-            onPress={() => { if (!d.active) { this.props.openSheetDay(d.ref); } }}
-            style={[styles.choiceButton, styles.boxShadow, this.props.theme.mainTextPanel, this.props.theme.lighterGreyBorder, dayStyles.day, d.active ? styles.choiceButtonActive : null]}
-          >
-            <Text style={[dayStyles.label, this.props.theme.text, d.active ? dayStyles.activeLabel : null]}>{d.he}</Text>
-          </TouchableOpacity>
-        ))}
-      </View>
+        {days.map(d => button(d.key, () => { if (!d.active) { this.props.openSheetDay(d.ref); } }, d.he, d.active))}
+        {nav.today ? button('today', () => this.props.openSheetDay(nav.today), he ? 'היום' : 'Today', false) : null}
       </View>
     );
   };
@@ -1418,7 +1428,11 @@ module.exports = TextColumn;
 const dayStyles = {
   row: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', marginHorizontal: 12, marginBottom: 14 },
   day: { margin: 4 },
-  ltr: { flexDirection: 'row' },
+  titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginHorizontal: 8 },
+  title: { flexShrink: 1 },
+  arrow: { borderWidth: 1, borderRadius: 18, width: 36, height: 36, alignItems: 'center', justifyContent: 'center', marginHorizontal: 6 },
+  arrowText: { fontSize: 24, lineHeight: 28 },
+  off: { opacity: 0.25 },
   label: { fontFamily: 'FrankSofer', fontSize: 16 },
   activeLabel: { color: '#FFFFFF' },
 };

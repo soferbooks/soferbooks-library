@@ -15,7 +15,9 @@
 //                                track of a commentary alone has no 't'. The first says what is complete.
 //     goal: {when: {h: {d, m}} | {g}} | {pace: n, per: 'day' | 'week'} | null,
 //     yearly, start,             begins again after its day each year; the day this round began
-//     past: [{start, end, done, total, marks}],
+//     past: [{start, end, done, total, marks}],   years (yearly) or cycles (a limud yomi begun again) that ended
+//     rounds: {book: [{end, marks}]},   each sefer's rounds learned before this one (chazara: owner, 2026-12-18)
+//     siyumAfter,                after how many times through a sefer its siyum is (1, or 4 ...; default 1)
 //     memory: {name, h: {d, m}}, remind: {h, m} | null, review: [days] | null,
 //     catchUp, skipped: {day: 1}, refs: {day: [ref]}, archived,
 //     marks: {itemId: {layerId: [{d, via?}]}},   each time it was learned (d null: before, no date)
@@ -403,6 +405,46 @@ export function reviewDue(track, today) {
   });
 }
 
+// ---------- rounds (chazara) ----------
+// Owner, 2026-12-18: "How should chazara work? Some people do the 4x schedule before making a siyum? What about
+// when someone finished like me the chok cycles and is starting it again fresh?" - "Yes, build it": each time
+// through a sefer is a round; its siyum after the first, or after as many as the list says; a limud yomi begun again
+// keeps the cycle that ended.
+
+export const SIYUM_AFTER = [1, 2, 3, 4, 7, 10];
+export const roundsOf = (track, book) => ((track.rounds || {})[book] || []);
+/** The round of the sefer being learned now (1 the first time through) */
+export const roundOf = (track, book) => roundsOf(track, book).length + 1;
+export const siyumAfter = track => Math.max(1, track.siyumAfter || 1);
+
+/** The sefer learned once more from the start: this round's marks kept among its rounds, its boxes empty */
+export function startRound(state, trackId, book, today) {
+  const t = trackOf(state, trackId);
+  if (!t || t.kind === 'yomi') { return state; }
+  const ids = itemsOf(t).filter(i => i.book === book).map(i => i.id);
+  const marks = {};
+  let end = null;
+  for (const id of ids) {
+    if (!t.marks[id]) { continue; }
+    marks[id] = t.marks[id];
+    for (const list of Object.values(t.marks[id])) { for (const m of list) { if (m.d && !(end > m.d)) { end = m.d; } } }
+  }
+  if (!Object.keys(marks).length) { return state; }
+  const left = { ...t.marks };
+  for (const id of ids) { delete left[id]; }
+  const rounds = { ...(t.rounds || {}), [book]: [...roundsOf(t, book), { end: end || today, marks }] };
+  return put(state, { ...t, marks: left, rounds });
+}
+
+/** A limud yomi begun again (a new cycle of Chok LeYisrael ...): the cycle that ended kept, the new one from today */
+export function startCycle(state, trackId, today) {
+  const t = trackOf(state, trackId);
+  if (!t || t.kind !== 'yomi') { return state; }
+  const done = Object.keys(t.marks).filter(d => isDone(t, d)).length;
+  const cycle = { start: t.start, end: addDays(today, -1), done, total: Math.max(done, daysBetween(t.start, today)), marks: t.marks };
+  return put(state, { ...t, past: [...(t.past || []), cycle], marks: {}, skipped: {}, catchUp: 0, start: today });
+}
+
 // ---------- siyumim ----------
 
 /** The sefarim of a track learned whole, and those near it: {finished, near: [{title, left}]} */
@@ -422,7 +464,10 @@ export function newlyFinished(before, after, trackId) {
   const a = trackOf(before, trackId); const b = trackOf(after, trackId);
   if (!a || !b || a.kind === 'yomi') { return { books: [], track: false }; }
   const had = new Set(siyumim(a).finished.map(x => x.book));
-  return { books: siyumim(b).finished.filter(x => !had.has(x.book)), track: progress(a).left > 0 && progress(b).left === 0 };
+  // (each with its round, and whether this is its siyum: the round the list's siyum is after, or a later one)
+  const books = siyumim(b).finished.filter(x => !had.has(x.book))
+    .map(x => ({ ...x, round: roundOf(b, x.book), siyum: roundOf(b, x.book) >= siyumAfter(b) }));
+  return { books, track: progress(a).left > 0 && progress(b).left === 0 };
 }
 
 /**

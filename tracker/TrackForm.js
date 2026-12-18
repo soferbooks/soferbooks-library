@@ -7,7 +7,7 @@ import strings from '../LocalizedStrings';
 import { T, Title, Row, Item, Button, Chip, Choice, Field, Fold, Heading, Stepper, TextLink, Toggle, Wrap, s } from './ui';
 import { HebrewDatePicker, WhenPicker } from './WhenPicker';
 import { bookOf, booksOfGroup, groupOfScope, GROUPS, sectionsOfGroup, shortTitle, UNITS } from './structure';
-import { lostBy, newTrack, REVIEW_AFTER, TEXT } from './model';
+import { lostBy, newTrack, REVIEW_AFTER, SIYUM_AFTER, TEXT } from './model';
 import { SCHEDULES } from './limud';
 import { chokMissingScope } from './chokMissing';
 import { perakimOf, ranges } from './sheets';
@@ -200,6 +200,7 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
   const [yearly, setYearly] = useState(from.yearly);
   const [remind, setRemind] = useState(from.remind);
   const [review, setReview] = useState(from.review);
+  const [after, setAfter] = useState(from.siyumAfter || 1);
   const [memory, setMemory] = useState(from.memory);
   const yomi = from.kind === 'yomi';
   // (sefarim of several kinds, or that are not of the tracker's own groups)
@@ -225,6 +226,7 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
     }
     const fields = {
       name: name.trim(), unit, goal, remind, review,
+      ...(yomi ? {} : { siyumAfter: after }),
       scope: sefarim,
       // (the text, when it is learned, comes first: it says what is complete)
       layers: [...layers.filter(l => l.id === TEXT), ...layers.filter(l => l.id !== TEXT)],
@@ -285,6 +287,13 @@ export const TrackForm = ({ track, draft = {}, today, onSave }) => {
         </>
       )}
       <Fold title={strings.tracker.meforashim} value={layersSay}><Learned group={group || (yomi ? (/Daf/.test(from.yomi) ? 'bavli' : /mishnah/i.test(from.yomi) ? 'mishnah' : null) : groupOfScope(scope))} titles={yomi ? [] : scope.map(x => x.b || x.t).filter(Boolean)} layers={layers} setLayers={setLayers} /></Fold>
+      {/* (chazara: the siyum after one time through each sefer, or more - owner, 2026-12-18) */}
+      {yomi || from.finished ? null : (
+        <Fold title={strings.tracker.siyum_after} value={after > 1 ? strings.formatString(strings.tracker.times_through, { n: after }) : strings.tracker.once_through}>
+          <T quiet style={{ marginBottom: 8 }}>{strings.tracker.siyum_after_about}</T>
+          <Choice value={after} onChange={setAfter} options={SIYUM_AFTER.map(n => ({ value: n, text: n > 1 ? strings.formatString(strings.tracker.times_through, { n }) : strings.tracker.once_through }))} />
+        </Fold>
+      )}
       {yomi ? null : <Fold title={strings.tracker.review} value={review ? '✓' : none}><Toggle text={strings.tracker.review} about={strings.tracker.review_about} value={!!review} onChange={v => setReview(v ? REVIEW_AFTER : null)} /></Fold>}
       <Fold title={strings.tracker.name} value={name || usual}><Field value={name} onChange={setName} placeholder={usual} /></Fold>
       <Fold title={strings.tracker.in_memory} value={memory && memory.name ? memory.name : none}>

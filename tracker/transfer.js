@@ -112,6 +112,8 @@ const joined = (a = [], b = []) => {
 };
 /** Another phone's tracks put with these: the same track has what either learned of it, new ones are added */
 export function mergeTracks(state, incoming) {
+  const joinRounds = (a = {}, b = {}) => Object.fromEntries([...new Set([...Object.keys(a), ...Object.keys(b)])]
+    .map(k => [k, (a[k] || []).length >= (b[k] || []).length ? a[k] : b[k]]));
   const mine = new Map(state.tracks.map(t => [t.id, t]));
   for (const t of incoming) {
     const had = mine.get(t.id);
@@ -124,7 +126,9 @@ export function mergeTracks(state, incoming) {
       for (const [l, list] of Object.entries(layers)) { now[l] = joined(now[l], list); }
       marks[id] = now;
     }
-    mine.set(t.id, { ...had, marks, refs: { ...t.refs, ...had.refs }, skipped: { ...t.skipped, ...had.skipped }, past: had.past.length >= t.past.length ? had.past : t.past });
+    mine.set(t.id, { ...had, marks, refs: { ...t.refs, ...had.refs }, skipped: { ...t.skipped, ...had.skipped }, past: had.past.length >= t.past.length ? had.past : t.past,
+      // (each sefer's earlier rounds: whichever copy has more of them)
+      rounds: joinRounds(had.rounds, t.rounds) });
   }
   return { ...state, tracks: [...mine.values()] };
 }

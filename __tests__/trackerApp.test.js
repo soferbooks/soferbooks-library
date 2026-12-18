@@ -244,7 +244,14 @@ describe('the page', () => {
     await press(inst, 'Beitzah');
     const last = m.itemsOf(t).find(i => i.id === 'Beitzah|c5');
     await press(inst, `Beitzah, ${last.en}`);
-    expect(Alert.alert).toHaveBeenCalledWith('Mazel tov!', 'You finished Beitzah.');
+    expect(Alert.alert).toHaveBeenCalledWith('Mazel tov!', 'You finished Beitzah.', [
+      { text: 'Not Now', style: 'cancel' }, { text: 'Start round 2', onPress: expect.any(Function) }]);
+    // (chazara, owner 2026-12-18: the next round begun - Beitzah's boxes empty, its first round kept)
+    const buttons = Alert.alert.mock.calls.find(c => c[0] === 'Mazel tov!')[2];
+    await act(async () => { await buttons[1].onPress(); });
+    const now = m.trackOf(store.getState(), t.id);
+    expect(m.roundOf(now, 'Beitzah')).toBe(2);
+    expect(m.itemsOf(now).filter(i => i.book === 'Beitzah' && m.isDone(now, i.id))).toEqual([]);
     await act(async () => { inst.unmount(); });
   });
 });
