@@ -931,7 +931,32 @@ class TextColumn extends React.PureComponent {
   renderSheetDays = () => {
     const days = this.props.sheetMeta && this.props.sheetMeta.days;
     if (!days || !days.length || !this.props.openSheetDay) { return null; }
+    const nav = this.props.sheetMeta.nav || {};
+    const he = this.props.interfaceLanguage === 'hebrew';
+    const goes = [
+      // (right to left, as the days: the week before on the right)
+      nav.prev && { key: 'prev', ref: nav.prev, label: he ? 'שבוע קודם' : '‹ Last week' },
+      nav.today && { key: 'today', ref: nav.today, label: he ? 'היום' : 'Today' },
+      nav.next && { key: 'next', ref: nav.next, label: he ? 'שבוע הבא' : 'Next week ›' },
+    ].filter(Boolean);
+    const button = (key, onPress, label, active, selected) => (
+      <TouchableOpacity
+        key={key}
+        accessibilityRole="button"
+        accessibilityState={{ selected: !!selected }}
+        onPress={onPress}
+        style={[styles.choiceButton, styles.boxShadow, this.props.theme.mainTextPanel, this.props.theme.lighterGreyBorder, dayStyles.day, active ? styles.choiceButtonActive : null]}
+      >
+        <Text style={[dayStyles.label, this.props.theme.text, active ? dayStyles.activeLabel : null]}>{label}</Text>
+      </TouchableOpacity>
+    );
     return (
+      <View>
+      {goes.length ? (
+        <View style={[dayStyles.row, he ? null : dayStyles.ltr]}>
+          {goes.map(g => button(g.key, () => this.props.openSheetDay(g.ref), g.label, false, false))}
+        </View>
+      ) : null}
       <View style={dayStyles.row}>
         {days.map(d => (
           <TouchableOpacity
@@ -944,6 +969,7 @@ class TextColumn extends React.PureComponent {
             <Text style={[dayStyles.label, this.props.theme.text, d.active ? dayStyles.activeLabel : null]}>{d.he}</Text>
           </TouchableOpacity>
         ))}
+      </View>
       </View>
     );
   };
@@ -1392,6 +1418,7 @@ module.exports = TextColumn;
 const dayStyles = {
   row: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', marginHorizontal: 12, marginBottom: 14 },
   day: { margin: 4 },
+  ltr: { flexDirection: 'row' },
   label: { fontFamily: 'FrankSofer', fontSize: 16 },
   activeLabel: { color: '#FFFFFF' },
 };

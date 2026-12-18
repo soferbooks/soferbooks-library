@@ -406,7 +406,7 @@ const ListItem = ({
     return parts.join('\n');
   };
   const copyItemText = !loading ? () => Clipboard.setString(itemPlainText()) : null;
-  const onPress = asLink ? () => openLinkActionSheet({
+  const onPress = !loading && lco.readMore ? lco.readMore : asLink ? () => openLinkActionSheet({
     refStr, heRefStr, interfaceLanguage,
     openHere: () => openRefHere(refStr),
     openInNewTab: openRefInNewTab ? () => openRefInNewTab(refStr) : null,

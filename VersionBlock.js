@@ -16,6 +16,7 @@ import {VersionFilter} from "./Filter";
 import {useState} from "react";
 import {iconData} from "./IconData";
 import strings from './LocalizedStrings';
+import { SOFER_ONKELOS } from './offlineOnline';
 
 /**
  * Translates a license name that arrives from the API (e.g. "Public Domain", "CC-BY-SA")
@@ -172,6 +173,10 @@ VersionBlockHeader.propTypes = {
 };
 
 
+// (Sofer's targum_edition.CAL_CREDIT)
+const CAL_CREDIT = 'The bold made with the help of word-pair data from the Comprehensive Aramaic Lexicon (CAL), cal.huc.edu';
+const CAL_URL = 'https://cal.huc.edu';
+
 const VersionMetadata = ({version, showVersionTitle, openUri, greyBackground}) => {
     const {theme} = useGlobalState();
     const textAlign = useTextAlign();
@@ -192,6 +197,10 @@ const VersionMetadata = ({version, showVersionTitle, openUri, greyBackground}) =
                     url={Sefaria.util.getLicenseURL(version.license) || ''}
                     openUri={openUri}
                 />
+            }
+            {version.versionTitle === SOFER_ONKELOS &&
+                // (CAL's condition: "mention prominently that this is a resource from CAL" - owner, 2026-12-17)
+                <Text style={[textStyle, theme.tertiaryText, textAlign]} onPress={() => { openUri(CAL_URL); }}>{CAL_CREDIT}</Text>
             }
             {version.purchaseInformationURL &&
                 <TouchableOpacity onPress={() => { openUri(version.purchaseInformationURL); }}>

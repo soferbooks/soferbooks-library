@@ -32,18 +32,23 @@ const isExtraRef = ref => {
 // The Hebrew edition a book opens in when none was chosen, where the owner prefers another one to
 // Sefaria's default (owner, 2026-11-20: Onkelos is Metsudah's Sifsei Chachomim Chumash, as on
 // Sefaria's sheets, not the Yemenite Taj). Falls back to the default where a section lacks it.
+// First of all Sofer's own Onkelos with the words it adds to the pasuk in bold, where the phone has it (owner,
+// 2026-12-17: "make it the app's default Onkelos"; its bold made with CAL's help - VersionBlock.js, CAL_CREDIT).
+export const SOFER_ONKELOS = 'Sofer Library, additions in bold';
 export const PREFERRED_HEBREW = [
-    { book: /^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$/, version: 'Sifsei Chachomim Chumash, Metsudah Publications, 2009' },
+    { book: /^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$/, versions: [SOFER_ONKELOS, 'Sifsei Chachomim Chumash, Metsudah Publications, 2009'] },
 ];
-// (a book whose preferred edition turned out to be missing: Sefaria's default from then on)
-const _preferredMissing = new Set();
+// (a book's preferred edition that turned out to be missing: the next one, else Sefaria's default, from then on)
+const _preferredMissing = new Set();   // "title|version"
 const titleOfRef = ref => { try { return Sefaria.textTitleForRef(ref); } catch (e) { return null; } };
 export const withPreferredHebrew = (ref, versions) => {
     if (versions && versions.he) { return versions; }
     const title = titleOfRef(ref);
-    const rule = title && !_preferredMissing.has(title) && PREFERRED_HEBREW.find(r => r.book.test(title));
-    return rule ? { ...(versions || {}), he: rule.version } : versions;
+    const rule = title && PREFERRED_HEBREW.find(r => r.book.test(title));
+    const version = rule && rule.versions.find(v => !_preferredMissing.has(`${title}|${v}`));
+    return version ? { ...(versions || {}), he: version } : versions;
 };
+export const _resetPreferredMissing = () => _preferredMissing.clear();
 
 export const loadText = function(ref, context, versions, fallbackOnDefaultVersions=true, failSilently=false) {
     // (Tanach: the shva na and dagesh chazak SoferBooks prints - tanach/shvaNa.js)
@@ -72,11 +77,11 @@ const loadTextPreferred = function(ref, context, versions, fallbackOnDefaultVers
             .then(data => {
                 const missing = data?.textContent?.nonExistantVersions?.he || (context && data?.textContent && !data.textContent.content?.length);
                 if (!missing) { return data; }
-                _preferredMissing.add(titleOfRef(ref));
-                return loadTextAsAsked(ref, context, asked, fallbackOnDefaultVersions, failSilently);
+                _preferredMissing.add(`${titleOfRef(ref)}|${versions.he}`);
+                return loadTextPreferred(ref, context, asked, fallbackOnDefaultVersions, failSilently);
             }, error => {
-                _preferredMissing.add(titleOfRef(ref));
-                return loadTextAsAsked(ref, context, asked, fallbackOnDefaultVersions, failSilently);
+                _preferredMissing.add(`${titleOfRef(ref)}|${versions.he}`);
+                return loadTextPreferred(ref, context, asked, fallbackOnDefaultVersions, failSilently);
             });
     }
     return loadTextAsAsked(ref, context, versions, fallbackOnDefaultVersions, failSilently);

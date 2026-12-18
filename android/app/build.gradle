@@ -171,3 +171,13 @@ dependencies {
 }
 
 // No Firebase (google-services / Crashlytics) in SoferBooks Library.
+
+// Sofer's fonts, the current ones, before every build (owner, 2026-12-17: "Fonts: always the latest, with no
+// special command"): scripts/refresh-fonts.py copies them in from SoferShared\fonts with the app's own steps run on
+// them. Without SoferShared (GitHub) it does nothing and the committed copies are used.
+tasks.register("refreshSoferFonts", Exec) {
+    workingDir rootProject.projectDir.parentFile
+    commandLine((System.getProperty("os.name").toLowerCase().contains("windows") ? "python" : "python3"), "scripts/refresh-fonts.py")
+    ignoreExitValue false
+}
+preBuild.dependsOn("refreshSoferFonts")

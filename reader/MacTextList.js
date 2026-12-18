@@ -496,7 +496,9 @@ const MacTextList = ({
         Clipboard.setString(parts.join('\n'));
       } : null;
 
-      if (asLink) {
+      if (!loading && lco.readMore) {
+        lco.readMore();   // (a long comment cut short: the whole of it in its place)
+      } else if (asLink) {
         openLinkActionSheet({
           refStr: item.ref,
           heRefStr: item.heRef,

@@ -120,6 +120,9 @@ import { launchAction, loadLastActive, saveLastActive } from "./reader/launchRes
 import SplitTabPane from "./reader/SplitTabPane";
 import { makeScheduleSequence, sequenceAt, currentReading, hasSequence, isBounded, boundedNeighbours, readingIndexOf, isLastReading } from "./learningSchedules/scheduleSequence";
 import { HE_TITLE as CHOK_HE_TITLE } from "./extras/chok";
+import { chokSheetCalendarItem } from "./learningSchedules/chokSheet";
+import { PARSHIOT_HE as CHOK_PARSHIOT_HE } from "./learningSchedules/chokDay";
+import { isDiaspora } from "./learningSchedules/calendarLocation";
 import { isChokSheetRef, chokItemRefs, keysOfChokRef, chokSheetRef, chokRows, chokTitles, WEEK_DAY_KEYS as CHOK_WEEK_DAY_KEYS, parseKey as parseChokKey } from "./learningSchedules/chokSheet";
 import { SCHEDULE_TITLE as CHOK_SCHEDULE_TITLE, DAYS as CHOK_DAYS, THURSDAY_NIGHT as CHOK_THURSDAY_NIGHT } from "./learningSchedules/chokDay";
 import { loadText as loadTextOfRef, loadRelated as loadRelatedOfRef } from "./offlineOnline";
@@ -1353,6 +1356,16 @@ class ReaderApp extends React.PureComponent {
   };
 
   loadRelatedSheet = (sheet) => {
+    // (Chok LeYisrael's day page is a sheet of the app's own, with no sources: going back to it crashed the
+    //  app - "Cannot read property 'filter' of undefined"; its passages' connections as when it was opened)
+    if (sheet && sheet.chok) {
+      const rows = Array.isArray(this.state.data) && Array.isArray(this.state.data[0]) ? this.state.data[0] : null;
+      if (rows && isChokSheetRef(this.state.textReference)) {
+        this._loadChokRelated(this.state.textReference, rows, this._loadToken).catch(e => console.log('Chok LeYisrael: links', e));
+      }
+      return;
+    }
+    if (!sheet || !Array.isArray(sheet.sources)) { return; }
     const sourceRefs = sheet.sources.filter(source => 'ref' in source).map(source => source.ref);
     Sefaria.util.procedural_promise_on_array(sourceRefs, async (ref, isSheet) => {
       if (!this.state.sheet || this.state.sheet.id !== sheet.id || !!this.state.menuOpen) {
@@ -2246,6 +2259,17 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
   onLinkLoad = (pos, data) => {
     // truncate data if it's crazy long (e.g. Smag)
     const cutoffLen = 3500;
+    if (data.en.length > cutoffLen || data.he.length > cutoffLen) {
+      // (its "Tap to read more" tapped: the whole comment shown in its place - owner, 2026-12-18: "when the app
+      //  says Press here in a long commentary, it should actually open there")
+      const full = { ...data };
+      data.readMore = () => this.setState(prevState => {
+        if (prevState.linkContents[pos] !== data) { return null; }
+        const newLinkContents = [...prevState.linkContents];
+        newLinkContents[pos] = full;
+        return { linkContents: newLinkContents };
+      });
+    }
     if (data.en.length > cutoffLen) {
       let spaceInd = data.en.indexOf(' ', cutoffLen);
       if (spaceInd === -1) { spaceInd = cutoffLen; }
@@ -3129,6 +3153,24 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     return starts.size ? ref => starts.get(ref) || null : null;
   };
 
+  /** The page's way to the week before, the week after and today: {prev, next, today} (refs; null where there is none) */
+  _chokNav = (keys, first) => {
+    const parshiot = keys.map(k => parseChokKey(k)).filter(Boolean).map(k => k.parshaHe);
+    const at = (p, by) => { const i = CHOK_PARSHIOT_HE.indexOf(p); return i < 0 ? null : CHOK_PARSHIOT_HE[i + by] || null; };
+    const before = at(parshiot[0], -1);
+    const after = at(parshiot[parshiot.length - 1], 1);
+    let today = null;
+    try {
+      const item = chokSheetCalendarItem(new Date(), { israel: !isDiaspora(this.props.calendarLocation) });
+      today = item && item.refs[0] !== chokSheetRef(keys) ? item.refs[0] : null;
+    } catch (e) { today = null; }
+    return {
+      prev: before ? chokSheetRef(`${before}|${first.dayKey}`) : null,
+      next: after ? chokSheetRef(`${after}|${first.dayKey}`) : null,
+      today,
+    };
+  };
+
   /** The day's page shown with `rows` (all the day's, or its first part while the rest is read) */
   _showChokRows = (ref, keys, titles, rows, loadToken, skipSections) => {
     // the week's days, to pick another (Thursday night - ליל שישי - among them)
@@ -3140,10 +3182,13 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
       active: k === first.dayKey,
     })) : [];
     const sheet = { id: 'chok', chok: true, title: titles.he, ownerName: '' };
+    // (and the week before, the week after and today's day, one tap each - owner, 2026-12-18: "Easily switch weeks
+    //  in chok on app. I had last Fridays eve opened, I wanted to one click today")
+    const nav = first ? this._chokNav(keys, first) : null;
     Sefaria.links.reset();
     this.setState({
       sheet,
-      sheetMeta: { sheetID: 'chok', title: titles.he, ownerName: 'Sefaria · חק לישראל', days: week },
+      sheetMeta: { sheetID: 'chok', title: titles.he, ownerName: 'Sefaria · חק לישראל', days: week, nav },
       data: [rows],
       relatedBySectionRef: { [ref]: {} },
       textReference: ref,
