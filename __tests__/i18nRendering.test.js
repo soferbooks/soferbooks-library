@@ -67,6 +67,7 @@ import ScheduleSequenceBar from '../learningSchedules/ScheduleSequenceBar';
 import ScheduleEndMarker from '../learningSchedules/ScheduleEndMarker';
 import SplitTabPane from '../reader/SplitTabPane';
 import EditionNote from '../reader/EditionNote';
+import BetaNote, { explainBeta } from '../reader/BetaNote';
 import ReaderAppContext from '../context';
 import NetInfo from '@react-native-community/netinfo';
 
@@ -1587,6 +1588,20 @@ describe('Edition note', () => {
 
   test('another kind of section says so in both languages', () => {
     expectScreenLocalizes(build(false), ['reader.edition_note_section']);
+  });
+});
+
+describe('The "Beta" label of SoferBooks\' own OCR editions', () => {
+  test('says so in both languages', () => {
+    expectScreenLocalizes(() => (
+      <BetaNote theme={{}} interfaceLanguage={strings.getLanguage() === 'he' ? 'hebrew' : 'english'} />
+    ), ['beta.label', 'beta.invite']);
+  });
+
+  test('and what it means, with Report a mistake', async () => {
+    jest.spyOn(Alert, 'alert').mockImplementation(noop);
+    await expectAlertLocalizes(() => explainBeta(noop), ['beta.label', 'beta.about', 'beta.report', 'common.cancel']);
+    Alert.alert.mockRestore();
   });
 });
 

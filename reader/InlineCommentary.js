@@ -18,6 +18,8 @@ import { boldDibbur, stripLeadingVerseMarker, plainWithBold, boldRuns, isComment
 import { withQuotesBold } from './quoteBold';
 import { useQuotesBold, useQuoteBasesVersion } from './quoteBoldPrefs';
 import { commentaryTitles } from '../extras/links';
+import { isBeta } from '../extras';
+import BetaNote from './BetaNote';
 
 // ref -> {he, en}; shared by every segment so scrolling back does not reload.
 const _cache = new Map();
@@ -168,7 +170,7 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     const plainBold = ((sourceUsesExplicitBold && !t.hasExplicitBold) || ownBold) && t.hePlainText != null;
     let activeT = plainBold ? { ...t, heText: t.hePlainText, heDibburBold: t.hePlainBold } : t;
     // (a commentary's comment: the words it quotes from the passage in bold too - Settings' "Words quoted
-    //  from the text", bold until changed; reader/quoteBold.js, from the text the reader has now)
+    //  from the text", plain until turned on; reader/quoteBold.js, from the text the reader has now)
     if (dibbur && quotesBold) {
       const html = plainBold ? t.heCleanHtml : t.heDibburHtml;
       const link = (links || []).find(l => l && l.sourceRef === (items[i] && items[i].ref));
@@ -200,6 +202,9 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     // (a comment tapped: Copy and Report Error on that comment - owner, 2026-11-27: "have a report
     //  error on commentary button when someone has commentary showing inline")
     const ref = items[i] && items[i].ref;
+    // (SoferBooks' own OCR editions: "Beta" under the last of the passage's comments of each)
+    const beta = parts.length > start && ref ? betaTitle(ref) : null;
+    const nextRef = items[i + 1] && items[i + 1].ref;
     if (onReport && ref && parts.length > start) {
       const shown = [he && (Sefaria.util.htmlToTextCanonical(he) || ''), en && (Sefaria.util.htmlToTextCanonical(en) || '')]
         .filter(Boolean).join('\n');
@@ -211,6 +216,10 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
           {own}
         </TouchableOpacity>
       );
+    }
+    if (beta && !(nextRef && betaTitle(nextRef) === beta)) {
+      parts.push(<BetaNote key={`beta${i}`} short theme={theme} interfaceLanguage={interfaceLanguage}
+        style={textLanguage === 'english' ? null : localStyles.betaHe} onReport={onReport ? () => onReport(ref, '') : null} />);
     }
   });
   if (!parts.length) { return null; }
@@ -235,6 +244,12 @@ InlineCommentary.propTypes = {
   onReport:  PropTypes.func,   // (ref, text): Report Error on a comment, offered when it is tapped
 };
 
+/** The book a ref is of, when it is one of SoferBooks' beta editions (reader/BetaNote.js) */
+const betaTitle = ref => {
+  const title = Sefaria.textTitleForRef(ref);
+  return isBeta(title) ? title : null;
+};
+
 /** Is an item under the passage a commentary's comment? (its link's category, else its book) */
 const isCommentaryItem = (ref, links) => {
   const link = (links || []).find(l => l && l.sourceRef === ref);
@@ -243,6 +258,7 @@ const isCommentaryItem = (ref, links) => {
 
 const localStyles = StyleSheet.create({
   bold: { fontWeight: 'bold' },
+  betaHe: { alignSelf: 'flex-end' },
   label: { fontWeight: 'bold', fontSize: 13 },
   // (no line between the passage and the commentary under it: owner, 2026-12-09 "Remove line in between the
   //  main text and inline commentary")

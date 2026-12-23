@@ -24,6 +24,7 @@ import {
   stripLeadingVerseMarker,
 } from './dibbur';
 import { commentaryTitles } from '../extras/links';
+import { isBeta } from '../extras';
 import { refHasSectionKeys } from '../extras/schema7';
 import { editionNotesFor, editionNoteText, sectionsAreChapters } from './editionNotes';
 import { itemsForSource } from './inlineCommentaryPrefs';
@@ -196,6 +197,9 @@ export function buildMacSectionsPayload({
     const headerCls = (isMenuHeb || keyed) ? 'sec-header-text sec-header-he' : 'sec-header-text';
 
     let headerHtml = `<div class="sec-header"><div class="sec-header-inner"><span class="${headerCls}">${escapeHtml(headerTitle)}</span></div></div>`;
+    if (isBeta(textTitle)) {
+      headerHtml += `<div class="edition-note ${isIntHeb ? 'rtl-dir' : 'ltr-dir'}"><b>${escapeHtml(strings.beta.label)}</b> · ${escapeHtml(strings.beta.about)}</div>`;
+    }
     if (readingEditions) {
       const notes = editionNotesFor(sectionRef, readingEditions, textLanguage);
       if (notes.length) {

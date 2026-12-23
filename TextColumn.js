@@ -31,6 +31,8 @@ import { stringPair } from './LocalizedStrings';
 import ScheduleEndMarker from './learningSchedules/ScheduleEndMarker';
 import { SeferEnd } from './tracker/SeferEnd';
 import EditionNote from './reader/EditionNote';
+import BetaNote from './reader/BetaNote';
+import { isBeta } from './extras';
 import { editionNotesFor, editionNotesKey, sectionsAreChapters } from './reader/editionNotes';
 import isMac from './isMac';
 import MacTextColumn from './reader/MacTextColumn';
@@ -885,10 +887,14 @@ class TextColumn extends React.PureComponent {
         outerStyle={styles.sectionHeaderBorder}
       />
     );
-    if (!section.editionNotes || !section.editionNotes.length) { return header; }
+    // (SoferBooks' own OCR editions: "Beta", and the way to correct them - reader/BetaNote.js)
+    const beta = isBeta(props.textTitle);
+    if (!beta && (!section.editionNotes || !section.editionNotes.length)) { return header; }
     return (
       <View>
         {header}
+        {beta ? <BetaNote theme={props.theme} interfaceLanguage={props.interfaceLanguage}
+          onReport={props.reportCommentaryError ? () => props.reportCommentaryError(section.ref, '') : null} /> : null}
         <EditionNote
           notes={section.editionNotes}
           interfaceLanguage={props.interfaceLanguage}

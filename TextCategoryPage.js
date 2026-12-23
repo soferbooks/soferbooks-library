@@ -136,7 +136,12 @@ class DisplayTocItem {
             // can be read (it has no online reader). Not which library it came from (owner, 2026-11-21:
             // "why do we need to mark where it came from?" - the book's contents page says so)
             const own = extras.descriptionOf ? extras.descriptionOf(tocItem.title) : {};
-            const desc = either({ en: tocItem.enShortDesc || own.en, he: tocItem.heShortDesc || own.he });
+            let desc = either({ en: tocItem.enShortDesc || own.en, he: tocItem.heShortDesc || own.he });
+            // (SoferBooks' own OCR editions: reader/BetaNote.js)
+            if (extras.isBeta && extras.isBeta(tocItem.title)) {
+                const label = (text, lang) => [strings.getString('beta.label', lang), text].filter(Boolean).join(' · ');
+                desc = { en: label(desc.en, 'en'), he: label(desc.he, 'he') };
+            }
             if (extras.isDownloaded(tocItem.title)) { return desc; }
             const badge = lang => strings.getString('extras.download_to_read_badge', lang);
             const withBadge = (text, lang) => (text ? `${text} · ${badge(lang)}` : badge(lang));

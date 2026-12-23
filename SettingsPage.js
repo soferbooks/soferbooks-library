@@ -342,7 +342,8 @@ const keepScreenOnLabels = () => ({
 });
 /**
  * "Words quoted from the text: Bold / Plain" - a commentary's quotes of the main text in bold
- * (reader/quoteBold.js; owner, 2026-12-06), as on the website. Bold until changed.
+ * (reader/quoteBold.js; owner, 2026-12-06), as on the website. Plain until changed
+ * (owner, 2026-12-22); turned on, Sofer's stored ones are downloaded (packs.js).
  */
 export const QuoteBoldSetting = ({ langStyle }) => {
   const globalState = useContext(GlobalStateContext);
@@ -353,7 +354,10 @@ export const QuoteBoldSetting = ({ langStyle }) => {
       <Text style={[langStyle, styles.settingsSectionHeader, theme.tertiaryText]}>{strings.settings.quotes_bold}</Text>
       <ButtonToggleSet
         options={[
-          { name: 'bold', text: strings.settings.quotes_bold_on, onPress: () => setQuotesBold(true) },
+          { name: 'bold', text: strings.settings.quotes_bold_on, onPress: () => {
+            setQuotesBold(true);
+            syncSoferBooksPacks(globalState.downloadNetworkSetting, { smallOnly: true }).catch(() => {});
+          } },
           { name: 'plain', text: strings.settings.quotes_bold_off, onPress: () => setQuotesBold(false) },
         ]}
         lang={globalState.interfaceLanguage}

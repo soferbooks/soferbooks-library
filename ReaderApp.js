@@ -3571,6 +3571,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
             currentHeRef={this.state.heRef}
             close={this.manageBackMain}
             openRef={this.openRefTOC}
+            reportError={this.reportCommentaryError}
             openUri={this.openUri}/>);
         break;
       case ("search"):

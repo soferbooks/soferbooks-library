@@ -26,7 +26,7 @@ const apply = (units, n, comments, { tanach = false, sec = tanach ? 'Genesis 1' 
   return comments.map((c, i) => withQuotesBold(boldDibbur(c), `${sec}:${n}`, `${commentary} on ${sec}:${n}:${i + 1}`));
 };
 
-beforeEach(() => _resetQuoteBoldForTests());
+beforeEach(() => { _resetQuoteBoldForTests(); setQuotesBold(true); });   // (off until the reader turns it on)
 
 test('a quote of its passage is bold, the dibbur hamaschil bold as before', () => {
   const [html] = apply(TEXT, 3, ['ויקרא. פירוש שקרא שמו כמו שכתוב לאור יום ולחשך קרא לילה וכך הוא.']);

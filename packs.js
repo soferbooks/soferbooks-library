@@ -15,7 +15,7 @@
  *   quote_bold.shelves[shelf]    quote-bold-<shelf>.zip -> library/_quotebold/<Title>.json: the words
  *                                of the text each comment explains, as Sofer worked them out
  *                                (reader/storedQuoteBold.js); only the shelves of commentaries
- *                                on the phone
+ *                                on the phone, and only when the reader turned them on
  *   sofer_editions               sofer-editions.zip -> library/_sofer_editions/<Title>/: Sofer's own editions of
  *                                Sefaria's books (the bold Onkelos, Shekalim's English ...; soferEditions.js); while
  *                                one of its books is on the phone
@@ -35,6 +35,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {releasesBaseUrl} from './sources';
 import {CORRECTIONS_DIR, clearCorrectionsCache} from './corrections';
 import {QUOTEBOLD_DIR, clearStoredQuoteBold} from './reader/storedQuoteBold';
+import {loadQuotesBold} from './reader/quoteBoldPrefs';
 import {EDITIONS_DIR, clearSoferEditions} from './soferEditions';
 import {rememberReleaseTags} from './releaseTags';
 import {clearOfflineSearchCache} from './offlineSearch';
@@ -296,6 +297,12 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl(), 
   const plan = planPacks(manifest, selected, state, await presentOnDisk(manifest));
   // (smallOnly: an update check by itself - the small files only, the search files when the reader asks)
   if (!searchOn || smallOnly) { plan.shards = []; plan.indexes = []; plan.removeIndexes = []; }
+  // (the bold quotes off - reader/quoteBoldPrefs.js: none downloaded; what is on the phone stays for when it is on)
+  if (!(await loadQuotesBold())) {
+    plan.quoteBold = [];
+    plan.removeQuoteBold = [];
+    plan.keep.quoteBold = {...(state.quoteBold || {})};
+  }
   const assetBase = assetBaseUrl(base, manifest);
   const next = {
     tag: manifest.tag,

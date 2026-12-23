@@ -21,6 +21,8 @@ import { boldDibbur, stripLeadingVerseMarker, isCommentaryBook, isCommentaryCate
 import { withQuotesBold } from './reader/quoteBold';
 import { useQuotesBold, useQuoteBasesVersion } from './reader/quoteBoldPrefs';
 import { commentaryTitles } from './extras/links';
+import { isBeta } from './extras';
+import BetaNote from './reader/BetaNote';
 import { RenderHTML } from 'react-native-render-html';
 import strings from './LocalizedStrings';
 import styles, { SCROLL_PADDING_BOTTOM_FRACTION, makeScrollViewLayoutHandler } from './Styles.js';
@@ -423,8 +425,8 @@ const ListItem = ({
   if (!loading && isCommentaryItem(category, refStr)) {
     const cleaned = stripLeadingVerseMarker(lco.he);
     heHtml = noAutoDibbur ? cleaned : boldDibbur(cleaned);
-    // (and the words it quotes from the passage: Settings' "Words quoted from the text", bold until
-    //  changed - reader/quoteBold.js, worked out now from the text the reader has; after the dibbur,
+    // (and the words it quotes from the passage: Settings' "Words quoted from the text", plain until
+    //  turned on - reader/quoteBold.js, worked out now from the text the reader has; after the dibbur,
     //  which is then left as it is)
     if (quotesBold && anchorRef) { heHtml = withQuotesBold(heHtml, anchorRef, refStr, lco.he); }
   }
@@ -496,10 +498,14 @@ const ListItem = ({
   const isHeb = Sefaria.util.get_menu_language(interfaceLanguage, textLanguage) == "hebrew";
   const refTitleStyle = isHeb ? styles.he : styles.en;
   const tempRefStr = isHeb ? heRefStr : refStr;
+  // (SoferBooks' own OCR editions: reader/BetaNote.js)
+  const beta = !loading && isBeta(Sefaria.textTitleForRef(refStr));
   return (
     <TouchableOpacity style={[styles.textListItem, theme.searchTextResult]} onPress={onPress} onLongPress={onLongPress} delayPressIn={200}>
       {displayRef ? null : <Text style={[refTitleStyle, styles.textListCitation, theme.textListCitation]}>{tempRefStr}</Text>}
       {textViews}
+      {beta ? <BetaNote short theme={theme} interfaceLanguage={interfaceLanguage} style={isHeb ? { alignSelf: 'flex-end' } : null}
+        onReport={reportError ? () => reportError(refStr, itemPlainText()) : null} /> : null}
     </TouchableOpacity>
   );
 }

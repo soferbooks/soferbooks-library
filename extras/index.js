@@ -93,6 +93,8 @@ const notify = () => listeners.forEach(fn => { try { fn(); } catch (e) { console
 
 export const isExtraTitle = title => !!title && title in books;
 export const extraBook = title => books[title] || null;
+/** SoferBooks' own edition read by OCR, not yet corrected: shown with a "Beta" label (reader/BetaNote.js) */
+export const isBeta = title => !!(isExtraTitle(title) && books[title].beta);
 export const isDownloaded = title => !!title && title in state.installed;
 
 // ---------------------------------------------------------------- what a book is about

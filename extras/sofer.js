@@ -93,6 +93,8 @@ export function entryFor(b) {
   if (b.base_text_titles) { entry.base_text_titles = b.base_text_titles; }
   // (a book numbered otherwise than Sefaria's copy - the Tur by se'if: Sefaria's links into it are dropped,
   //  its own stand instead - extras/links.js withExtraLinks)
+  // (read from an old print by OCR: shown with a "Beta" label - reader/BetaNote.js)
+  if (b.beta === true) { entry.beta = true; }
   if (b.ownLinksOnly === true) { entry.ownLinksOnly = true; }
   // (what the book is about, shown under its name in the library's lists - when the catalogue has it)
   for (const k of ['enShortDesc', 'heShortDesc']) {
@@ -152,7 +154,10 @@ export function parseCatalog(text) {
     throw new Error('sofer library: not a catalogue this app reads');
   }
   lastBundle = catalog.bundle && catalog.bundle.file ? catalog.bundle : null;
-  const books = catalog.books.map(entryFor).filter(Boolean);
+  // betaBooks: SoferBooks' own OCR editions, in a list of their own so that an app from before the "Beta" label
+  // (1.0.4 and earlier, which reads only `books`) never shows one without it (owner, 2026-12-19)
+  const beta = (Array.isArray(catalog.betaBooks) ? catalog.betaBooks : []).map(b => entryFor({...b, beta: true}));
+  const books = catalog.books.map(entryFor).concat(beta).filter(Boolean);
   const have = new Set(books.map(b => b.title));
   return books.concat(APP_BOOKS.filter(b => !have.has(b.title)).map(b => ({...b})));
 }

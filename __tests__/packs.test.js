@@ -5,6 +5,7 @@
  * Zips are simulated: a "zip" here is a JSON object {path inside the zip: content}, and
  * the react-native-zip-archive mock writes its entries into the in-memory file system.
  */
+import { setQuotesBold } from '../reader/quoteBoldPrefs';
 import * as FileSystem from 'expo-file-system/legacy';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {unzip} from 'react-native-zip-archive';
@@ -262,6 +263,7 @@ test('removeHiddenSearchFiles deletes only hidden books', async () => {
 // Sofer's stored bold quotes (owner, 2026-12-08): one asset per shelf, only the shelves of the
 // commentaries on the phone (Sofer's docs/STORED_QUOTE_BOLD.md)
 describe('the stored bold quotes', () => {
+  beforeEach(() => setQuotesBold(true));
   const withQb = () => manifest({quote_bold: {code: 'abc', books: 2, comments: 3, shelves: {
     tanakh: asset('quote-bold-tanakh.zip', 'q1', {titles: ['Rashi on Genesis', 'Ramban on Genesis']}),
     talmud: asset('quote-bold-talmud.zip', 'q2', {titles: ['Rashi on Bava Metzia', 'Tosafot on Bava Metzia']}),
@@ -299,6 +301,23 @@ describe('the stored bold quotes', () => {
     plan = planPacks(manifest({quote_bold: null}), [], state, none);
     expect(plan.quoteBold).toEqual([]);
     expect(plan.removeQuoteBold).toEqual(['Rashi on Genesis', 'Ramban on Genesis']);
+  });
+
+  test('the bold quotes off (as until the reader turns them on): none downloaded, what is there kept; on: downloaded', async () => {
+    serveQb(withQb());
+    await FileSystem.writeAsStringAsync('library/Rashi on Genesis.zip', 'zip');
+    setQuotesBold(false);
+    let result = await syncPacks([], {base: BASE});
+    expect(result.downloaded.filter(n => n.startsWith('quote-bold'))).toEqual([]);
+    expect(await exists('library/_quotebold/Rashi on Genesis.json')).toBe(false);
+    setQuotesBold(true);
+    result = await syncPacks([], {base: BASE, smallOnly: true});
+    expect(result.downloaded).toContain('quote-bold-tanakh.zip');
+    const had = (await loadPackState()).quoteBold;
+    setQuotesBold(false);
+    await syncPacks([], {base: BASE});
+    expect(await exists('library/_quotebold/Rashi on Genesis.json')).toBe(true);
+    expect((await loadPackState()).quoteBold).toEqual(had);
   });
 
   test('installed into library/_quotebold, only the shelves wanted, and once', async () => {

@@ -29,6 +29,7 @@ import strings from './LocalizedStrings';
 import iPad from './isIPad';
 import { useGlobalState } from './Hooks.js';
 import PrintCopyLink from './PrintCopyLink';
+import BetaNote from './reader/BetaNote';
 import {ErrorBoundary} from "react-error-boundary";
 
 // a title with brackets, "ארחות חיים (כתר ראש)", is matched as it is
@@ -71,6 +72,7 @@ const ReaderTextTableOfContents = ({
   close,
   openUri,
   textUnavailableAlert,
+  reportError,
 }) => {
   // The Table of Contents for a single Text
   const { theme, interfaceLanguage, menuLanguage } = useGlobalState();
@@ -121,6 +123,9 @@ const ReaderTextTableOfContents = ({
               openUri={openUri}
             />
 
+            { extras.isBeta(title) ? <BetaNote theme={theme} interfaceLanguage={interfaceLanguage} style={{marginTop: 10}}
+              onReport={reportError ? () => reportError(currentRef || title, '') : null} /> : null }
+
             { extras.isDownloaded(title) ? <ExtraBookInfo textToc={textToc} /> : null }
 
             <PrintCopyLink title={title} heTitle={heTitle} currentRef={currentRef} />
@@ -166,6 +171,7 @@ ReaderTextTableOfContents.propTypes = {
   close:          PropTypes.func.isRequired,
   openUri:        PropTypes.func.isRequired,
   textUnavailableAlert: PropTypes.func.isRequired,
+  reportError:    PropTypes.func,   // (ref, text): a mistake in a Beta book
 };
 
 /**

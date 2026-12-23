@@ -68,5 +68,5 @@ export function correctionEmail({ ref, text, url, version, platform }) {
     parts.push(`Version: ${version.versionTitle}`);
   }
   parts.push('Describe the error:');
-  return { to, subject, body: parts.join('\n\n'), source };
+  return { to, subject, body: parts.filter(Boolean).join('\n\n'), source };
 }
