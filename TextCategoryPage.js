@@ -16,6 +16,16 @@ import strings, {stringPair} from "./LocalizedStrings";
 import * as extras from "./extras";
 import {chronological, hasOrder, setChronological, useChronological} from "./bookOrder";
 
+// the tab for what is in the Talmud or the Tosefta beside the two its tabs name: the other libraries'
+// shelves and sefarim there (Dicta's, Otzaria's, Chashukei Chemed ...) could not be reached by browsing
+export const MORE = '*';
+const TABS = { "Talmud": ["Bavli", "Yerushalmi"], "Tosefta": ["Vilna Edition", "Lieberman Edition"] };
+const isTab = categories => categories.length === 2 && !!TABS[categories[0]]
+    && (categories[1] === MORE || TABS[categories[0]].includes(categories[1]));
+const withoutMore = categories => categories.filter(c => c !== MORE);
+const moreOf = category => (Sefaria.tocItemsByCategories([category]) || [])
+    .filter(x => !x.hidden && !TABS[category].includes(x.category));
+
 /**
  * Return modified categories for cases with category toggles
  * @param categories
@@ -30,7 +40,7 @@ const getDisplayCategories = (categories) => {
 };
 
 export const getCategoryTitle = (displayCategories) => {
-    if ((displayCategories[0] === "Talmud" || displayCategories[0] === "Tosefta") && displayCategories.length === 2) {
+    if (isTab(displayCategories)) {
         const tocItem = Sefaria.tocObjectByCategories([displayCategories[0]]);
         return {
             en: tocItem.category.toUpperCase(),
@@ -55,8 +65,8 @@ export const getCategoryTitle = (displayCategories) => {
 }
 
 const getCategoryDescription = categories => {
-    const aboutCategories = categories[0] === "Talmud" && categories.length === 2 ?
-        ["Talmud"] : categories;
+    const aboutCategories = (categories[0] === "Talmud" && isTab(categories)) || categories[1] === MORE ?
+        [categories[0]] : categories;
     const tocItem = Sefaria.tocObjectByCategories(aboutCategories);
     return {
         en: tocItem.enDesc,
@@ -167,14 +177,14 @@ class DisplayTocItem {
 
 const getDisplayTocItems = (displayCategories, nestLevel, contentLang, page) => {
     const displayTocItems = [];
-    const contents = Sefaria.tocItemsByCategories(displayCategories);
+    const contents = displayCategories[1] === MORE ? moreOf(displayCategories[0]) : Sefaria.tocItemsByCategories(displayCategories);
     page.canOrder = page.canOrder || hasOrder(contents);
     const sortedContents = page.chrono ? chronological(contents) : contentLang === "hebrew" ? hebrewContentSort(contents) : contents;
 
     for (const tocItem of sortedContents) {
         if (tocItem.hidden) { continue; }
         if (tocItem.category) {
-            const newCats = displayCategories.concat(tocItem.category);
+            const newCats = withoutMore(displayCategories).concat(tocItem.category);
             // Category
             if (tocItem.isPrimary || nestLevel > 0) {
                 // There's just one text in this category, render the text.
@@ -247,19 +257,25 @@ const getSubCategoryToggle = categories => {
     const toggleEnableMap = {
         "Talmud": {
             categoryPathDepth: 2,
-            subCategories: ["Bavli", "Yerushalmi"],
+            subCategories: TABS["Talmud"],
             subCategoriesDisplay: [stringPair('nav.talmud_bavli'), stringPair('nav.talmud_yerushalmi')]
         },
         "Tosefta": {
             categoryPathDepth: 2,
-            subCategories: ["Vilna Edition", "Lieberman Edition"],
+            subCategories: TABS["Tosefta"],
             subCategoriesDisplay: [stringPair('nav.tosefta_vilna'), stringPair('nav.tosefta_lieberman')]
         },
     };
     if (!categories.length || !(categories[0] in toggleEnableMap) || categories.length !== toggleEnableMap[categories[0]]["categoryPathDepth"]) {
         return null;
     }
-    return toggleEnableMap[categories[0]];
+    const toggle = toggleEnableMap[categories[0]];
+    if (!moreOf(categories[0]).length) { return toggle; }
+    return {
+        ...toggle,
+        subCategories: [...toggle.subCategories, MORE],
+        subCategoriesDisplay: [...toggle.subCategoriesDisplay, stringPair('nav.more')],
+    };
 };
 
 /** Alphabetical, or by when their authors lived (bookOrder.js) */
@@ -280,7 +296,7 @@ export const SubCategoryToggle = ({displayCategories, setCategories}) => {
     const options = toggleData["subCategories"].map((element, index) => {
         const toggleFunc = () => setCategories([displayCategories[0], element]); //this may need some adjustment if there ever was another toggle not at dpeth 2
         const toggleTitle = toggleData["subCategoriesDisplay"][index];
-        const active = displayCategories[1] === element;
+        const active = displayCategories[1] === element || (element === MORE && !isTab(displayCategories));
         return(
             <SefariaPressable onPress={toggleFunc} key={toggleTitle.en} extraStyles={[{borderBottomWidth: active ? 2 : 0, marginBottom: 17, marginRight: 10}, theme.borderDarker]}>
                 <ContentTextWithFallback {...toggleTitle} extraStyles={[{textTransform: "uppercase"}, active ? theme.text : theme.tertiaryText]}/>

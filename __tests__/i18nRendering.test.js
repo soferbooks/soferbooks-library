@@ -1650,6 +1650,14 @@ describe('Text category page', () => {
       ['nav.talmud_bavli', 'nav.talmud_yerushalmi']);
   });
 
+  test('the tab for what is in the Talmud beside the two', () => {
+    const was = Sefaria.tocItemsByCategories;
+    Sefaria.tocItemsByCategories = jest.fn(cats => (cats.length === 1 ? [{ category: 'Otzaria', heCategory: 'אוצריא', contents: [] }] : []));
+    try {
+      expectScreenLocalizes(wrapInRenderLanguage(TextCategoryPage, categoryProps(['Talmud'])), ['nav.more']);
+    } finally { Sefaria.tocItemsByCategories = was; }
+  });
+
   test('Tosefta names its two editions in both languages', () => {
     // Talmud is in the shared `Sefaria.toc` fixture above and Tosefta is not, so the page
     // header — which looks the category up by name — needs one supplied here.
