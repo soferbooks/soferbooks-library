@@ -1038,6 +1038,23 @@ export function refreshInferred(changed = null) {
   return inferring;
 }
 
+/**
+ * A downloaded section's text paragraph by paragraph ([html], an empty one kept in its place), or null when
+ * it is not downloaded as asked. (loadText joins a section into one string: each of its letters was taken for
+ * a paragraph, and a downloaded Gemara was read again from Sefaria's site - 2026-12-23.)
+ */
+export async function downloadedLines(ref) {
+  let content = null;
+  try { content = (await require('../offline').loadTextOffline(ref, {}, true)).textContent; } catch (e) { return null; }
+  if (!content || !Array.isArray(content.content)) { return null; }
+  const lines = content.content.map(seg => (seg && typeof seg.he === 'string' ? seg.he : ''));
+  if (content.sectionRef === ref) { return lines.some(Boolean) ? lines : null; }
+  // (Rashi's amud: kept a line of the Gemara at a time, and this is its first - links.commentaryLines
+  //  asks for each; another sefer so deep is not in chapters and verses)
+  if (String(content.sectionRef || '').startsWith(`${ref}:`)) { return /^(Rashi|Tosafot) on /.test(ref) ? lines : [lines]; }
+  return null;
+}
+
 async function inferNow(changed) {
   await loadExtras();
   // (after what the reader is doing - opening the book just downloaded - not in its way)
@@ -1065,13 +1082,19 @@ async function inferNow(changed) {
   }
   if (!todo.length) { return; }
   const loadSection = async ref => {
+    const lines = await downloadedLines(ref);
+    if (lines) { return lines; }
+    if (isExtraTitle(Sefaria.textTitleForRef(ref))) { return null; }
+    if (/:\d+$/.test(ref) && /^(Rashi|Tosafot) on /.test(ref) && await downloadedLines(ref.replace(/:\d+$/, ''))) {
+      return [];                              // (downloaded, with nothing on this line)
+    }
     const {loadText} = require('../offlineOnline');      // (lazily, when a text is needed: it imports this module)
     const {result} = await loadText(ref, false, null, true, true);
     const he = result && result.he;
     // (read online, the text API joins a section's lines into one string: the inference needs them
     //  line by line - the Gemara's amud, Rashi's lines - so they are asked for as the API keeps
     //  them. Before, a masechta read online gave nothing, after reading it all - QA round 17)
-    if (typeof he === 'string' && !isExtraTitle(Sefaria.textTitleForRef(ref)) && Sefaria.api && Sefaria.api._request) {
+    if (typeof he === 'string' && Sefaria.api && Sefaria.api._request) {
       try {
         const data = await Sefaria.api._request(ref, 'text', true, {context: 0, stripItags: 1}, true);
         if (data && (Array.isArray(data.he) || typeof data.he === 'string')) { return data.he; }

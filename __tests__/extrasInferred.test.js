@@ -399,3 +399,19 @@ test('a sefer too long to hold word by word is not looked through; its notes boo
   expect(files['הערות על ספר']).toMatchObject({inferred: [], inferredOn: 'extra:ספר'});
   expect(files['ספר'].inferredOn).toBeUndefined();
 });
+
+test('a downloaded section is given paragraph by paragraph, never as one string', async () => {
+  const offline = require('../offline'), {downloadedLines} = require('../extras');
+  const has = {'Gittin 2a': ['Gittin 2a', ['א', null, 'ב']], 'Rashi on Gittin 2a': ['Rashi on Gittin 2a:1', ['ר']],
+    'Deep 1': ['Deep 1:1', ['ד']], 'Rashi on Gittin 2a:9': ['Rashi on Gittin 2a:1', ['ר']]};
+  const spy = jest.spyOn(offline, 'loadTextOffline').mockImplementation(async ref => {
+    if (!has[ref]) { throw new Error('not downloaded'); }
+    return {textContent: {sectionRef: has[ref][0], content: has[ref][1].map(he => ({he}))}};
+  });
+  expect(await downloadedLines('Gittin 2a')).toEqual(['א', '', 'ב']);
+  expect(await downloadedLines('Rashi on Gittin 2a')).toEqual(['ר']);
+  expect(await downloadedLines('Rashi on Gittin 2a:9')).toBeNull();      // (its first line's, not this one's)
+  expect(await downloadedLines('Deep 1')).toEqual([['ד']]);
+  expect(await downloadedLines('Gittin 3a')).toBeNull();
+  spy.mockRestore();
+});

@@ -235,7 +235,10 @@ async function writeLinksFile(title, data) {
 const SUMMARY_FILE = () => `${DIR()}summary.json`;
 let summary = null;
 let summarySaving = null;
-const summarize = f => ({heTitle: f.heTitle || null, secs: Array.isArray(f.secs) && f.secs.length > 0, inferredOn: f.inferredOn || null});
+// (those on a downloaded book made before 2026-12-23 took each letter of it for a paragraph: worked out again)
+const INFERRED_VERSION = 2;
+const inferredOnOf = f => (/^extra:/.test(f.inferredOn || '') && f.inferredV !== INFERRED_VERSION ? null : f.inferredOn || null);
+const summarize = f => ({heTitle: f.heTitle || null, secs: Array.isArray(f.secs) && f.secs.length > 0, inferredOn: inferredOnOf(f), v: INFERRED_VERSION});
 async function loadSummary() {
   if (!summary) { summary = (await readJSON(SUMMARY_FILE())) || {}; }
   return summary;
@@ -258,7 +261,7 @@ export async function summariesFor(titles) {
   await loadSummary();
   let added = false;
   for (const t of titles) {
-    if (summary[t]) { continue; }
+    if (summary[t] && (summary[t].v === INFERRED_VERSION || !/^extra:/.test(summary[t].inferredOn || ''))) { continue; }
     const f = await readJSON(linksFile(t));
     if (f) { summary[t] = summarize(f); added = true; }
   }
@@ -400,7 +403,7 @@ export async function inferAll({files, books, changed = null, only = null, loadS
     if (!f || !f.secs || (only && title !== only)) { continue; }
     const found = inferBase(f.heTitle, books, `extra:${title}`);
     const on = found.book ? found.book.key : null;
-    if (title !== changed && (!changed || on !== `extra:${changed}`) && (f.inferredOn || null) === on) { continue; }
+    if (title !== changed && (!changed || on !== `extra:${changed}`) && inferredOnOf(f) === on) { continue; }
     let inferred = [];
     if (!found.book) {
       if (/ על /.test(f.heTitle || '')) { devLog(f.heTitle, '-', found.why); }
@@ -424,9 +427,10 @@ export async function inferAll({files, books, changed = null, only = null, loadS
         }
       }
     }
-    if (!inferred.length && !(f.inferred || []).length && (f.inferredOn || null) === on) { continue; }
+    if (!inferred.length && !(f.inferred || []).length && inferredOnOf(f) === on) { continue; }
     f.inferred = inferred;
     f.inferredOn = on;
+    f.inferredV = INFERRED_VERSION;
     out.push(title);
   }
   return out;
