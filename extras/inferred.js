@@ -439,8 +439,31 @@ export function looseQuote(opening) {
 const FINALS = {'ך': 'כ', 'ם': 'מ', 'ן': 'נ', 'ף': 'פ', 'ץ': 'צ'};
 const unfinal = w => w.replace(/[ךםןףץ]/g, c => FINALS[c]);
 /** supercommentary.skeleton / loose_placement._skel: without ו and י, final letters as others */
-const skel = w => unfinal(w).replace(/[וי]/g, '') || w;
-const near = (q, w) => sameWord(q, w) || sameWord(skel(q), skel(w));
+const _skels = new Map();
+const skel = w => {
+  let k = _skels.get(w);
+  if (k === undefined) {
+    k = unfinal(w).replace(/[וי]/g, '') || w;
+    if (_skels.size > 50000) { _skels.clear(); }
+    _skels.set(w, k);
+  }
+  return k;
+};
+const _near = new Map();        // (a quote's words against the text's: the same few asked of the whole text, over and over)
+const near = (q, w) => {
+  let of = _near.get(q);
+  if (!of) {
+    if (_near.size > 12) { _near.clear(); }
+    of = new Map();
+    _near.set(q, of);
+  }
+  let r = of.get(w);
+  if (r === undefined) {
+    r = sameWord(q, w) || sameWord(skel(q), skel(w));
+    of.set(w, r);
+  }
+  return r;
+};
 /** loose_placement._forms: the forms of a word `near` can match by (for finding the passages to look at;
  *  the shared key too - the Name, ר' - also of the skeleton, so ור finds ורבי) */
 const formsOf = w => {
@@ -911,10 +934,9 @@ function* looseSteps(comm, units, {dibburim = null, perakim = [], unread = null}
     while (m < q.length && k < ws.length) {
       if (q[m] === '*') {
         wild += 1; exact = false; m += 1; k += 1;
-      } else if (sameWord(q[m], ws[k])) {
-        m += 1; k += 1;
       } else if (near(q[m], ws[k])) {
-        exact = false; m += 1; k += 1;
+        if (exact && !sameWord(q[m], ws[k])) { exact = false; }
+        m += 1; k += 1;
       } else if (slips < 1 && m > 0) {
         slips += 1; exact = false;
         if (k + 1 < ws.length && near(q[m], ws[k + 1])) { k += 1; } else { m += 1; k += 1; }   // (a word added, or misread)
