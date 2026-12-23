@@ -389,14 +389,15 @@ const devLog = (...args) => {
  *   files    {title: its links file}            the downloaded books (changed in place)
  *   books    [{key, kind, title, heTitle, commentary}]   the books a commentary may be on: Sefaria's
  *            (as the content filter leaves its toc) and the downloaded extra books ('extra:<title>')
+ *   only     the one book to do (the others in files are what it may be on)
  *   loadSection(ref) -> [paragraph html]        a section's text (offline, else Sefaria's API)
  *   loadIndex(title) -> its index or null       a Sefaria book's index (the Gemara's length and perakim)
  * Returns the titles whose file changed.
  */
-export async function inferAll({files, books, changed = null, loadSection, loadIndex = null}) {
+export async function inferAll({files, books, changed = null, only = null, loadSection, loadIndex = null}) {
   const out = [];
   for (const [title, f] of Object.entries(files)) {
-    if (!f || !f.secs) { continue; }
+    if (!f || !f.secs || (only && title !== only)) { continue; }
     const found = inferBase(f.heTitle, books, `extra:${title}`);
     const on = found.book ? found.book.key : null;
     if (title !== changed && (!changed || on !== `extra:${changed}`) && (f.inferredOn || null) === on) { continue; }

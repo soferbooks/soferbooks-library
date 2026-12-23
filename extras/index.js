@@ -1054,22 +1054,16 @@ async function inferNow(changed) {
   //  Reading every links file, 380 MB, took minutes on the 32-bit tablet - 2026-11-20)
   const books = inferenceBooks();
   const sums = await links.summariesFor(titles);
-  const files = {};
+  const todo = [];
   for (const t of titles) {
     const sm = sums[t];
     if (!sm || !sm.secs) { continue; }
     const found = inferBase(sm.heTitle, books, `extra:${t}`);
     const on = found.book ? found.book.key : null;
     if (t !== changed && (!changed || on !== `extra:${changed}`) && (sm.inferredOn || null) === on) { continue; }
-    const f = await links.readLinks(t);
-    if (!f) { continue; }
-    files[t] = f;
-    if (found.book && found.book.kind === 'extra' && !files[found.book.title]) {
-      const g = await links.readLinks(found.book.title);
-      if (g) { files[found.book.title] = g; }
-    }
+    todo.push([t, found.book && found.book.kind === 'extra' ? found.book.title : null]);
   }
-  if (!Object.keys(files).length) { return; }
+  if (!todo.length) { return; }
   const loadSection = async ref => {
     const {loadText} = require('../offlineOnline');      // (lazily, when a text is needed: it imports this module)
     const {result} = await loadText(ref, false, null, true, true);
@@ -1095,11 +1089,22 @@ async function inferNow(changed) {
     } catch (e) { /* not downloaded */ }
     try { return await require('../offlineOnline').textToc(title); } catch (e) { return null; }
   };
-  const done = await links.inferAll({files, books, changed, loadSection, loadIndex});
-  for (const t of done) {
-    if (state.installed[t]) { await links.saveLinks(t, files[t]); }
+  // (a book at a time, with the downloaded book it is on, and kept as it is done: all the links files
+  //  together - 1.3 GB for the whole of every library - took 4 GB of memory, 2026-12-23)
+  let changes = 0;
+  for (const [t, base] of todo) {
+    const files = {};
+    for (const x of [t, base]) {
+      const f = x ? await links.readLinks(x) : null;
+      if (f) { files[x] = f; }
+    }
+    if (!files[t]) { continue; }
+    const done = await links.inferAll({files, books, changed, only: t, loadSection, loadIndex});
+    for (const x of done) {
+      if (state.installed[x]) { await links.saveLinks(x, files[x]); changes += 1; }
+    }
   }
-  if (done.length) { forgetCaches(); notify(); }
+  if (changes) { forgetCaches(); notify(); }
 }
 
 /** The books a commentary may be on: Sefaria's (the toc the content filter leaves) and the downloaded extra books */
