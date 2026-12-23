@@ -711,33 +711,33 @@ const indelSimilarity = (a, b, pm) => {
   return 1.0 - (lensum - 2 * lcsLength(a, b, pm)) / lensum;
 };
 
+const LEFT = new Int32Array(32);    // (how many more of each of s1's letters the part could use; below 0: too many)
+
 /** Whether the shorter `s1` is as similar as `least` (0..1) to any part of `s2` (rapidfuzz's short needle:
  *  each prefix of s2 shorter than s1, each window as long as s1, each suffix). A part is compared only when
- *  it has enough of s1's letters, in any order (counted as the window moves): most have not, and a big
- *  sefer's thousands of comments were each compared with whole chapters, letter by letter. */
+ *  it has enough of s1's letters, in any order (counted as the window moves; two letters counted as one can
+ *  only let more through): most have not, and a big sefer's thousands of comments were each compared with
+ *  whole chapters, letter by letter. */
 function partialAtLeast(s1, s2, least) {
   const n = s1.length;
-  const wanted = new Map();
-  for (const c of s1) { wanted.set(c, (wanted.get(c) || 0) + 1); }
-  const left = new Map(wanted);     // (how many more of each of s1's letters the part could use; below 0: too many)
+  const len = s2.length;
+  LEFT.fill(0);
+  for (let i = 0; i < n; i++) { LEFT[s1.charCodeAt(i) & 31] += 1; }
   let common = 0;
   let pm = null;
-  const enough = (from, to) => {
-    const lensum = n + to - from;
-    if (2 * common < least * lensum - 1e-6) { return false; }
+  const alike = (from, to) => {
     pm = pm || patternOf(s1);
     return indelSimilarity(s1, s2.slice(from, to), pm) >= least;
   };
-  const add = c => { const k = left.get(c); if (k !== undefined) { if (k > 0) { common += 1; } left.set(c, k - 1); } };
-  const drop = c => { const k = left.get(c); if (k !== undefined) { if (k >= 0) { common -= 1; } left.set(c, k + 1); } };
-  for (let to = 1; to <= s2.length; to++) {
-    add(s2[to - 1]);
-    if (to > n) { drop(s2[to - n - 1]); }
-    if (enough(Math.max(0, to - n), to)) { return true; }
+  const half = least / 2;
+  for (let to = 1; to <= len; to++) {
+    if (LEFT[s2.charCodeAt(to - 1) & 31]-- > 0) { common += 1; }
+    if (to > n && ++LEFT[s2.charCodeAt(to - n - 1) & 31] > 0) { common -= 1; }
+    if (common >= half * (n + (to < n ? to : n)) - 1e-6 && alike(to > n ? to - n : 0, to)) { return true; }
   }
-  for (let from = Math.max(0, s2.length - n) + 1; from < s2.length; from++) {
-    drop(s2[from - 1]);
-    if (enough(from, s2.length)) { return true; }
+  for (let from = Math.max(0, len - n) + 1; from < len; from++) {
+    if (++LEFT[s2.charCodeAt(from - 1) & 31] > 0) { common -= 1; }
+    if (common >= half * (n + len - from) - 1e-6 && alike(from, len)) { return true; }
   }
   return false;
 }
