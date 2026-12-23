@@ -1281,16 +1281,14 @@ async function markLibraryForDeletion() {
 }
 
 async function addDir(path) {
-  const exists = await fileExists(path);
-  if (!exists) {
-    try {
-      // intermediates: also succeeds when the directory already exists. The core files download
-      // in parallel, so several calls race past fileExists and all but the first used to fail.
-      await FileSystem.makeDirectoryAsync(path, { intermediates: true });
-    } catch(e) {
-      if (await fileExists(path)) { return; }  // another parallel call made it first
-      log(getCrashlytics(), `Could not create directory at ${path}; ${e}`);
-    }
+  // (made without asking first whether it is there: Expo adds up every file inside to answer, and with the whole
+  //  library downloaded that was thousands of files at each start - 24 s on a memory card.) `intermediates`: it
+  // also succeeds when the directory is there already
+  try {
+    await FileSystem.makeDirectoryAsync(path, { intermediates: true });
+  } catch(e) {
+    if (await fileExists(path)) { return; }
+    log(getCrashlytics(), `Could not create directory at ${path}; ${e}`);
   }
 }
 
