@@ -6,7 +6,7 @@
 // show them as "coming soon" (none now).
 //
 // Sefaria's layout (the one upstream Sefaria-Mobile's DownloadControl.js uses, schema 7):
-//   {baseUrl}/static/ios-export/{schema}/{toc,search_toc,topic_toc,hebrew_categories,people,
+//   {baseUrl}/static/ios-export/{schema}/{toc,search_toc,hebrew_categories,people,
 //                                         packages,calendar,last_updated}.json
 //   {baseUrl}/static/ios-export/{schema}/{Title}.zip                    one book
 //   {baseUrl}/static/ios-export/{schema}/bundles/{Package}/{n}.zip      prebuilt package bundles

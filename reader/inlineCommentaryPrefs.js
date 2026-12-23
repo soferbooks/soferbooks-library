@@ -116,6 +116,17 @@ export const availableInlineSources = (relatedBySectionRef, heTitleFor = () => n
   ));
 };
 
+const NOTHING_LOADED = {};
+/** `list(relatedBySectionRef)`, worked out once for the same links (the reader asks at every drawing; Genesis 1 has 12,701) */
+export const oncePerLinks = list => {
+  const known = new WeakMap();
+  return relatedBySectionRef => {
+    const links = relatedBySectionRef || NOTHING_LOADED;
+    if (!known.has(links)) { known.set(links, list(links)); }
+    return known.get(links);
+  };
+};
+
 /* ---------- connections under each passage ---------- */
 
 /**

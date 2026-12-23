@@ -140,6 +140,7 @@ import {
   loadInlineCommentaryPrefs,
   saveInlineCommentaryPrefs,
   availableInlineSources,
+  oncePerLinks,
   availableInlineConnections,
 } from "./reader/inlineCommentaryPrefs";
 import { noteOffset, noteSourceOf, passageLabels, refOfMark } from "./reader/noteMarks";
@@ -256,6 +257,9 @@ export const settledPanelState = state => {
  * Can the connections panel's open source list keep its loaded texts when its filter is worked out
  * again (updateLinkCat)? Only when it lists exactly the same sources and every one has its text.
  */
+const inlineSourcesOf = oncePerLinks(links => availableInlineSources(links, t => Sefaria.index(t)?.heTitle));
+const inlineConnectionsOf = oncePerLinks(availableInlineConnections);
+
 /** The panel's open commentary with no sources (its passage's links not loaded yet); null when nothing is open */
 export const emptiedLinkFilters = (filters, index) => {
   const f = Array.isArray(filters) && index != null ? filters[index] : null;
@@ -3896,8 +3900,8 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                 canHaveAliyot={Sefaria.canHaveAliyot(this.state.textTitle) || !!(this.state.sheet && this.state.sheet.chok)}
                 vowelToggleAvailable={vowelToggleAvailable}
                 themeStr={this.props.themeStr}
-                inlineSources={isSheet ? [] : availableInlineSources(this.state.relatedBySectionRef, t => Sefaria.index(t)?.heTitle)}
-                inlineConnections={isSheet ? [] : availableInlineConnections(this.state.relatedBySectionRef)}
+                inlineSources={isSheet ? [] : inlineSourcesOf(this.state.relatedBySectionRef)}
+                inlineConnections={isSheet ? [] : inlineConnectionsOf(this.state.relatedBySectionRef)}
                 inlineCommentary={inlineCommentary}
                 setInlineCommentary={this.setInlineCommentaryForBook}
                 nakdanAvailable={nakdanSwitchAvailable}

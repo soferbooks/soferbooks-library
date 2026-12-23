@@ -1371,7 +1371,8 @@ async function downloadCoreFiles() {
     get('last_updated.json'),
     get('toc.json', Sefaria._loadTOC),
     get('search_toc.json', Sefaria._loadSearchTOC),
-    get('topic_toc.json'),  // topic toc doesn't need to be in ram
+    // (not Sefaria's topic_toc.json, 1.8 MB: this app has no topic pages. One downloaded before is taken off)
+    FileSystem.deleteAsync(`${FILE_DIRECTORY}/topic_toc.json`, {idempotent: true}).then(() => true, () => true),
     get('hebrew_categories.json', Sefaria._loadHebrewCategories),
     get('people.json', Sefaria._loadPeople),
     get('packages.json', packageSetupProtocol),

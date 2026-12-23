@@ -24,7 +24,6 @@ import {
   checkUpdatesFromServer,
 } from './DownloadControl'
 import * as FileSystem from 'expo-file-system/legacy';
-import { Topic } from './Topic';
 import {openFileInSources} from "./offline";
 import {tocKey, readToc, saveTocSoon} from "./tocCache";
 import {trackEvent} from "./analytics/events";
@@ -136,15 +135,38 @@ global.Sefaria = {
   _apiData: {},  // in memory cache for API data
   textTitleForRef: function(ref) {
     // Returns the book title named in `ref` by examining the list of known book titles or null if there is no book.
+    // (asked for every link of a section - 12,701 in Genesis 1 - where cutting off one letter at a time took most
+    //  of the time a section took to open: names are cut only where a word or number ends, and the refs of one
+    //  chapter, "Rashi on Genesis 1:...", are answered together)
     if (!ref) { return null; }
-    for (let i = ref.length; i >= 0; i--) {
-      let book = ref.slice(0, i);
-      if (book in Sefaria.booksDict) {
-        return book;
+    const known = Sefaria._titlesOfRefs;
+    if (known.books !== Sefaria.booksDict || known.titles.size > 5000) {
+      known.books = Sefaria.booksDict;
+      known.titles = new Map();
+    }
+    const colon = ref.indexOf(':');
+    const chapter = colon > 0 && /^[\d:ab\-\u2013]+$/.test(ref.slice(colon)) ? ref.slice(0, colon) : null;
+    if (chapter) {
+      const title = known.titles.get(chapter);
+      if (title && title in Sefaria.booksDict) { return title; }
+    }
+    // 1: a digit, 2: a letter, 0: neither
+    const kind = c => (c >= 48 && c <= 57 ? 1 : (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c > 191 ? 2 : 0);
+    let after = 0;
+    for (let i = ref.length; i > 0; i--) {
+      const before = kind(ref.charCodeAt(i - 1));
+      if (!before || before !== after) {
+        const book = ref.slice(0, i);
+        if (book in Sefaria.booksDict) {
+          if (chapter) { known.titles.set(chapter, book); }
+          return book;
+        }
       }
+      after = before;
     }
     return null;
   },
+  _titlesOfRefs: {books: null, titles: new Map()},
   sheetIdToUrl: sheetId => {
     return `https://www.sefaria.org/sheets/${sheetId}`;
   },
@@ -393,6 +415,7 @@ global.Sefaria = {
   },
   _cacheIndexFromToc: function(toc, isTopLevel=false) {
     // Unpacks contents of Sefaria.toc into index cache.
+    Sefaria._titlesOfRefs.books = null;
     if (isTopLevel) {
       Sefaria.topLevelCategories = [];
       Sefaria.booksDict = {};
@@ -628,62 +651,6 @@ global.Sefaria = {
   _loadCalendar: async function() {
     const data = await openFileInSources("calendar.json");
     Sefaria.calendar = data;
-  },
-  topic_toc: null,
-  loadTopicToc: async function () {
-    const data = await openFileInSources("topic_toc.json");
-    Sefaria.topic_toc = data;
-    Sefaria._initTopicTocPages();
-  },
-  _topicTocPages: null,
-  _topicTocObjectMap: {},  // dictionary from slug to topic object as it appears in topicToc
-  _initTopicTocPages: function() {
-    Sefaria._topicTocPages = Sefaria.topic_toc.reduce(Sefaria._initTopicTocReducer, {});
-    Sefaria._topicTocPages[Sefaria._topicTocPageKey(null)] = Sefaria.topic_toc.map(({children, primaryTitle, ...rootTopic}) => ({...rootTopic, title: primaryTitle}));
-  },
-  _initTopicTocReducer: function(a,c) {
-    Sefaria._topicTocObjectMap[c.slug] = new Topic({...c, title: c.primaryTitle});
-    if (!c.children) { return a; }
-    a[Sefaria._topicTocPageKey(c.slug)] = c.children.map(({primaryTitle, ...otherFields}) => ({...otherFields, title: primaryTitle}));
-    for (let sub_c of c.children) {
-      Sefaria._initTopicTocReducer(a, sub_c);
-    }
-    return a;
-  },
-  _topicTocCategory: null,
-  _initTopicTocCategory: function() {
-    Sefaria._topicTocCategory = Sefaria.topic_toc.reduce(Sefaria._initTopicTocCategoryReducer, {});
-  },
-  _initTopicTocCategoryReducer: function(a,c) {
-    if (!c.children) {
-      a[c.slug] = c.parent;
-      return a;
-    }
-    for (let sub_c of c.children) {
-      sub_c.parent = { title: c.primaryTitle, slug: c.slug };
-      Sefaria._initTopicTocCategoryReducer(a, sub_c);
-    }
-    return a;
-  },
-  _topicTocPageKey: slug => "_" + slug,
-  topicTocPage: function(parent) {
-    // if parent === null, return toc page for root
-    if (!Sefaria.topic_toc) { return; }
-    const key = Sefaria._topicTocPageKey(parent);
-    return Sefaria._topicTocPages[key];
-  },
-  getTopicTocObject: (slug) => {
-    return Sefaria._topicTocObjectMap[slug];
-  },
-  topicTocCategory: function(slug) {
-    // return category english and hebrew for slug
-    // return null if slug has no category (useful for passing result into topicTocPage())
-    if (!this._topicTocCategory) { this._initTopicTocCategory(); }
-    return this._topicTocCategory[slug] || null;
-  },
-  isTopicTopLevel: function(slug) {
-    // returns true is `slug` is part of the top level of topic toc
-    return Sefaria.topic_toc.filter(x => x.slug == slug).length > 0;
   },
   // (Israel or outside Israel is a setting now - global state `calendarLocation`,
   //  learningSchedules/calendarLocation.js - guessed from the phone's time zone and region until

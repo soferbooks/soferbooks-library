@@ -153,13 +153,14 @@ export const loadLinksOffline = async function(ref) {
     // mimic response of links API so that addLinksToText() will work independent of data source
     const metadata = await loadOfflineSectionMetadataCompat(ref);
     if (!metadata || !Array.isArray(metadata.links)) { throw ERRORS.CANT_GET_SECTION_FROM_DATA; }
-    const linkList = (metadata.links.reduce((accum, segmentLinks, segNum) => accum.concat(
-        !!segmentLinks ? segmentLinks.map(link => {
+    const linkList = [];
+    metadata.links.forEach((segmentLinks, segNum) => {
+        for (const link of segmentLinks || []) {
             const index_title = Sefaria.textTitleForRef(link.sourceRef);
             const collectiveTitle = Sefaria.collectiveTitlesDict[index_title];
             const category = link.category ? link.category : Sefaria.primaryCategoryForTitle(index_title);
             const sourceHeRef = link.sourceHeRef || (Sefaria.toHeSegmentRef && Sefaria.toHeSegmentRef(null, link.sourceRef)) || link.sourceRef;
-            return {
+            linkList.push({
                 sourceRef: link.sourceRef,
                 sourceHeRef,
                 index_title,
@@ -167,9 +168,9 @@ export const loadLinksOffline = async function(ref) {
                 category,
                 anchorRef: `${ref}:${segNum+1}`,
                 sourceHasEn: link.sourceHasEn,
-            }
-        }) : []
-    ), []));
+            });
+        }
+    });
     return {links: linkList};
 };
 
@@ -947,19 +948,11 @@ const _zipSourcePath = function(fileName) {
 };
 
 const processFileData = function(ref, textContent) {
-    // Annotate link objects with useful fields not included in export
+    // (the links are given as the file has them: the reader's come from loadLinksOffline. Each one's book was
+    //  worked out here too and never used, for every section opened or made ready)
     const links = [];
     textContent.content.forEach(segment => {
-        links.push(segment?.links?.map(link => {
-            link.textTitle = Sefaria.textTitleForRef(link.sourceRef);
-            if (!("category" in link)) {
-                link.category = Sefaria.primaryCategoryForTitle(link.textTitle);
-            }
-            if (!link.sourceHeRef) {
-                link.sourceHeRef = (Sefaria.toHeSegmentRef && Sefaria.toHeSegmentRef(null, link.sourceRef)) || link.sourceRef;
-            }
-            return link;
-        }));
+        links.push(segment?.links);
         delete segment.links;
     });
     textContent.requestedRef   = ref;

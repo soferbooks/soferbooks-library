@@ -7,7 +7,7 @@ import Sefaria from '../sefaria';
 import {checkUpdatesFromServer, serverLibraryStamp, LIBRARY_STAMP_KEY, FILE_DIRECTORY} from '../DownloadControl';
 
 const head = (etag, ok = true) => jest.fn(() => Promise.resolve({ok, headers: {get: h => (h === 'etag' ? etag : null)}}));
-const CORE = ['last_updated.json', 'toc.json', 'search_toc.json', 'topic_toc.json', 'hebrew_categories.json',
+const CORE = ['last_updated.json', 'toc.json', 'search_toc.json', 'hebrew_categories.json',
   'people.json', 'packages.json', 'calendar.json'];
 const coreDownloads = () => FileSystem.downloadAsync.mock.calls.filter(([url]) => CORE.some(f => url.endsWith(`/${f}`)));
 
