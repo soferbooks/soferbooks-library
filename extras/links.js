@@ -432,6 +432,7 @@ export async function inferAll({files, books, changed = null, only = null, loadS
   return out;
 }
 
+const MAX_BASE_CHARS = 6e6;    // (about 1.2 million words)
 const MAX_AMUDIM = 400;        // (a masechta read amud by amud when its index does not say how long it is)
 const MAX_MISSES = 6;          // (amudim missing in a row that end a masechta whose length is not known)
 const READ_AT_ONCE = 6;        // (amudim read at once when the length is known)
@@ -544,7 +545,15 @@ async function linksTo(f, base, files, loadSection, loadIndex = null) {
     const g = files[base.title];
     if (!g || !g.secs) { return []; }
     const texts = {};
-    for (const l of g.secs) { texts[l[0]] = await loadSection(l[0]); }
+    let size = 0;
+    for (const l of g.secs) {
+      const paras = await loadSection(l[0]);
+      texts[l[0]] = paras;
+      size += Array.isArray(paras) ? paras.reduce((n, p) => n + (typeof p === 'string' ? p.length : 0), 0) : 0;
+      // (a sefer of many volumes in one, held word by word: a few notes on Dor HaMelaktim, Yoreh De'ah
+      //  took more than 3.5 GB, 2026-12-23 - the app would be closed for it. Its notes keep their own links)
+      if (size > MAX_BASE_CHARS) { devLog(f.heTitle, '-', base.title, 'is too long to look through'); return []; }
+    }
     units = extraUnits(g.secs, texts);
   } else if ((base.categories || [])[0] === 'Talmud') {
     // (the Gemara: the whole masechta, with Rashi's and Tosafos' dibburim - as Sofer reads it)

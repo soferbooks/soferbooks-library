@@ -387,3 +387,15 @@ describe('a Dicta book Sefaria has under another name is Sefaria\'s (importers.i
     expect(require('../extras/dictaRules.json').in_sefaria).toContain('אבן עזרא הקצר על שמות');
   });
 });
+
+test('a sefer too long to hold word by word is not looked through; its notes book is not tried again', async () => {
+  const { inferAll } = require('../extras/links');
+  const secs = title => [[`${title}, S1`, `${title} א`, ['1'], ['א'], [1], ['']]];
+  const files = { 'הערות על ספר': {title: 'הערות על ספר', heTitle: 'הערות על ספר', links: [], secs: secs('הערות על ספר')},
+    'ספר': {title: 'ספר', heTitle: 'ספר', links: [], secs: secs('ספר')} };
+  const books = Object.keys(files).map(t => ({key: `extra:${t}`, kind: 'extra', title: t, heTitle: t}));
+  const done = await inferAll({files, books, only: 'הערות על ספר', loadSection: async () => ['א '.repeat(4e6)]});
+  expect(done).toEqual(['הערות על ספר']);
+  expect(files['הערות על ספר']).toMatchObject({inferred: [], inferredOn: 'extra:ספר'});
+  expect(files['ספר'].inferredOn).toBeUndefined();
+});
