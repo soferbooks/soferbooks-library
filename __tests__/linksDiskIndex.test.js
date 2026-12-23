@@ -58,7 +58,7 @@ test('the books\' summaries: what the obvious connections need, without reading 
   links._resetSummary();
   await links.saveLinks('Book D', { title: 'Book D', heTitle: 'ספר ד על בראשית', secs: [['Book D, S1', 'x']], inferredOn: 'Genesis' });
   const s = await links.summariesFor(['Book D', 'Not Downloaded']);
-  expect(s).toEqual({ 'Book D': { heTitle: 'ספר ד על בראשית', secs: true, inferredOn: 'Genesis' } });
+  expect(s).toEqual({ 'Book D': { heTitle: 'ספר ד על בראשית', secs: true, inferredOn: 'Genesis', v: 2 } });
   await links.removeLinks('Book D');
   expect(await links.summariesFor(['Book D'])).toEqual({});
 });
