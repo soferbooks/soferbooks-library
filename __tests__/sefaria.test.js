@@ -28,3 +28,14 @@ describe('sefaria url', () => {
         expect(ref).toBe("Guide for the Perplexed, Part 2 1");
     })
 });
+
+describe('related', () => {
+    test('organizeRelatedBySegment: the sheets of the related API are not kept', () => {
+        const organized = Sefaria.links.organizeRelatedBySegment({
+            topics: [{anchorRef: 'Genesis 1:2', slug: 'light'}],
+            sheets: [{anchorRef: 'Genesis 1:2', title: 'A sheet'}],
+        });
+        expect(organized.sheets).toBeUndefined();
+        expect(organized.topics[1]).toEqual([{anchorRef: 'Genesis 1:2', slug: 'light'}]);
+    });
+});

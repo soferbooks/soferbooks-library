@@ -623,10 +623,10 @@ class ReaderApp extends React.PureComponent {
     Promise.all([Sefaria.util.deleteUnzippedFiles(), this.loadReaderPrefs()])
     .then(() => Sefaria.init(this.props.dispatch)).then(() => {
         console.log('startup: ready in', Date.now() - t0, 'ms');   // (the device log: how long the splash stays)
-        setTimeout(BootSplash.hide, 700);
+        // (the splash goes once the home page has been drawn, not a fixed 0.7 seconds later)
         this.setState({
           loaded: true,
-        });
+        }, () => { requestAnimationFrame(() => setTimeout(BootSplash.hide, 50)); });
         // (the full library's books of the other libraries: go on downloading after a restart)
         extrasQueue.resumeIfRunning().catch(e => console.log('full library: resume', e));
         // (a download that stalls or stops goes on by itself: downloadWatchdog.js)

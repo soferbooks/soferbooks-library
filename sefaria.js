@@ -762,6 +762,8 @@ global.Sefaria = {
       let output = {};
       //filter out books not in toc
       Object.entries(related).map(([key, valueList]) => {
+        // (no sheets here, so none of what the related API sends of them is kept - as Sefaria's app since 6.8.8)
+        if (key == 'sheets') { return; }
         if (key == 'links') { valueList = valueList.filter(l=>!!Sefaria.booksDict[l.index_title]); }
         output[key] = [];
         for (let value of valueList) {
