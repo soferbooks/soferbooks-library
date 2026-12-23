@@ -339,3 +339,14 @@ describe('the stored bold quotes', () => {
     expect((await loadPackState()).quoteBold).toEqual({});
   });
 });
+
+test('the search indexes are published: they are taken, not the search files', async () => {
+  serveRelease();
+  const release = global.fetch;
+  const list = {format: 1, packages: {'TANAKH with Rashi': ['t']}, shards: {t: {name: 'search-t.db.zip', size: 1, sha256: 's', bytes: 1}}};
+  global.fetch = jest.fn(async (url, o) => (url.endsWith('/search-db.json') ? {ok: true, json: async () => list} : release(url, o)));
+  const r = await syncPacks(['TANAKH with Rashi'], {base: BASE});
+  expect(r.downloaded).toEqual(['corrections.zip']);
+  expect(r.failed).toEqual(['search-t.db.zip']);          // (not served here: asked for, and no search file instead)
+  expect(await exists('library/Genesis_search.txt')).toBe(false);
+});

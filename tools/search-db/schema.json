@@ -1,0 +1,12 @@
+{
+  "note": "The search databases' tables: read by build_search_db.py, and the same as searchDb.js SCHEMA (__tests__/searchDb.test.js). t: the words, a row a segment, no text kept. sec: runs of segments numbered one after another: the row of the first, its number n (0: the ref is the whole of it). book.first and last: its rows. bookver: the versions a book's rows are of. CONTENTLESS: columnsize=0 in a file that is only read; contentless_delete=1 in the one the phone adds to and takes from.",
+  "statements": [
+    "CREATE TABLE book(id INTEGER PRIMARY KEY, title TEXT NOT NULL, kind TEXT NOT NULL, first INTEGER, last INTEGER)",
+    "CREATE INDEX book_title ON book(title)",
+    "CREATE TABLE ver(id INTEGER PRIMARY KEY, lang TEXT NOT NULL, title TEXT NOT NULL)",
+    "CREATE TABLE bookver(book INTEGER NOT NULL, ver INTEGER NOT NULL, PRIMARY KEY(book, ver)) WITHOUT ROWID",
+    "CREATE TABLE sec(first INTEGER PRIMARY KEY, book INTEGER NOT NULL, ref TEXT NOT NULL, heRef TEXT NOT NULL, n INTEGER NOT NULL, ver INTEGER NOT NULL)",
+    "CREATE INDEX sec_book ON sec(book)",
+    "CREATE VIRTUAL TABLE t USING fts5(x, content='', CONTENTLESS, tokenize='unicode61')"
+  ]
+}

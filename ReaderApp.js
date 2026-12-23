@@ -11,7 +11,6 @@ import {
   View,
   StatusBar,
   Platform,
-  NativeModules,
   BackHandler,
   UIManager,
   Linking,
@@ -76,6 +75,7 @@ import {startDownloadNotification} from "./downloadNotification";
 import {fullLibraryParts, formatSize, knownBookSize, bookSizeText, downloadKB, OPEN_WITHOUT_ASKING_KB} from "./fullLibrary";
 import {downloadNeedsConnection} from "./connectivity";
 import ActionToast from "./tabs/ActionToast";
+import { isLowMemoryAndroid } from './lowMemory';
 import { prewarmSection, prewarmCommentary, prewarmLinkedCommentaries } from "./reader/prewarm";
 import * as extrasQueue from "./extrasQueue";
 import ReaderTabBar, { READER_TAB_BAR_HEIGHT } from "./tabs/ReaderTabBar";
@@ -201,11 +201,6 @@ const chokInlineFor = content => {
   if (!ref) { return null; }
   return CHOK_TORAH.test(ref) ? ['Onkelos'] : CHOK_NACH_TARGUMS;
 };
-// Unknown Android profiles take the conservative path so a legacy 32-bit build does not
-// start the optional linked-commentary warm-up while opening Resources.
-const isLowMemoryAndroid = Platform.OS === 'android'
-  && NativeModules.SoferDeviceProfile?.isLowMemoryAndroid !== false;
-
 /**
  * The comments of the open filter (a category, or one sefer) on the passage now shown. A sefer can be
  * under two headings: the Mishnah Berurah on this se'if under Commentary, and a comment of it elsewhere
@@ -968,7 +963,8 @@ class ReaderApp extends React.PureComponent {
         sheet,
         activeSheetNode,
         segmentRef,
-        heSegmentRef,
+        segmentIndexRef,
+        offsetRef,
         sectionIndexRef,
         sectionArray,
         sectionHeArray,
@@ -978,26 +974,29 @@ class ReaderApp extends React.PureComponent {
       const { textLanguage, readingHistory } = this.props;
       if (!readingHistory) { return {}; }
       if (sheet && sheet.chok) { return {}; }  // (the Chok LeYisrael day page: its tab keeps it, not Continue Reading)
-      let ref, he_ref, sheet_owner, sheet_title;
+      let ref, he_ref, section_ref, sheet_owner, sheet_title;
       if (!!sheet) {
         ref = `Sheet ${sheet.id}${activeSheetNode && textListVisible ? `:${activeSheetNode}`: ''}`;
         sheet_owner = sheet.ownerName;
         sheet_title = sheet.title;
       } else {
-        // a text opened at a passage (Shulchan Arukh OC 447:11) is remembered there while the reader
-        // is still in that section, so Continue Reading says (and reopens) 447:11, not just 447
-        const sectionRef = sectionArray[sectionIndexRef];
-        const offsetRef = this.state.offsetRef;
-        const openedAt = (typeof offsetRef === 'string' && sectionRef && offsetRef.startsWith(`${sectionRef}:`)) ? offsetRef : null;
-        if (textListVisible && segmentRef) {
-          ref = segmentRef;
-          he_ref = heSegmentRef || Sefaria.toHeSegmentRef(sectionHeArray[sectionIndexRef], segmentRef);
-        } else if (openedAt) {
-          ref = openedAt;
-          he_ref = Sefaria.toHeSegmentRef(sectionHeArray[sectionIndexRef], openedAt);
+        // (as Sefaria's app since 6.8.9.) The segment at the reading line, which TextColumn tracks whether or not
+        // the text list is open (updateHighlightedSegment, on every scroll), with its own section: updateTitle can
+        // point sectionIndexRef at the section filling most of the screen. loadNewText resets segmentIndexRef but not
+        // segmentRef, so until the reader scrolls, it's the segment the text was opened at (offsetRef: Shulchan
+        // Arukh OC 447:11, not just 447), if any, and otherwise the section.
+        const readingSegment = segmentIndexRef !== -1 ? segmentRef : offsetRef;
+        const segmentSection = typeof readingSegment === 'string'
+          ? this._getSectionIndex(readingSegment.slice(0, readingSegment.lastIndexOf(':')))
+          : -1;
+        if (segmentSection !== -1) {
+          ref = readingSegment;
+          he_ref = Sefaria.toHeSegmentRef(sectionHeArray[segmentSection], readingSegment);
+          section_ref = sectionArray[segmentSection];
         } else {
-          ref = sectionRef;
+          ref = sectionArray[sectionIndexRef];
           he_ref = sectionHeArray[sectionIndexRef];
+          section_ref = ref;
         }
       }
       if (!ref) {
@@ -1007,6 +1006,7 @@ class ReaderApp extends React.PureComponent {
       return {
         ref,
         he_ref,
+        section_ref,   // (not kept: history.js saveHistoryItem)
         versions,
         book: Sefaria.textTitleForRef(ref),
         language: textLanguage,

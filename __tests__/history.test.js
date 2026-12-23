@@ -118,6 +118,25 @@ describe('history', () => {
     expect((await Sefaria.history.getItem('lastSyncItems'))).toBe('');
   });
 
+  // (as Sefaria's 6.8.9 keeps the passage at the reading line, which moves while reading on)
+  test('reading on in the same section: the last passage is the one kept, on one line', async () => {
+    const at = (ref, section_ref) => ({ref, he_ref: ref, section_ref, versions: {}, book: 'Genesis', language: 'english'});
+    Sefaria.history.lastPlace = [];
+    Sefaria.history.lastSync = [];
+    await Sefaria.history.saveHistoryItem(() => at('Genesis 1', 'Genesis 1'));
+    const moving = jest.fn().mockReturnValueOnce(at('Genesis 1:2', 'Genesis 1')).mockReturnValueOnce(at('Genesis 1:9', 'Genesis 1'));
+    await Sefaria.history.saveHistoryItem(moving, true, null, 1);
+    expect(Sefaria.history.lastSync.map(h => h.ref)).toEqual(['Genesis 1:9']);
+    expect(Sefaria.history.lastPlace.map(h => h.ref)).toEqual(['Genesis 1:9']);
+    expect(Sefaria.history.lastSync[0].section_ref).toBeUndefined();
+    // gone on to another section before the time is up: not kept; stayed in it: a line of its own
+    const left = jest.fn().mockReturnValueOnce(at('Genesis 2:1', 'Genesis 2')).mockReturnValueOnce(at('Genesis 3:1', 'Genesis 3'));
+    await Sefaria.history.saveHistoryItem(left, true, null, 1);
+    expect(Sefaria.history.lastSync.map(h => h.ref)).toEqual(['Genesis 1:9']);
+    await Sefaria.history.saveHistoryItem(() => at('Genesis 10:1', 'Genesis 10'), true, null, 1);
+    expect(Sefaria.history.lastSync.map(h => h.ref)).toEqual(['Genesis 10:1', 'Genesis 1:9']);
+  });
+
   test('saveHistoryItemVersionChanged', async () => {
     const historyItem = {
       ref: "Genesis 1:5",

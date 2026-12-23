@@ -239,7 +239,13 @@ const UserReadingList = ({mode, changeMode, openRef, openMenu, hasInternet}) => 
         // (the items at once, from this phone; their previews joined when Sefaria's site sends them -
         //  the page showed only a spinner while it waited, for good when the request hung: 2026-11-22)
         const shown = nitems.filter(item => !item.hasOwnProperty('error'));
-        setData(prevItems => [...prevItems, ...shown]);
+        // (an item already in the list is not added again: a page asked for twice - the list's end reached while the
+        //  page opened - showed every line twice, 2026-12-23)
+        const lineOf = item => `${item.ref}|${item.time_stamp}`;
+        setData(prevItems => {
+            const have = new Set(prevItems.map(lineOf));
+            return [...prevItems, ...shown.filter(item => !have.has(lineOf(item)))];
+        });
         getAnnotatedNextItems(nitems).then( nextItems => {
             const byRef = new Map(nextItems.map(item => [item.ref, item]));
             setData(prevItems => prevItems.map(item => byRef.get(item.ref) || item));

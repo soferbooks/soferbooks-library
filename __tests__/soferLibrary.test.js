@@ -258,7 +258,7 @@ describe('downloading a Sofer Library book', () => {
     expect(index.versions[0]).toMatchObject({versionTitle: 'Test edition', license: 'Public Domain', librarySource: ID});
     expect(JSON.parse(zip[`${POEMS}.8a3818b5.he.json`])).toEqual(['שיר בדיקה']);
     // (its offline search lines, as for every extra book)
-    expect(await FileSystem.readAsStringAsync(`library/${POEMS}_search.txt`)).toContain('שיר בדיקה');
+    expect((await require('../searchDb').searchDbs(['שיר', 'בדיקה'])).map(r => r.title)).toContain(POEMS);
     // the notes book is downloaded with it and listed beside it
     expect(extras.isDownloaded(NOTES)).toBe(true);
     expect(extras.extraBook(NOTES)).toMatchObject({categories: ['Poetry and Piyyut'], source: ID});

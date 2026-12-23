@@ -1,6 +1,7 @@
 import { Platform } from 'react-native';
 import md5 from 'md5';
 import * as FileSystem from 'expo-file-system/legacy';
+import { keepSection, keptSection, weigh } from './sectionCache';
 import { safeUnzip as unzip, safeExtractPrefix, uriName } from './storage';   // (checks the zip first; fails as an error, never a crash)
 import LinkContent from './LinkContent';
 import {ERRORS} from "./errors";
@@ -404,7 +405,7 @@ const loadOfflineSection = async function(ref, versions, fallbackOnDefaultVersio
     }
     const offlineSectionKey = getOfflineSectionKey(ref, versions);
     const sectionKey = ref.includes(':') && Sefaria.refUpOne ? getOfflineSectionKey(Sefaria.refUpOne(ref), versions) : null;
-    const cached = Sefaria._jsonSectionData[offlineSectionKey] || (sectionKey && Sefaria._jsonSectionData[sectionKey]);
+    const cached = keptSection(Sefaria._jsonSectionData, offlineSectionKey) || (sectionKey && keptSection(Sefaria._jsonSectionData, sectionKey));
     if (cached) {
         return {
             ...cached,
@@ -436,7 +437,7 @@ const loadOfflineSection = async function(ref, versions, fallbackOnDefaultVersio
         }
     }
     if (full.sectionRef) {
-        Sefaria._jsonSectionData[getOfflineSectionKey(full.sectionRef, versions)] = full;
+        setSectionCache(getOfflineSectionKey(full.sectionRef, versions), full);
     }
     return {
         ...full,
@@ -637,26 +638,34 @@ const loadOfflineSectionByVersionWithCacheAndFallback = async function(fileNameS
     }
 };
 
-const SECTION_CACHE_LIMIT = 400;
-const setSectionCache = (key, value) => {
-    const cache = Sefaria._jsonSectionData;
-    if (!cache || !key) { return; }
-    cache[key] = value;
-    const keys = Object.keys(cache);
-    if (keys.length > SECTION_CACHE_LIMIT) {
-        let evicted = 0;
-        for (const k of keys) {
-            if (evicted >= 100) { break; }
-            if (k === key || k.endsWith('|fileOrder') || k.endsWith('|fullyUnzipped')) { continue; }
-            delete cache[k];
-            evicted += 1;
-        }
+/**
+ * The text of one segment as the search index names it (searchDb.js): the section, its number in it (0: the section
+ * is the whole of it), language and version. Sofer's corrections are applied, as when it is read. Only the section's
+ * own files are taken out of the book. null: not on the phone. `isIt(text)`: where the book counts its segments on
+ * from the section before (segmentOffsetOf), the one it says yes to.
+ */
+export const segmentTextOffline = async function({sectionRef, n, lang, version}, isIt = () => true) {
+    try {
+        const [metadata, stem] = await loadOfflineSectionMetadataWithCache(sectionRef);
+        const data = await loadOfflineSectionByVersionWithCache(stem, lang, version);
+        const section = getSectionFromJsonData(metadata._fileSectionRef || metadata.sectionRef || sectionRef, data);
+        const units = Array.isArray(section) ? section : section ? [section] : [];
+        if (!n) { return units.length ? units : null; }
+        const offset = await segmentOffsetForSection(metadata.sectionRef || sectionRef, metadata.indexTitle).catch(() => 0);
+        const found = [...new Set([n - 1 - offset, n - 1])].map(i => units[i]).filter(Boolean);
+        return found.find(isIt) || found[0] || null;
+    } catch (e) {
+        return null;
     }
+};
+
+const setSectionCache = (key, value) => {
+    keepSection(Sefaria._jsonSectionData, key, value);   // (limited by weight: sectionCache.js)
 };
 
 const loadOfflineSectionByVersionWithCache = async function(fileNameStem, lang, vtitle) {
     const key = `${fileNameStem}|${lang}|${vtitle}`;
-    const cached = Sefaria._jsonSectionData[key];
+    const cached = keptSection(Sefaria._jsonSectionData, key);
     if (cached) { return cached; }
     const text = await loadOfflineSectionByVersion(fileNameStem, lang, vtitle);
     setSectionCache(key, text);
@@ -689,7 +698,7 @@ const _titleForStem = function(fileNameStem) {
 const loadOfflineSectionMetadataWithCache = async function(ref) {
     const key = `${ref}|metadata`;
     const upOneKey = ref.includes(':') && Sefaria.refUpOne ? `${Sefaria.refUpOne(ref)}|metadata` : null;
-    const cached = Sefaria._jsonSectionData[key] || (upOneKey && Sefaria._jsonSectionData[upOneKey]);
+    const cached = keptSection(Sefaria._jsonSectionData, key) || (upOneKey && keptSection(Sefaria._jsonSectionData, upOneKey));
     if (cached) { return cached; }
     let metadata;
     try {
@@ -706,9 +715,11 @@ const loadOfflineSectionMetadataWithCache = async function(ref) {
 
 const cacheStemSections = (jsonData, stem) => {
     if (jsonData && jsonData.sections && stem) {
-        Sefaria._jsonSectionData[`${stem}|stemMetadata`] = jsonData.sections;
-        for (const [secKey, secVal] of Object.entries(jsonData.sections)) {
-            Sefaria._jsonSectionData[`${secKey}|metadata`] = [secVal, stem];
+        const cache = Sefaria._jsonSectionData;
+        const sections = Object.entries(jsonData.sections);
+        keepSection(cache, `${stem}|stemMetadata`, jsonData.sections, sections.reduce((n, [, v]) => n + weigh(v), 0));
+        for (const [secKey, secVal] of sections) {
+            keepSection(cache, `${secKey}|metadata`, [secVal, stem], 0);   // (part of the file's, just kept)
         }
     }
 };

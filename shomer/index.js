@@ -20,6 +20,7 @@ export const STORAGE_KEY = 'contentFilter';  // same key StateManager persists t
 let config = null;          // normalized config (null only before loadConfig, or in tests: no filter)
 let hiddenBooks = {};       // title -> reason, every book the filter took out of the TOC
 let fullToc = null;         // the unfiltered toc.json
+let tocWasKept = false;     // the library's list came finished from tocCache.js: the unfiltered one is not in memory
 let fullSearchToc = null;   // the unfiltered search_toc.json
 const listeners = new Set();
 
@@ -110,11 +111,19 @@ export function setConfig(stored) {
 
 export function applyToToc(toc) {
   fullToc = toc;
+  tocWasKept = false;
   const hidden = {};
   const filtered = filterToc(config, toc, hidden);
   hiddenBooks = hidden;
   saveAnswersSoon();
   return filtered;
+}
+
+/** What the filter took out of the library's list, to keep with it - and set again with the list (tocCache.js) */
+export function restoreToc(hidden) {
+  hiddenBooks = hidden || {};
+  fullToc = null;
+  tocWasKept = true;
 }
 
 export function applyToSearchToc(searchToc) {
@@ -127,6 +136,11 @@ function reapply() {
   if (fullToc) {
     Sefaria.toc = applyToToc(fullToc);
     Sefaria._cacheIndexFromToc(Sefaria.toc, true);
+  } else if (tocWasKept) {
+    // (the list is made again from Sefaria's, then whoever shows it is told once more)
+    Promise.resolve(Sefaria._loadTOC()).then(() => {
+      listeners.forEach(fn => { try { fn(config); } catch (e) { console.log(e); } });
+    }).catch(e => console.log('content filter: could not make the list again', e));
   }
   if (fullSearchToc) { Sefaria.search_toc = applyToSearchToc(fullSearchToc); }
   // caches built from the old book list / old default translations

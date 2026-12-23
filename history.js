@@ -75,21 +75,32 @@ const History = {
   saveHistoryItem: async function(getHistoryObject, withIntent, onSave, intentTime=3000) {
     // getHistoryObject: dependent on state of whatever component called this func. it is `getHistoryObject`'s responsibility to return empty object if readingHistory is off
     // onSave: optional function which is called with the list of history items to actually save
+    // section_ref (not kept): the section the reader is in. The ref is the passage at the reading line, which moves
+    // while reading on in the same section, and that is still reading it: the last passage is the one kept.
     let history_item = getHistoryObject();
     if (!history_item.ref) { return; }
+    const section_ref = history_item.section_ref;
+    delete history_item.section_ref;
     if (withIntent) {
       await Sefaria.util.timeoutPromise(intentTime);
       const new_history_item = getHistoryObject();
-      if (history_item.ref !== new_history_item.ref || !Sefaria.util.object_equals(history_item.versions, new_history_item.versions)) { return; /* didn't spend enough time reading */ }
+      const samePlace = section_ref ? section_ref === new_history_item.section_ref : history_item.ref === new_history_item.ref;
+      if (!samePlace || !Sefaria.util.object_equals(history_item.versions, new_history_item.versions)) { return; /* didn't spend enough time reading */ }
+      history_item = new_history_item;
+      delete history_item.section_ref;
     }
     history_item.time_stamp = Sefaria.util.epoch_time();
-    const lSync = Sefaria.history.lastSync;
+    let lSync = Sefaria.history.lastSync;
     // remove items that are the same and saved recently
     if (
       lSync.length > 0 &&
       history_item.ref === lSync[0].ref &&
       history_item.time_stamp - lSync[0].time_stamp <= 60
     ) { return; }
+    // (reading on in the section just saved: its line is moved to here, not a second one beside it)
+    const inSection = ref => ref === section_ref || ref.startsWith(`${section_ref}:`);
+    if (section_ref && !history_item.secondary && lSync.length > 0 && !lSync[0].action && !lSync[0].secondary && inSection(lSync[0].ref)
+      && history_item.time_stamp - lSync[0].time_stamp <= 60) { lSync = lSync.slice(1); }
     if (onSave) { onSave(history_item); }
     Sefaria.history.lastSync = [history_item].concat(lSync);
     Sefaria.history.setItem("lastSyncItems", JSON.stringify(Sefaria.history.lastSync));

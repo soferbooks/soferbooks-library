@@ -5,8 +5,8 @@
  * only versions with an open Sefaria licence in its search files.  The other versions'
  * lines are made here, on the phone, from the book zip Sefaria itself sent it - the same
  * lines build_search.py would write (enRef TAB heRef TAB lang TAB versionTitle TAB text),
- * into local_search/<Title>_search.txt, which offlineSearch.js reads next to the hosted
- * library/<Title>_search.txt.
+ * into the phone's own search index (searchDb.js, kind 'l'), searched with the hosted ones. (Until
+ * version 1.0.4 they were files, local_search/<Title>_search.txt: taken into the index here.)
  *
  * The hosted files have only the PRIMARY version of each language (the first in Sefaria's
  * list).  When the reader's content filter (shomer) hides that version - e.g. Tanakh's
@@ -26,10 +26,12 @@ import * as FileSystem from 'expo-file-system/legacy';
 import {safeUnzip as unzip, WORK_DIR, hasRoom, LOW_SPACE_BYTES, uriName} from './storage';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import md5 from 'md5';
-import {decodeHTML} from 'entities';
+import {cleanText as clean} from './searchText';
+import {addLocalBook, removeLocalBook, localBooks, hostedDbVersions} from './searchDb';
 import {clearOfflineSearchCache} from './offlineSearch';
 import * as shomer from './shomer';
 import {isEnglishTranslation} from './translationLanguage';
+import {loadOfflineSearch} from './searchPrefs';
 
 export const LOCAL_SEARCH_DIR = `${FileSystem.documentDirectory}local_search/`;
 export const STATE_KEY = 'soferbooksLocalSearch';       // {title: {stamp, versions, hidden}}
@@ -55,13 +57,6 @@ export function isOpenLicense(license) {
 }
 
 // ------------------------------------------------------------- lines (mirrors build_search.py)
-
-function clean(text) {
-  if (text === null || text === undefined) { return ''; }
-  if (Array.isArray(text)) { return text.filter(p => p !== null && p !== undefined).map(clean).join(' '); }
-  if (typeof text === 'object') { return clean(Object.values(text)); }
-  return decodeHTML(String(text).replace(/<[^>]*>/g, '')).replace(/[ \t\r\n]+/g, ' ').trim();
-}
 
 function textUnits(text) {
   if (typeof text === 'string') { return [text]; }
@@ -176,11 +171,9 @@ async function listDir(path) {
   try { return await FileSystem.readDirectoryAsync(path); } catch (e) { return []; }
 }
 
-export const localSearchPath = title => `${LOCAL_SEARCH_DIR}${title}${SEARCH_SUFFIX}`;
-
 /**
- * Unpack one book into a scratch folder and write its local search file.
- * Returns every "lang|versionTitle" of the book, or null on failure.
+ * Unpack one book into a scratch folder and put its lines in the phone's search index.
+ * Returns {versions: every "lang|versionTitle" of the book, lines: how many}, or null on failure.
  */
 async function buildBook(title, zipUri, isVersionHidden) {
   const dir = `${TMP_DIR}${md5(title)}/`;
@@ -192,13 +185,8 @@ async function buildBook(title, zipUri, isVersionHidden) {
     const seen = new Set();
     const lines = await bookLines(names, name => FileSystem.readAsStringAsync(`${dir}${uriName(name)}`),
         {isVersionHidden, seen});
-    if (lines.length) {
-      await FileSystem.makeDirectoryAsync(LOCAL_SEARCH_DIR, {intermediates: true}).catch(() => {});
-      await FileSystem.writeAsStringAsync(localSearchPath(title), `${lines.join('\n')}\n`);
-    } else {
-      await remove(localSearchPath(title));
-    }
-    return Array.from(seen).sort();
+    if (lines.length) { await addLocalBook(title, lines, 'l'); } else { await removeLocalBook(title, 'l'); }
+    return {versions: Array.from(seen).sort(), lines: lines.length};
   } catch (e) {
     return null;
   } finally {
@@ -225,7 +213,8 @@ export function fileVersions(content) {
 }
 
 /**
- * {title: ["lang|vtitle", ...]} for every hosted search file on the phone.  Each file is
+ * {title: ["lang|vtitle", ...]} for every book of the hosted search indexes on the phone, and of
+ * hosted search files (version 1.0.4 and before), where there are some.  Each file is
  * read once; the answer is remembered (HOSTED_FILE) until the file changes.
  */
 async function hostedVersions() {
@@ -260,8 +249,8 @@ async function hostedVersions() {
     await pause();
   }
   if (changed || Object.keys(cache).length !== Object.keys(next).length) { await write(); }
-  const out = {};
-  for (const [title, entry] of Object.entries(next)) { out[title] = entry.versions; }
+  const out = await hostedDbVersions().catch(() => ({}));
+  for (const [title, entry] of Object.entries(next)) { if (!out[title]) { out[title] = entry.versions; } }
   return out;
 }
 
@@ -280,7 +269,7 @@ let running = null;
 let again = null;
 
 /**
- * Bring local_search/ in line with the books on the phone and the content filter.
+ * Bring the phone's own search lines in line with the books on the phone and the content filter.
  * titles: the manifest's search.local_titles (null: the ones of the last run).
  * options.isHidden(title), options.isVersionHidden(version): the content filter (default:
  * shomer's current setting).
@@ -304,6 +293,8 @@ export function syncLocalSearch(titles, options = {}) {
 }
 
 async function _syncLocalSearch(titles, options) {
+  // (offline search off - searchPrefs.js: no lines are kept; turned off meanwhile: it stops, below)
+  if (!(await loadOfflineSearch())) { return {built: [], removed: []}; }
   const isHidden = options.isHidden || shomerBookHidden;
   const isVersionHidden = options.isVersionHidden || shomerVersionHidden;
   const filterOn = options.isVersionHidden ? true : shomer.isActive();
@@ -328,27 +319,43 @@ async function _syncLocalSearch(titles, options) {
     }
   }
 
-  // files of books that are gone, hidden or no longer need local lines
-  for (const name of await listDir(LOCAL_SEARCH_DIR)) {
-    if (!name.endsWith(SEARCH_SUFFIX)) { continue; }
-    const title = name.slice(0, -SEARCH_SUFFIX.length);
+  // lines of books that are gone, hidden or no longer need local lines
+  for (const title of await localBooks('l')) {
     if (!wanted.has(title) || hidden(title)) {
-      await remove(`${LOCAL_SEARCH_DIR}${name}`);
+      await removeLocalBook(title, 'l');
       removed.push(title);
       delete state[title];
     }
   }
+  // the files of version 1.0.4 and before: into the index
+  for (const name of await listDir(LOCAL_SEARCH_DIR)) {
+    if (!name.endsWith(SEARCH_SUFFIX)) { continue; }
+    const title = name.slice(0, -SEARCH_SUFFIX.length);
+    if (wanted.has(title) && !hidden(title)) {
+      try {
+        const lines = (await FileSystem.readAsStringAsync(`${LOCAL_SEARCH_DIR}${uriName(name)}`)).split('\n').filter(Boolean);
+        await addLocalBook(title, lines, 'l');
+      } catch (e) { delete state[title]; }        // (made again from the book, below)
+    } else {
+      removed.push(title);
+      delete state[title];
+    }
+    await remove(`${LOCAL_SEARCH_DIR}${uriName(name)}`);
+    await pause();
+  }
+  const indexed = await localBooks('l');
   for (const title of Object.keys(state)) {
     if (!wanted.has(title)) { delete state[title]; }
   }
 
   for (const title of Array.from(wanted).sort()) {
+    if (!(await loadOfflineSearch())) { return {built, removed}; }
     const zipUri = `${LIBRARY_DIR}${title}.zip`;
     let info = {exists: false};
     try { info = await FileSystem.getInfoAsync(zipUri); } catch (e) { /* missing */ }
     if (!info.exists || hidden(title)) {
       if (state[title]) {
-        await remove(localSearchPath(title));
+        await removeLocalBook(title, 'l');
         delete state[title];
         if (!removed.includes(title)) { removed.push(title); }
       }
@@ -356,14 +363,15 @@ async function _syncLocalSearch(titles, options) {
     }
     const stamp = `${info.modificationTime}:${info.size}`;
     const known = state[title];
-    if (known && known.stamp === stamp && known.hidden === hiddenKey(known.versions, isVersionHidden)) {
+    if (known && known.stamp === stamp && (known.lines === 0 || indexed.has(title)) && known.hidden === hiddenKey(known.versions, isVersionHidden)) {
       continue;  // same zip, and the filter hides the same versions of it
     }
     // (search lines are a convenience: never fill the phone for them - QA round 14)
     if (!(await hasRoom(4 * (info.size || 0), LOW_SPACE_BYTES))) { break; }
-    const versions = await buildBook(title, zipUri, isVersionHidden);
-    if (versions) {
-      state[title] = {stamp, versions, hidden: hiddenKey(versions, isVersionHidden)};
+    const made = await buildBook(title, zipUri, isVersionHidden);
+    if (made) {
+      const {versions, lines} = made;
+      state[title] = {stamp, versions, lines, hidden: hiddenKey(versions, isVersionHidden)};
       built.push(title);
       await save();
     }
@@ -376,7 +384,7 @@ async function _syncLocalSearch(titles, options) {
 }
 
 /**
- * Keep local_search/ in step with the content filter: re-run in the background whenever
+ * Keep them in step with the content filter: re-run in the background whenever
  * the filter changes, and once after start-up if the last run did not finish (the app was
  * closed while it ran).  Returns the unsubscribe function.
  */

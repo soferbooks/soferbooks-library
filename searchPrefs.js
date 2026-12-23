@@ -14,6 +14,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
+import { closeSearchDbs, HOSTED_DIR } from './searchDb';
 
 export const OFFLINE_SEARCH_KEY = 'offlineSearch.v1';
 const LIBRARY_DIR = `${FileSystem.documentDirectory}library/`;
@@ -66,6 +67,10 @@ export async function removeSearchFiles() {
     await FileSystem.deleteAsync(`${LIBRARY_DIR}${name}`, { idempotent: true }).catch(() => {});
     files += 1;
   }
+  // (the search indexes: searchDb.js, searchDbPacks.js - closed before their files go)
+  await closeSearchDbs().catch(() => {});
+  await FileSystem.deleteAsync(HOSTED_DIR, { idempotent: true }).catch(() => {});
+  await AsyncStorage.removeItem('soferbooksSearchDb').catch(() => {});
   await FileSystem.deleteAsync(LOCAL_SEARCH_DIR, { idempotent: true }).catch(() => {});
   try {
     const raw = await AsyncStorage.getItem(PACK_STATE_KEY);

@@ -10,8 +10,10 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import {unzip} from 'react-native-zip-archive';
 import md5 from 'md5';
 import {
-  isOpenLicense, bookLines, syncLocalSearch, localSearchPath, STATE_KEY, watchContentFilter,
+  isOpenLicense, bookLines, syncLocalSearch, STATE_KEY, watchContentFilter,
 } from '../localSearch';
+import {_setOfflineSearchForTests} from '../searchPrefs';
+import {searchDbs, localBooks, closeSearchDbs} from '../searchDb';
 import {executeOfflineQuery, clearOfflineSearchCache} from '../offlineSearch';
 
 jest.mock('react-native-zip-archive', () => {
@@ -53,6 +55,8 @@ async function putZip(title, entries, seconds) {
 }
 
 beforeEach(async () => {
+  await closeSearchDbs();
+  _setOfflineSearchForTests(true);
   FileSystem.clear();
   await AsyncStorage.clear();
   unzip.mockClear();
@@ -96,6 +100,23 @@ test('search finds hosted and locally made lines together', async () => {
   expect(he.hits.hits.map(h => h._source.version)).toEqual([OPEN]);
 });
 
+test('the lines version 1.0.4 kept as files are taken into the index, not made again', async () => {
+  await putZip('Genesis', genesisZip(), 100);
+  await AsyncStorage.setItem(STATE_KEY, JSON.stringify({Genesis: {stamp: '100:5', versions: [`en|${CLOSED}`], hidden: ''}}));
+  await FileSystem.writeAsStringAsync('local_search/Genesis_search.txt', `Genesis 1:3\tבראשית א:3\ten\t${CLOSED}\tthe heaven and the earth\n`);
+  expect(await syncLocalSearch(['Genesis'])).toEqual({built: [], removed: []});
+  expect(unzip).not.toHaveBeenCalled();
+  expect((await FileSystem.getInfoAsync('local_search/Genesis_search.txt')).exists).toBe(false);
+  expect((await searchDbs(['earth'])).map(r => r.ref)).toEqual(['Genesis 1:3']);
+});
+
+test('offline search turned off: nothing is made', async () => {
+  await putZip('Genesis', genesisZip(), 100);
+  _setOfflineSearchForTests(false);
+  expect(await syncLocalSearch(['Genesis'])).toEqual({built: [], removed: []});
+  expect(unzip).not.toHaveBeenCalled();
+});
+
 test('an unchanged zip is not redone; a Sefaria update regenerates its lines', async () => {
   await putZip('Genesis', genesisZip(), 100);
   await syncLocalSearch(['Genesis']);
@@ -106,8 +127,9 @@ test('an unchanged zip is not redone; a Sefaria update regenerates its lines', a
 
   await putZip('Genesis', genesisZip(['A new translation of the beginning']), 200);
   expect((await syncLocalSearch(['Genesis'])).built).toEqual(['Genesis']);
-  const text = await FileSystem.readAsStringAsync(localSearchPath('Genesis'));
-  expect(text).toBe(`Genesis 1:1\tבראשית א:1\ten\t${CLOSED}\tA new translation of the beginning\n`);
+  expect(await searchDbs(['translation', 'of'])).toEqual([{tier: 0, title: 'Genesis', sectionRef: 'Genesis 1', n: 1,
+    ref: 'Genesis 1:1', heRef: 'בראשית א:1', lang: 'en', version: CLOSED}]);
+  expect(await searchDbs(['earth'])).toEqual([]);
   expect(JSON.parse(await AsyncStorage.getItem(STATE_KEY)).Genesis.stamp).toBe('200:5');
 });
 
@@ -116,11 +138,11 @@ test('deleted, hidden or no longer listed books lose their local file', async ()
   await syncLocalSearch(['Genesis']);
   expect(await syncLocalSearch(['Genesis'], {isHidden: t => t === 'Genesis'}))
     .toEqual({built: [], removed: ['Genesis']});
-  expect((await FileSystem.getInfoAsync(localSearchPath('Genesis'))).exists).toBe(false);
+  expect([...await localBooks('l')]).toEqual([]);
 
   await syncLocalSearch(['Genesis']);
   expect((await syncLocalSearch([])).removed).toEqual(['Genesis']);
-  expect((await FileSystem.getInfoAsync(localSearchPath('Genesis'))).exists).toBe(false);
+  expect([...await localBooks('l')]).toEqual([]);
 });
 
 describe('a hosted (primary) version the content filter hides', () => {
@@ -184,13 +206,13 @@ describe('a hosted (primary) version the content filter hides', () => {
   test('a filter change (the real shomer rules) re-runs it with the last titles', async () => {
     const shomer = require('../shomer');
     await syncLocalSearch([]);   // filter not chosen yet: nothing hidden, nothing to build
-    expect((await FileSystem.getInfoAsync(localSearchPath('Genesis'))).exists).toBe(false);
+    expect([...await localBooks('l')]).toEqual([]);
     const stop = watchContentFilter({startupDelay: null});
     try {
       shomer.setConfig({preset: 'yeshivish'});   // hides the gender-sensitive JPS
       await syncLocalSearch(null);   // merged with the background run; resolves once it is done
       await syncLocalSearch(null);
-      expect(await FileSystem.readAsStringAsync(localSearchPath('Genesis'))).toContain(KOREN);
+      expect((await searchDbs(['firmament'])).map(r => r.version)).toEqual([KOREN]);
     } finally {
       stop();
       shomer.setConfig(null);

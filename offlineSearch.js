@@ -1,6 +1,9 @@
 /**
  * Offline text search.
  *
+ * Since 1.0.5 the phone has a search index (searchDb.js); what follows is about the search files that came before
+ * it, still read where there are some (until the index is downloaded, and those files deleted).
+ *
  * The export writes one `<Title>_search.txt` per book next to its zip (see
  * tools/library-export/build_search.py).  Every line is one segment:
  *
@@ -18,6 +21,9 @@
  */
 import * as FileSystem from 'expo-file-system/legacy';
 import { File } from 'expo-file-system';
+import { searchDbs, searchDbStamp } from './searchDb';
+import { hasWholeSearchDb } from './searchDbPacks';
+import { searchText, cleanText, findWords } from './searchText';
 
 const LIBRARY_DIR = `${FileSystem.documentDirectory}library/`;
 const LOCAL_SEARCH_DIR = `${FileSystem.documentDirectory}local_search/`;  // localSearch.js
@@ -468,7 +474,11 @@ function mayContainAll(content, terms) {
 }
 
 function snippetAround(line, index, length) {
-  const from = Math.max(0, index - SNIPPET_CONTEXT);
+  let from = Math.max(0, index - SNIPPET_CONTEXT);
+  if (from > 0) {                        // (from the start of a word, not from between a letter and its points)
+    const space = line.indexOf(' ', from);
+    if (space >= 0 && space < index) { from = space + 1; }
+  }
   const to = Math.min(line.length, index + length + SNIPPET_CONTEXT);
   let text = line.slice(from, to);
   if (from > 0) { text = `…${text}`; }
@@ -526,6 +536,7 @@ function scanFile(content, terms, state) {
       state.hits.push({
         tier,
         rank: state.rank,
+        title: state.title,
         seq: state.hits.length,
         hit: {
           _id: `${ref}${lang === 'he' ? '[he]' : ''}`,
@@ -579,13 +590,14 @@ function rememberScan(key, entry) {
  * args.exact (or args.field === 'exact'): "Exact matches only".
  * onlyTitle: search only the books it accepts (`scope` names that set in the cache key).
  */
-export async function executeOfflineQuery(args, {onlyTitle = null, scope = 'all'} = {}) {
+export async function executeOfflineQuery(args, {onlyTitle = null, scope = 'all', snippets = true} = {}) {
   if (args.type && args.type !== 'text') { return null; }
   const terms = parseTerms(args.query);
   if (!terms.length) { return null; }
   let files = await searchFiles();
   if (onlyTitle) { files = files.filter(([title]) => onlyTitle(title)); }
-  if (!files.length) { return null; }
+  const stamp = await searchDbStamp().catch(() => '');
+  if (!files.length && !stamp) { return null; }
 
   const start = args.start || 0;
   const size = args.size || 20;
@@ -594,12 +606,15 @@ export async function executeOfflineQuery(args, {onlyTitle = null, scope = 'all'
   const filter = contentFilter();
   const indexes = await loadIndexes();
   const indexTag = indexes.map(index => index.cacheKey).join(',');
-  const key = `${cacheKey(terms, filters)}|${exact ? 'exact' : 'broad'}|${filter.key}|${scope}|${files.length}|${indexTag}`;
+  const key = `${cacheKey(terms, filters)}|${exact ? 'exact' : 'broad'}|${filter.key}|${scope}|${files.length}|${indexTag}|${stamp}`;
 
   const cached = scanCache.get(key);
-  if (cached) {
-    return cachedResult(cached, start, size);
-  }
+  const answer = async e => {
+    const result = cachedResult(e, start, size);
+    if (snippets) { await fillSnippets(result.hits.hits); }
+    return result;
+  };
+  if (cached) { return answer(cached); }
 
   const found = [];
   const buckets = new Map();
@@ -643,6 +658,38 @@ export async function executeOfflineQuery(args, {onlyTitle = null, scope = 'all'
     }
   }
 
+  if (stamp) {
+    // (the index: books not on the phone are left out - there would be nothing to show or open)
+    const onPhone = await downloadedTitles();
+    const plain = searchText(args.query || '').toLowerCase().split(/\s+/).filter(w => /[a-z0-9\u00c0-\u024f\u05d0-\u05ea]/.test(w));
+    const memo = new Map();
+    const wanted = title => {
+      if (!memo.has(title)) {
+        memo.set(title, onPhone.has(title) && (!onlyTitle || !!onlyTitle(title)) && passesFilters(title, filters) && !filter.bookHidden(title));
+      }
+      return memo.get(title);
+    };
+    const rows = plain.length ? (await searchDbs(plain, {exact, limit: MAX_RESULTS, bookWanted: wanted, versionHidden: filter.versionHidden})) || [] : [];
+    for (const r of rows) {
+      found.push({
+        tier: r.tier, rank: rankOf(r.title), seq: found.length, title: r.title,
+        hit: {
+          _id: `${r.ref}${r.lang === 'he' ? '[he]' : ''}`,
+          _source: {ref: r.ref, heRef: r.heRef, version: r.version, version_priority: 0},
+          highlight: {naive_lemmatizer: [''], exact: ['']},
+          _segment: {sectionRef: r.sectionRef, n: r.n, lang: r.lang, version: r.version, words: plain},   // (fillSnippets)
+        },
+      });
+    }
+    found.sort(compareHits);
+    if (total + rows.length > MAX_RESULTS) { stoppedAtCap = true; found.length = Math.min(found.length, MAX_RESULTS); }
+    if (rows.length) {
+      total = found.length;
+      buckets.clear();
+      for (const f of found) { addBucket(bookPath(f.title)); }
+    }
+  }
+
   const entry = {
     hits: found.sort(compareHits).map(f => f.hit),
     phraseHits: found.filter(f => f.tier === 0).length,
@@ -651,7 +698,30 @@ export async function executeOfflineQuery(args, {onlyTitle = null, scope = 'all'
     complete: !stoppedAtCap,
   };
   rememberScan(key, entry);
-  return cachedResult(entry, start, size);
+  return answer(entry);
+}
+
+/** The books on the phone (their zips) */
+async function downloadedTitles() {
+  try {
+    return new Set((await FileSystem.readDirectoryAsync(folderUri(LIBRARY_DIR))).filter(n => n.endsWith('.zip')).map(n => n.slice(0, -4)));
+  } catch (e) {
+    return new Set();
+  }
+}
+
+/** The text shown under each result found in the index: read from the book, around the words found */
+export async function fillSnippets(hits) {
+  await Promise.all((hits || []).map(async hit => {
+    const s = hit && hit._segment;
+    if (!s) { return; }
+    const isIt = unit => findWords(cleanText(unit), s.words) >= 0;
+    const text = cleanText(await require('./offline').segmentTextOffline(s, isIt));
+    if (!text) { return; }                 // (asked again when it is next shown)
+    const snippet = [snippetAround(text, Math.max(0, findWords(text, s.words)), 0)];
+    hit.highlight = {naive_lemmatizer: snippet, exact: snippet};
+    delete hit._segment;
+  }));
 }
 
 /** Books that exist offline and can be searched. */
@@ -666,6 +736,7 @@ export const COMPLETE_INDEX_FILE = 'COMPLETE LIBRARY_search.idx';
 
 /** Whether the downloaded search packs cover the whole Sefaria library. */
 export async function hasCompleteOfflineIndex() {
+  if (await hasWholeSearchDb().catch(() => false)) { return true; }
   try {
     return (await FileSystem.readDirectoryAsync(folderUri(LIBRARY_DIR))).includes(COMPLETE_INDEX_FILE);
   } catch (e) {
@@ -747,13 +818,17 @@ export async function executeSearchQuery(args, {online, isLocalOnly = () => fals
   if (textSearch) {
     try {
       local = await executeOfflineQuery({...args, start: 0, size: MAX_RESULTS},
-          {onlyTitle: title => { try { return !!isLocalOnly(title); } catch (e) { return false; } }, scope: 'local'});
+          {onlyTitle: title => { try { return !!isLocalOnly(title); } catch (e) { return false; } }, scope: 'local', snippets: false});
     } catch (e) {
       local = null;
     }
   }
   try {
-    if (local && totalOf(local.hits.total) > 0) { return await withLocalBooks(args, local, online); }
+    if (local && totalOf(local.hits.total) > 0) {
+      const result = await withLocalBooks(args, local, online);
+      await fillSnippets(result.hits.hits);
+      return result;
+    }
     return await online(args);
   } catch (error) {
     const offline = textSearch ? await executeOfflineQuery(args) : null;

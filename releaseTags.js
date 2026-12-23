@@ -14,7 +14,7 @@
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-export const KINDS = ['sofer-library', 'pninim', 'dicta', 'otzaria', 'wikisource'];
+export const KINDS = ['sofer-library', 'pninim', 'dicta', 'otzaria', 'wikisource', 'search-db'];
 const KEY = 'soferbooksReleaseTags';
 
 let tags = {};

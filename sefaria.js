@@ -26,6 +26,7 @@ import {
 import * as FileSystem from 'expo-file-system/legacy';
 import { Topic } from './Topic';
 import {openFileInSources} from "./offline";
+import {tocKey, readToc, saveTocSoon} from "./tocCache";
 import {trackEvent} from "./analytics/events";
 import * as shomer from './shomer';
 import * as extras from './extras';
@@ -317,14 +318,29 @@ global.Sefaria = {
     }
   },
   _loadTOC: function() {
-    // (the content filter's kept answers read beside them: shomer.answersReady)
-    return Promise.all([openFileInSources("toc.json"), extras.loadExtras().catch(() => {}), shomer.answersReady()]).then(([data]) => {
+    // (the finished list as it was kept, when nothing it is made from has changed: tocCache.js)
+    const keyNow = async () => {
+      const {files, settings} = await extras.tocSources();
+      return tocKey([`${FileSystem.documentDirectory}/library/toc.json`, ...files],
+        [Sefaria.lastAppUpdateTime, settings, shomer.getConfig()]);
+    };
+    return Promise.all([keyNow().then(key => readToc(key).then(kept => [key, kept])), extras.loadExtras().catch(() => {})]).then(async ([[key, kept]]) => {
+      if (kept) {
+        extras.restoreTocChoices(kept.choices);
+        shomer.restoreToc(kept.hidden);
+        Sefaria.toc = kept.toc;
+        Sefaria._cacheIndexFromToc(Sefaria.toc, true);
+        return;
+      }
+      // (the content filter's kept answers read beside it: shomer.answersReady)
+      const [data] = await Promise.all([openFileInSources("toc.json"), shomer.answersReady()]);
       // the extra sources' books (Otzaria ...) join Sefaria's toc first, so the content filter
       // covers them too
       let toc = data;
       try { toc = extras.applyToToc(data); } catch (e) { console.log('extras: could not add books', e); }
       Sefaria.toc = shomer.applyToToc(toc);  // content filter: hidden books are left out
       Sefaria._cacheIndexFromToc(Sefaria.toc, true);
+      saveTocSoon(key, {choices: extras.tocChoices(), hidden: shomer.getHiddenBooks(), toc: Sefaria.toc}, keyNow);
     });
   },
   search_toc: null,

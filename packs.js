@@ -6,6 +6,9 @@
  * Sefaria's own zips and publishes them as one GitHub Release (sources.js:
  * SOFERBOOKS_RELEASES). Its manifest.json lists:
  *
+ * (Search: the indexes of searchDbPacks.js are taken instead of search.shards and search.packages, which older
+ * versions of the app read; these are used only when those cannot be had.)
+ *
  *   corrections                  corrections.zip -> library/_corrections/<Title>.json
  *   search.shards[id].assets     search-<id>[-n].zip -> library/<Title>_search.txt
  *   search.packages[name]        the shards of a Sefaria package + its trigram index
@@ -41,6 +44,8 @@ import {rememberReleaseTags} from './releaseTags';
 import {clearOfflineSearchCache} from './offlineSearch';
 import {syncLocalSearch} from './localSearch';
 import {loadOfflineSearch} from './searchPrefs';
+import {syncSearchDb, listSearchDb} from './searchDbPacks';
+import {hostedShelves} from './searchDb';
 
 export const MANIFEST_FORMAT = 1;
 export const STATE_KEY = 'soferbooksPacks';
@@ -303,6 +308,10 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl(), 
     plan.removeQuoteBold = [];
     plan.keep.quoteBold = {...(state.quoteBold || {})};
   }
+  // (the search indexes, in place of the search files of the plan: searchDbPacks.js)
+  let useDb = false;
+  if (searchOn && !smallOnly) { useDb = !!(await listSearchDb()) || (await hostedShelves()).length > 0; }
+  if (useDb) { plan.shards = []; plan.indexes = []; plan.removeIndexes = []; }
   const assetBase = assetBaseUrl(base, manifest);
   const next = {
     tag: manifest.tag,
@@ -422,6 +431,12 @@ async function _syncPacks(selected, {isHidden = null, base = releasesBaseUrl(), 
       next.shards[shard.id] = shard.key;
       await save();
     }
+  }
+  if (useDb) {
+    const got = await syncSearchDb(selected || [], downloadAsset).catch(() => null);
+    if (got) { downloaded.push(...got.downloaded); failed.push(...got.failed); }
+    // (the other libraries' books: their search files of version 1.0.4 and before go into the index, in the background)
+    try { require('./extras').makeMissingSearchFiles().catch(() => {}); } catch (e) { /* not loaded */ }
   }
   if (plan.shards.length) { await removeHiddenSearchFiles(isHidden); }
   await save();

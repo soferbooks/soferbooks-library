@@ -14,6 +14,7 @@
 import fs from 'fs';
 import path from 'path';
 import * as FileSystem from 'expo-file-system/legacy';
+import {openDatabaseAsync} from 'expo-sqlite';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import {unzip} from 'react-native-zip-archive';
 import dicta, {
@@ -471,8 +472,9 @@ describe('downloading a Dicta book', () => {
     const state = JSON.parse(await FileSystem.readAsStringAsync('library/_extras/state.json'));
     expect(state.installed[entry.title]).toMatchObject({source: 'dicta', id: fx.book.fileName, converter: dicta.converterVersion});
     // (offline search: the edition shown, the one with nikud; an unvowelled query still finds it)
-    const lines = (await FileSystem.readAsStringAsync(`library/${entry.title}_search.txt`)).trim().split('\n');
-    expect(lines.every(l => l.split('\t')[3] === index.versions[0].versionTitle)).toBe(true);
+    const db = await openDatabaseAsync('local.db', {}, 'local_search/');
+    const vers = await db.getAllAsync('SELECT v.title FROM bookver JOIN ver v ON v.id = ver JOIN book b ON b.id = book WHERE b.title = ?', [entry.title]);
+    expect(vers).toEqual([{title: index.versions[0].versionTitle}]);
   });
 
   test('books downloaded before the nikud edition are updates (a newer converter)', () => {

@@ -22,6 +22,16 @@ import {ERRORS} from '../errors';
 import {correctionEmail} from '../reportError';
 import {bookLines} from '../localSearch';
 
+/** How many lines of a book the phone's search index has (searchDb.js; asked of the modules now in use) */
+async function linesInIndex(title) {
+  const {searchDbStamp, localBooks} = require('../searchDb');
+  await searchDbStamp();
+  if (!(await localBooks('x')).has(title)) { return 0; }
+  const db = await require('expo-sqlite').openDatabaseAsync('local.db', {}, 'local_search/');
+  const b = await db.getFirstAsync('SELECT first, last FROM book WHERE title = ?', [title]);
+  return b.last - b.first + 1;
+}
+
 jest.mock('react-native-zip-archive', () => {
   const fsMock = require('expo-file-system/legacy');
   return {
@@ -331,8 +341,7 @@ describe('downloading and deleting a book', () => {
     const zipped = JSON.parse(await FileSystem.readAsStringAsync('library/ספר בדיקה מקונן.zip'));
     expect(Object.keys(zipped)).toContain('ספר בדיקה מקונן_index.json');
     expect(Object.keys(zipped)).toHaveLength(1 + 2 * 6);
-    const search = await FileSystem.readAsStringAsync('library/ספר בדיקה מקונן_search.txt');
-    expect(search.split('\n').filter(Boolean)).toHaveLength(7);
+    expect(await linesInIndex('ספר בדיקה מקונן')).toBe(7);
     expect(extras.isDownloaded('ספר בדיקה מקונן')).toBe(true);
     expect(extras.firstSectionOf('ספר בדיקה מקונן')).toBe(first);
     const state = JSON.parse(await FileSystem.readAsStringAsync('library/_extras/state.json'));
@@ -408,7 +417,7 @@ describe('downloading and deleting a book', () => {
     await extras.downloadBook('ספר בדיקה מקונן');
     await extras.deleteBook('ספר בדיקה מקונן');
     expect((await FileSystem.getInfoAsync('library/ספר בדיקה מקונן.zip')).exists).toBe(false);
-    expect((await FileSystem.getInfoAsync('library/ספר בדיקה מקונן_search.txt')).exists).toBe(false);
+    expect(await linesInIndex('ספר בדיקה מקונן')).toBe(0);
     expect(extras.needsDownload('ספר בדיקה מקונן')).toBe(true);
   });
 
@@ -680,7 +689,7 @@ describe('opening a book that is not downloaded', () => {
       expect(fileWrites).toBeGreaterThanOrEqual(2);
       expect(ex.isDownloaded('ספר בדיקה מקונן')).toBe(false);
       expect((await FS.getInfoAsync('library/ספר בדיקה מקונן.zip')).exists).toBe(false);
-      expect((await FS.getInfoAsync('library/ספר בדיקה מקונן_search.txt')).exists).toBe(false);
+      expect(await linesInIndex('ספר בדיקה מקונן')).toBe(0);
     } finally {
       FS.writeAsStringAsync.mockImplementation(prevImpl);
     }
@@ -768,8 +777,7 @@ describe('opening a book that is not downloaded', () => {
     expect(first).toBeTruthy();
     expect(ex.isDownloaded('אור הישר הגדול')).toBe(true);
     expect((await FS.getInfoAsync('library/אור הישר הגדול.zip')).exists).toBe(true);
-    const search = await FS.readAsStringAsync('library/אור הישר הגדול_search.txt');
-    expect(search.split('\n').filter(Boolean).length).toBeGreaterThanOrEqual(2500);
+    expect(await linesInIndex('אור הישר הגדול')).toBeGreaterThanOrEqual(2500);
   }, 30000);
 
   test('installHostedBundle downloads and extracts shard zips for Dicta without per-book fetches', async () => {

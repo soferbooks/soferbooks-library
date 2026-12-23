@@ -60,6 +60,7 @@ import {inferBase} from './inferred';
 import {chooseBooks, addToToc, categoryNames, replacementForRef, redirectNameResults as redirectNames} from './catalog';
 import {bookLines} from '../localSearch';
 import {clearOfflineSearchCache} from '../offlineSearch';
+import {addLocalBook, removeLocalBook, localBooks} from '../searchDb';
 import * as shomer from '../shomer';
 import {WORK_DIR, ensureRoom, replaceFile, MB, safeUnzip, safeExtractPrefix, uriName} from '../storage';
 import {loadOfflineSearch} from '../searchPrefs';
@@ -262,6 +263,27 @@ export function loadExtras() {
   return loaded;
 }
 
+function setChosen(chosen) {
+  books = chosen.books;
+  replaced = chosen.replaced;
+  superseded = chosen.superseded || {};
+  if (Object.keys(superseded).length) { setTimeout(() => { dropSuperseded(); }, 0); }
+}
+function nameCategories() {
+  if (typeof Sefaria !== 'undefined' && Sefaria.hebrewCategories) {
+    Object.assign(Sefaria.hebrewCategories, extraCategoryNames());
+  }
+}
+
+/** What applyToToc worked out, kept with the finished list of books and set again with it (tocCache.js) */
+export const tocChoices = () => ({books, replaced, superseded});
+export function restoreTocChoices(kept) { setChosen(kept); nameCategories(); }
+/** The files and settings applyToToc's answer depends on */
+export async function tocSources() {
+  return {files: [STATE_FILE, ...Object.keys(EXTRA_SOURCES).map(catalogFile)],
+    settings: await AsyncStorage.getItem(ENABLED_KEY).catch(() => '?')};
+}
+
 /**
  * Sefaria's toc with the extra books of the sources turned on (call before the content filter,
  * which then applies to these books too). Also tells hebrewCategory() their categories' names.
@@ -282,18 +304,13 @@ export function applyToToc(toc) {
     }
   }
   const chosen = chooseBooks(toc, lists, state);
-  books = chosen.books;
-  replaced = chosen.replaced;
-  superseded = chosen.superseded || {};
-  if (Object.keys(superseded).length) { setTimeout(() => { dropSuperseded(); }, 0); }
+  setChosen(chosen);
   for (const [title, rec] of Object.entries(state.installed)) {    // (books made with another: its notes)
     if (rec.companionOf && books[rec.companionOf] && rec.entry) { books[title] = {...withCurrentShelf(rec.entry), source: rec.source, title}; }
   }
   const first = {};
   for (const [title, rec] of Object.entries(state.installed)) { first[title] = rec.firstSection; }
-  if (typeof Sefaria !== 'undefined' && Sefaria.hebrewCategories) {
-    Object.assign(Sefaria.hebrewCategories, extraCategoryNames());
-  }
+  nameCategories();
   return addToToc(toc, books, first, replaced);
 }
 
@@ -475,6 +492,7 @@ export async function updateBooks(id, titles, {onProgress = null, isCancelled = 
 
 async function removeFiles(title, {keepZip = false} = {}) {
   await links.removeLinks(title);
+  await removeLocalBook(title, 'x');
   for (const path of [keepZip ? null : `${LIBRARY_DIR}${title}.zip`, `${LIBRARY_DIR}${title}_search.txt`,
     `${FileSystem.documentDirectory}${title}_index.json`].filter(Boolean)) {
     await FileSystem.deleteAsync(path, {idempotent: true}).catch(() => {});
@@ -588,7 +606,7 @@ async function writeBook(title, files, job = null) {
   const lines = (await loadOfflineSearch()) ? await searchLines(files, job) : [];
   if (job) { job.check(); }
   if (lines.length) {
-    await FileSystem.writeAsStringAsync(`${LIBRARY_DIR}${title}_search.txt`, `${lines.join('\n')}\n`);
+    await addLocalBook(title, lines, 'x');       // (the phone's search index: searchDb.js)
   }
 }
 
@@ -602,10 +620,20 @@ export function makeMissingSearchFiles({isCancelled = () => false} = {}) {
     makingSearch = (async () => {
       await loadExtras();
       let made = 0;
+      const indexed = await localBooks('x');
       for (const title of downloadedBooks()) {
         if (isCancelled() || !(await loadOfflineSearch())) { break; }
-        const out = `${LIBRARY_DIR}${title}_search.txt`;
-        if ((await FileSystem.getInfoAsync(out).catch(() => ({}))).exists) { continue; }
+        if (indexed.has(title)) { continue; }
+        // (made by version 1.0.4 or before as a file: into the index)
+        const old = `${LIBRARY_DIR}${uriName(`${title}_search.txt`)}`;
+        if ((await FileSystem.getInfoAsync(old).catch(() => ({}))).exists) {
+          try {
+            await addLocalBook(title, (await FileSystem.readAsStringAsync(old)).split('\n').filter(Boolean), 'x');
+            await FileSystem.deleteAsync(old, {idempotent: true});
+            made += 1;
+            continue;
+          } catch (e) { console.log('extras: old search lines of', title, e && e.message); }
+        }
         const dir = `${TMP_DIR}search-${md5(title)}/`;
         try {
           await FileSystem.makeDirectoryAsync(dir, {intermediates: true}).catch(() => {});
@@ -615,7 +643,7 @@ export function makeMissingSearchFiles({isCancelled = () => false} = {}) {
             files[name] = JSON.parse(await FileSystem.readAsStringAsync(`${dir}${uriName(name)}`));
           }
           const lines = await searchLines(files);
-          if (lines.length) { await FileSystem.writeAsStringAsync(out, `${lines.join('\n')}\n`); made += 1; }
+          if (lines.length) { await addLocalBook(title, lines, 'x'); made += 1; }
         } catch (e) {
           console.log('extras: search lines of', title, e);
         } finally {
