@@ -2,7 +2,7 @@ import { Platform } from 'react-native';
 import md5 from 'md5';
 import * as FileSystem from 'expo-file-system/legacy';
 import { keepSection, keptSection, weigh } from './sectionCache';
-import { safeUnzip as unzip, safeExtractPrefix, uriName } from './storage';   // (checks the zip first; fails as an error, never a crash)
+import { safeUnzip as unzip, safeExtractPrefix, safeListEntries, uriName } from './storage';   // (checks the zip first; fails as an error, never a crash)
 import LinkContent from './LinkContent';
 import {ERRORS} from "./errors";
 import {loadJSONFile} from "./DownloadControl";
@@ -460,8 +460,12 @@ const neighboursAcrossFiles = async function(section, fileNameStem) {
     const at = order.indexOf(fileNameStem);
     if (at < 0) { return {}; }
     const inFile = async stem => {
-        try { return sectionsOfFile(await _loadJSON(_JSONMetadataPath(stem))).map(r => withoutDefault(r, title)); }
-        catch (e) { return []; }
+        const read = async () => sectionsOfFile(await _loadJSON(_JSONMetadataPath(stem))).map(r => withoutDefault(r, title));
+        try { return await read(); } catch (e) { /* not unpacked yet */ }
+        try {
+            if (!(await _extractPrefix(_zipSourcePath(title), `${stem}.metadata.`))) { return []; }
+            return await read();
+        } catch (e) { return []; }
     };
     const out = {};
     if (!section.next && at + 1 < order.length) {
@@ -475,21 +479,28 @@ const neighboursAcrossFiles = async function(section, fileNameStem) {
     return out;
 };
 
-/** The stems of a book's unpacked section files, in reading order (kept until the book changes) */
+/**
+ * The stems of a book's section files, in reading order (kept until the book changes). From the names in its zip:
+ * opening a book's first section unpacked the whole book for them (Bereishis: 1,743 files, 8 s on a tablet).
+ */
 const sectionFileOrder = async function(title) {
     const key = `${title}|fileOrder`;
     if (Sefaria._jsonSectionData[key]) { return Sefaria._jsonSectionData[key]; }
-    if (!Sefaria._jsonSectionData[`${title}|fullyUnzipped`] && await fileExists(_zipSourcePath(title))) {
+    const suffix = '.metadata.json';
+    const zipped = await fileExists(_zipSourcePath(title));
+    let inZip = zipped ? await safeListEntries(_zipSourcePath(title), suffix) : null;
+    if (inZip && inZip.length && !(await fileExists(_indexJSONPath(title)))) {
+        try { await _extractPrefix(_zipSourcePath(title), `${title}_index.json`); } catch (e) { inZip = null; }
+    }
+    if (!(inZip && inZip.length) && !Sefaria._jsonSectionData[`${title}|fullyUnzipped`] && zipped) {
         try {
             await _unzip(_zipSourcePath(title));
             Sefaria._jsonSectionData[`${title}|fullyUnzipped`] = true;
         } catch (e) { /* use whatever sections are unpacked */ }
     }
     const index = await _loadJSON(_indexJSONPath(title));
-    const suffix = '.metadata.json';
     const decodeEntry = n => { try { return decodeURIComponent(n); } catch (e) { return n; } };
-    const names = (await FileSystem.readDirectoryAsync(FileSystem.documentDirectory))
-        .map(decodeEntry)
+    const names = (inZip && inZip.length ? inZip : (await FileSystem.readDirectoryAsync(FileSystem.documentDirectory)).map(decodeEntry))
         .filter(n => n.endsWith(suffix) && n.startsWith(title))
         .map(n => n.slice(0, -suffix.length))
         .filter(stem => stem === title || stem.startsWith(`${title} `) || stem.startsWith(`${title},`));

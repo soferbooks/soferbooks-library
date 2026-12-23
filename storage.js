@@ -13,7 +13,7 @@
  *     until then, and put back if the new one cannot be moved in.
  */
 import * as FileSystem from 'expo-file-system/legacy';
-import {unzip, extractPrefix, getUncompressedSize} from 'react-native-zip-archive';
+import {unzip, extractPrefix, listEntries, getUncompressedSize} from 'react-native-zip-archive';
 
 export const WORK_DIR = `${FileSystem.documentDirectory}work/`;
 export const MB = 1e6;
@@ -116,6 +116,12 @@ export async function checkUnpackedSize(zipPath, zipBytes) {
   }
   const free = await freeBytes();
   if (free !== null && total > free) { throw new LowSpaceError(total, free); }
+}
+
+/** The names of the files in `zipPath` that end with `suffix`, without unpacking any; null when that cannot be told (iPhone). */
+export async function safeListEntries(zipPath, suffix) {
+  if (typeof listEntries !== 'function') { return null; }
+  try { return await listEntries(plainPath(zipPath), suffix); } catch (e) { return null; }
 }
 
 /** Extract only entries matching `prefix` from `zipPath` into `dest`, or null if unsupported. */
