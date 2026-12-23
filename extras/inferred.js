@@ -711,25 +711,43 @@ const indelSimilarity = (a, b, pm) => {
   return 1.0 - (lensum - 2 * lcsLength(a, b, pm)) / lensum;
 };
 
-/** The best Indel similarity of the shorter `s1` against any part of `s2` (rapidfuzz's short needle:
- *  each prefix of s2 shorter than s1, each window as long as s1, each suffix) */
-function partialSimilarity(s1, s2) {
-  const pm = patternOf(s1);
+/** Whether the shorter `s1` is as similar as `least` (0..1) to any part of `s2` (rapidfuzz's short needle:
+ *  each prefix of s2 shorter than s1, each window as long as s1, each suffix). A part is compared only when
+ *  it has enough of s1's letters, in any order (counted as the window moves): most have not, and a big
+ *  sefer's thousands of comments were each compared with whole chapters, letter by letter. */
+function partialAtLeast(s1, s2, least) {
   const n = s1.length;
-  let best = 0;
-  for (let i = 1; i < n; i++) { best = Math.max(best, indelSimilarity(s1, s2.slice(0, i), pm)); }
-  for (let i = 0; i < s2.length - n; i++) { best = Math.max(best, indelSimilarity(s1, s2.slice(i, i + n), pm)); }
-  for (let i = Math.max(0, s2.length - n); i < s2.length; i++) { best = Math.max(best, indelSimilarity(s1, s2.slice(i), pm)); }
-  return best;
+  const wanted = new Map();
+  for (const c of s1) { wanted.set(c, (wanted.get(c) || 0) + 1); }
+  const left = new Map(wanted);     // (how many more of each of s1's letters the part could use; below 0: too many)
+  let common = 0;
+  let pm = null;
+  const enough = (from, to) => {
+    const lensum = n + to - from;
+    if (2 * common < least * lensum - 1e-6) { return false; }
+    pm = pm || patternOf(s1);
+    return indelSimilarity(s1, s2.slice(from, to), pm) >= least;
+  };
+  const add = c => { const k = left.get(c); if (k !== undefined) { if (k > 0) { common += 1; } left.set(c, k - 1); } };
+  const drop = c => { const k = left.get(c); if (k !== undefined) { if (k >= 0) { common -= 1; } left.set(c, k + 1); } };
+  for (let to = 1; to <= s2.length; to++) {
+    add(s2[to - 1]);
+    if (to > n) { drop(s2[to - n - 1]); }
+    if (enough(Math.max(0, to - n), to)) { return true; }
+  }
+  for (let from = Math.max(0, s2.length - n) + 1; from < s2.length; from++) {
+    drop(s2[from - 1]);
+    if (enough(from, s2.length)) { return true; }
+  }
+  return false;
 }
 
 /** fuzz.partial_ratio(s1, s2, score_cutoff=cutoff) is not 0 (both shorter than 65 letters, as a quote is) */
 export function partialRatioAtLeast(s1, s2, cutoff) {
   if (!s1.length || !s2.length) { return false; }
   const [shorter, longer] = s1.length > s2.length ? [s2, s1] : [s1, s2];
-  let best = partialSimilarity(shorter, longer);
-  if (s1.length === s2.length && best < 1) { best = Math.max(best, partialSimilarity(longer, shorter)); }
-  return best >= cutoff / 100;
+  return partialAtLeast(shorter, longer, cutoff / 100)
+    || (s1.length === s2.length && partialAtLeast(longer, shorter, cutoff / 100));
 }
 
 // ---- the commentary's comments and the Gemara's units
