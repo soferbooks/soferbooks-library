@@ -14,6 +14,8 @@ import iPad from "./isIPad";
 import isMac from './isMac';
 import { useNakdan } from './reader/nakdan';
 import { boldDibbur as withBoldDibbur } from './reader/dibbur';
+import { useGemaraLabels, hasGemaraLabels, labelPassage } from './reader/gemaraLabelsPrefs';
+import { placeOf } from './reader/gemaraLabels';
 
 /** The HTML without line breaks (and the spaces around them) at its very end */
 export const stripTrailingBreaks = html => (typeof html === 'string'
@@ -63,6 +65,9 @@ const TextRange = React.memo(({
   // (the open commentary's numbers in it, where the print has them: reader/noteMarks.js)
   const links = rowData.related?.links;
   const glossVersion = useGlossVersion(!!noteSource && needsGlosses(noteSource));
+  // (the Gemara's labels, where the Aa menu has them on: reader/gemaraLabels.js)
+  const isGemara = useMemo(() => !isSheet && hasGemaraLabels(placeOf(segmentRef)?.title), [segmentRef, isSheet]);
+  const gemaraLabels = useGemaraLabels(isGemara);
   const enText = useMemo(() => Sefaria.util.getDisplayableHTML(
     markPassage(rowData.content.text || "", { source: noteSource, offset: noteOffset, hebrew: false }), 'english', isSheet, false),
     [rowData.content.text, isSheet, noteSource, noteOffset]);
@@ -80,9 +85,10 @@ const TextRange = React.memo(({
     // after פ like Yehezkel 31.14"). The continuous view (TextRangeContinuous) keeps it: there it
     // starts the next paragraph.
     if (!isSheet) { he = stripTrailingBreaks(he); }
+    if (isGemara) { he = labelPassage(he, segmentRef, gemaraLabels); }
     if (noteSource) { he = markPassage(he, { source: noteSource, links, offset: noteOffset }); }
     return Sefaria.util.getDisplayableHTML(he, 'hebrew', isSheet, false);
-  }, [dictaHe, rowData.content.he, vocalization, vowelToggleAvailable, boldDibbur, isSheet, noteSource, noteOffset, links, glossVersion]);
+  }, [dictaHe, rowData.content.he, vocalization, vowelToggleAvailable, boldDibbur, isSheet, noteSource, noteOffset, links, glossVersion, isGemara, segmentRef, gemaraLabels]);
   const inlineLabels = useMemo(() => (inlineNotes && noteSource
     ? passageLabels({ row: rowData.content, links, source: noteSource, offset: noteOffset, hebrew: textLanguage !== 'english', passageRef: segmentRef }) : null),
     [inlineNotes, noteSource, noteOffset, rowData.content, links, textLanguage, segmentRef]);

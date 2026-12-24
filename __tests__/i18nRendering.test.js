@@ -1473,6 +1473,10 @@ describe('Strings with placeholders', () => {
     'extras.updates_message': { count: 3 },
     'extras.updating': { done: '120', total: '3,000' },
     'filter.blocks_prefix': { items: 'Reform' },
+    'reader.gemara_labels_tanna': { generation: 3 },
+    'reader.gemara_labels_amora': { generation: 2 },
+    'reader.gemara_labels_zug': { generation: 1 },
+    'reader.gemara_labels_or': { first: 1, second: 2 },
     'full_library.part_size': { download: '1.2 GB', phone: '5.2 GB' },
     'full_library.part_books': { count: '1,156' },
     'full_library.total': { download: '2.1 GB', phone: '7.4 GB' },
@@ -2139,6 +2143,22 @@ describe('Reader tabs', () => {
     const queue = busy => ({ isBusy: () => busy, subscribeBusy: () => () => {} });
     expectScreenLocalizes(wrap(NakdanCredit, { theme: {}, queue: queue(false) }), ['reader.nakdan_credit']);
     expectScreenLocalizes(wrap(NakdanCredit, { theme: {}, queue: queue(true) }), ['reader.nakdan_working']);
+  });
+
+  test('the Aa menu\'s Gemara labels, all on; and who a sage is', () => {
+    const { GemaraLabelsMenu, describeSage } = require('../reader/gemaraLabelsView');
+    const { KINDS, setGemaraLabel, sageOf } = require('../reader/gemaraLabelsPrefs');
+    KINDS.forEach(k => setGemaraLabel(k, true));
+    const names = ['title', 'steps', 'sages', 'sources', 'sages_note', 'era_z', 'era_t', 'era_a', 'note', 'credit',
+      ...['statement', 'question', 'answer', 'kushya', 'terutz', 'proof'].map(x => `step_${x}`)];
+    expectScreenLocalizes(wrap(GemaraLabelsMenu, { title: 'Megillah', theme: {}, themeStr: 'white', interfaceLanguage: 'english' }),
+      names.map(n => `reader.gemara_labels_${n}`));
+    KINDS.forEach(k => setGemaraLabel(k, false));
+    const sages = require('../extras/gemaraLabels/sages').split('\n').map((_, i) => i);
+    const Sage = ({ id }) => React.createElement(Text, null, describeSage(id));
+    const one = test => sages.find(i => test(sageOf(i)));
+    [['between', x => x.generation === 'A0'], ['unknown', x => !x.generation], ['bavel', x => x.place === 'b'], ['eretz_yisrael', x => x.place === 'e']]
+      .forEach(([n, is]) => expectScreenLocalizes(wrap(Sage, { id: one(is) }), [`reader.gemara_labels_${n}`]));
   });
 
   describe('menus and messages', () => {

@@ -1234,6 +1234,7 @@ class TextColumn extends React.PureComponent {
               noteSource={this.props.noteSource}
               inlineNotes={!!this.props.inlineNotes}
               onNotePress={this.props.onNotePress}
+              showToast={this.props.showToast}
               nakdan={!!this.props.nakdan}
               commentaryNakdan={!!this.props.commentaryNakdan}
               readingEditions={this.props.readingEditions}

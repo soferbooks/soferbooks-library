@@ -29,6 +29,9 @@ import { refHasSectionKeys } from '../extras/schema7';
 import { editionNotesFor, editionNoteText, sectionsAreChapters } from './editionNotes';
 import { itemsForSource } from './inlineCommentaryPrefs';
 import { markPassage, needsGlosses, noteOffset, useGlossVersion } from './noteMarks';
+import { hasGemaraLabels, labelPassage, useGemaraLabels } from './gemaraLabelsPrefs';
+import { labelCss, labelVars } from './gemaraLabelsColors';
+import { describeSage } from './gemaraLabelsView';
 import { loadCommentTexts, commentRuns } from './InlineCommentary';
 import { nakdan as defaultNakdanQueue, prepareNakdan, mergeNakdan } from './nakdan';
 import { SCHEDULE_TITLE } from '../learningSchedules/chokDay';
@@ -163,6 +166,7 @@ export function buildMacSectionsPayload({
   readingEditions = null,
   inlineCommentary = null,
   noteSource = null,
+  gemaraLabels = null,
   inlineCache = null,
   showSegmentNumbers = true,
   segmentRef = null,
@@ -269,6 +273,8 @@ export function buildMacSectionsPayload({
         // Dictionary word wrapping disabled on Mac (`clickableWords = false`) so mouse drag selects freely.
         // (the open commentary's numbers: reader/noteMarks.js)
         const offset = noteSource ? noteOffset(segList, noteSource, segmentIndex) : 0;
+        // (the Gemara's labels, where the Aa menu has them on: reader/gemaraLabels.js)
+        if (gemaraLabels) { heProcessed = labelPassage(heProcessed, segRef, gemaraLabels); }
         heProcessed = markPassage(heProcessed, { source: noteSource, links: relatedObj?.links, offset });
         const heHtml = Sefaria.util.getDisplayableHTML(heProcessed, 'hebrew', false, false);
         const enHtml = Sefaria.util.getDisplayableHTML(markPassage(seg.text || '', { source: noteSource, offset, hebrew: false }), 'english', false, false);
@@ -504,6 +510,7 @@ const MAC_READER_SHELL_HTML = `<!DOCTYPE html>
     text-align: right;
     unicode-bidi: isolate;
   }
+${labelCss}
   sup.noteNumber { font-weight: bold; color: var(--link); cursor: pointer; padding: 0 2px; vertical-align: super; line-height: 0; }
   .bi-sidebyside .he-wrap { flex: 4.5 1 0%; padding-right: 10px; }
   .bi-sidebysiderev .he-wrap { flex: 4.5 1 0%; padding-left: 10px; }
@@ -796,6 +803,12 @@ const MAC_READER_SHELL_HTML = `<!DOCTYPE html>
       return;
     }
 
+    var sageEl = e.target.closest('[data-sage]');
+    if (sageEl) {
+      var picked = window.getSelection();
+      if (!picked || picked.isCollapsed) { post({ type: 'sage', id: sageEl.getAttribute('data-sage') }); return; }
+    }
+
     var noteEl = e.target.closest('sup.noteNumber');
     if (noteEl) {
       post({ type: 'note', sectionIndex: secIdx, rowIndex: rowIdx, segmentRef: segRef, note: noteEl.getAttribute('data-note'), ref: noteEl.getAttribute('data-ref') });
@@ -909,6 +922,7 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     vowelToggleAvailable,
     noteSource,
     onNotePress,
+    showToast,
     inlineCommentary,
     nakdan,
     readingEditions,
@@ -1024,15 +1038,17 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     '--bullet': palette.bullet,
     '--bi-en': palette.biEn,
     '--link': palette.link,
+    ...labelVars(themeStr),
     '--font-size': `${fontSize}px`,
     '--he-font': `'${activeHebFont}'`,
     '--he-scale': heScale,
     '--comm-font': `'${activeCommFont}'`,
     '--comm-font-size': `${commFontPx}px`,
     '--comm-he-scale': commHeScale,
-  }), [palette, fontSize, activeHebFont, heScale, activeCommFont, commFontPx, commHeScale]);
+  }), [palette, themeStr, fontSize, activeHebFont, heScale, activeCommFont, commFontPx, commHeScale]);
 
   const glossVersion = useGlossVersion(!!noteSource && needsGlosses(noteSource));
+  const gemaraLabels = useGemaraLabels(hasGemaraLabels(textTitle));
   const payload = useMemo(() => buildMacSectionsPayload({
     data,
     sectionArray,
@@ -1053,6 +1069,7 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     parashaDict,
     readingEditions,
     noteSource,
+    gemaraLabels,
     inlineCommentary,
     inlineCache: inlineCacheRef.current,
     showSegmentNumbers: Sefaria.showSegmentNumbers(textTitle),
@@ -1086,6 +1103,7 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     readingEditions,
     noteSource,
     glossVersion,
+    gemaraLabels,
     inlineCommentary,
     inlineRev,
     segmentRef,
@@ -1196,6 +1214,10 @@ const MacTextColumn = React.forwardRef((props, ref) => {
       }
       return;
     }
+    if (msg.type === 'sage') {
+      if (showToast) { showToast(describeSage(parseInt(msg.id, 10)), 4000); }
+      return;
+    }
     if (msg.type === 'note') {
       if (onNotePress && msg.segmentRef && Number.isInteger(msg.sectionIndex) && Number.isInteger(msg.rowIndex)) {
         onNotePress(msg.sectionIndex, msg.rowIndex, msg.segmentRef, msg.ref ? { ref: msg.ref } : { note: parseInt(msg.note, 10) });
@@ -1237,6 +1259,7 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     handleReady,
     textSegmentPressed,
     onNotePress,
+    showToast,
     openURLInNewTab,
     handleOpenURL,
     prev,

@@ -18,6 +18,7 @@ import ReactNativeHapticFeedback from "react-native-haptic-feedback";
 import strings from './LocalizedStrings';
 import { SYSTEM_FONTS } from './Misc';
 import { NoteMark, isNoteMark } from './reader/NoteMark';
+import { GemaraStep, GemaraSage, GemaraSource, labelOf } from './reader/gemaraLabelsView';
 import { markAtPoint, marksOf } from './reader/markAtPoint';
 import { useHTMLViewStyles } from './useHTMLViewStyles';
 import { ImgRenderer } from './reader/htmlImages';
@@ -124,6 +125,11 @@ const TextSegment = React.memo(({
         bypassAnonymousTPhrasingNodes={false}
         dangerouslyDisableWhitespaceCollapsing
         renderers={{span: ({ TDefaultRenderer, ...props }) => {
+          const label = labelOf(props.tnode);
+          if (label) {
+            return label.step ? <GemaraStep code={label.step}><TDefaultRenderer {...props} /></GemaraStep>
+              : (label.sage ? <GemaraSage tnode={props.tnode} code={label.sage} showToast={showToast} /> : <GemaraSource tnode={props.tnode} size={fontSize} />);
+          }
           if (props.tnode.classes.indexOf('clickableWord') > -1) {
             return (
               <ClickableWord

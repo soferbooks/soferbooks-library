@@ -16,6 +16,7 @@ import strings from './LocalizedStrings';
 import { VOCALIZATION } from './VocalizationEnum';
 import {iconData} from "./IconData";
 import PrintCopyLink from './PrintCopyLink';
+import { GemaraLabelsMenu } from './reader/gemaraLabelsView';
 
 const menuIconNames = ['a_aleph', 'a_icon', 'a_icon_small', 'aleph', 'breaks', 'continuous', 'stacked', 'sidebyside', 'sidebysiderev']
 
@@ -354,6 +355,7 @@ class ReaderDisplayOptionsMenu extends React.Component {
         <Animated.View style={[myStyles, {flex: 0, flexShrink: 1, maxHeight: '100%'}]}>
           <ScrollView style={{flexGrow: 0}} keyboardShouldPersistTaps="handled" testID="readerDisplayOptionsScroll">
             {rows}
+            <GemaraLabelsMenu title={this.props.bookTitle} theme={this.props.theme} themeStr={this.props.themeStr} interfaceLanguage={this.props.interfaceLanguage} />
             {/* before "Under each passage", whose long list pushed it out of sight */}
             {this.props.bookTitle ? <PrintCopyLink title={this.props.bookTitle} heTitle={this.props.bookHeTitle} currentRef={this.props.bookRef} /> : null}
             {this.renderInlineSources()}
