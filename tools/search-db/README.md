@@ -21,3 +21,6 @@ passage changed since is found by its old words, and shows its new ones.
 The old search files (`search.shards`, `search.packages`) must stay in the library's release: versions up to 1.0.4 use them.
 
 `schema.json` and `cases.json` keep this script and the app (`searchDb.js`, `searchText.js`) the same; `__tests__/searchDb.test.js` checks it.
+
+When only the way the files are made has changed, compare them with the published ones before publishing:
+`python tools/search-db/compare.py <published> <new>` (phones that have the published ones then keep them).

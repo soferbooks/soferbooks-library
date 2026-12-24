@@ -3,7 +3,8 @@
  * tools/search-db/build_search_db.py and published as a release of its own ("search-db-<date>"), so the search
  * lines older versions of the app download (packs.js) stay as they are.
  *
- * search-db.json: {format, shards: {id: {name, size, sha256, bytes, books}}, packages: {PACKAGE: [ids]}}
+ * search-db.json: {format, shards: {id: {name, size, sha256, bytes, books, same}}, packages: {PACKAGE: [ids]}}
+ * same: [sha256] of earlier files that find just the same (tools/search-db/compare.py): a phone with one keeps it
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -81,7 +82,7 @@ export async function syncSearchDb(selected, download) {
   const wanted = shelvesFor(manifest, selected);
   for (const id of wanted) {
     const asset = manifest.shards[id];
-    if (have.has(id) && next.shards[id] === asset.sha256) { continue; }
+    if (have.has(id) && next.shards[id] && [asset.sha256, ...(asset.same || [])].includes(next.shards[id])) { continue; }
     if (!(await hasRoom((asset.size || 0) + (asset.bytes || 0), LOW_SPACE_BYTES))) { failed.push(asset.name); continue; }
     const file = await download(base, asset);
     if (!file) { failed.push(asset.name); continue; }

@@ -204,6 +204,9 @@ describe('downloading the shelves', () => {
     LIST.shards.a.sha256 = 'A2';
     await syncSearchDb(['COMPLETE LIBRARY'], download);
     expect(got).toHaveLength(3);
+    LIST.shards.a = {...LIST.shards.a, sha256: 'A3', same: ['A2']};      // (made another way, finds the same: not again)
+    await syncSearchDb(['COMPLETE LIBRARY'], download);
+    expect(got).toHaveLength(3);
   });
 
   test('a file that is not an index is not kept, and is asked for again', async () => {
