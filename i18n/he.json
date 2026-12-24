@@ -295,7 +295,7 @@
     "reader.gemara_labels_era_t": "תנאים",
     "reader.gemara_labels_era_z": "זוגות",
     "reader.gemara_labels_eretz_yisrael": "ארץ ישראל",
-    "reader.gemara_labels_note": "נעשה בידי תוכנת מחשב ולא נבדק בידי תלמיד חכם. ייתכנו טעויות. מה שהתוכנה לא הייתה בטוחה בו אינו מסומן.",
+    "reader.gemara_labels_note": "נוצר במחשב.",
     "reader.gemara_labels_or": "{first} או {second}",
     "reader.gemara_labels_sages": "חכמים",
     "reader.gemara_labels_sages_note": "שם החכם צבוע לפי דורו. הקישו עליו כדי לראות מי הוא.",

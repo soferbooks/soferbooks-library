@@ -295,7 +295,7 @@
     "reader.gemara_labels_era_t": "Tannaim",
     "reader.gemara_labels_era_z": "Zugos",
     "reader.gemara_labels_eretz_yisrael": "Eretz Yisrael",
-    "reader.gemara_labels_note": "Made by a computer program, and not checked by a talmid chacham. It can make mistakes. Parts it was not sure of are not marked.",
+    "reader.gemara_labels_note": "Computer generated.",
     "reader.gemara_labels_or": "{first} or {second}",
     "reader.gemara_labels_sages": "Sages",
     "reader.gemara_labels_sages_note": "A sage's name is coloured by his generation. Tap it to see who he is.",

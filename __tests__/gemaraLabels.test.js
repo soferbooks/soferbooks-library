@@ -95,7 +95,7 @@ describe('the Aa menu', () => {
     expect(JSON.stringify(tree.toJSON())).not.toContain('Kushya');
     await act(async () => { setGemaraLabel('steps', true); });
     expect(JSON.stringify(tree.toJSON())).toContain('Kushya');
-    expect(JSON.stringify(tree.toJSON())).toContain('not checked by a talmid chacham');
+    expect(JSON.stringify(tree.toJSON())).toContain('Computer generated');
     expect(AsyncStorage.setItem).toHaveBeenCalledWith(GEMARA_LABELS_KEY, JSON.stringify({ steps: true, sages: false, sources: false }));
     await act(async () => { setGemaraLabel('steps', false); });
   });
