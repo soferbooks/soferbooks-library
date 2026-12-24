@@ -19,12 +19,12 @@ import {searchText} from './searchText';
 export const HOSTED_DIR = `${FileSystem.documentDirectory}library/searchdb/`;
 export const LOCAL_DIR = `${FileSystem.documentDirectory}local_search/`;
 export const LOCAL_DB = 'local.db';
-const LOCAL_VERSION = 1;          // (a local.db of another number is made again)
+const LOCAL_VERSION = 2;          // (a local.db of another number is made again; but 1 is given the names' columns)
 const ROWS_PER_INSERT = 100;
 const MANY_RANGES = 40;           // more stretches of books than this are asked for as a list instead
 
 export const SCHEMA = [
-  'CREATE TABLE book(id INTEGER PRIMARY KEY, title TEXT NOT NULL, kind TEXT NOT NULL, first INTEGER, last INTEGER)',
+  'CREATE TABLE book(id INTEGER PRIMARY KEY, title TEXT NOT NULL, kind TEXT NOT NULL, first INTEGER, last INTEGER, ref TEXT, heRef TEXT)',
   'CREATE INDEX book_title ON book(title)',
   'CREATE TABLE ver(id INTEGER PRIMARY KEY, lang TEXT NOT NULL, title TEXT NOT NULL)',
   'CREATE TABLE bookver(book INTEGER NOT NULL, ver INTEGER NOT NULL, PRIMARY KEY(book, ver)) WITHOUT ROWID',
@@ -42,7 +42,8 @@ const listDir = async dir => { try { return await FileSystem.readDirectoryAsync(
 const exists = async path => { try { return !!(await FileSystem.getInfoAsync(path)).exists; } catch (e) { return false; } };
 
 async function contents(db) {
-  const books = await db.getAllAsync("SELECT id, title, kind, first, last FROM book WHERE last >= first ORDER BY first");
+  const named = (await db.getAllAsync('PRAGMA table_info(book)')).some(c => c.name === 'heRef');      // (else: made before 2026-12-24)
+  const books = await db.getAllAsync(`SELECT id, title, kind, first, last${named ? ', ref, heRef' : ''} FROM book WHERE last >= first ORDER BY first`);
   const vers = await db.getAllAsync('SELECT id, lang, title FROM ver');
   return {db, books, vers};
 }
@@ -97,6 +98,10 @@ const localPath = `${LOCAL_DIR}${LOCAL_DB}`;
 async function prepareLocal(db) {
   const row = await db.getFirstAsync('PRAGMA user_version');
   if (row && row.user_version === LOCAL_VERSION) { return; }
+  if (row && row.user_version === 1) {      // (its books keep whole refs; those put in from now on have the names once)
+    await db.execAsync(`BEGIN; ALTER TABLE book ADD COLUMN ref TEXT; ALTER TABLE book ADD COLUMN heRef TEXT; PRAGMA user_version = ${LOCAL_VERSION}; COMMIT`);
+    return;
+  }
   if (row && row.user_version) { throw new Error('searchDb: made by another version'); }
   for (const s of SCHEMA) { await db.execAsync(s.replace('CONTENTLESS', 'contentless_delete=1')); }
   await db.execAsync(`PRAGMA user_version = ${LOCAL_VERSION}`);
@@ -160,6 +165,17 @@ export function rowsOf(lines, row, verOf) {
   return {secs, texts, last: row};
 }
 
+/** What all of `list` begin with */
+export function commonStart(list) {
+  if (!list.length) { return ''; }
+  let least = list[0];
+  let most = list[0];
+  for (const s of list) { if (s < least) { least = s; } if (s > most) { most = s; } }
+  let n = 0;
+  while (n < least.length && n < most.length && least[n] === most[n]) { n += 1; }
+  return least.slice(0, n);
+}
+
 async function insertRows(db, into, width, rows) {
   for (let i = 0; i < rows.length; i += ROWS_PER_INSERT) {
     const part = rows.slice(i, i + ROWS_PER_INSERT);
@@ -211,10 +227,13 @@ export function addLocalBook(title, lines, kind) {
     const start = (top && top.n) || 0;
     const {secs, texts, last} = rowsOf(lines, start, verOf);
     if (!texts.length) { return 0; }
-    const book = (await db.runAsync('INSERT INTO book(title, kind, first, last) VALUES (?, ?, ?, ?)', [title, kind, start + 1, last])).lastInsertRowId;
+    const refStart = commonStart(secs.map(s => s[1]));
+    const heRefStart = commonStart(secs.map(s => s[2]));
+    const book = (await db.runAsync('INSERT INTO book(title, kind, first, last, ref, heRef) VALUES (?, ?, ?, ?, ?, ?)',
+      [title, kind, start + 1, last, refStart, heRefStart])).lastInsertRowId;
     await insertRows(db, 'ver(id, lang, title)', 3, newVers);
     await insertRows(db, 'bookver(book, ver)', 2, [...new Set(secs.map(s => s[4]))].map(v => [book, v]));
-    await insertRows(db, 'sec(first, book, ref, heRef, n, ver)', 6, secs.map(([first, ref, heRef, n, ver]) => [first, book, ref, heRef, n, ver]));
+    await insertRows(db, 'sec(first, book, ref, heRef, n, ver)', 6, secs.map(([first, ref, heRef, n, ver]) => [first, book, ref.slice(refStart.length), heRef.slice(heRefStart.length), n, ver]));
     await insertRows(db, 't(rowid, x)', 2, texts);
     return texts.length;
   });
@@ -335,7 +354,7 @@ export async function searchDbs(words, {exact = false, limit = 1000, bookWanted 
     return {
       ...x, wanted, wantedIds: [...wanted], all: wanted.size === x.books.length, ranges: rangesOf(x.books, wanted),
       hiddenVers: x.vers.filter(v => versionHidden(v.lang, v.title)).map(v => v.id),
-      title: new Map(x.books.map(b => [b.id, b.title])), ver: new Map(x.vers.map(v => [v.id, v])), seen: new Set(),
+      book: new Map(x.books.map(b => [b.id, b])), ver: new Map(x.vers.map(v => [v.id, v])), seen: new Set(),
     };
   }).filter(x => x.wanted.size);
   const out = [];
@@ -351,9 +370,12 @@ export async function searchDbs(words, {exact = false, limit = 1000, bookWanted 
         x.seen.add(r.row);
         const n = r.n ? r.n + r.row - r.first : 0;
         const v = x.ver.get(r.ver);
+        const b = x.book.get(r.book);
+        const ref = `${b.ref || ''}${r.ref}`;
+        const heRef = `${b.heRef || ''}${r.heRef}`;
         out.push({
-          tier, title: x.title.get(r.book), sectionRef: r.ref, n, lang: v.lang, version: v.title,
-          ref: n ? `${r.ref}:${n}` : r.ref, heRef: n ? `${r.heRef}:${n}` : r.heRef,
+          tier, title: b.title, sectionRef: ref, n, lang: v.lang, version: v.title,
+          ref: n ? `${ref}:${n}` : ref, heRef: n ? `${heRef}:${n}` : heRef,
         });
       }
     });

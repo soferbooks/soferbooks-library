@@ -113,6 +113,20 @@ test('the phone\'s own lines: put in, put in again, taken out; two at once', asy
   expect(refs(await searchDbs(['אמר']))).toEqual(['Rashi on Genesis 1:1:1']);
 });
 
+test('a sefer\'s name is kept once; an index made before that goes on, its books as they were', async () => {
+  await addLocalBook('Extra', [line('Extra, S1:1', 'ספר, א:1', 'he', 'E', 'מילה'), line('Extra, S2:1', 'ספר, ב:1', 'he', 'E', 'חדשה')], 'x');
+  const db = await openDatabaseAsync('local.db', {}, 'local_search/');
+  expect(await db.getAllAsync('SELECT b.ref, b.heRef, s.ref AS r, s.heRef AS h FROM sec s JOIN book b ON b.id = s.book'))
+    .toEqual([{ref: 'Extra, S', heRef: 'ספר, ', r: '1', h: 'א'}, {ref: 'Extra, S', heRef: 'ספר, ', r: '2', h: 'ב'}]);
+  expect((await searchDbs(['חדשה']))[0]).toMatchObject({ref: 'Extra, S2:1', heRef: 'ספר, ב:1', sectionRef: 'Extra, S2'});
+  // as version 1 made it: whole refs, no columns for the names
+  await closeSearchDbs();
+  await db.execAsync("UPDATE sec SET ref = 'Extra, S' || ref, heRef = 'ספר, ' || heRef; ALTER TABLE book DROP COLUMN ref; ALTER TABLE book DROP COLUMN heRef; PRAGMA user_version = 1");
+  expect(refs(await searchDbs(['חדשה']))).toEqual(['Extra, S2:1']);
+  await addLocalBook('Other', [line('Other 5', 'אחר', 'he', 'E', 'חדשה')], 'x');
+  expect(refs(await searchDbs(['חדשה']))).toEqual(['Extra, S2:1', 'Other 5']);
+});
+
 test('closed as FTS5 needs: its own statements are left to it (else the app crashes when search is turned off)', async () => {
   openDatabaseAsync.mockClear();
   await addLocalBook('Extra', GENESIS, 'x');

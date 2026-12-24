@@ -13,7 +13,7 @@ import {HOSTED_DIR, hostedShelves, removeHostedShelf, shelfTitles} from './searc
 
 export const SEARCH_DB_TAG = 'search-db-2026-12-23';
 export const SEARCH_DB_KEY = 'soferbooksSearchDb';     // {tag, shards: {id: sha256}, library: [every shelf's id]}
-const FORMAT = 1;
+const FORMATS = [1, 2];          // (2: a sefer's name once, 2026-12-24. Versions of the app before it read only 1)
 const COMPLETE = 'COMPLETE LIBRARY';
 const LIBRARY_DIR = `${FileSystem.documentDirectory}library/`;
 const REPO = 'soferbooks/soferbooks-library-data';
@@ -29,7 +29,7 @@ export async function listSearchDb() {
   try {
     const response = await fetch(`${searchDbUrl()}/search-db.json`, {cache: 'no-store'});
     const manifest = response.ok ? await response.json() : null;
-    return manifest && manifest.format === FORMAT && manifest.shards && manifest.packages ? manifest : null;
+    return manifest && FORMATS.includes(manifest.format) && manifest.shards && manifest.packages ? manifest : null;
   } catch (e) {
     return null;
   }

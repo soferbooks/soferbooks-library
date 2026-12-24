@@ -25,7 +25,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WORK = Path(r"C:\Users\morde\SoferShared\library-app\sefaria-packs")
 SOFER_TOOLS = Path(r"C:\Users\morde\Sofer\scripts\library_app")
-FORMAT = 1
+FORMAT = 2          # (2: book.ref and heRef, 2026-12-24. The app before that reads only 1 and leaves these files alone)
 SCHEMA = json.loads((HERE / "schema.json").read_text(encoding="utf-8"))["statements"]
 
 # (the same as searchDb.js searchText; both are held to tools/search-db/cases.json)
@@ -90,11 +90,23 @@ class Writer:
                 secs.append((self.row, book, base, hbase, n, ver))
             self.cur = (here, n)
             rows.append((self.row, search_text(text)))
-        self.db.executemany("INSERT INTO sec(first,book,ref,heRef,n,ver) VALUES(?,?,?,?,?,?)", secs)
+        ref0, he0 = common_start([s[2] for s in secs]), common_start([s[3] for s in secs])      # (searchDb.js commonStart)
+        self.db.executemany("INSERT INTO sec(first,book,ref,heRef,n,ver) VALUES(?,?,?,?,?,?)",
+                            [(f, b, r[len(ref0):], h[len(he0):], n, v) for f, b, r, h, n, v in secs])
         self.db.executemany("INSERT INTO t(rowid,x) VALUES(?,?)", rows)
         self.db.executemany("INSERT INTO bookver(book,ver) VALUES(?,?)", {(book, x[5]) for x in secs})
-        self.db.execute("UPDATE book SET last=? WHERE id=?", (self.row, book))
+        self.db.execute("UPDATE book SET last=?, ref=?, heRef=? WHERE id=?", (self.row, ref0, he0, book))
         return len(rows)
+
+
+def common_start(items):
+    """What all of them begin with."""
+    if not items:
+        return ""
+    a, b, n = min(items), max(items), 0
+    while n < min(len(a), len(b)) and a[n] == b[n]:
+        n += 1
+    return a[:n]
 
 
 def sha256(path):
@@ -119,6 +131,7 @@ def build(sid, titles, hosted, out, fs_name):
         if src.is_file() and src.stat().st_size:
             with open(src, encoding="utf-8", newline="\n") as f:
                 books += 1 if w.book(t, f) else 0
+    db.execute("DROP INDEX sec_book")      # (only for taking a book out, which is not done here)
     db.execute("INSERT INTO t(t) VALUES('optimize')")
     db.commit()
     db.execute("VACUUM")

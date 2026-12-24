@@ -12,7 +12,8 @@ Publish everything in the folder as a release of its own in soferbooks/soferbook
     gh release create search-db-<date> build/search-db/* -R soferbooks/soferbooks-library-data --latest=false
 
 The app has one tag built in (`searchDbPacks.js` SEARCH_DB_TAG). A newer one reaches phones without an app update when the
-library's `manifest.json` names it: `"releases": {"search-db": "search-db-<date>"}` (`releaseTags.js`).
+library's `manifest.json` names it (format 2 files are read only by the app from 2026-12-24 on: do not name them there
+while earlier versions are in use; set `SEARCH_DB_TAG` in `searchDbPacks.js`): `"releases": {"search-db": "search-db-<date>"}` (`releaseTags.js`).
 
 The index has the words only; a result's text is read from the book on the phone. So one a few weeks old does no harm: a
 passage changed since is found by its old words, and shows its new ones.
