@@ -1,11 +1,11 @@
 'use strict';
 /**
- * The Gemara's labels (reader/gemaraLabels.js), version 1.4. Made by tools/gemara-labels/build.js; not edited by hand.
+ * The Gemara's labels (reader/gemaraLabels.js), version 1.5. Made by tools/gemara-labels/build.js; not edited by hand.
  * From "The Gemara's labels", Sofer (soferbooks.com), github.com/soferbooks/sofer-texts, CC BY-SA 4.0
  * (https://creativecommons.org/licenses/by-sa/4.0/); changed: made small, and lined up with other editions.
  * Each masechta is read when it is first asked for.
  */
-export const VERSION = "1.4";
+export const VERSION = "1.5";
 export const sages = () => require('./sages');
 export const MASECHTOS = {
   "Arakhin": () => require("./Arakhin"),
