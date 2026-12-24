@@ -5,9 +5,9 @@
  * for a sage's name, going round the colours from the zugos to the last amoraim.
  */
 export const STEP_COLORS = {
-  white: { s: '#EDEDED', q: '#CFE6FF', a: '#CDF3EE', k: '#FFD3CC', t: '#FFEDB0', p: '#E6D6FA' },
-  cream: { s: '#EBE1CB', q: '#C9DFF0', a: '#C6E8D8', k: '#F9C9B8', t: '#FADF8E', p: '#E0CDEB' },
-  black: { s: '#484846', q: '#1F4468', a: '#17504A', k: '#6B2E28', t: '#5E4A12', p: '#4C3768' },
+  white: { s: '#E4E4E4', q: '#CFE6FF', a: '#CDF3EE', k: '#FFD3CC', t: '#FFEDB0', p: '#E6D6FA' },
+  cream: { s: '#E6DABF', q: '#C9DFF0', a: '#C6E8D8', k: '#F9C9B8', t: '#FADF8E', p: '#E0CDEB' },
+  black: { s: '#50504E', q: '#1F4468', a: '#17504A', k: '#6B2E28', t: '#5E4A12', p: '#4C3768' },
 };
 
 const LIGHT = {
@@ -23,16 +23,25 @@ export const sageColor = (code, themeStr) => {
   const colors = themeStr === 'black' ? DARK : LIGHT;
   return colors[code] || colors[(code || '')[0]] || null;
 };
-export const stepColor = (code, themeStr) => (STEP_COLORS[themeStr] || STEP_COLORS.white)[code] || null;
+const PAPER = { white: '#FFFFFF', cream: '#FBF4E4', black: '#333331' };     // (the themes' text background)
+const half = (a, b) => `#${[1, 3, 5].map(i => Math.round((parseInt(a.slice(i, i + 2), 16) + parseInt(b.slice(i, i + 2), 16)) / 2)
+  .toString(16).padStart(2, '0')).join('')}`;
+/** A step's tint: "q"; "q0", one the program was not sure of: half as strong */
+export const stepColor = (code, themeStr) => {
+  const theme = STEP_COLORS[themeStr] ? themeStr : 'white';
+  const tint = STEP_COLORS[theme][(code || '')[0]];
+  return tint ? (code[1] === '0' ? half(tint, PAPER[theme]) : tint) : null;
+};
+const STEP_CODES = Object.keys(STEP_COLORS.white).flatMap(c => [c, `${c}0`]);
 
 /* ---------- the Mac's page (reader/MacTextColumn.js): the same colours as its style sheet's variables ---------- */
 const CODES = Object.keys(LIGHT).flatMap(c => (c === 'Z' ? ['Z1', 'Z2', 'Z3', 'Z4', 'Z5'] : [c]));
 export const labelVars = themeStr => Object.fromEntries([
-  ...Object.keys(STEP_COLORS.white).map(c => [`--gl-${c}`, stepColor(c, themeStr)]),
+  ...STEP_CODES.map(c => [`--gl-${c}`, stepColor(c, themeStr)]),
   ...CODES.map(c => [`--gl-${c}`, sageColor(c, themeStr)]),
 ]);
 export const labelCss = [
-  ...Object.keys(STEP_COLORS.white).map(c => `  .glStep_${c} { background-color: var(--gl-${c}); }`),
+  ...STEP_CODES.map(c => `  .glStep_${c} { background-color: var(--gl-${c}); }`),
   ...CODES.map(c => `  .glSage_${c} { color: var(--gl-${c}); }`),
   '  [data-sage] { cursor: pointer; }',
   '  .glSource { font-size: 0.6em; color: var(--tertiary); -webkit-user-select: none; user-select: none; }',

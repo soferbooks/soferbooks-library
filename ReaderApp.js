@@ -64,7 +64,8 @@ import {FooterTabBar} from "./FooterTabBar";
 import {ReaderMark} from "./tracker/ReaderMark";
 import {startReminders, onOpenTracker} from "./tracker/reminders";
 import {getSafeViewStyleAndStatusBarBackground} from "./getSafeViewStyles";
-import {correctionEmail, versionOnScreen} from "./reportError";
+import {correctionEmail, markupErrorEmail, versionOnScreen} from "./reportError";
+import { labelsReport } from "./reader/gemaraLabelsPrefs";
 import * as extras from "./extras";
 import {ExtraDownloadModal} from "./ExtraDownloadProgress";
 import {SOURCES} from "./sources";
@@ -2719,6 +2720,17 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
       version,
       platform: Platform.OS,
     });
+    this.sendReport({ to, subject, body });
+  };
+
+  /** "Report Error in Markup": the Gemara's labels on the passage selected (reader/gemaraLabels.js) */
+  reportMarkupError = () => {
+    const { segmentRef, sectionIndexRef, segmentIndexRef, data } = this.state;
+    const he = data?.[sectionIndexRef]?.[segmentIndexRef]?.he;
+    this.sendReport(markupErrorEmail({ ref: segmentRef, labels: labelsReport(he, segmentRef), platform: Platform.OS }));
+  };
+
+  sendReport = ({ to, subject, body }) => {
     // (owner, 2026-11-22: "Report error button not working" - a phone that said it had nothing to
     //  open a mailto: link with, or a link too long for it, did nothing at all: the report is then
     //  offered to share or copy, with the address to send it to)
@@ -3848,6 +3860,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                 shareCurrentSegment={this.shareCurrentSegment}
                 viewOnSite={this.viewOnSite}
                 reportError={this.reportError}
+                reportMarkupError={!isSheet && this.props.textLanguage !== 'english' ? this.reportMarkupError : null}
                 translations={this.state.currentTranslations}
               />
                : null

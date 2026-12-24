@@ -85,7 +85,8 @@ const runAt = (runs, w) => { let r = null; for (const x of runs) { if (x.from > 
 /**
  * The passage's text with the labels that are switched on drawn in it: `<span class="glStep_q">` on a
  * step's words, `<span class="glSage_A2" data-sage="12">` on a sage's name, `<span class="glSource">` before
- * a Mishnah, beraisa or memra. Those the program was not sure of are left out. `sageCode(id)`: his generation.
+ * a Mishnah, beraisa or memra. A step the program was not sure of is `glStep_q0`, drawn fainter (owner,
+ * 2026-12-24: "Show it fainter"); a name or a source it was not sure of is left out. `sageCode(id)`: his generation.
  * A tag of the text is never crossed: the spans are closed before it and opened again after it.
  */
 export const withLabels = (html, labels, { steps, sages, sources }, sageCode = () => '') => {
@@ -93,7 +94,7 @@ export const withLabels = (html, labels, { steps, sages, sources }, sageCode = (
   const spansOf = w => {
     const step = steps ? runAt(labels.steps, w) : null;
     const sage = sages ? labels.sages.find(s => s.sure && s.from <= w && w < s.to) : null;
-    return [step && step.sure && step.code !== NONE ? `<span class="glStep_${step.code}">` : '',
+    return [step && step.code !== NONE ? `<span class="glStep_${step.code}${step.sure ? '' : '0'}">` : '',
       sage ? `<span class="glSage_${sageCode(sage.id) || 'none'}" data-sage="${sage.id}">` : ''];
   };
   const all = pieces(html);
@@ -126,4 +127,27 @@ export const withLabels = (html, labels, { steps, sages, sources }, sageCode = (
   });
   to('', '');
   return out;
+};
+
+const STEP_TITLES = { s: 'Statement', q: 'Question', a: 'Answer', k: 'Kushya', t: 'Terutz', p: 'Proof' };
+const SOURCE_TITLES = { m: 'Mishnah', b: 'Beraisa', e: 'Memra' };
+/** The labels a passage shows, a line for each, for a report of a mistake in them ("Kushya (unsure): ...") */
+export const listLabels = (html, labels, { steps, sages, sources }, sageOf) => {
+  if (!labels) { return []; }
+  const words = wordsOf(html);
+  const said = (from, to) => {
+    const w = words.slice(from, to);
+    return (w.length > 12 ? [...w.slice(0, 6), '…', ...w.slice(-4)] : w).join(' ');
+  };
+  const runs = (list, titles, keep) => list
+    .map((r, i) => (titles[r.code] && keep(r) ? `${titles[r.code]}${r.sure ? '' : ' (unsure)'}: ${said(r.from, list[i + 1]?.from)}` : null))
+    .filter(Boolean);
+  return [
+    ...(steps ? runs(labels.steps, STEP_TITLES, () => true) : []),
+    ...(sources ? runs(labels.sources, SOURCE_TITLES, r => r.sure) : []),
+    ...(sages ? labels.sages.filter(g => g.sure).map(g => {
+      const { name, generation, place } = sageOf(g.id);
+      return `Sage: ${said(g.from, g.to)} = ${name} (${[generation || 'generation unknown', place.replace('b', 'Bavel ').replace('e', 'Eretz Yisrael').trim()].filter(Boolean).join(', ')})`;
+    }) : []),
+  ];
 };

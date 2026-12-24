@@ -8,6 +8,7 @@ import {
   Image,
 } from 'react-native';
 import styles, { SCROLL_PADDING_BOTTOM_FRACTION, makeScrollViewLayoutHandler } from './Styles';
+import { hasGemaraLabels, isShowingLabels, useGemaraLabels } from './reader/gemaraLabelsPrefs';
 import strings from './LocalizedStrings';
 import ConnectionsPanelHeader from './ConnectionsPanelHeader';
 import TextList from './TextList';
@@ -92,6 +93,7 @@ class ConnectionsPanel extends React.PureComponent {
     shareCurrentSegment:  PropTypes.func.isRequired,
     viewOnSite:           PropTypes.func.isRequired,
     reportError:          PropTypes.func.isRequired,
+    reportMarkupError:    PropTypes.func,   // (absent: no markup can show - a sheet, or English only)
     loadRelated:          PropTypes.func.isRequired,
     translations:         PropTypes.object,
     measurements:         PropTypes.array,   // the measures in the passage (shiurim/shiurim.js findMeasures)
@@ -258,6 +260,8 @@ class ConnectionsPanel extends React.PureComponent {
                 shareCurrentSegment={this.props.shareCurrentSegment}
                 viewOnSite={this.props.viewOnSite}
                 reportError={this.props.reportError}
+                reportMarkupError={this.props.reportMarkupError}
+                textTitle={this.props.textTitle}
                 measurementsCount={(this.props.measurements || []).length}
                 linkSummary={this.props.linkSummary}
                 connectionsMode={this.props.connectionsMode}
@@ -389,6 +393,8 @@ const MainMenuButtons = ({linkSummary,
                            shareCurrentSegment,
                            viewOnSite,
                            reportError,
+                           reportMarkupError,
+                           textTitle,
                            measurementsCount}) => {
   const [showAllRelated, setShowAllRelated] = useState(false);
   const toggleShowAllRelated = () => setShowAllRelated(!showAllRelated);
@@ -429,6 +435,8 @@ const MainMenuButtons = ({linkSummary,
       shareCurrentSegment={shareCurrentSegment}
       viewOnSite={viewOnSite}
       reportError={reportError}
+      reportMarkupError={reportMarkupError}
+      textTitle={textTitle}
     />
   </>);
 }
@@ -539,7 +547,10 @@ TopButtons.propTypes = {
     sheet:              PropTypes.object,
 };
 
-const ToolsList = ({themeStr, copyCurrentSegment, shareCurrentSegment, sheet, reportError, viewOnSite}) => {
+const ToolsList = ({themeStr, copyCurrentSegment, shareCurrentSegment, sheet, reportError, reportMarkupError, textTitle, viewOnSite}) => {
+  // (the Gemara's labels, when the Aa menu has any on: owner, 2026-12-24)
+  const canHaveMarkup = !sheet && !!reportMarkupError && hasGemaraLabels(textTitle);
+  const markupShown = isShowingLabels(useGemaraLabels(canHaveMarkup));
   return (
       <ConnectionsPanelSection title={strings.connections.tools}>
         <ToolsButton
@@ -557,6 +568,11 @@ const ToolsList = ({themeStr, copyCurrentSegment, shareCurrentSegment, sheet, re
           icon={iconData.get('bubble', themeStr)}
           onPress={reportError}
         />}
+        {markupShown ? <ToolsButton
+          text={strings.connections.report_markup_error}
+          icon={iconData.get('bubble', themeStr)}
+          onPress={reportMarkupError}
+        /> : null}
         <ToolsButton
           text={strings.connections.view_on_site}
           icon={iconData.get('externalLink', themeStr)}
@@ -571,6 +587,8 @@ ToolsList.propTypes = {
   shareCurrentSegment:PropTypes.func.isRequired,
   viewOnSite:         PropTypes.func.isRequired,
   reportError:        PropTypes.func.isRequired,
+  reportMarkupError:  PropTypes.func,
+  textTitle:          PropTypes.string,
   sheet:              PropTypes.object,
 };
 

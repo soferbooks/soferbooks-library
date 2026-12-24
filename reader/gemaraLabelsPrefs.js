@@ -6,8 +6,8 @@
  */
 import { useEffect, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { MASECHTOS, sages as sagesFile } from '../extras/gemaraLabels';
-import { placeOf, readPassage, withLabels, wordsOf } from './gemaraLabels';
+import { MASECHTOS, VERSION, sages as sagesFile } from '../extras/gemaraLabels';
+import { listLabels, placeOf, readPassage, withLabels, wordsOf } from './gemaraLabels';
 
 export const GEMARA_LABELS_KEY = 'gemaraLabels.v1';
 export const KINDS = ['steps', 'sages', 'sources'];
@@ -71,11 +71,19 @@ export const sageOf = id => {
   return { name, generation, place, code: (/^[ZTA]\d/.exec(generation) || [''])[0] };
 };
 
+const labelsOf = (html, ref) => {
+  const place = placeOf(ref);
+  if (!place || !hasGemaraLabels(place.title)) { return null; }
+  return readPassage((linesOf(place.title)[place.amud] || '').split(';')[place.segment], wordsOf(html));
+};
+
 /** A passage's Hebrew with the labels switched on drawn in it; as it was where there are none */
 export const labelPassage = (html, ref, on) => {
-  if (!html || !(on.steps || on.sages || on.sources)) { return html; }
-  const place = placeOf(ref);
-  if (!place || !hasGemaraLabels(place.title)) { return html; }
-  const packed = (linesOf(place.title)[place.amud] || '').split(';')[place.segment];
-  return packed ? withLabels(html, readPassage(packed, wordsOf(html)), on, id => sageOf(id).code) : html;
+  if (!html || !isShowingLabels(on)) { return html; }
+  return withLabels(html, labelsOf(html, ref), on, id => sageOf(id).code);
 };
+
+export const isShowingLabels = on => !!(on.steps || on.sages || on.sources);
+
+/** What a report of a mistake in the markup says of it: the labels shown on the passage, and their version */
+export const labelsReport = (html, ref) => [...listLabels(html, labelsOf(html, ref), shown, sageOf), `Labels version ${VERSION}`].join('\n');

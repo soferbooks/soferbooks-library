@@ -624,6 +624,18 @@ describe('Connections panel on Ezra 1:1', () => {
     ]);
   });
 
+  test('"Report Error in Markup", only while the Gemara\'s labels show', () => {
+    const { KINDS, setGemaraLabel } = require('../reader/gemaraLabelsPrefs');
+    setGemaraLabel('steps', true);
+    const panel = { ...ezraProps(null), textTitle: 'Megillah', reportMarkupError: noop };
+    expectScreenLocalizes(wrap(ConnectionsPanel, panel), ['connections.report_markup_error']);
+    const has = props => JSON.stringify(renderIn('en', wrap(ConnectionsPanel, props))).includes('Error in Markup');
+    expect(has({ ...panel, reportMarkupError: null })).toBe(false);       // (English only)
+    expect(has({ ...panel, textTitle: 'Ezra' })).toBe(false);
+    KINDS.forEach(k => setGemaraLabel(k, false));
+    expect(has(panel)).toBe(false);
+  });
+
   // the measures in the passage (shiurim, owner 2026-12-04): the button, its list, the card over the dictionary
   const ERUVIN = [{ id: 'amah', amount: 20, text: 'מעשרים אמה' }, { id: 'reviis', amount: 1, text: 'רביעית' }];
   test("the passage's measurements render in both languages", () => {
@@ -2149,7 +2161,7 @@ describe('Reader tabs', () => {
     const { GemaraLabelsMenu, describeSage } = require('../reader/gemaraLabelsView');
     const { KINDS, setGemaraLabel, sageOf } = require('../reader/gemaraLabelsPrefs');
     KINDS.forEach(k => setGemaraLabel(k, true));
-    const names = ['title', 'steps', 'sages', 'sources', 'sages_note', 'era_z', 'era_t', 'era_a', 'note', 'credit',
+    const names = ['fainter', 'title', 'steps', 'sages', 'sources', 'sages_note', 'era_z', 'era_t', 'era_a', 'note', 'credit',
       ...['statement', 'question', 'answer', 'kushya', 'terutz', 'proof'].map(x => `step_${x}`)];
     expectScreenLocalizes(wrap(GemaraLabelsMenu, { title: 'Megillah', theme: {}, themeStr: 'white', interfaceLanguage: 'english' }),
       names.map(n => `reader.gemara_labels_${n}`));

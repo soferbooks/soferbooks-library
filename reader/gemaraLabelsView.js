@@ -120,6 +120,7 @@ export const GemaraLabelsMenu = ({ title, theme, themeStr, interfaceLanguage }) 
           {Object.entries(STEPS).map(([code, name]) => chip(code, stepName(name), { backgroundColor: stepColor(code, themeStr) }))}
         </View>
       ) : null}
+      {on.steps ? note(strings.reader.gemara_labels_fainter) : null}
       {on.sages ? note(strings.reader.gemara_labels_sages_note) : null}
       {on.sages ? (
         <View style={row}>

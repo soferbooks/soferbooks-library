@@ -27,6 +27,18 @@ export const CORRECTIONS = {
   pninim: { name: 'Pninim', email: 'contact@pninim.org' },
 };
 
+/**
+ * "Report Error in Markup" (owner, 2026-12-24): a mistake in the Gemara's labels (reader/gemaraLabels.js), which
+ * are Sofer's own and so go to SoferBooks, not to Sefaria: the passage, and the labels as it shows them.
+ */
+export function markupErrorEmail({ ref, labels, platform }) {
+  return {
+    to: FALLBACK_EMAIL,
+    subject: `Gemara Labels Correction from SoferBooks Library (${platform})`,
+    body: [ref, labels, 'Describe the error:'].filter(Boolean).join('\n\n'),
+  };
+}
+
 export const sourceOfVersion = version => (version && version.librarySource) || 'sefaria';
 
 /**

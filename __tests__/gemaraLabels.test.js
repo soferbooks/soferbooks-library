@@ -3,10 +3,11 @@ import React from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import renderer, { act } from 'react-test-renderer';
 import { fingerprint, pieces, placeOf, readPassage, withLabels, wordsOf } from '../reader/gemaraLabels';
-import { hasGemaraLabels, labelPassage, sageOf, setGemaraLabel, getGemaraLabels, GEMARA_LABELS_KEY } from '../reader/gemaraLabelsPrefs';
+import { hasGemaraLabels, labelPassage, sageOf, setGemaraLabel, getGemaraLabels, labelsReport, GEMARA_LABELS_KEY } from '../reader/gemaraLabelsPrefs';
 import { MASECHTOS } from '../extras/gemaraLabels';
 import { GemaraLabelsMenu, describeSage } from '../reader/gemaraLabelsView';
-import { STEP_COLORS, sageColor } from '../reader/gemaraLabelsColors';
+import { STEP_COLORS, sageColor, stepColor } from '../reader/gemaraLabelsColors';
+import { markupErrorEmail } from '../reportError';
 import { getTheme } from '../StateManager';
 
 const plain = html => html.replace(/<span class="glSource">[^<]*<\/span>/g, '').replace(/<\/?span[^>]*>/g, '');
@@ -24,10 +25,10 @@ describe('a passage', () => {
     expect(pieces(html).map(p => p.parts.join('')).join('')).toBe(html);
   });
 
-  test('drawn: the steps, the sage inside his step, the source before it; the unsure one not', () => {
+  test('drawn: the steps, the sage inside his step, the source before it; the unsure step fainter', () => {
     const got = withLabels(html, readPassage(packed, wordsOf(html)), ALL, () => 'A3');
     expect(got).toBe('<span class="glSource">מימרא\u00a0</span><span class="glStep_s">אָמַר <span class="glSage_A3" data-sage="0">רַבָּה:</span></span> '
-      + '<b><span class="glStep_q">מַאי</span></b><span class="glStep_q"> טַעְמָא?</span> — דִּכְתִיב');
+      + '<b><span class="glStep_q">מַאי</span></b><span class="glStep_q"> טַעְמָא?</span> — <span class="glStep_a0">דִּכְתִיב</span>');
     expect(plain(got)).toBe(html);
   });
 
@@ -99,6 +100,21 @@ describe('the Aa menu', () => {
     expect(AsyncStorage.setItem).toHaveBeenCalledWith(GEMARA_LABELS_KEY, JSON.stringify({ steps: true, sages: false, sources: false }));
     await act(async () => { setGemaraLabel('steps', false); });
   });
+  test('a report of a mistake in the markup: the passage and the labels it shows, to SoferBooks', async () => {
+    const he = 'אָמַר רַב שֶׁמֶן בַּר אַבָּא אָמַר רַבִּי יוֹחָנָן: אָמַר קְרָא: ״לְקַיֵּים אֵת יְמֵי הַפּוּרִים הָאֵלֶּה בִּזְמַנֵּיהֶם״, זְמַנִּים הַרְבֵּה תִּקְּנוּ לָהֶם.';
+    await act(async () => { setGemaraLabel('steps', true); setGemaraLabel('sages', true); });
+    const labels = labelsReport(he, 'Megillah 2a:8');
+    expect(labels).toMatch(/^Answer: .*…/);
+    expect(labels).toContain('= רבי יוחנן (A2, Eretz Yisrael)');
+    expect(labels).not.toContain('Memra');       // (that switch is off)
+    expect(labels).toMatch(/\nLabels version [\d.]+$/);
+    const e = markupErrorEmail({ ref: 'Megillah 2a:8', labels, platform: 'android' });
+    expect(e.to).toBe('corrections@soferbooks.com');
+    expect(e.body.startsWith('Megillah 2a:8\n\nAnswer')).toBe(true);
+    expect(e.body.endsWith('Describe the error:')).toBe(true);
+    expect(labelsReport(undefined, 'Genesis 1:1')).toMatch(/^Labels version/);
+    await act(async () => { setGemaraLabel('steps', false); setGemaraLabel('sages', false); });
+  });
   test('not on another sefer', () => { expect(menu('Genesis').toJSON()).toBeNull(); });
 
   test('who a sage is', () => {
@@ -121,7 +137,8 @@ test('the text and the names can be read on every tint, in the three themes', ()
   const ink = { white: '#000000', cream: '#000000', black: '#FFFFFF' };
   const weak = [];
   for (const [theme, tints] of Object.entries(STEP_COLORS)) {
-    for (const [code, tint] of Object.entries(tints)) {
+    for (const code of Object.keys(tints).flatMap(c => [c, `${c}0`])) {
+      const tint = stepColor(code, theme);
       if (contrast(ink[theme], tint) < 7) { weak.push(`${theme} ${code}`); }
       for (const g of ['Z1', 'T1', 'T2', 'T3', 'T4', 'T5', 'T6', 'A0', 'A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8']) {
         const c = contrast(sageColor(g, theme), tint);
