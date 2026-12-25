@@ -57,3 +57,12 @@ test('where the names cannot be listed (iPhone) the book is unpacked, with the s
   expect([first.prev, first.next]).toEqual([null, `${T} 2`]);
   expect(unzip).toHaveBeenCalledTimes(1);
 });
+
+test('a section the sefer has not is known from the names in its zip: nothing is unpacked', async () => {
+  listEntries.mockImplementation(async (z, suffix) => Object.keys(zip).filter(n => n.endsWith(suffix)));
+  await FileSystem.writeAsStringAsync(`/library/${T}.zip`, 'another zip');
+  for (const ref of ['2a', '9', '9:1']) { await expect(open(ref)).rejects.toBe('Missing offline data'); }
+  expect(unzip).not.toHaveBeenCalled();
+  expect(listEntries).toHaveBeenCalledTimes(1);
+  expect((await open(3)).content.map(c => c.he)).toEqual(['פרק 3']);
+});

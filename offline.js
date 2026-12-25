@@ -375,7 +375,8 @@ const loadOfflineSectionV6 = async function(ref, versions) {
     } catch (e) {
         const exists = await fileExists(zipPath);
         if (exists) {
-            const path = await _unzip(zipPath);
+            if (await stemsInZip(zipPath)) { throw ERRORS.MISSING_OFFLINE_DATA; }      // (a zip of version 7: looked in already)
+            await _unzip(zipPath);
             try {
                 data = await _loadJSON(jsonPath);
                 return preResolve(data);
@@ -736,6 +737,32 @@ const cacheStemSections = (jsonData, stem) => {
     }
 };
 
+/**
+ * The sections a sefer's zip has files for (a Set of their stems), read from its list without unpacking it; null when that
+ * cannot be told (iPhone; a zip of version 6). A section it has not - a commentary looked for by the daf, "Rashi on X 2a", in
+ * a sefer whose sections are named otherwise - had the whole sefer unpacked twice each time (the Efodi: 8 times, 8 seconds).
+ */
+const _zipStems = new Map();     // zip -> {stamp, stems}: the last sefarim looked in
+const stemsInZip = async function(zipPath) {
+    let info = null;
+    try { info = await FileSystem.getInfoAsync(zipPath); } catch (e) { return null; }
+    const stamp = `${info && info.modificationTime}|${info && info.size}`;      // (a sefer updated meanwhile is read again)
+    const kept = _zipStems.get(zipPath);
+    if (kept && kept.stamp === stamp) { return kept.stems; }
+    const suffix = '.metadata.json';
+    const names = await safeListEntries(zipPath, suffix);
+    if (!names || !names.length) { return null; }
+    const stems = new Set();
+    for (const n of names) {
+        const stem = n.slice(0, -suffix.length);
+        stems.add(stem);
+        try { stems.add(decodeURIComponent(stem)); } catch (e) { /* its own name has a "%" */ }
+    }
+    _zipStems.set(zipPath, {stamp, stems});
+    if (_zipStems.size > 30) { _zipStems.delete(_zipStems.keys().next().value); }
+    return stems;
+};
+
 const loadOfflineSectionMetadata = async function(ref) {
     const fileNameStem = ref.split(":")[0];
     const bookRefStem  = Sefaria.textTitleForRef(ref);
@@ -768,6 +795,11 @@ const loadOfflineSectionMetadata = async function(ref) {
                         return [preResolve(await _loadJSON(depth1JSONPath), depth1FilenameStem), depth1FilenameStem];
                     }
                 } catch (eSel1) { /* fall back below */ }
+            }
+            const stems = await stemsInZip(zipPath);
+            if (stems && ![fileNameStem, depth1FilenameStem].some(stem => stem &&
+                    (stems.has(stem) || stems.has(defaultAlias(stem, bookRefStem))))) {
+                throw ERRORS.MISSING_OFFLINE_DATA;      // (not in it: nothing to unpack)
             }
             await _unzip(zipPath);
             try {
