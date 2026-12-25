@@ -173,3 +173,27 @@ test('an edition the website team marks the default is opened first, Hebrew or E
     Sefaria.booksDict = savedBooks;
   }
 });
+
+test('Onkelos not downloaded: a passage alone is asked for in the next edition when Sefaria has not Sofer\'s', async () => {
+  const api = require('../api');
+  const { loadText, _resetPreferredMissing } = require('../offlineOnline');
+  _resetPreferredMissing();
+  FileSystem.clear();
+  const index = Sefaria._index;
+  const books = Sefaria.booksDict;
+  Sefaria._index = {...index, [TITLE]: {title: TITLE, heTitle: 'x', categories: ['Tanakh', 'Targum', 'Onkelos', 'Torah']}};
+  Sefaria.booksDict = {...books, [TITLE]: 1};
+  const asked = [];
+  const spy = jest.spyOn(api, '_request').mockImplementation(async (ref, type, urlify, {versions}) => {
+    asked.push(versions.he);
+    return versions.he === BOLD
+      ? {text: 'en', he: [], sectionRef: 'Onkelos Genesis 49', nonExistantVersions: {he: BOLD}}
+      : {text: 'en', he: 'בנימן', sectionRef: 'Onkelos Genesis 49'};
+  });
+  const {result} = await loadText('Onkelos Genesis 49:27', false, null, true, true);
+  expect(asked).toEqual([BOLD, METSUDAH]);
+  expect(result.he).toBe('בנימן');
+  spy.mockRestore();
+  Sefaria._index = index;
+  Sefaria.booksDict = books;
+});

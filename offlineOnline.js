@@ -93,7 +93,10 @@ const loadTextPreferred = function(ref, context, versions, fallbackOnDefaultVers
         return loadTextAsAsked(ref, context, chosen, fallbackOnDefaultVersions, failSilently)
             .then(data => {
                 const tc = data?.textContent;
-                const gone = picked.filter(l => tc?.nonExistantVersions?.[l]);
+                // (a passage alone - Onkelos under its pasuk - says so on its result: Sofer's own edition, asked of
+                //  Sefaria where Onkelos is not downloaded, came back with no Hebrew at all)
+                const none = tc?.nonExistantVersions || data?.result?.nonExistantVersions;
+                const gone = picked.filter(l => none?.[l]);
                 const empty = context && tc && !tc.content?.length;
                 if (!gone.length && !empty) { return data; }
                 missed(gone.length ? gone : picked);

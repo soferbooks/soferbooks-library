@@ -226,6 +226,8 @@ var Api = {
           const result = new LinkContent(en_text, he_text, data.sectionRef);
           // which English version the server picked, so the content filter can check it
           result.versionTitle = data.versionTitle || null;
+          // (an edition asked for that Sefaria has not: offlineOnline.loadTextPreferred asks for the next)
+          result.nonExistantVersions = data.nonExistantVersions || null;
           result.versionSource = data.versionSource || null;
           // a text merged from several English versions has no versionTitle, only `sources`
           result.versionSources = Array.isArray(data.sources) ? [...new Set(data.sources.flat(Infinity))] : null;
