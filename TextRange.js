@@ -1,4 +1,5 @@
 'use strict';
+import { stripTrailingBreaks } from './reader/trailingBreaks';
 import PropTypes from 'prop-types';
 import React, { useContext, useCallback, useMemo } from 'react';
 import {
@@ -18,8 +19,7 @@ import { useGemaraLabels, hasGemaraLabels, labelPassage } from './reader/gemaraL
 import { placeOf } from './reader/gemaraLabels';
 
 /** The HTML without line breaks (and the spaces around them) at its very end */
-export const stripTrailingBreaks = html => (typeof html === 'string'
-  ? html.replace(/(?:\s|&nbsp;| )*(?:<br\s*\/?>(?:\s|&nbsp;| )*)+$/i, '') : html);
+export { stripTrailingBreaks };
 import InlineCommentary from './reader/InlineCommentary';
 import { markPassage, needsGlosses, passageLabels, useGlossVersion } from './reader/noteMarks';
 

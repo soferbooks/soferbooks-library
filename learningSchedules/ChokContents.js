@@ -16,7 +16,7 @@ import { WEEK_DAY_KEYS, chokSheetRef, keysOfChokRef, parseKey } from './chokShee
 
 const dayOf = key => (key === THURSDAY_NIGHT.key ? THURSDAY_NIGHT : DAYS.find(d => d.key === key));
 
-const ChokContents = ({ currentRef, close, openDay }) => {
+const ChokContents = ({ currentRef, close, openDay, parshiot = null }) => {
   const { theme, interfaceLanguage } = useGlobalState();
   const current = useMemo(() => new Set(keysOfChokRef(currentRef || '')), [currentRef]);
   const currentParsha = useMemo(() => {
@@ -24,24 +24,27 @@ const ChokContents = ({ currentRef, close, openDay }) => {
     const p = k && parseKey(k);
     return p ? p.parshaHe : null;
   }, [current]);
-  const start = Math.max(0, PARSHIOT_HE.indexOf(currentParsha));
+  // (parshiot: another learning's own list - Shnayim Mikra's aliyot, learningSchedules/shnayimMikra.js shnayimContents)
+  const list = useMemo(() => parshiot || PARSHIOT_HE.map(he => ({
+    key: he, he, current: he === currentParsha,
+    days: WEEK_DAY_KEYS.map(k => ({ key: k, he: dayOf(k).he, ref: chokSheetRef([`${he}|${k}`]), active: current.has(`${he}|${k}`) })),
+  })), [parshiot, current, currentParsha]);
+  const start = Math.max(0, list.findIndex(p => p.current));
   const langStyle = interfaceLanguage === 'hebrew' ? styles.heInt : styles.enInt;
   const renderItem = ({ item: parsha }) => (
     <View style={[local.parsha, theme.lighterGreyBorder]}>
-      <Text style={[styles.he, local.parshaName, theme.text]}>{`פרשת ${parsha}`}</Text>
+      <Text style={[styles.he, local.parshaName, theme.text]}>{`פרשת ${parsha.he}`}</Text>
       <View style={local.days}>
-        {WEEK_DAY_KEYS.map(k => {
-          const key = `${parsha}|${k}`;
-          const active = current.has(key);
+        {parsha.days.map(({ key, he, ref, active }) => {
           return (
             <TouchableOpacity
-              key={k}
-              onPress={() => openDay(chokSheetRef([key]))}
+              key={key}
+              onPress={() => openDay(ref)}
               style={[styles.choiceButton, styles.boxShadow, theme.mainTextPanel, theme.lighterGreyBorder, local.day, active ? styles.choiceButtonActive : null]}
               accessibilityRole="button"
-              testID={`chok-day-${key}`}
+              testID={`chok-day-${parsha.he}|${key}`}
             >
-              <Text style={[local.dayText, theme.text, active ? local.dayTextActive : null]}>{dayOf(k).he}</Text>
+              <Text style={[local.dayText, theme.text, active ? local.dayTextActive : null]}>{he}</Text>
             </TouchableOpacity>
           );
         })}
@@ -56,8 +59,8 @@ const ChokContents = ({ currentRef, close, openDay }) => {
         <View style={{ width: 40 }} />
       </View>
       <FlatList
-        data={PARSHIOT_HE}
-        keyExtractor={p => p}
+        data={list}
+        keyExtractor={p => p.key}
         renderItem={renderItem}
         initialScrollIndex={start}
         getItemLayout={(_, index) => ({ length: ROW_HEIGHT, offset: ROW_HEIGHT * index, index })}
@@ -82,6 +85,7 @@ ChokContents.propTypes = {
   currentRef: PropTypes.string,
   close: PropTypes.func.isRequired,
   openDay: PropTypes.func.isRequired,
+  parshiot: PropTypes.array,
 };
 
 export default ChokContents;

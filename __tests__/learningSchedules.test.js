@@ -110,11 +110,10 @@ describe('Chok LeYisrael (Sefaria sheets, by the Hebrew calendar)', () => {
 });
 
 describe('Shnayim Mikra and the merged list', () => {
-  test('Shnayim Mikra is the week\'s parsha', () => {
-    expect(shnayimMikra(sefariaItems)).toMatchObject({
-      title: { en: 'Shnayim Mikra' }, refs: ['Genesis 25:19-28:9'], subs: [{ en: 'Toldot', he: 'תולדות' }],
+  test('Shnayim Mikra is the day\'s aliyah of the week\'s parsha', () => {
+    expect(shnayimMikra(day(2026, 11, 10))).toMatchObject({
+      title: { en: 'Shnayim Mikra' }, refs: ['Sheet shnayim:תולדות|3'], subs: [{ en: 'Toldot, Third', he: 'תולדות, שלישי' }],
     });
-    expect(shnayimMikra([])).toBeNull();
   });
 
   test('extras are added in calendar order and replace Sefaria\'s link-only Chok LeYisrael', () => {
@@ -129,7 +128,7 @@ describe('Shnayim Mikra and the merged list', () => {
 
   test('without Sefaria\'s calendar, the computed schedules still show', () => {
     expect(withExtraSchedules([], day(2026, 11, 10)).map(i => i.title.en))
-      .toEqual(['Mishnah Berurah Yomi', 'Chok LeYisrael', 'Tehillim (Monthly)', 'Tehillim (Weekly)']);
+      .toEqual(['Shnayim Mikra', 'Mishnah Berurah Yomi', 'Chok LeYisrael', 'Tehillim (Monthly)', 'Tehillim (Weekly)']);
   });
 
   test('the home row shows every reading of a multi-part item, or its summary', () => {

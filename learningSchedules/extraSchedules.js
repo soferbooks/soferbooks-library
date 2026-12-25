@@ -19,9 +19,9 @@
 import { HDate, gematriya } from '@hebcal/core';
 import HEBCAL from './data/hebcalSchedules.json';
 import { chokSheetCalendarItem } from './chokSheet';
+import { shnayimCalendarItem } from './shnayimMikra';
 
 export const TITLES = {
-  shnayimMikra: { en: 'Shnayim Mikra', he: 'שניים מקרא ואחד תרגום' },
   chok: { en: 'Chok LeYisrael', he: 'חק לישראל' },
   mishnahBerurah: { en: 'Mishnah Berurah Yomi', he: 'משנה ברורה יומי' },
   psalmsMonthly: { en: 'Tehillim (Monthly)', he: 'תהלים לפי ימי החודש' },
@@ -99,11 +99,9 @@ export const chokLeYisrael = (date, options = {}) => chokSheetCalendarItem(date,
 
 // ---------- Shnayim Mikra ----------
 
-export function shnayimMikra(sefariaItems) {
-  const parsha = sefariaItems.find(i => i.title && i.title.en === 'Parashat Hashavua');
-  if (!parsha || !parsha.refs || !parsha.refs.length) { return null; }
-  return { title: TITLES.shnayimMikra, category: 'Tanakh', order: 1.5, refs: parsha.refs, subs: parsha.subs };
-}
+// The day's aliyah of the week's parsha on a page of its own, each pasuk twice and Onkelos once, the other
+// aliyot on top (learningSchedules/shnayimMikra.js).
+export const shnayimMikra = (date, options = {}) => shnayimCalendarItem(date, options);
 
 /**
  * Sefaria's calendar items for `date` with the app's own schedules added (Sefaria's link-only
@@ -112,7 +110,7 @@ export function shnayimMikra(sefariaItems) {
  */
 export function withExtraSchedules(sefariaItems, date = new Date(), { israel = false } = {}) {
   const extra = [
-    shnayimMikra(sefariaItems),
+    shnayimMikra(date, { israel }),
     chokLeYisrael(date, { israel }),
     mishnahBerurah(date),
     monthlyPsalms(date),

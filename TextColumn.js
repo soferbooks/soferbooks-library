@@ -811,7 +811,7 @@ class TextColumn extends React.PureComponent {
           showToast={this.props.showToast}
           rowData={item.data}
           segmentRef={item.ref}
-          showSegmentNumbers={Sefaria.showSegmentNumbers(this.props.textTitle)}
+          showSegmentNumbers={Sefaria.showSegmentNumbers(this.props.textTitle) && !item.data.content?.again}
           textSegmentPressed={this.textSegmentPressed}
           setRowRef={this.setSegmentRowRef}
           setRowRefInitY={this.setRowRefInitY}
@@ -833,7 +833,7 @@ class TextColumn extends React.PureComponent {
           reportCommentaryError={this.props.reportCommentaryError}
           // (a sheet's targum under its verse - the Chok's Onkelos - inside the verse's highlight, as the
           //  reader's commentary under a passage is: owner, 2026-12-04)
-          renderBelow={this.props.isSheet && this.props.sheetInlineFor && item.type === ROW_TYPES.SEGMENT && item.data.related?.links ?
+          renderBelow={this.props.isSheet && this.props.sheetInlineFor && item.type === ROW_TYPES.SEGMENT && (item.data.content.targum || item.data.related?.links) ?
             this.renderSheetInline : null}
         />
       </View>
@@ -841,6 +841,9 @@ class TextColumn extends React.PureComponent {
   };
 
   renderSheetInline = item => {
+    // (Shnayim Mikra: the Onkelos of the pasuk, known without its links - learningSchedules/shnayimMikra.js)
+    const own = item.data.content.targum;
+    if (own) { return <InlineCommentary links={own} sourceKey={own[0].collectiveTitle} nakdan={false} asText inside />; }
     // (the source as the links name it: "Onkelos", or the book's own title "Onkelos Genesis" offline)
     // (the names the targum may have, in order: ["Onkelos"], or the Prophets' and Writings' targums)
     const wants = [].concat(this.props.sheetInlineFor(item.data.content) || []);
@@ -971,7 +974,15 @@ class TextColumn extends React.PureComponent {
     if (!days || !days.length || !this.props.openSheetDay) { return null; }
     const nav = this.props.sheetMeta.nav || {};
     const he = this.props.interfaceLanguage === 'hebrew';
-    const button = (key, onPress, label, active) => (
+    return (
+      <View style={dayStyles.row}>
+        {days.map(d => this.renderDayButton(d.key, () => { if (!d.active) { this.props.openSheetDay(d.ref); } }, d.he, d.active))}
+        {nav.today ? this.renderDayButton('today', () => this.props.openSheetDay(nav.today), he ? 'היום' : 'Today', false) : null}
+      </View>
+    );
+  };
+
+  renderDayButton = (key, onPress, label, active) => (
       <TouchableOpacity
         key={key}
         accessibilityRole="button"
@@ -981,17 +992,18 @@ class TextColumn extends React.PureComponent {
       >
         <Text style={[dayStyles.label, this.props.theme.text, active ? dayStyles.activeLabel : null]}>{label}</Text>
       </TouchableOpacity>
-    );
-    return (
-      <View style={dayStyles.row}>
-        {days.map(d => button(d.key, () => { if (!d.active) { this.props.openSheetDay(d.ref); } }, d.he, d.active))}
-        {nav.today ? button('today', () => this.props.openSheetDay(nav.today), he ? 'היום' : 'Today', false) : null}
-      </View>
-    );
-  };
+  );
 
   renderListFooter = () => {
-    if (this.props.isSheet) { return null; }
+    if (this.props.isSheet) {
+      // (Shnayim Mikra: the aliyah after this one, at the end of it)
+      const following = this.props.openSheetDay && this.props.sheetMeta && this.props.sheetMeta.following;
+      return following ? (
+        <View style={[dayStyles.row, dayStyles.following]}>
+          {this.renderDayButton('following', () => this.props.openSheetDay(following.ref), `${following.he} ‹`, false)}
+        </View>
+      ) : null;
+    }
     if (this.props.next) { return <LoadingView category={Sefaria.primaryCategoryForTitle(this.props.textTitle)}/>; }
     // the end of a day read as one unit (Chok LeYisrael): "Today's Chok LeYisrael - done"
     if (this.props.scheduleEnd) { return <ScheduleEndMarker schedule={this.props.scheduleEnd} />; }
@@ -1435,6 +1447,7 @@ module.exports = TextColumn;
 const dayStyles = {
   row: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', marginHorizontal: 12, marginBottom: 14 },
   day: { margin: 4 },
+  following: { marginTop: 18, marginBottom: 90 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginHorizontal: 8 },
   title: { flexShrink: 1 },
   arrow: { borderWidth: 1, borderRadius: 18, width: 36, height: 36, alignItems: 'center', justifyContent: 'center', marginHorizontal: 6 },

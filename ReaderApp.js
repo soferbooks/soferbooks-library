@@ -130,6 +130,7 @@ import { loadText as loadTextOfRef, loadRelated as loadRelatedOfRef } from "./of
 import { pruneSearchFilesIfOff } from "./searchPrefs";
 import ScheduleSequenceBar from "./learningSchedules/ScheduleSequenceBar";
 import ChokContents from "./learningSchedules/ChokContents";
+import { SHNAYIM_TITLE, isShnayimRef, parseShnayimRef, shnayimTitles, shnayimNav, shnayimRows, shnayimContents } from "./learningSchedules/shnayimMikra";
 import {
   getInlineCommentary,
   effectiveInlineCommentary,
@@ -198,6 +199,15 @@ const prefetchChokTargums = (keys, torah) => {
   }
   for (const sec of sections) { loadTextOfRef(sec, false, null, true, true).catch(() => {}); }
 };
+/** A learning's page of its own (Chok LeYisrael's day, Shnayim Mikra's aliyah): its ref, and what its tab is called */
+const isDayPageRef = ref => isChokSheetRef(ref) || isShnayimRef(ref);
+const dayPageNames = ref => (isShnayimRef(ref)
+  ? { schedule: SHNAYIM_TITLE, heTitle: SHNAYIM_TITLE.he, titles: shnayimTitles(ref) }
+  : { schedule: CHOK_SCHEDULE_TITLE, heTitle: CHOK_HE_TITLE, titles: chokTitles(keysOfChokRef(ref)) });
+/** The learning that reading this page finishes ("Mark as learned"): Shnayim Mikra's week with its last aliyah */
+const dayPageDone = ref => (!isShnayimRef(ref) ? CHOK_SCHEDULE_TITLE.en
+  : (parseShnayimRef(ref) || {}).aliyah === 7 ? SHNAYIM_TITLE.en : null);
+const noInline = () => null;  // (Shnayim Mikra's rows have their Onkelos with them)
 const chokInlineFor = content => {
   const ref = (content && content.sourceRef) || '';
   if (!ref) { return null; }
@@ -978,7 +988,7 @@ class ReaderApp extends React.PureComponent {
       } = this.state;
       const { textLanguage, readingHistory } = this.props;
       if (!readingHistory) { return {}; }
-      if (sheet && sheet.chok) { return {}; }  // (the Chok LeYisrael day page: its tab keeps it, not Continue Reading)
+      if (sheet && sheet.dayPage) { return {}; }  // (the Chok LeYisrael day page, Shnayim Mikra: its tab keeps it, not Continue Reading)
       let ref, he_ref, section_ref, sheet_owner, sheet_title;
       if (!!sheet) {
         ref = `Sheet ${sheet.id}${activeSheetNode && textListVisible ? `:${activeSheetNode}`: ''}`;
@@ -1363,9 +1373,9 @@ class ReaderApp extends React.PureComponent {
   loadRelatedSheet = (sheet) => {
     // (Chok LeYisrael's day page is a sheet of the app's own, with no sources: going back to it crashed the
     //  app - "Cannot read property 'filter' of undefined"; its passages' connections as when it was opened)
-    if (sheet && sheet.chok) {
+    if (sheet && sheet.dayPage) {
       const rows = Array.isArray(this.state.data) && Array.isArray(this.state.data[0]) ? this.state.data[0] : null;
-      if (rows && isChokSheetRef(this.state.textReference)) {
+      if (rows && isDayPageRef(this.state.textReference)) {
         this._loadChokRelated(this.state.textReference, rows, this._loadToken).catch(e => console.log('Chok LeYisrael: links', e));
       }
       return;
@@ -1780,7 +1790,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
   /** The downloaded extra books' links are read (offlineOnline.loadRelated gave Sefaria's alone meanwhile): add them */
   _onExtraLinksReady = () => {
     if (this.state.menuOpen || !this.state.loaded) { return; }
-    if (this.state.sheet && this.state.sheet.chok && Array.isArray(this.state.data[0])) {
+    if (this.state.sheet && this.state.sheet.dayPage && Array.isArray(this.state.data[0])) {
       this._loadChokRelated(this.state.textReference, this.state.data[0], this._loadToken).catch(() => {});
       return;
     }
@@ -1838,7 +1848,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
   enableAliyot - true when you click on an aliya form ReaderTextTableOfContents
   */
   openRef = (ref, calledFrom, versions, addToBackStack=true, enableAliyot=false, loadNewVersions=false) => {
-    if (isChokSheetRef(ref)) { return this._openChokRef(ref, calledFrom, addToBackStack); }
+    if (isDayPageRef(ref)) { return this._openChokRef(ref, calledFrom, addToBackStack); }
     // Sefaria's copy of a book a preferred extra book is used instead of (a link, a saved place):
     // the preferred book, from its start (extras.redirectRef)
     ref = extras.redirectRef(ref) || ref;
@@ -2949,7 +2959,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     return new Promise(resolve => this.setState({ readerTabs, loaded: false, ReaderDisplayOptionsMenuVisible: false }, () => {
       applyTabLanguage();
       this.openRef(ref, 'tab', versions, false, false, !!(target && target.loadNewVersions)).then(() => {
-        if (!Sefaria.textTitleForRef(ref) && !isChokSheetRef(ref)) {
+        if (!Sefaria.textTitleForRef(ref) && !isDayPageRef(ref)) {
           // the book is no longer available (e.g. hidden by the content filter): drop the tab
           // (not offered under "Recently closed": it could not be reopened)
           this.setState(prev => ({ readerTabs: removeRecentlyClosedTab(closeTab(prev.readerTabs, id), id) }));
@@ -3050,7 +3060,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
    * schedule's tab is reused for it (and moves to the new reading); a day with several readings
    * shows them in a bar above the text.
    */
-  openScheduleItem = (calendarItem, n = 0) => (calendarItem && calendarItem.chok
+  openScheduleItem = (calendarItem, n = 0) => (calendarItem && (calendarItem.chok || calendarItem.shnayim)
     ? this.openChokDay(calendarItem)
     : this._openScheduleSequence(makeScheduleSequence(calendarItem, n)));
 
@@ -3063,12 +3073,11 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
   openChokDay = calendarItem => this.openChokSheet(calendarItem && calendarItem.refs && calendarItem.refs[0]);
 
   openChokSheet = ref => {
-    if (!isChokSheetRef(ref)) { return Promise.resolve(); }
-    const keys = keysOfChokRef(ref);
-    const titles = chokTitles(keys);
-    const schedule = { key: CHOK_SCHEDULE_TITLE.en, title: CHOK_SCHEDULE_TITLE, items: [], chokSheet: true,
+    if (!isDayPageRef(ref)) { return Promise.resolve(); }
+    const { schedule: name, heTitle, titles } = dayPageNames(ref);
+    const schedule = { key: name.en, title: name, items: [], chokSheet: true,
       tabLabel: { en: titles.tabEn, he: titles.tabHe } };
-    const place = { title: CHOK_SCHEDULE_TITLE.en, heTitle: CHOK_HE_TITLE, ref, heRef: titles.he, segmentRef: null, schedule };
+    const place = { title: name.en, heTitle, ref, heRef: titles.he, segmentRef: null, schedule };
     const inReader = !this.state.menuOpen;
     if (!inReader) { this.modifyHistory({ dir: "forward", state: this.state }); }  // back returns to the page it came from
     const existing = findTabForSchedule(this.state.readerTabs, schedule.key);
@@ -3103,8 +3112,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
   /** Another day of the week from the day page's picker: the same tab */
   openChokDayFromPicker = ref => {
     const id = this.state.readerTabs.activeTabId;
-    const keys = keysOfChokRef(ref);
-    const titles = chokTitles(keys);
+    const { titles } = dayPageNames(ref);
     const tab = findTab(this.state.readerTabs, id);
     if (!tab) { return this.openChokSheet(ref); }
     const schedule = { ...(tab.schedule || {}), tabLabel: { en: titles.tabEn, he: titles.tabHe } };
@@ -3116,6 +3124,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
 
   /** The day's page: its rows (learningSchedules/chokSheet.js chokRows) in the reader's sheet mode */
   loadChokSheet = async ref => {
+    if (isShnayimRef(ref)) { return this.loadShnayimPage(ref); }
     const loadToken = ++this._loadToken;
     const keys = keysOfChokRef(ref);
     const titles = chokTitles(keys);
@@ -3159,6 +3168,32 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
     this._showChokRows(ref, keys, titles, rows, loadToken, null);
   };
 
+  /** Shnayim Mikra's page: one aliyah, each pasuk twice and Onkelos once (learningSchedules/shnayimMikra.js) */
+  loadShnayimPage = async ref => {
+    const loadToken = ++this._loadToken;
+    const read = r => loadTextOfRef(r, true, undefined, true, true).then(x => x && x.textContent);
+    // (the Onkelos read meanwhile, so it shows with the text)
+    const loadSection = r => {
+      const chapter = (/^(?:Genesis|Exodus|Leviticus|Numbers|Deuteronomy) \d+/.exec(r) || [])[0];
+      if (chapter) { loadTextOfRef(`Onkelos ${chapter}`, false, null, true, true).catch(() => {}); }
+      return read(r);
+    };
+    let rows = null;
+    try {
+      rows = await shnayimRows(ref, { loadSection, titleOf: r => Sefaria.textTitleForRef(r) });
+    } catch (e) {
+      console.log('Shnayim Mikra: the aliyah could not be read', e);
+    }
+    if (loadToken !== this._loadToken) { return; }  // another text or tab replaced this load
+    if (!rows) {
+      this.setState({ loaded: true });
+      this.textUnavailableAlert(ref);
+      return;
+    }
+    const { days, nav, following } = shnayimNav(ref, new Date(), { israel: !isDiaspora(this.props.calendarLocation) });
+    this._showDayPage(ref, 'shnayim', { ownerName: '', days, nav, following }, rows, loadToken, null);
+  };
+
   /** ref => the aliyah starting at that verse ({he, en}) in the days' Chumash books, or null. Never rejects. */
   _chokAliyahAt = async keys => {
     const titles = [...new Set(chokItemRefs(keys).map(r => Sefaria.textTitleForRef(r)).filter(t => t && Sefaria.canHaveAliyot(t)))];
@@ -3197,19 +3232,24 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
       ref: chokSheetRef(keys.map(x => `${parseChokKey(x).parshaHe}|${k}`)),
       active: k === first.dayKey,
     })) : [];
-    const sheet = { id: 'chok', chok: true, title: titles.he, ownerName: '' };
     // (and the week before, the week after and today's day, one tap each - owner, 2026-12-18: "Easily switch weeks
     //  in chok on app. I had last Fridays eve opened, I wanted to one click today")
     const nav = first ? this._chokNav(keys, first) : null;
+    this._showDayPage(ref, 'chok', { ownerName: 'Sefaria · חק לישראל', days: week, nav }, rows, loadToken, skipSections);
+  };
+
+  /** A learning's page of its own in the reader's sheet mode: `id` 'chok' or 'shnayim'; `meta` its buttons on top */
+  _showDayPage = (ref, id, meta, rows, loadToken, skipSections) => {
+    const { heTitle, titles } = dayPageNames(ref);
     Sefaria.links.reset();
     this.setState({
-      sheet,
-      sheetMeta: { sheetID: 'chok', title: titles.he, ownerName: 'Sefaria · חק לישראל', days: week, nav },
+      sheet: { id, dayPage: true, title: titles.he, ownerName: '' },
+      sheetMeta: { sheetID: id, title: titles.he, ...meta },
       data: [rows],
       relatedBySectionRef: { [ref]: {} },
       textReference: ref,
       textTitle: null,
-      heTitle: CHOK_HE_TITLE,
+      heTitle,
       heRef: titles.he,
       sectionArray: [ref],
       sectionHeArray: [titles.he],
@@ -3240,7 +3280,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
       loadingLinks: false,
       textListVisible: false,
       dictLookup: null,
-      textColumnKey: `chok|${ref}|${Date.now()}`,
+      textColumnKey: `${id}|${ref}|${Date.now()}`,
     }, () => this._loadChokRelated(ref, rows, loadToken, skipSections).catch(e => console.log('Chok LeYisrael: links', e)));
   };
 
@@ -3571,12 +3611,13 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
         );
       case ("text toc"):
         // (Chok LeYisrael's day page: its own contents - every parsha and day - learningSchedules/ChokContents.js)
-        if (this.state.sheet && this.state.sheet.chok) {
+        if (this.state.sheet && this.state.sheet.dayPage) {
           return (
             <ChokContents
               currentRef={this.state.textReference}
               close={this.manageBackMain}
-              openDay={this.openChokDayFromPicker}/>);
+              openDay={this.openChokDayFromPicker}
+              parshiot={isShnayimRef(this.state.textReference) ? shnayimContents(this.state.textReference) : null}/>);
         }
         return (
           <ReaderTextTableOfContents
@@ -3739,8 +3780,8 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                   fontSize={this.props.fontSize}
                   sheetMeta={this.state.sheetMeta}
                   isSheet={isSheet}
-                  openSheetDay={this.state.sheet && this.state.sheet.chok ? this.openChokDayFromPicker : null}
-                  sheetInlineFor={this.state.sheet && this.state.sheet.chok ? chokInlineFor : null}
+                  openSheetDay={this.state.sheet && this.state.sheet.dayPage ? this.openChokDayFromPicker : null}
+                  sheetInlineFor={this.state.sheet && this.state.sheet.dayPage ? (this.state.sheet.id === 'chok' ? chokInlineFor : noInline) : null}
                   biLayout={this.props.biLayout}
                   key={this.state.textColumnKey}
                   showToast={this.showToast}
@@ -3792,7 +3833,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                   <NakdanAskCard book={nakdanBook} theme={this.props.theme} interfaceLanguage={this.props.interfaceLanguage} /> : null}
                 {/* a tracked perek, daf or limud ending here: "Mark as learned" (tracker/ReaderMark.js) */}
                 <ReaderMark sectionRef={this.state.textReference}
-                  schedule={this.state.sheet && this.state.sheet.chok ? 'Chok LeYisrael' : (activeTab && activeTab.schedule ? activeTab.schedule.key : null)} />
+                  schedule={this.state.sheet && this.state.sheet.dayPage ? dayPageDone(this.state.textReference) : (activeTab && activeTab.schedule ? activeTab.schedule.key : null)} />
             </View> }
 
             {this.state.textListVisible ?
@@ -3910,7 +3951,7 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
                 setCommentaryFont={this.setCommentaryFont}
                 setTheme={this.setTheme}
                 canBeContinuous={Sefaria.canBeContinuous(this.state.textTitle)}
-                canHaveAliyot={Sefaria.canHaveAliyot(this.state.textTitle) || !!(this.state.sheet && this.state.sheet.chok)}
+                canHaveAliyot={Sefaria.canHaveAliyot(this.state.textTitle) || !!(this.state.sheet && this.state.sheet.id === 'chok')}
                 vowelToggleAvailable={vowelToggleAvailable}
                 themeStr={this.props.themeStr}
                 inlineSources={isSheet ? [] : inlineSourcesOf(this.state.relatedBySectionRef)}

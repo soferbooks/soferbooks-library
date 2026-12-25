@@ -96,9 +96,8 @@ describe("the week's parsha and Shnayim Mikra (Sefaria's calendar.json)", () => 
     const israel = Sefaria.getCalendars('sephardi', false, day(2027, 6, 14));
     expect(parsha(diaspora)).toBe('Nasso');
     expect(parsha(israel)).toBe("Beha'alotcha");
-    expect(titled(diaspora, 'Shnayim Mikra').subs[0].en).toBe('Nasso');
-    expect(titled(israel, 'Shnayim Mikra').subs[0].en).toBe("Beha'alotcha");
-    expect(titled(israel, 'Shnayim Mikra').refs).toEqual(titled(israel, 'Parashat Hashavua').refs);
+    expect(titled(diaspora, 'Shnayim Mikra').subs[0].en).toBe('Nasso, Second');
+    expect(titled(israel, 'Shnayim Mikra').subs[0].en).toBe("Beha'alotcha, Second");
     // ashkenazi too
     expect(parsha(Sefaria.getCalendars('ashkenazi', false, day(2027, 6, 14)))).toBe("Beha'alotcha");
     expect(parsha(Sefaria.getCalendars('ashkenazi', true, day(2027, 6, 14)))).toBe('Nasso');
