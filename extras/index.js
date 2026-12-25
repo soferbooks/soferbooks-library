@@ -1168,8 +1168,12 @@ export async function withExtraLinks(sectionRef, response, { wait = true } = {})
     // (one notice for all the sections asked for meanwhile: the Chok's page asks for 8 at once, and
     //  each notice had the reader read all their links again - 8 times over, 2026-11-22)
     if (!readyNotice) {
+      const asked = links.linksGeneration();
       readyNotice = extraLinksFor(sectionRef).then(() => {
         readyNotice = null;
+        // (no such books on the phone: nothing was read and nothing ever will be ready. The notice had the reader
+        //  ask again, and be told again, without end: Chok opened on a new phone froze until the app closed)
+        if (!links.isReady() && links.linksGeneration() === asked) { return; }
         for (const fn of readyListeners) { try { fn(); } catch (e) {} }
       }, () => { readyNotice = null; });
     }

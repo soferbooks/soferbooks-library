@@ -243,6 +243,25 @@ describe('downloaded with the book', () => {
     await extras.deleteBook('פירוש בדיקה');
     expect(await extras.extraLinksFor('Mishneh Torah, Prayer 1')).toEqual([]);
   });
+
+  // (the reader asks for a page's links again when told the books' links are ready: the Chok, on a phone with no
+  //  extra sefer, was told so without end - it froze and closed)
+  const timesTold = async () => {
+    let told = 0;
+    const ask = () => extras.withExtraLinks('Mishneh Torah, Prayer 1', {links: []}, {wait: false});
+    const stop = extras.onExtraLinksReady(() => { told += 1; if (told < 6) { ask(); } });
+    await ask();
+    for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 5)); }
+    stop();
+    return told;
+  };
+  test('with no such book on the phone, the reader is not told its links are ready', async () => {
+    expect(await timesTold()).toBe(0);
+  });
+  test('with one, it is told once', async () => {
+    await extras.downloadBook('פירוש בדיקה');
+    expect(await timesTold()).toBe(1);
+  });
 });
 
 test('a sefer that only names a parsha is not put on its first pasuk; one that cites the pasuk is', () => {
