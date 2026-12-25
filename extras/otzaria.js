@@ -130,6 +130,10 @@ export const OTHER_SEFER = {
   'National-Library|זרע אברהם': 'זרע אברהם על משנה תורה',
   'National-Library|קול יעקב': 'קול יעקב על משנה תורה',
   'National-Library|תורת משה': 'תורת משה על משנה תורה',
+  // the same sefer, but the library's copy is only a part of it (Sefaria's has 4 of the Rashba's 1,255 simanim; the others half)
+  'Hameshiv|שות הרשבא חלק א': 'שות הרשבא חלק א (השלם)',
+  'MoreBooks|הר שפר': 'הר שפר (השלם)',
+  'Pninim|משיבת נפש חלק ב': 'משיבת נפש חלק ב (השלם)',
 };
 
 // Otzaria's top folders -> Sefaria's top categories (importers.OTZARIA_CATEGORIES)

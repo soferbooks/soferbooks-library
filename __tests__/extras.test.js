@@ -226,6 +226,7 @@ describe('Otzaria catalogue', () => {
     const m = entryForPath('hameshivToOtzaria/ספרים/אוצריא/תלמוד בבלי/ראשונים/מרדכי/מרדכי על ביצה.txt', 'h', RULES);
     expect(m).toMatchObject({heTitle: 'מרדכי על ביצה', collection: 'Hameshiv', license: expect.stringMatching(/permission of Hameshiv/)});
     expect(require('../extras/otzaria').versionOf(m, 'טקסט').versionNotesInHebrew).toMatch(/המשיב/);
+    expect(entryForPath('hameshivToOtzaria/ספרים/אוצריא/שות/ראשונים/רשבא/שות הרשבא חלק א.txt', 'h', RULES).heTitle).toMatch(/השלם/);
     // (its name alone does not make a sefer offered that its collection's licence keeps out)
     expect(entryForPath('MoreBooks/ספרים/אוצריא/שות/ראשונים/תשובות הריטב״א.txt', 'h', RULES)).toBeNull();
   });
