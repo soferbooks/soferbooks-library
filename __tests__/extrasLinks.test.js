@@ -244,3 +244,15 @@ describe('downloaded with the book', () => {
     expect(await extras.extraLinksFor('Mishneh Torah, Prayer 1')).toEqual([]);
   });
 });
+
+test('a sefer that only names a parsha is not put on its first pasuk; one that cites the pasuk is', () => {
+  const {buildIndex, namesParsha} = require('../extras/links');
+  const parsha = {a: 'X, S1:1', ah: 'x', t: 'Genesis 1:1', th: 'בראשית א׳:א׳-ו׳:ח׳', r: 'cite'};
+  const pasuk = {a: 'X, S1:2', ah: 'x', t: 'Genesis 1:1', th: 'בראשית א׳:א׳', r: 'cite'};
+  expect(namesParsha({...pasuk, th: 'בראשית א׳:א׳-ג׳'})).toBe(false);
+  expect(namesParsha({...parsha, r: 'base'})).toBe(false);
+  expect(namesParsha({...parsha, t: 'Isaiah 40:1', th: 'ישעיהו מ׳:א׳-מ״א:ה׳'})).toBe(false);
+  const map = buildIndex([{title: 'X', links: [parsha, pasuk]}]);
+  expect(map.get('Genesis 1').map(l => l.other)).toEqual(['X, S1:2']);
+  expect(map.get('X, S1').map(l => l.other)).toEqual(['Genesis 1:1', 'Genesis 1:1']);
+});

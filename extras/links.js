@@ -632,6 +632,10 @@ export function sectionOf(ref) {
   return i > 0 ? s.slice(0, i) : null;
 }
 
+/** Whether a link only names a whole parsha ("פרשת בראשית": Dicta gives its whole range, and the first pasuk as its place):
+ *  shown where it is written, not on that pasuk (150 sefarim stood on Genesis 1:1 so) */
+export const namesParsha = l => l.r === 'cite' && /^(Genesis|Exodus|Leviticus|Numbers|Deuteronomy) \d+:\d+$/.test(l.t || '') && /(^| )[^ :]+:[^ :-]+-[^ :]+:[^ :]+$/.test(l.th || '');
+
 /** The index of the books' link files ([{title, links, pending, leaves, lines, heTitle}]): pure */
 export function buildIndex(files) {
   const map = new Map();
@@ -652,7 +656,7 @@ export function buildIndex(files) {
   const note = (m, k, v) => { if (!m.has(k)) { m.set(k, []); } m.get(k).push(v); };
   const both = l => {
     add(l.a, l.t, l.th, l.r === 'commentary', l.c);
-    add(l.t, l.a, l.ah, l.r === 'base', l.c);
+    if (!namesParsha(l)) { add(l.t, l.a, l.ah, l.r === 'base', l.c); }
     if (l.r === 'base') { note(explains, rangeStart(l.a), l.t); }
     if (l.r === 'commentary') { explainedBy.push(l); }
   };
@@ -800,7 +804,7 @@ async function buildOnDisk(titles) {
   };
   const both = async l => {
     await add(l.a, l.t, l.th, l.r === 'commentary', l.c);
-    await add(l.t, l.a, l.ah, l.r === 'base', l.c);
+    if (!namesParsha(l)) { await add(l.t, l.a, l.ah, l.r === 'base', l.c); }
   };
   // the books' own links (and their pending ones, by line) first; the obvious connections last
   for (const pass of ['own', 'inferred']) {
@@ -847,7 +851,7 @@ async function recordsOf(f, titles, lineBooks = new Map()) {
   };
   const both = l => {
     add(l.a, l.t, l.th, l.r === 'commentary', l.c);
-    add(l.t, l.a, l.ah, l.r === 'base', l.c);
+    if (!namesParsha(l)) { add(l.t, l.a, l.ah, l.r === 'base', l.c); }
   };
   const linesOf = async name => {
     if (lineBooks.has(name)) { return lineBooks.get(name); }
