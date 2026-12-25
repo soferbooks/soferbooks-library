@@ -188,9 +188,10 @@ describe('Otzaria catalogue', () => {
   const RULES = {
     restricted: ['National-Library|ספר מוגבל'],
     permitted: {'MoreBooks|ספר ברשות': 'By permission of Rav Yosef Peretz'},
-    in_sefaria: ['National-Library|תורת משה'],
+    in_sefaria: ['National-Library|תורת משה', 'National-Library|ספר שיש בספריא'],
   };
   const manifest = {
+    'National-LibraryToOtzaria/ספרים/אוצריא/הלכה/ספר שיש בספריא.txt': {hash: 'h13'},
     'Ben-YehudaToOtzaria/ספרים/אוצריא/מחשבת ישראל/ראשונים/ספר העצמים.txt': {hash: 'h1'},
     'Ben-YehudaToOtzaria/links/ספר העצמים_links.json': {hash: 'x'},
     'National-LibraryToOtzaria/ספרים/אוצריא/תלמוד בבלי/ראשונים/ספר מוגבל.txt': {hash: 'h2'},
@@ -208,7 +209,8 @@ describe('Otzaria catalogue', () => {
 
   test('which books are offered, under which categories and licences', () => {
     const entries = parseCatalog(JSON.stringify(manifest), RULES);
-    expect(entries.map(e => e.heTitle).sort()).toEqual(['ספר בלי קטגוריה', 'ספר ברשות', 'ספר העצמים', 'ספר חופשי'].sort());
+    expect(entries.map(e => e.heTitle).sort()).toEqual(['ספר בלי קטגוריה', 'ספר ברשות', 'ספר העצמים', 'ספר חופשי',
+      'תורת משה על משנה תורה'].sort());
     const atzamim = entries.find(e => e.heTitle === 'ספר העצמים');
     expect(atzamim).toMatchObject({
       source: 'otzaria', hash: 'h1', collection: 'Ben-Yehuda', license: 'Public Domain',
@@ -216,6 +218,16 @@ describe('Otzaria catalogue', () => {
     });
     expect(entries.find(e => e.heTitle === 'ספר ברשות').license).toMatch(/Rav Yosef Peretz/);
     expect(entries.find(e => e.heTitle === 'ספר בלי קטגוריה').categories).toEqual(['Tanakh', 'Otzaria', 'General']);
+  });
+
+  test('another sefer of the same name is listed, under a name of its own; Hameshiv\'s are listed by his leave', () => {
+    const e = entryForPath('National-LibraryToOtzaria/ספרים/אוצריא/הלכה/משנה תורה/מפרשים/תורת משה.txt', 'h', RULES);
+    expect(e).toMatchObject({heTitle: 'תורת משה על משנה תורה'});
+    const m = entryForPath('hameshivToOtzaria/ספרים/אוצריא/תלמוד בבלי/ראשונים/מרדכי/מרדכי על ביצה.txt', 'h', RULES);
+    expect(m).toMatchObject({heTitle: 'מרדכי על ביצה', collection: 'Hameshiv', license: expect.stringMatching(/permission of Hameshiv/)});
+    expect(require('../extras/otzaria').versionOf(m, 'טקסט').versionNotesInHebrew).toMatch(/המשיב/);
+    // (its name alone does not make a sefer offered that its collection's licence keeps out)
+    expect(entryForPath('MoreBooks/ספרים/אוצריא/שות/ראשונים/תשובות הריטב״א.txt', 'h', RULES)).toBeNull();
   });
 
   test('a book is downloaded from Otzaria\'s own repository, one file', () => {

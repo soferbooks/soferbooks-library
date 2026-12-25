@@ -40,6 +40,9 @@ export const CONVERTER_VERSION = 3;
 // Otzaria's credit line, as its README asks for every use of its content
 export const CREDIT_HE = "התכנים שלפניכם נאספו, מוינו, סוננו ונערכו בעמל רב ובמסירות על ידי צוות פרויקט 'אוצריא' (otzaria.org).";
 
+// (what Hameshiv asked for: Otzaria's README, and his own leave to SoferBooks)
+export const HAMESHIV_HE = 'הטקסט נוצר ע"י OCR של המשיב (hameshiv.com).';
+
 /**
  * Collection folder -> {source (Sofer's name for it, as in SourcesBooks.csv), license, offered}.
  * offered: false - not listed at all; 'permitted' - only books in RULES.permitted.
@@ -98,6 +101,10 @@ export const COLLECTIONS = {
     source: 'yam-HaHachma', offered: true,
     license: 'Yam HaChochma licence: free Torah libraries may copy, with credit (github.com/torahtyh/yam-HaHachma)',
   },
+  // Hameshiv's sefarim, in a folder of their own since the library of 2026-12 (the Mordechai, Meromei Sadeh, the Levush,
+  // the Rashba's responsa ...): Moshe of Hameshiv gave SoferBooks leave himself to have them in the app, with a credit
+  // (2026-12-13; every one of his in Otzaria: 2026-12-20 - Sofer's importers.HAMESHIV_LICENSE)
+  'hameshivToOtzaria': {source: 'Hameshiv', license: 'By permission of Hameshiv (hameshiv.com)', offered: true},
   // README 2026-11: "Personal Use License" for the texts too - only the books whose holder gave
   // permission (Rav Yosef Peretz's, Sofer's licenses.PERMISSIONS) are offered
   'MoreBooks': {source: 'MoreBooks', license: 'Personal Use License (Otzaria)', offered: 'permitted'},
@@ -107,6 +114,22 @@ export const COLLECTIONS = {
   'BeitAharonVeYisraelToOtzaria': {source: 'Beit-Aharon-VeYisrael', license: 'All rights reserved (Beit Aharon VeYisrael)', offered: false},
   // Otzaria's copies of Dicta's books: the Dicta source's (see above)
   'DictaToOtzaria': {source: 'Dicta', license: 'CC-BY-SA', offered: false},
+};
+
+/**
+ * Sefarim that only share their name with another one in the library (Sefaria's or Dicta's; compared word for word,
+ * 2026-12-25: 0-2% the same): each under a name of its own, or it is taken for the same sefer and left out.
+ */
+export const OTHER_SEFER = {
+  'MoreBooks|ישועות יעקב': 'ישועות יעקב על חושן משפט',                    // (Dicta's: on the Shulchan Arukh's other parts)
+  'MoreBooks|חכמת שלמה': 'חכמת שלמה (הספרים החיצונים)',                  // (not the Maharshal's)
+  'MoreBooks|הערות על חכמת שלמה': 'הערות על חכמת שלמה (הספרים החיצונים)',
+  'MoreBooks|קובץ יסודות וחקירות': 'קובץ יסודות וחקירות (מהדורה מורחבת)',
+  'MoreBooks|תשובות הריטב״א': 'שו״ת הריטב״א',                            // (Sefaria's: one responsum, in English)
+  'National-Library|דברי יוסף': 'דברי יוסף על משנה תורה',
+  'National-Library|זרע אברהם': 'זרע אברהם על משנה תורה',
+  'National-Library|קול יעקב': 'קול יעקב על משנה תורה',
+  'National-Library|תורת משה': 'תורת משה על משנה תורה',
 };
 
 // Otzaria's top folders -> Sefaria's top categories (importers.OTZARIA_CATEGORIES)
@@ -143,14 +166,14 @@ export function entryForPath(path, hash, rules = RULES) {
   if ((rules.restricted || []).includes(key) && !permitted) { return null; }
   // the same sefer as a Sefaria book under one of its other Hebrew names (the phone's toc has
   // only each book's main name; extras/catalog.js compares those)
-  if ((rules.in_sefaria || []).includes(key)) { return null; }
+  if ((rules.in_sefaria || []).includes(key) && !OTHER_SEFER[key]) { return null; }
   const top = CATEGORIES[parts[0]] || 'Reference';
   const sub = parts.length > 1 ? safe(parts[1]) : 'General';
   return {
     source: ID,
     id: path,
     hash,
-    heTitle: he,
+    heTitle: OTHER_SEFER[key] || he,
     categories: [top, 'Otzaria', sub],
     heCategories: [CATEGORY_HE[top] || top, CATEGORY_HE.Otzaria, CATEGORY_HE[sub] || sub],
     collection: coll.source,
@@ -281,7 +304,7 @@ export function versionOf(entry, text) {
     versionTitle: `Otzaria (${entry.collection})`,
     versionSource: `Otzaria library, from ${entry.collection} (${HOME_URL})`,
     license: permission(text) || entry.license,
-    versionNotesInHebrew: CREDIT_HE,
+    versionNotesInHebrew: entry.collection === 'Hameshiv' ? `${HAMESHIV_HE} ${CREDIT_HE}` : CREDIT_HE,
     librarySource: ID,
   };
 }

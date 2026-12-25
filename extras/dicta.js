@@ -125,6 +125,19 @@ export function otzariaCopies(manifest, rules = RULES) {
   return out;
 }
 
+/**
+ * Dicta's sefarim that only share their name with a sefer of Sefaria's (or of Dicta's own), by their file: each under a name
+ * of its own, or it is taken for the same sefer and left out (compared word for word, 2026-12-25: 0-2% the same).
+ */
+export const OTHER_SEFER = {
+  imreibina: 'שו"ת אמרי בינה (אויערבך)',                  // (not the Sefaria one, nor Dicta's of Lemberg 1884)
+  orhameirresponsa: 'שו"ת אור המאיר',                     // Rav Meir Shapiro of Lublin's
+  shekelhakodesh: 'שקל הקדש על הירושלמי',
+  toratnetanel2: 'תורת נתנאל חלק ב',
+  'yhl_avr=2611': 'יהל אור (רבי יהודה לייב הלוי)',
+  yismahmosheh: 'ישמח משה על הש"ס והשולחן ערוך',
+};
+
 /** Dicta's books.json (and Otzaria's files_manifest.json, for its copies) -> the catalogue */
 export function parseCatalog(booksText, manifestText = null, rules = RULES, inSefaria = DICTA_RULES.in_sefaria) {
   const books = typeof booksText === 'string' ? JSON.parse(booksText.replace(/^﻿/, '')) : booksText;
@@ -137,16 +150,18 @@ export function parseCatalog(booksText, manifestText = null, rules = RULES, inSe
     if (!he || !b.textFileURL || !b.fileName) { continue; }
     // (Sofer's import_dicta: a sefer Sefaria has under another of its Hebrew names is Sefaria's - its
     //  copy there is linked to its text; Dicta's would be a second, unconnected one)
-    if (sameNames.has(normTitle(he))) { continue; }
+    const own = OTHER_SEFER[b.fileName];
+    if (!own && sameNames.has(normTitle(he))) { continue; }
     const en = pyStrip(String(b.displayNameEnglish || ''));
     const top = CATEGORIES[b.categoryEnglish || ''] || 'Reference';
     const sub = safe(b.subcategoryEnglish || 'General');
-    const found = copies[normTitle(he)] || {otzaria: null, copies: []};
+    let found = copies[normTitle(he)] || {otzaria: null, copies: []};
+    if (own) { found = {otzaria: found.otzaria, copies: []}; }     // (another library's of that name is the other sefer)
     out.push({
       source: ID,
       id: b.fileName,
       title: en || he,
-      heTitle: he,
+      heTitle: own || he,
       categories: [top, SHELF, sub],
       heCategories: [CATEGORY_HE[top] || top, SHELF_HE, pyStrip(String(b.subcategory || '')) || sub],
       license: LICENSE,

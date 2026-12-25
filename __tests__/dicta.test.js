@@ -612,3 +612,9 @@ describe('downloading a Dicta book', () => {
 });
 
 afterAll(() => { delete global.fetch; });
+
+test('a sefer of Dicta\'s that only shares its name with one of Sefaria\'s is listed, under a name of its own', () => {
+  const b = (fileName, displayName) => ({fileName, displayName, displayNameEnglish: fileName, textFileURL: 'u', categoryEnglish: 'Responsa'});
+  const list = require('../extras/dicta').parseCatalog([b('orhameirresponsa', 'אור המאיר'), b('batayin', 'בת עין')], null, undefined, ['אור המאיר', 'בת עין']);
+  expect(list.map(e => [e.id, e.heTitle])).toEqual([['orhameirresponsa', 'שו"ת אור המאיר']]);
+});
