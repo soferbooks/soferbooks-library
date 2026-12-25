@@ -1000,7 +1000,7 @@ class TextColumn extends React.PureComponent {
       const following = this.props.openSheetDay && this.props.sheetMeta && this.props.sheetMeta.following;
       return following ? (
         <View style={[dayStyles.row, dayStyles.following]}>
-          {this.renderDayButton('following', () => this.props.openSheetDay(following.ref), `${following.he} ‹`, false)}
+          {this.renderDayButton('following', () => this.props.openSheetDay(following.ref), `${following.he} ›`, false)}
         </View>
       ) : null;
     }
