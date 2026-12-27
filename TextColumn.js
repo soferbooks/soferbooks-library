@@ -55,7 +55,8 @@ const ROW_TYPES = {
   SHEET_COMMENT: 4,
   SHEET_OUTSIDE_TEXT: 5,
   SHEET_OUTSIDE_BI_TEXT: 6,
-  SHEET_MEDIA: 7
+  SHEET_MEDIA: 7,
+  SHEET_MORE: 8,
 };
 
 // (about a screen of text: the rows drawn at first - _initialRows)
@@ -117,6 +118,7 @@ class TextColumn extends React.PureComponent {
     this.currentY = 0; // for measuring scroll speed
     this.rowRefs = {}; //hash table of currently loaded row refs.
     this.rowYHash = {};
+    this._openParts = new Set();  // the closed parts of a Chok's page the reader opened
     this.dataSourceHash = {};
     this.backupItemLayoutList = []; // backup for race condition when itemLayoutList is set to null but SectionList still thinks it exists so it tries to call getItemLayout()
     this.onTopReaching = false; // true when measuring heights for infinite scroll up
@@ -335,6 +337,9 @@ class TextColumn extends React.PureComponent {
           else if (source.type === 'outsideText')   { type = ROW_TYPES.SHEET_OUTSIDE_TEXT; }
           else if (source.type === 'outsideBiText') { type = ROW_TYPES.SHEET_OUTSIDE_BI_TEXT; }
           else if (source.type === 'media')         { type = ROW_TYPES.SHEET_MEDIA; }
+          // (a part of the Chok's page that opens with a tap, and its rows: closed, they are drawn as nothing,
+          //  so every row keeps its place and its links - learningSchedules/chokPlan.js)
+          else if (source.type === 'more')          { type = ROW_TYPES.SHEET_MORE; row.changeString += `|${this._openParts.has(source.id) ? 1 : 0}`; }
           // (the Chok LeYisrael page's aliyah markers, as the Chumash draws them: learningSchedules/chokSheet.js)
           //  (kept as a row when the Aa menu's Aliyot is off, drawn as nothing: the rows' places stay the links')
           else if (source.type === 'aliya')         {
@@ -343,6 +348,10 @@ class TextColumn extends React.PureComponent {
             row.changeString += `|aliya|${props.showAliyot ? 1 : 0}`;
           }
           row.type = type;
+          if (source.under) {
+            row.closed = !this._openParts.has(source.under);
+            row.changeString += `|${row.closed ? 'closed' : 'open'}`;
+          }
           return row;
         }),
         changeString: sheetRef,
@@ -605,7 +614,7 @@ class TextColumn extends React.PureComponent {
     let currSec;
     for (let seg of viewableItems) {
       if (!seg || !seg.item) { continue; }
-      if (seg.item.type === ROW_TYPES.ALIYA || seg.item.type === ROW_TYPES.PARASHA) { continue }
+      if (seg.item.type === ROW_TYPES.ALIYA || seg.item.type === ROW_TYPES.PARASHA || seg.item.type === ROW_TYPES.SHEET_MORE || seg.item.closed) { continue }
       if (seg.item.type === undefined) {
         // apparently segments with item.type === undefined are sections. who knew?
         secData.sectionRefs.push(seg.item.ref);
@@ -758,7 +767,33 @@ class TextColumn extends React.PureComponent {
   RENDER
   *******************/
 
+  togglePart = id => {
+    this._releaseAnchor();
+    if (this._openParts.has(id)) { this._openParts.delete(id); } else { this._openParts.add(id); }
+    this.performUpdate(this.props);
+  };
+
+  renderMore = ({ item }) => {
+    const { id, he } = item.data.content;
+    const open = this._openParts.has(id);
+    return (
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={he}
+        testID={`chok-more-${id}`}
+        onPress={() => this.togglePart(id)}
+        style={[dayStyles.more, this.props.theme.lighterGreyBorder]}
+      >
+        <Text style={[dayStyles.moreText, this.props.theme.secondaryText]}>{he}</Text>
+        <Text style={[dayStyles.moreMark, this.props.theme.secondaryText]}>{open ? '\u2212' : '+'}</Text>
+      </TouchableOpacity>
+    );
+  };
+
   renderRow = ({ item }) => {
+    if (item.closed) { return null; }
+    if (item.type === ROW_TYPES.SHEET_MORE) { return this.renderMore({ item }); }
     if (
       item.type === ROW_TYPES.SEGMENT ||
       item.type === ROW_TYPES.SHEET_COMMENT ||
@@ -1448,6 +1483,9 @@ const dayStyles = {
   row: { flexDirection: 'row-reverse', flexWrap: 'wrap', justifyContent: 'center', marginHorizontal: 12, marginBottom: 14 },
   day: { margin: 4 },
   following: { marginTop: 18, marginBottom: 90 },
+  more: { flexDirection: 'row-reverse', alignItems: 'center', justifyContent: 'space-between', borderWidth: 1, borderRadius: 6, marginHorizontal: 24, marginVertical: 8, paddingHorizontal: 14, paddingVertical: 10 },
+  moreText: { fontFamily: 'FrankSofer', fontSize: 17, flexShrink: 1, textAlign: 'right', writingDirection: 'rtl' },
+  moreMark: { fontSize: 22, lineHeight: 24, marginRight: 12 },
   titleRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', marginHorizontal: 8 },
   title: { flexShrink: 1 },
   arrow: { borderWidth: 1, borderRadius: 18, width: 36, height: 36, alignItems: 'center', justifyContent: 'center', marginHorizontal: 6 },

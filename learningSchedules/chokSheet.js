@@ -18,6 +18,7 @@
 import { HDate, Location, Zmanim } from '@hebcal/core';
 import { chokDayInfo, DAYS, THURSDAY_NIGHT, weekParshiot, SCHEDULE_TITLE, dateLabel } from './chokDay';
 import { HE_TITLE } from '../extras/chok';
+import { chokPlan } from './chokPlan';
 import pLimit from 'p-limit';
 
 export const CHOK_REF_PREFIX = 'Sheet chok:';
@@ -219,9 +220,11 @@ export const segmentRefOf = (sectionRef, segmentNumber, title) => (sectionRef ==
  *   {type: 'ref', sourceRef, sourceHeRef, he, text, sectionRef, segmentIndex, cite}
  * `cite`: the passage's Hebrew name, on its first row. loadSection as for segmentsOf; titleOf(ref)
  * the book's title. A passage that cannot be read is shown by its name, so the day still reads.
+ * A part that opens with a tap (learningSchedules/chokPlan.js) is {type: 'more', id, he}, its rows after
+ * it with `under: id`. `custom`: the haftarah's ('ashkenazi' | 'sephardi').
  */
-export async function chokRows(keys, { loadSection, titleOf, readAtOnce = CHOK_READ_AT_ONCE, onFirstPart = null, aliyahAt = null } = {}) {
-  const all = [].concat(keys);
+export async function chokRows(keys, { loadSection, titleOf, readAtOnce = CHOK_READ_AT_ONCE, onFirstPart = null, aliyahAt = null, custom } = {}) {
+  const parts = chokPlan(chokOutline().days, keys, { custom });
   // (the day's passages - each from another book - read side by side, a few at a time, not one
   //  after another: the day took long to open on the 32-bit tablet - owner, 2026-11-22. Read in
   //  the page's order, so the Torah is read first.)
@@ -231,40 +234,31 @@ export async function chokRows(keys, { loadSection, titleOf, readAtOnce = CHOK_R
     if (!segments.has(ref)) { segments.set(ref, limit(() => segmentsOf(ref, loadSection)).catch(() => [])); }
     return segments.get(ref);
   };
-  for (const key of all) {
-    const day = chokOutline().days[key];
-    for (const part of (day && day.parts) || []) { for (const item of part.items) { if (item.r) { segmentsOfItem(item.r); } } }
+  for (const closed of [false, true]) {   // (the closed parts last)
+    for (const part of parts) { if (!!part.closed === closed) { for (const item of part.items) { if (item.r) { segmentsOfItem(item.r); } } } }
   }
-  const rows = [];
-  let first = true;
-  for (const key of all) {
-    const day = chokOutline().days[key];
-    if (!day) { continue; }
-    // onFirstPart(rows): the page's first part (the Torah) as soon as it is read, to be shown while
-    // the rest is (owner, 2026-11-22: "so someone reading it will get what they need first")
-    const partDone = first && onFirstPart && day.parts.length > 1
-      ? partRows => { try { onFirstPart(rows.concat(partRows)); } catch (e) { /* the page waits for all */ } }
-      : null;
-    first = false;
-    rows.push(...(await dayRows(key, day, { titleOf, multiple: all.length > 1, segmentsOfItem, partDone, aliyahAt })));
-  }
+  // onFirstPart(rows): the page's first part (the Torah) as soon as it is read, to be shown while
+  // the rest is (owner, 2026-11-22: "so someone reading it will get what they need first")
+  const partDone = onFirstPart && parts.length > 1
+    ? partRows => { try { onFirstPart(partRows); } catch (e) { /* the page waits for all */ } }
+    : null;
+  const rows = await partRowsOf(parts, { titleOf, segmentsOfItem, partDone, aliyahAt });
   return rows.length ? rows : null;
 }
 
 const CHOK_READ_AT_ONCE = 3;
 
-/** The book passages of the days `keys` (their refs, in order) */
-export const chokItemRefs = keys => [].concat(keys).flatMap(key => {
-  const day = chokOutline().days[key];
-  return ((day && day.parts) || []).flatMap(part => part.items.filter(item => item.r && !item.t).map(item => item.r));
-});
+/** The book passages the page of `keys` shows when it opens (their refs, in order; not the closed parts') */
+export const chokItemRefs = (keys, { custom } = {}) => chokPlan(chokOutline().days, keys, { custom })
+  .filter(part => !part.closed)
+  .flatMap(part => part.items.filter(item => item.r && !item.t).map(item => item.r));
 
-async function dayRows(key, day, { titleOf, multiple, segmentsOfItem, partDone = null, aliyahAt = null }) {
-  const parsed = parseKey(key);
-  const rows = [];
-  if (multiple && parsed) { rows.push({ type: 'outsideText', he: `<big><b>פרשת ${parsed.parshaHe}</b></big>`, text: '' }); }
-  for (const [p, part] of day.parts.entries()) {
-    if (p === 1 && partDone) { partDone(rows.slice()); }
+async function partRowsOf(parts, { titleOf, segmentsOfItem, partDone = null, aliyahAt = null }) {
+  const all = [];
+  for (const [p, part] of parts.entries()) {
+    if (p === 1 && partDone) { partDone(all.slice()); }
+    const rows = [];
+    if (part.closed) { all.push({ type: 'more', id: `${p}`, he: part.closed }); }
     if (part.h) { rows.push({ type: 'outsideText', he: `<big><b>${part.h}</b></big>`, text: '', heading: true }); }
     for (const item of part.items) {
       if (item.t) {
@@ -305,8 +299,9 @@ async function dayRows(key, day, { titleOf, multiple, segmentsOfItem, partDone =
         });
       });
     }
+    all.push(...(part.closed ? rows.map(row => ({ ...row, under: `${p}` })) : rows));
   }
-  return rows;
+  return all;
 }
 
 /** The page's title and the tab's label */
