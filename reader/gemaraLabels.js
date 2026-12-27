@@ -22,8 +22,12 @@ const SOURCE_NAMES = { m: 'משנה', b: 'ברייתא', e: 'מימרא' };
 const NONE = 'z';
 
 const LETTER = /[א-ת]/;
+// (Rashi's words inside the Gemara - rashiInside.js - are not the Gemara's: passed over whole, as a tag)
+const RASHI = '<span class="rashiWords">[^]*?<\\/span>';
+const TAG = new RegExp(`${RASHI}|<[^>]*>`, 'g');
+const PIECES = new RegExp(`(${RASHI}|<[^>]*>|[\\s־]+)`);
 /** The passage's words, as they are counted here: tags aside, a dash or a mark standing alone is not one */
-export const wordsOf = html => String(html || '').replace(/<[^>]*>/g, '').split(/[\s־]+/).filter(w => LETTER.test(w));
+export const wordsOf = html => String(html || '').replace(TAG, '').split(/[\s־]+/).filter(w => LETTER.test(w));
 
 /** A passage's HTML in pieces, the words numbered as wordsOf's: [{parts: [text or tag], word: its index or -1}] */
 export const pieces = html => {
@@ -33,7 +37,7 @@ export const pieces = html => {
     if (word) { out.push({ parts: word, word: word.some(p => p[0] !== '<' && LETTER.test(p)) ? n++ : -1 }); }
     word = null;
   };
-  for (const part of String(html || '').split(/(<[^>]*>|[\s־]+)/)) {
+  for (const part of String(html || '').split(PIECES)) {
     if (!part) { continue; }
     if (/^[\s־]/.test(part)) { flush(); out.push({ parts: [part], word: -1 }); }
     else { (word = word || []).push(part); }

@@ -4,6 +4,7 @@
  */
 
 import {editionsOf} from './soferEditions';
+import {insideIdOf, insideVersionObjects, insideVersions, withRashiInside} from './reader/rashiInside';
 import {ERRORS} from "./errors";
 import {
     loadTextIndexOffline,
@@ -64,6 +65,22 @@ const markedDefaults = title => (title ? editionsOf(title) : Promise.resolve([])
 export const _resetPreferredMissing = () => _preferredMissing.clear();
 
 export const loadText = function(ref, context, versions, fallbackOnDefaultVersions=true, failSilently=false) {
+    // (the Gemara with Rashi inside it: the section as always, its Hebrew from that version - reader/rashiInside.js)
+    const title = titleOfRef(ref);
+    const inside = insideIdOf(title, versions?.he);
+    if (inside) {
+        const {he, ...others} = versions;  // eslint-disable-line no-unused-vars
+        return loadTextPreferred(ref, context, Object.keys(others).length ? others : null, fallbackOnDefaultVersions, failSilently)
+            .then(data => withRashiInside(ref, title, inside, data))
+            .then(data => {
+                const {sectionRef, heVersionTitle} = data?.textContent || {};
+                if (sectionRef && heVersionTitle === versions.he) {   // (what is on the screen, for the menus)
+                    Sefaria.cacheCurrVersionsBySection({...Sefaria._currVersionsBySection[sectionRef], he: heVersionTitle}, sectionRef);
+                    Sefaria.cacheVersionObjectByTitle(insideVersionObjects(), title);
+                }
+                return data;
+            });
+    }
     // (Tanach: the shva na and dagesh chazak SoferBooks prints - tanach/shvaNa.js)
     return loadTextPreferred(ref, context, versions, fallbackOnDefaultVersions, failSilently)
         .then(data => withShvaNa(ref, data));
@@ -179,6 +196,11 @@ export const loadVersions = async (ref) => {
     if (!versions && isExtraRef(ref)) { return []; }
     if (!versions) {
         versions = await api.versions(ref, true);
+    }
+    const inside = await insideVersions(titleOfRef(ref)).catch(() => []);
+    if (inside.length) {
+        Sefaria.cacheVersionObjectByTitle(inside, titleOfRef(ref));
+        versions = [...(versions || []), ...inside];
     }
     return shomer.filterVersions(versions);  // content filter
 };

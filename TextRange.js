@@ -17,6 +17,7 @@ import { useNakdan } from './reader/nakdan';
 import { boldDibbur as withBoldDibbur } from './reader/dibbur';
 import { useGemaraLabels, hasGemaraLabels, labelPassage } from './reader/gemaraLabelsPrefs';
 import { placeOf } from './reader/gemaraLabels';
+import { isRashiInside } from './reader/rashiInside';
 
 /** The HTML without line breaks (and the spaces around them) at its very end */
 export { stripTrailingBreaks };
@@ -59,7 +60,7 @@ const TextRange = React.memo(({
   };
 
   // nikud by computer (Dicta) for a text without nikud, when switched on (reader/nakdanPrefs.js)
-  const dictaHe = useNakdan(rowData.content.he, !!nakdan && !isSheet);
+  const dictaHe = useNakdan(rowData.content.he, !!nakdan && !isSheet && !isRashiInside(rowData.content.he));
   // (worked out once per text, not at every redraw of the row: the Hebrew is parsed and each word
   //  wrapped for the dictionary - QA round 16 saw redraws of a Hebrew-only Gemara page stall)
   // (the open commentary's numbers in it, where the print has them: reader/noteMarks.js)
