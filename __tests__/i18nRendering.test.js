@@ -1099,6 +1099,18 @@ describe('Alerts', () => {
       );
     });
 
+    test('a sefer in our own book engine offers our page, never Sefaria\'s site (owner, 2026-12-27)', async () => {
+      const app = readerAppInstance();
+      app._ourPage = async () => 'https://soferbooks.github.io/sefer-app/?s=genesis';
+      app.openUri = jest.fn();
+      await expectAlertLocalizes(
+        () => app.textUnavailableAlert('Genesis 1:1'),
+        ['errors.text_unavailable', 'errors.text_unavailable_message', 'errors.prompt_open_our_page_message', 'common.cancel', 'common.open']
+      );
+      pressAlertButton('common.open');
+      expect(app.openUri).toHaveBeenCalledWith('https://soferbooks.github.io/sefer-app/?s=genesis');
+    });
+
     test('a book hidden by the content filter says so, in both languages', async () => {
       const app = readerAppInstance();
       shomer.setConfig(configForPreset('strict_charedi'));

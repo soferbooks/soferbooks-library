@@ -66,12 +66,15 @@ describe('two parshiyos in one week (owner, 2026-12-27)', () => {
       }
     }
   });
-  test('the second\'s perek of Mishnah is closed under each day\'s', () => {
+  test('the second\'s Mishnah and Gemara are closed under each day\'s', () => {
     for (const pair of PAIRS) {
       for (const day of DAYS.filter(d => d !== 'thu_night')) {
         const parts = plan(pair, day);
-        const i = parts.findIndex(p => p.h === 'משנה');
-        expect(parts[i + 1].closed).toMatch(/^משנה/);
+        for (const h of ['משנה', 'גמרא']) {
+          const next = parts[parts.findIndex(p => p.h === h) + 1];
+          expect(next.closed.startsWith(h)).toBe(true);
+          expect(refs(next)).toEqual(refs(chokOutline().days[`${pair.split('+')[1]}|${day}`].parts.find(p => p.h === h)));
+        }
       }
     }
   });
@@ -81,9 +84,9 @@ describe('two parshiyos in one week (owner, 2026-12-27)', () => {
     expect(refs(open(plan('מטות+מסעי', 'mon'), 'כתובים'))).toEqual(['Psalms 44:8-11']);
     expect(refs(closed(plan('מטות+מסעי', 'mon'), 'כתובים'))).toEqual(['Psalms 44:12-15']);
   });
-  test('Halachah, Gemara and Zohar after Thursday\'s, Friday\'s own on Friday, Mussar after Friday\'s', () => {
+  test('Halachah and Zohar after Thursday\'s, Friday\'s own on Friday, Mussar after Friday\'s', () => {
     for (const pair of PAIRS) {
-      for (const h of ['הלכה', 'גמרא', 'זוהר']) {
+      for (const h of ['הלכה', 'זוהר']) {
         for (const day of ['sun', 'mon', 'tue', 'wed']) { expect(closed(plan(pair, day), h)).toBeUndefined(); }
         expect(closed(plan(pair, 'thu'), h).items.filter(i => i.t && /יום/.test(i.t) && /<small><b>/.test(i.t))).toHaveLength(5);
         expect(closed(plan(pair, 'fri'), h).closed).not.toMatch(/כל השבוע/);

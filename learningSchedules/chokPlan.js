@@ -8,9 +8,9 @@
  * follow it.
  *
  * Two parshiot: the first is learned Sunday to Friday, the second's Torah all on Friday. Of the rest of the
- * second's, all closed: what goes on from week to week (Mishnah; Tehillim; Friday's Gemara, Zohar and
+ * second's, all closed: what goes on from week to week (Mishnah; Gemara; Tehillim; Friday's Zohar and
  * Halachah) is under the same day's; what goes on from day to day comes where the first's ends (Mishlei,
- * Halachah, Zohar - and the Gemara, as he asked - on Thursday, Mussar on Friday). Nevi'im and the haftarah
+ * Halachah, Zohar on Thursday, Mussar on Friday). Nevi'im and the haftarah
  * are those of the haftarah read: the second's, but for Nitzavim-Vayelech, Nitzavim's.
  *
  * A part: {h: its heading, items: [{r, hr} | {t}], closed: its name when it opens with a tap}.
@@ -108,8 +108,8 @@ export function chokPlan(days, keys, { custom = 'sephardi' } = {}) {
   // (Mishlei goes on from day to day, Tehillim from week to week)
   const byDay = items(B, 'sun', KESUVIM).some(x => /^Proverbs /.test(x.r || ''));
   parts.push(...own(KESUVIM), ...(!byDay ? sameDay(KESUVIM) : day === 'thu' ? week(KESUVIM, SHORT) : []));
-  parts.push(...own(MISHNAH), ...sameDay(MISHNAH));
-  for (const h of [GEMARA, ZOHAR, HALACHAH]) { parts.push(...own(h), ...(day === 'thu' ? week(h, SHORT) : [])); }
+  for (const h of [MISHNAH, GEMARA]) { parts.push(...own(h), ...sameDay(h)); }
+  for (const h of [ZOHAR, HALACHAH]) { parts.push(...own(h), ...(day === 'thu' ? week(h, SHORT) : [])); }
   parts.push(...own(MUSSAR));
   return parts;
 }

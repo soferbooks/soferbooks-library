@@ -121,6 +121,7 @@ import { launchAction, loadLastActive, saveLastActive } from "./reader/launchRes
 import SplitTabPane from "./reader/SplitTabPane";
 import { makeScheduleSequence, sequenceAt, currentReading, hasSequence, isBounded, boundedNeighbours, readingIndexOf, isLastReading } from "./learningSchedules/scheduleSequence";
 import { HE_TITLE as CHOK_HE_TITLE } from "./extras/chok";
+import { ourPageOf } from "./extras/webReader";
 import { chokSheetCalendarItem } from "./learningSchedules/chokSheet";
 import { PARSHIOT_HE as CHOK_PARSHIOT_HE } from "./learningSchedules/chokDay";
 import { isDiaspora } from "./learningSchedules/calendarLocation";
@@ -1738,16 +1739,16 @@ class ReaderApp extends React.PureComponent {
           //  found the Zelicha Megillat Antiochus failing with nothing in logcat)
           console.log('extras: the download of', title, 'failed:', String((e && (e.stack || e.message)) || e));
           if (e && e.name === 'LowSpaceError') {        // (storage.js: no room on the phone)
-            Alert.alert(strings.storage.low_space_title, strings.formatString(strings.storage.low_space_message,
-              {needed: formatSize(e.needed / 1024), free: formatSize(e.free / 1024)}), [{text: strings.common.ok}]);
+            await this._alertWithOurPage(title, strings.storage.low_space_title, strings.formatString(strings.storage.low_space_message,
+              {needed: formatSize(e.needed / 1024), free: formatSize(e.free / 1024)}));
             resolve(false);
             return;
           }
-          const restricted = e instanceof extras.RestrictedBookError;
-          Alert.alert(
-            restricted ? strings.extras.not_offered_title : strings.download.download_error,
-            restricted ? strings.extras.not_offered_message : strings.extras.download_failed_message,
-            [{text: strings.common.ok}]);
+          if (e instanceof extras.RestrictedBookError) {
+            Alert.alert(strings.extras.not_offered_title, strings.extras.not_offered_message, [{text: strings.common.ok}]);
+          } else {
+            await this._alertWithOurPage(title, strings.download.download_error, strings.extras.download_failed_message);
+          }
           resolve(false);
         } finally {
           unsubscribe();
@@ -1821,7 +1822,24 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
       });
   };
 
-  textUnavailableAlert = ref => {
+  /** The sefer's page in SoferBooks' own book engine, or null (extras/webReader.js) */
+  _ourPage = async title => {
+    if (!title) { return null; }
+    const book = extras.extraBook(title);
+    return ourPageOf([title, book && extras.englishTitleOf(title), book ? book.heTitle : Sefaria.index(title)?.heTitle]);
+  };
+
+  /** An alert that a sefer cannot be opened here, with our own page of it to read instead when there is one */
+  _alertWithOurPage = async (title, heading, message) => {
+    const page = await this._ourPage(title);
+    if (!page) { Alert.alert(heading, message, [{text: strings.common.ok}]); return; }
+    Alert.alert(heading, `${message}\n\n${strings.errors.prompt_open_our_page_message}`, [
+      {text: strings.common.cancel, style: 'cancel'},
+      {text: strings.common.open, onPress: () => this.openUri(page)},
+    ]);
+  };
+
+  textUnavailableAlert = async ref => {
     const extraTitle = Sefaria.textTitleForRef(ref);
     if (extras.needsDownload(extraTitle)) {
       this.extraBookAlert(extraTitle, first => this.openRef(ref === extraTitle ? first : ref, 'navigation'));
@@ -1833,6 +1851,10 @@ ${strings.formatString(strings.extras.download_size, size)}` : '';
         strings.formatString(strings.filter.hidden_message, {title: hidden.title, reason: hidden.reason}),
         [{text: strings.common.ok}]);
       return;
+    }
+    // (Sefaria's site is offered only for Sefaria's own books, and ours first where it has the sefer)
+    if (extras.isExtraTitle(extraTitle) || await this._ourPage(extraTitle)) {
+      return this._alertWithOurPage(extraTitle, strings.errors.text_unavailable, strings.errors.text_unavailable_message);
     }
     Alert.alert(
       strings.errors.text_unavailable,
