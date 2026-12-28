@@ -150,6 +150,8 @@ android {
             signingConfig signingConfigs.debug
         }
         release {
+            // -PqaDebuggable, for the separate test app only: files not released yet can be put in it with adb's run-as
+            debuggable project.hasProperty("qaDebuggable") && (project.findProperty("qaApplicationId") ?: "").toString().endsWith(".test")
             minifyEnabled enableProguardInReleaseBuilds
             shrinkResources enableProguardInReleaseBuilds
             proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"

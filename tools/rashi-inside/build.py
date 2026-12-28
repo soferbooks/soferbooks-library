@@ -1,13 +1,13 @@
 """The files of "Rashi inside the Gemara" (reader/rashiInside.js), from the website team's data:
     python -X utf8 tools/rashi-inside/build.py [out folder, build/rashi-inside]
-Reads (only) RASHI_INLINE (Sofer/build/rashi_inline/data: corrected/ and vilna/, <masechta>.json.gz) and the library's
+Reads (only) RASHI_INLINE (Sofer/data/rashi_inline_site, what the website shows: corrected/ and vilna/, <masechta>.json.gz) and the library's
 Bavli. Writes <Masechta>.<version>.zip, each with <Masechta>.<version>.json: {"sources", "amudim": {"2a": [html, ...]}}.
 An amud whose lines are not the Gemara's own passages (another number of them, or other words) is left out and listed:
 the app then shows it without Rashi, never with Rashi on the wrong passage."""
 import gzip, html, json, os, re, sys, zipfile
 from pathlib import Path
 
-DATA = Path(os.environ.get("RASHI_INLINE", "C:/Users/morde/Sofer/build/rashi_inline/data"))
+DATA = Path(os.environ.get("RASHI_INLINE", "C:/Users/morde/Sofer/data/rashi_inline_site"))
 BAVLI = Path(os.environ.get("SOFER_LIBRARY", "C:/Users/morde/SoferShared/library")) / "sefaria-export/json/Talmud/Bavli"
 OUT = Path(sys.argv[1] if len(sys.argv) > 1 else Path(__file__).parents[2] / "build/rashi-inside")
 TAGS = re.compile(r"</?span(?: class=\"r\")?>|</?b>|<img [^<>]*src=\"data:image/[^<>]*>")

@@ -31,8 +31,8 @@ export const INSIDE_VERSIONS = [
     en: 'Beta. Punctuation: computer generated. Gemara: Hebrew Wikisource. Rashi: Vilna edition.',
     he: 'גרסת בטא. הפיסוק נוצר במחשב. הגמרא: ויקיטקסט. רש״י: דפוס וילנא.' }),
   version('corrected', 'corrected', 'מתוקן', {
-    en: 'Beta. Punctuation: computer generated. Gemara: Dicta, with nikud. Rashi: Vilna edition, corrected by Sofer.',
-    he: 'גרסת בטא. הפיסוק נוצר במחשב. הגמרא: דיקטה, עם ניקוד. רש״י: דפוס וילנא, בתיקוני סופר.' }),
+    en: 'Beta. Punctuation, and nikud on Rashi: computer generated. Gemara: Dicta, with nikud. Rashi: Vilna edition, corrected by Sofer.',
+    he: 'גרסת בטא. הפיסוק, והניקוד ברש״י, נוצרו במחשב. הגמרא: דיקטה, עם ניקוד. רש״י: דפוס וילנא, בתיקוני סופר.' }),
 ];
 
 /** The masechtos that have it: the Bavli's, but for Tamid (its commentary is the Mefaresh) */
