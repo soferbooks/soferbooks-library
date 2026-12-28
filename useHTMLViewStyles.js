@@ -3,7 +3,7 @@ import {Platform} from "react-native";
 import { GlobalStateContext, getTheme } from './StateManager';
 import { CSS_CLASS_STYLES } from './Misc';
 import styles from './Styles.js';
-import { RASHI_FONT, RASHI_SIZE } from './reader/rashiInside';
+import { RASHI_FONT, rashiSize } from './reader/rashiInside';
 
 export function useHTMLViewStyles(bilingual, textType, fontSizeOverride = null, fontFamilyOverride = null) {
     // (fontSizeOverride: the commentary's own size, in the connections panel - commentaryFontScale)
@@ -81,7 +81,7 @@ export function useHTMLViewStyles(bilingual, textType, fontSizeOverride = null, 
           fontSize: fontSizeScaled,
         },
         // (the Gemara with Rashi's words inside it: reader/rashiInside.js)
-        rashiWords: { fontFamily: RASHI_FONT, fontSize: fontSizeScaled * RASHI_SIZE },
+        rashiWords: { fontFamily: RASHI_FONT, fontSize: fontSizeScaled * rashiSize(activeHebFont) },
         'info-text': {
           ...CSS_CLASS_STYLES.infoText,
           ...(isHeb && {fontSize: fontSizeScaled * 0.9}),  // like the web's .info-text. not '90%': RenderHTML resolves % against a fixed root size, not the parent

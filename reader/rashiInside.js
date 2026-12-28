@@ -152,6 +152,8 @@ export async function withRashiInside(ref, title, id, data) {
 
 // (the Gemara around Rashi is in the font the reader has for the Hebrew, as every text: owner, 2026-12-28)
 export const RASHI_FONT = 'MekorotRashi';
-export const RASHI_SIZE = 0.84;               // (of the Gemara's letters: the look the owner approved)
+// (of the Gemara's letters: the look the owner approved was 0.84 beside Vilna Sofer; Frank Sofer's letters are taller, 0.566 of
+//  the size where those are 0.517, so there 0.92 is the same proportion)
+export const rashiSize = hebrewFont => (hebrewFont === 'FrankSofer' ? 0.92 : 0.84);
 
 export const _resetRashiInside = () => { _files.clear(); };
