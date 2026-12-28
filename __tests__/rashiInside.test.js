@@ -5,7 +5,9 @@ import * as storage from '../storage';
 import { rememberReleaseTags, _resetReleaseTags } from '../releaseTags';
 import { fingerprint, pieces, readPassage, withLabels, wordsOf } from '../reader/gemaraLabels';
 import { canHaveRashiInside, INSIDE_DIR, INSIDE_VERSIONS, insideFont, insideIdOf, insideVersions, isRashiInside, withRashiInside,
-  _resetRashiInside } from '../reader/rashiInside';
+  _resetRashiInside, insideOnScreen, namedNow } from '../reader/rashiInside';
+import { editionNotesFor, readingEditions } from '../reader/editionNotes';
+import Sefaria from '../sefaria';
 
 const [VILNA, CORRECTED] = INSIDE_VERSIONS.map(v => v.versionTitle);
 const FILE = { sources: [], amudim: { '2b': ['קורין <span class="r">את <b>שמע</b></span> בערבין', 'שורה'] } };
@@ -92,4 +94,30 @@ test('the Gemara labels: on the Gemara\'s own words, never on Rashi\'s', () => {
 test('the Gemara in Vilna Sofer, unless the reader chose a font', () => {
   expect(insideFont('FrankSofer')).toBe('VilnaSofer');
   expect(insideFont('Hadassah')).toBe('Hadassah');
+});
+
+test('no "this section is not in Rashi Inline" over one that is, when a line of it was loaded for a panel meanwhile (Sanhedrin 91a)', async () => {
+  await rememberReleaseTags(RELEASE);
+  const { textContent } = await withRashiInside('Berakhot 2b', 'Berakhot', 'corrected', section('Berakhot 2b'));
+  // the panel's load: the amud's own edition in the record all sections share
+  Sefaria.cacheCurrVersionsBySection({ he: 'William Davidson Edition - Vocalized Aramaic' }, 'Berakhot 2b');
+  Sefaria.cacheVersionsAvailableBySection('Berakhot 2b', [{ versionTitle: 'William Davidson Edition - Vocalized Aramaic', language: 'he' }]);
+  const reading = readingEditions({ sectionRef: 'Berakhot 2b', selected: { he: CORRECTED } });
+  expect(editionNotesFor('Berakhot 2b', reading, 'hebrew', textContent.content)).toEqual([]);
+  expect(insideOnScreen(textContent.content, reading).versionTitle).toBe(CORRECTED);
+  // an amud that really is not in it still says so
+  const other = section('Berakhot 2b').textContent.content;
+  expect(editionNotesFor('Berakhot 2b', reading, 'hebrew', other)).toHaveLength(1);
+  expect(insideOnScreen(other, reading)).toBeNull();
+});
+
+test('it is called Rashi Inline; a tab or saved place with its former name still opens it', () => {
+  expect([VILNA, CORRECTED]).toEqual(['Rashi Inline, Vilna', 'Rashi Inline, corrected']);
+  const former = 'Gemara with Rashi inside it, corrected';
+  expect(insideIdOf('Berakhot', former)).toBe('corrected');
+  expect(namedNow({ he: former, en: 'x' })).toEqual({ he: CORRECTED, en: 'x' });
+  expect(readingEditions({ sectionRef: 'Berakhot 2b', selected: { he: former } })).toEqual({ he: CORRECTED });
+  const others = { he: 'Wikisource Talmud Bavli' };
+  expect(namedNow(others)).toBe(others);
+  expect(namedNow(null)).toBeNull();
 });

@@ -439,7 +439,7 @@ class TextColumn extends React.PureComponent {
     if (!props.isSheet && props.readingEditions) {
       // a section shown from another edition than the one being read says so (reader/editionNotes.js)
       for (const section of dataSource) {
-        section.editionNotes = editionNotesFor(section.ref, props.readingEditions, props.textLanguage);
+        section.editionNotes = editionNotesFor(section.ref, props.readingEditions, props.textLanguage, props.data[section.sectionIndex]);
         if (section.editionNotes.length) { section.changeString += `|${editionNotesKey(section.editionNotes)}`; }
       }
     }

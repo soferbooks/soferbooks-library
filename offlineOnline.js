@@ -4,7 +4,7 @@
  */
 
 import {editionsOf} from './soferEditions';
-import {insideFile, insideIdOf, insideVersionObjects, insideVersions, withRashiInside} from './reader/rashiInside';
+import {insideFile, insideIdOf, insideVersionObjects, insideVersions, namedNow, withRashiInside} from './reader/rashiInside';
 import {ERRORS} from "./errors";
 import {
     loadTextIndexOffline,
@@ -65,6 +65,7 @@ const markedDefaults = title => (title ? editionsOf(title) : Promise.resolve([])
 export const _resetPreferredMissing = () => _preferredMissing.clear();
 
 export const loadText = function(ref, context, versions, fallbackOnDefaultVersions=true, failSilently=false) {
+    versions = namedNow(versions);
     // (the Gemara with Rashi inside it: the section as always, its Hebrew from that version - reader/rashiInside.js)
     const title = titleOfRef(ref);
     const inside = insideIdOf(title, versions?.he);

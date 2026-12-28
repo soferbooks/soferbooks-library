@@ -206,7 +206,7 @@ export function buildMacSectionsPayload({
       headerHtml += `<div class="edition-note ${isIntHeb ? 'rtl-dir' : 'ltr-dir'}"><b>${escapeHtml(strings.beta.label)}</b> · ${escapeHtml(strings.beta.about)}</div>`;
     }
     if (readingEditions) {
-      const notes = editionNotesFor(sectionRef, readingEditions, textLanguage);
+      const notes = editionNotesFor(sectionRef, readingEditions, textLanguage, segList);
       if (notes.length) {
         headerHtml += `<div class="edition-note ${isIntHeb ? 'rtl-dir' : 'ltr-dir'}">${notes
           .map(n => `<div>${escapeHtml(editionNoteText(n, { hebrew: isIntHeb, chapters }))}</div>`)

@@ -21,9 +21,10 @@ const FILES_KEY = 'rashiInsideFiles.v1';      // {file name: the release it came
 export const INSIDE_DIR = `${FileSystem.documentDirectory}library/_rashi_inside`;
 const KEEP = 3;                               // masechtos kept in memory
 
-// (the titles are kept in history, tabs and saved places: not to be changed)
+// (the owner's name for it, 2026-12-28: "rashi inline (call it that)". The titles are kept in history, tabs and saved
+//  places: `was`, the name they had until then, still opens them)
 const version = (id, en, he, credit) => ({
-  id, versionTitle: `Gemara with Rashi inside it, ${en}`, versionTitleInHebrew: `גמרא עם רש״י בפנים, ${he}`, language: 'he', isPrimary: true,
+  id, was: `Gemara with Rashi inside it, ${en}`, versionTitle: `Rashi Inline, ${en}`, versionTitleInHebrew: `רש״י בפנים, ${he}`, language: 'he', isPrimary: true,
   versionSource: 'https://soferbooks.com', license: 'CC-BY-SA', soferEdition: true, credit,
 });
 export const INSIDE_VERSIONS = [
@@ -39,8 +40,13 @@ export const INSIDE_VERSIONS = [
 export const canHaveRashiInside = title => MASECHTOS.has(title) && title !== 'Tamid';
 /** 'vilna' or 'corrected' for one of these versions of `title`, else null */
 export const insideIdOf = (title, versionTitle) => {
-  const v = versionTitle && canHaveRashiInside(title) && INSIDE_VERSIONS.find(x => x.versionTitle === versionTitle);
+  const v = versionTitle && canHaveRashiInside(title) && INSIDE_VERSIONS.find(x => x.versionTitle === versionTitle || x.was === versionTitle);
   return v ? v.id : null;
+};
+/** The versions asked for ({en, he}), one of these saved under its former name given its name of now */
+export const namedNow = versions => {
+  const v = versions && versions.he && INSIDE_VERSIONS.find(x => x.was === versions.he);
+  return v ? { ...versions, he: v.versionTitle } : versions;
 };
 
 const tag = () => releaseTag('rashi-inside', null);
@@ -48,7 +54,7 @@ const fileName = (title, id) => `${title.replace(/ /g, '_')}.${id}`;
 const pathOf = name => `${INSIDE_DIR}/${name}.json`;
 
 /** As the versions API gives them */
-export const insideVersionObjects = () => INSIDE_VERSIONS.map(({ id, ...v }) => v);  // eslint-disable-line no-unused-vars
+export const insideVersionObjects = () => INSIDE_VERSIONS.map(({ id, was, ...v }) => v);  // eslint-disable-line no-unused-vars
 
 /** These versions, to list with the masechta's others ([] when there are none for it) */
 export async function insideVersions(title) {
@@ -109,6 +115,16 @@ export function insideFile(title, id) {
 
 const drawn = line => `<span class="rashiInside">${line.replace(/<span class="r">/g, '<span class="rashiWords">')}</span>`;
 export const isRashiInside = html => typeof html === 'string' && html.startsWith('<span class="rashiInside">');
+/**
+ * The version of these that a section on the screen is in (its segments, and the versions asked for), or null. Told by
+ * the text itself: the record of what each section was loaded in (Sefaria._currVersionsBySection) is one for the whole
+ * app, and a line of the same amud loaded for a panel puts its own edition there (Sanhedrin 91a, 2026-12-28: "this
+ * section is not in ..." over a section that was).
+ */
+export const insideOnScreen = (segments, versions) => {
+  const he = (namedNow(versions) || {}).he;
+  return (he && Array.isArray(segments) && segments.some(s => s && isRashiInside(s.he)) && INSIDE_VERSIONS.find(v => v.versionTitle === he)) || null;
+};
 
 const PLACE = /^.+ (\d+[ab])(?::(\d+)(?:-(\d+))?)?$/;
 

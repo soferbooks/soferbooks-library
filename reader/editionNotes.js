@@ -21,6 +21,7 @@
 import Sefaria from '../sefaria';
 import strings from '../LocalizedStrings';
 import * as shomer from '../shomer';
+import { insideOnScreen, namedNow } from './rashiInside';
 
 const LANGS = ['en', 'he'];
 
@@ -54,6 +55,7 @@ const sectionHas = (sectionRef, lang, vtitle) => {
 export const readingEditions = ({ sectionRef, selected }) => {
   const title = bookOf(sectionRef);
   const reading = {};
+  selected = namedNow(selected);
   for (const lang of LANGS) {
     const asked = selected && selected[lang];
     if (asked && !isHidden(asked, lang, title)) { reading[lang] = asked; }
@@ -75,11 +77,11 @@ export const editionNoteFor = (sectionRef, reading, lang) => {
   return { lang, missing: versionObject(want, lang, title), shown: versionObject(shown, lang, title) };
 };
 
-/** The notes for `sectionRef` in the languages shown (`textLanguage`). */
-export const editionNotesFor = (sectionRef, reading, textLanguage) => {
+/** The notes for `sectionRef` in the languages shown (`textLanguage`); `segments`: its text on the screen. */
+export const editionNotesFor = (sectionRef, reading, textLanguage, segments) => {
   if (!reading) { return []; }
   const langs = textLanguage === 'hebrew' ? ['he'] : textLanguage === 'english' ? ['en'] : ['he', 'en'];
-  return langs.map(lang => editionNoteFor(sectionRef, reading, lang)).filter(Boolean);
+  return langs.filter(lang => !(lang === 'he' && insideOnScreen(segments, reading))).map(lang => editionNoteFor(sectionRef, reading, lang)).filter(Boolean);
 };
 
 const HEBREW_LETTER = /[א-ת]/;

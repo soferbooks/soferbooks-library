@@ -162,6 +162,7 @@ import { NakdanAskCard, NakdanCredit } from "./reader/NakdanNotices";
 import { startKeepScreenOn, noteTouch } from "./reader/keepScreenOn";
 import { matchNavigationBar } from "./reader/navigationBar";
 import { readingEditions } from "./reader/editionNotes";
+import { insideOnScreen, namedNow } from "./reader/rashiInside";
 import { VOCALIZATION } from "./VocalizationEnum";
 import {
   panelFlexForTouch,
@@ -1142,6 +1143,7 @@ class ReaderApp extends React.PureComponent {
   loadNewText = ({ ref, versions, isLoadingVersion = false, numTries = 0 }) => {
     // Open ranged refs to their first segment (not ideal behavior, but good enough for now)
     ref = ref.indexOf("-") !== -1 ? ref.split("-")[0] : ref;
+    versions = namedNow(versions);
 
     // Clear the current state, load ref, then load text into the state.
     const loadToken = ++this._loadToken;
@@ -1298,9 +1300,11 @@ class ReaderApp extends React.PureComponent {
   };
 
   setCurrVersionObjects = (sectionRef) => {
+      const { data, sectionArray, selectedVersions } = this.state;
+      const inside = insideOnScreen((data || [])[(sectionArray || []).indexOf(sectionRef)], selectedVersions);
       this.setState({ currVersionObjects: {
         en: Sefaria.getCurrVersionObjectBySection(sectionRef, 'en'),
-        he: Sefaria.getCurrVersionObjectBySection(sectionRef, 'he'),
+        he: inside || Sefaria.getCurrVersionObjectBySection(sectionRef, 'he'),
       } });
   };
 
