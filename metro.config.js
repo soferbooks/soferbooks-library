@@ -20,6 +20,8 @@ const { assetExts, sourceExts } = defaultConfig.resolver;
 
 
 const config = {
+  // (a helper for every core - 8 to 16 of them - ran the shared PC out of memory in the middle of a build, 2026-12-28)
+  maxWorkers: Number(process.env.METRO_WORKERS) || 3,
   transformer: {
     babelTransformerPath: require.resolve("react-native-svg-transformer")
   },
