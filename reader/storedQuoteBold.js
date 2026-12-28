@@ -12,8 +12,8 @@
  * ending stays plain: ["דשמאי והלל", 0, "שמאי והלל"] (owner, 2026-12-16: "Shammai should be bold, ד no").
  *
  * An entry is used only when its guard - md5 of the comment's plain words and the text it is compared
- * with - is this comment's and this text's now; otherwise (and for a comment not stored) quoteBold.js
- * works it out as before.
+ * with - is this comment's and this text's now; otherwise (and for a comment not stored) the
+ * comment has no quote bold (owner, 2026-12-27: none of the app's own).
  */
 import md5 from 'md5';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -169,7 +169,7 @@ async function readFile(title) {
     const data = JSON.parse(await FileSystem.readAsStringAsync(path));
     return data && data.v === FORMAT && data.comments && typeof data.comments === 'object' ? data.comments : null;
   } catch (e) {
-    return null;   // a damaged file: the app's own way
+    return null;   // a damaged file: as if none
   }
 }
 

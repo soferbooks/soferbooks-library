@@ -3,7 +3,7 @@
  * commentary's words to a text, as Sofer's src/sofer/wordmatch.py (commit 69a1728e; owner, 2026-12-06:
  * "merge it as much as possible"), so the app places and bolds as the printed books do:
  *
- * - reader/quoteBold.js: the words a comment quotes from the text, bold;
+ * - reader/noteMarks.js, reader/glossPlace.js: where a note or a gloss belongs in the text;
  * - extras/inferred.js: a commentary with no links placed by the words it opens with or quotes
  *   (placeComments: mg_books.QuotePlacer; placeLoose: loose_placement).
  *

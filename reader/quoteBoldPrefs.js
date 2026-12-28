@@ -2,8 +2,8 @@
 /**
  * Settings > "Words quoted from the text": Bold or Plain (until changed) - the words a commentary quotes
  * from the main text in bold (reader/quoteBold.js), as on the website, where it is a beta that
- * is off unless chosen. Off, none of its work is done: nothing stored is read or downloaded (packs.js), nothing worked
- * out (owner, 2026-12-22: "the app shouldnt have to do the autobold process until a user turns it on").
+ * is off unless chosen. Off, none of its work is done: nothing stored is read or downloaded (packs.js)
+ * (owner, 2026-12-22: "the app shouldnt have to do the autobold process until a user turns it on").
  * Kept on the device: a reader who had chosen either keeps the choice.
  */
 import { useEffect, useState } from 'react';

@@ -100,34 +100,33 @@ describe('withQuotesBold uses a stored entry only when it fits', () => {
     await FileSystem.makeDirectoryAsync(QUOTEBOLD_DIR, { intermediates: true });
   });
 
-  test('its guard is this comment and this text: its stretches, and nothing worked out here', async () => {
+  test('its guard is this comment and this text: its stretches; until its file is read, no quote bold', async () => {
     const guard = guardOf(raw, passages);
     await file({ [`${RASHI} 2a:1:1`]: [guard, [['כולה שלי', 0]]] });
     let drawn = 0;
     const off = subscribeQuoteBases(() => { drawn += 1; });
-    const ported = withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw);   // (its file is read now)
+    const meanwhile = withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw);   // (its file is read now)
     await flush(); await flush();
     expect(drawn).toBeGreaterThan(0);
     off();
     expect(withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw))
       .toBe('שנים אוחזין - בטלית זה אומר אני מצאתיה וזה אומר <b>כולה שלי</b>.');
-    expect(ported).not.toBe(raw);   // (meanwhile: the app's own)
+    expect(meanwhile).toBe(raw);   // (no bold of the app's own)
   });
 
-  test('another text (a Sefaria change) or another comment: the app works it out itself', async () => {
+  test('another text (a Sefaria change) or another comment: no quote bold', async () => {
     await file({ [`${RASHI} 2a:1:1`]: ['000000000000', [['כולה שלי', 0]]] });
     storedValue(RASHI, 'x');
     await flush(); await flush();
-    const got = withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw);
-    expect(got).not.toContain('<b>כולה שלי</b>');
-    expect(got).toContain('<b>');   // (its own bold)
-    expect(withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:2`, raw)).toBe(got);
+    expect(withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw)).toBe(raw);
+    expect(withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:2`, raw)).toBe(raw);
   });
 
-  test('no file for the commentary: as before', async () => {
-    const before = withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`);
-    await flush();
-    expect(withQuotesBold(raw, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw)).toBe(before);
+  test('no file for the commentary: no quote bold, the dibbur as it is', async () => {
+    const shown = `<b>שנים אוחזין</b>${raw.slice('שנים אוחזין'.length)}`;
+    withQuotesBold(shown, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw);
+    await flush(); await flush();
+    expect(withQuotesBold(shown, 'Testbook 2a:1', `${RASHI} 2a:1:1`, raw)).toBe(shown);
   });
 });
 

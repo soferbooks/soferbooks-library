@@ -170,7 +170,7 @@ const InlineCommentary = ({ links, sourceKey, nakdan = false, asText = false, in
     const plainBold = ((sourceUsesExplicitBold && !t.hasExplicitBold) || ownBold) && t.hePlainText != null;
     let activeT = plainBold ? { ...t, heText: t.hePlainText, heDibburBold: t.hePlainBold } : t;
     // (a commentary's comment: the words it quotes from the passage in bold too - Settings' "Words quoted
-    //  from the text", plain until turned on; reader/quoteBold.js, from the text the reader has now)
+    //  from the text", plain until turned on; reader/quoteBold.js, Sofer's stored ones only)
     if (dibbur && quotesBold) {
       const html = plainBold ? t.heCleanHtml : t.heDibburHtml;
       const link = (links || []).find(l => l && l.sourceRef === (items[i] && items[i].ref));

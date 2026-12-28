@@ -426,7 +426,7 @@ const ListItem = ({
     const cleaned = stripLeadingVerseMarker(lco.he);
     heHtml = noAutoDibbur ? cleaned : boldDibbur(cleaned);
     // (and the words it quotes from the passage: Settings' "Words quoted from the text", plain until
-    //  turned on - reader/quoteBold.js, worked out now from the text the reader has; after the dibbur,
+    //  turned on - reader/quoteBold.js, Sofer's stored ones only; after the dibbur,
     //  which is then left as it is)
     if (quotesBold && anchorRef) { heHtml = withQuotesBold(heHtml, anchorRef, refStr, lco.he); }
   }
