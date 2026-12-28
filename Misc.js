@@ -585,7 +585,7 @@ const commentaryVersionAttribution = (versions, preferHebrew) => {
   if (!v || !v.versionTitle) { return null; }
   const heTitle = (he && (he.versionTitleInHebrew || he.versionTitle)) || v.versionTitleInHebrew || v.versionTitle;
   const enTitle = (en && en.versionTitle) || v.versionTitle;
-  return {english: enTitle, hebrew: heTitle, link: null};
+  return {english: enTitle, hebrew: heTitle, link: null, version: v.versionTitle};
 };
 
 const CategoryAttribution = ({ categories, context, linked=true, openUri, title, versions }) => {
@@ -598,6 +598,11 @@ const CategoryAttribution = ({ categories, context, linked=true, openUri, title,
     // a commentary on a text with an attributed edition (Tosafot on Niddah): its own edition
     attribution = commentaryVersionAttribution(versions, textLanguage !== 'english');
     linked = false;
+  } else if (attribution) {
+    // another edition of the Gemara on the screen (Wikisource's, the one with Rashi inside it): its own name, not
+    // the William Davidson Talmud's, which was shown for every one (seen on Mordy's tablet, 2026-12-28)
+    const shown = commentaryVersionAttribution(versions, textLanguage !== 'english');
+    if (shown && !/William Davidson/.test(shown.version)) { attribution = shown; linked = false; }
   }
   if (!attribution) { return null; }
 

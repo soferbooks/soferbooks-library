@@ -78,9 +78,17 @@ describe("a commentary's subtitle is its own edition, not the Gemara's", () => {
     expect(shown.some(s => s === 'Vilna Edition' || s === 'דפוס וילנא')).toBe(true);
     act(() => {
       tree = renderer.create(<TestContextWrapper child={CategoryAttribution}
-        childProps={{ categories: BAVLI, title: 'Niddah', versions, context: 'header', linked: false }} />);
+        childProps={{ categories: BAVLI, title: 'Niddah', versions: { he: { versionTitle: 'William Davidson Edition - Vocalized Aramaic' }, en: null }, context: 'header', linked: false }} />);
     });
     expect(texts(tree).some(s => /William Davidson|ויליאם דוידסון/.test(s))).toBe(true);
+    // (another edition of the Gemara itself: that one's name)
+    const inside = { he: { versionTitle: 'Gemara with Rashi inside it, corrected', versionTitleInHebrew: 'גמרא עם רש״י בפנים, מתוקן' }, en: null };
+    act(() => {
+      tree = renderer.create(<TestContextWrapper child={CategoryAttribution}
+        childProps={{ categories: BAVLI, title: 'Niddah', versions: inside, context: 'header', linked: false }} />);
+    });
+    expect(texts(tree).join(' ')).toMatch(/Rashi inside it, corrected|רש״י בפנים, מתוקן/);
+    expect(texts(tree).join(' ')).not.toMatch(/William Davidson|ויליאם דוידסון/);
   });
 });
 
