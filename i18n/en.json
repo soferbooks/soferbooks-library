@@ -299,6 +299,7 @@
     "reader.gemara_labels_era_z": "Zugos",
     "reader.gemara_labels_eretz_yisrael": "Eretz Yisrael",
     "reader.gemara_labels_fainter": "Fainter: less sure.",
+    "reader.gemara_labels_missing": "The labels are downloaded once. Connect to the internet and turn them on again.",
     "reader.gemara_labels_note": "Computer generated.",
     "reader.gemara_labels_or": "{first} or {second}",
     "reader.gemara_labels_sages": "Sages",

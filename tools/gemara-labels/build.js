@@ -1,7 +1,8 @@
 'use strict';
 /**
- * Makes extras/gemaraLabels/ from Sofer's open Gemara labels (reader/gemaraLabels.js tells the form):
+ * Makes tools/gemara-labels/files/ from Sofer's open Gemara labels (reader/gemaraLabels.js tells the form):
  *     node tools/gemara-labels/build.js
+ *     python tools/gemara-labels/pack.py      (build/gemara-labels/gemara-labels.zip, for a gemara-labels-<date> release)
  * The labels' places are words of the Wikisource Talmud Bavli; each edition the app shows has the same
  * passages but not the same words (abbreviations written out, pesukim's places left out), so the words of
  * each passage are lined up (extras/wordmatch.js's rules). A step whose first word cannot be placed is
@@ -15,7 +16,7 @@ const { key, sameKey, alike, spell, ABBR, MARKS } = require('../../extras/wordma
 
 const LABELS = process.env.LABELS || 'C:/Users/morde/Projects/sofer-texts/gemara-labels';
 const BAVLI = path.join(process.env.SOFER_LIBRARY || 'C:/Users/morde/SoferShared/library', 'sefaria-export/json/Talmud/Bavli');
-const OUT = path.join(__dirname, '../../extras/gemaraLabels');
+const OUT = path.join(__dirname, 'files');
 const OWN = 'Wikisource Talmud Bavli';
 const EDITIONS = ['merged', 'William Davidson Edition - Vocalized Aramaic', 'William Davidson Edition - Aramaic', OWN];
 
@@ -77,7 +78,7 @@ const sageId = s => {
 };
 
 const stats = { steps: 0, lost: 0, sages: 0, sagesLost: 0, passages: 0, prints: 0 };
-const write = (name, body) => fs.writeFileSync(path.join(OUT, `${name}.js`), body);
+const write = (name, body) => fs.writeFileSync(path.join(OUT, `${name}.txt`), body);
 
 const titles = fs.readdirSync(LABELS).filter(f => f.endsWith('.json') && f !== 'sages.json').map(f => f.slice(0, -5));
 let version = '';
@@ -170,21 +171,8 @@ for (const title of titles) {
     });
     return [...editions].map(([data, prints]) => `${prints.join(',')}:${data}`).join('|');
   }).join(';'));
-  write(title, `module.exports = ${JSON.stringify(lines.join('\n'))};\n`);
+  write(title, lines.join('\n'));
 }
-write('sages', `module.exports = ${JSON.stringify(sageList.join('\n'))};\n`);
-write('index', `'use strict';
-/**
- * The Gemara's labels (reader/gemaraLabels.js), version ${version}. Made by tools/gemara-labels/build.js; not edited by hand.
- * From "The Gemara's labels", Sofer (soferbooks.com), github.com/soferbooks/sofer-texts, CC BY-SA 4.0
- * (https://creativecommons.org/licenses/by-sa/4.0/); changed: made small, and lined up with other editions.
- * Each masechta is read when it is first asked for.
- */
-export const VERSION = ${JSON.stringify(version)};
-export const sages = () => require('./sages');
-export const MASECHTOS = {
-${titles.map(t => `  ${JSON.stringify(t)}: () => require(${JSON.stringify(`./${t}`)}),`).join('\n')}
-};
-`);
+write('sages', [version, ...sageList].join('\n'));
 const size = fs.readdirSync(OUT).reduce((n, f) => n + fs.statSync(path.join(OUT, f)).size, 0);
 console.log(stats, `${sageList.length} sages, ${(size / 1e6).toFixed(2)} MB`);

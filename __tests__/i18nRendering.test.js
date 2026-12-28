@@ -2169,16 +2169,25 @@ describe('Reader tabs', () => {
     expectScreenLocalizes(wrap(NakdanCredit, { theme: {}, queue: queue(true) }), ['reader.nakdan_working']);
   });
 
-  test('the Aa menu\'s Gemara labels, all on; and who a sage is', () => {
+  test('the Aa menu\'s Gemara labels, all on; and who a sage is', async () => {
     const { GemaraLabelsMenu, describeSage } = require('../reader/gemaraLabelsView');
-    const { KINDS, setGemaraLabel, sageOf } = require('../reader/gemaraLabelsPrefs');
+    const { KINDS, LABELS_DIR, labelPassage, setGemaraLabel, sageOf } = require('../reader/gemaraLabelsPrefs');
+    // (and as when they could not be downloaded)
+    const missing = jest.spyOn(require('../reader/gemaraLabelsPrefs'), 'labelsMissing').mockReturnValue(true);
     KINDS.forEach(k => setGemaraLabel(k, true));
-    const names = ['fainter', 'title', 'steps', 'sages', 'sources', 'sages_note', 'era_z', 'era_t', 'era_a', 'note', 'credit',
+    const names = ['fainter', 'title', 'steps', 'sages', 'sources', 'sages_note', 'missing', 'era_z', 'era_t', 'era_a', 'note', 'credit',
       ...['statement', 'question', 'answer', 'kushya', 'terutz', 'proof'].map(x => `step_${x}`)];
     expectScreenLocalizes(wrap(GemaraLabelsMenu, { title: 'Megillah', theme: {}, themeStr: 'white', interfaceLanguage: 'english' }),
       names.map(n => `reader.gemara_labels_${n}`));
     KINDS.forEach(k => setGemaraLabel(k, false));
-    const sages = require('../extras/gemaraLabels/sages').split('\n').map((_, i) => i);
+    missing.mockRestore();
+    // (the sages, as the app has them once the labels are downloaded)
+    const FileSystem = require('expo-file-system/legacy');
+    const files = require('path').join(__dirname, '../tools/gemara-labels/files');
+    for (const n of ['Megillah', 'sages']) { await FileSystem.writeAsStringAsync(`${LABELS_DIR}/${n}.txt`, require('fs').readFileSync(`${files}/${n}.txt`, 'utf8')); }
+    labelPassage('אמר', 'Megillah 2a:8', { steps: true });
+    for (let i = 0; i < 100 && !sageOf(0).name; i++) { await new Promise(r => setTimeout(r, 5)); }
+    const sages = require('fs').readFileSync(`${files}/sages.txt`, 'utf8').split('\n').slice(1).map((_, i) => i);
     const Sage = ({ id }) => React.createElement(Text, null, describeSage(id));
     const one = test => sages.find(i => test(sageOf(i)));
     [['between', x => x.generation === 'A0'], ['unknown', x => !x.generation], ['bavel', x => x.place === 'b'], ['eretz_yisrael', x => x.place === 'e']]

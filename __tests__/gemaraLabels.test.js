@@ -1,10 +1,13 @@
-/** The Gemara's labels (reader/gemaraLabels.js, extras/gemaraLabels): read, lined up, drawn */
+/** The Gemara's labels (reader/gemaraLabels.js; the files the app downloads: tools/gemara-labels/files): downloaded, read, lined up, drawn */
+import fs from 'fs';
+import path from 'path';
+import * as FileSystem from 'expo-file-system/legacy';
+import * as storage from '../storage';
 import React from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import renderer, { act } from 'react-test-renderer';
-import { fingerprint, pieces, placeOf, readPassage, withLabels, wordsOf } from '../reader/gemaraLabels';
-import { hasGemaraLabels, labelPassage, sageOf, setGemaraLabel, getGemaraLabels, labelsReport, GEMARA_LABELS_KEY } from '../reader/gemaraLabelsPrefs';
-import { MASECHTOS } from '../extras/gemaraLabels';
+import { MASECHTOS, fingerprint, pieces, placeOf, readPassage, withLabels, wordsOf } from '../reader/gemaraLabels';
+import { hasGemaraLabels, labelPassage, sageOf, setGemaraLabel, getGemaraLabels, labelsReport, labelsMissing, GEMARA_LABELS_KEY, LABELS_DIR, _resetGemaraLabels } from '../reader/gemaraLabelsPrefs';
 import { GemaraLabelsMenu, describeSage } from '../reader/gemaraLabelsView';
 import { STEP_COLORS, sageColor, stepColor } from '../reader/gemaraLabelsColors';
 import { markupErrorEmail } from '../reportError';
@@ -12,6 +15,77 @@ import { getTheme } from '../StateManager';
 
 const plain = html => html.replace(/<span class="glSource">[^<]*<\/span>/g, '').replace(/<\/?span[^>]*>/g, '');
 const ALL = { steps: true, sages: true, sources: true };
+const FILES = path.join(__dirname, '../tools/gemara-labels/files');
+const file = name => fs.readFileSync(path.join(FILES, `${name}.txt`), 'utf8');
+const flush = async () => { for (let i = 0; i < 20; i++) { await new Promise(r => setTimeout(r, 0)); } };
+const HE = 'אָמַר רַב שֶׁמֶן בַּר אַבָּא אָמַר רַבִּי יוֹחָנָן: אָמַר קְרָא: ״לְקַיֵּים אֵת יְמֵי הַפּוּרִים הָאֵלֶּה בִּזְמַנֵּיהֶם״, זְמַנִּים הַרְבֵּה תִּקְּנוּ לָהֶם.';
+
+// (the release's zip, "unpacked": the files the tests read)
+beforeAll(async () => {
+  jest.spyOn(storage, 'safeUnzip').mockImplementation(async (zip, dir) => {
+    for (const name of ['Megillah', 'Taanit', 'sages']) { await FileSystem.writeAsStringAsync(`${dir}/${name}.txt`, file(name)); }
+  });
+});
+afterAll(() => jest.restoreAllMocks());
+
+describe('the download', () => {
+  beforeEach(async () => {
+    _resetGemaraLabels();
+    await AsyncStorage.clear();
+    for (const n of ['Megillah', 'Taanit', 'sages']) { await FileSystem.deleteAsync(`${LABELS_DIR}/${n}.txt`, { idempotent: true }); }
+  });
+
+  test('nothing is asked for while the switches are off; then one zip for every masechta', async () => {
+    FileSystem.downloadAsync = jest.fn(async () => ({ status: 200 }));
+    expect(labelPassage(HE, 'Megillah 2a:8', { steps: false, sages: false, sources: false })).toBe(HE);
+    await flush();
+    expect(FileSystem.downloadAsync).not.toHaveBeenCalled();
+    expect(labelPassage(HE, 'Megillah 2a:8', ALL)).toBe(HE);      // (while it comes)
+    labelPassage(HE, 'Taanit 2a:1', ALL);
+    await flush();
+    expect(FileSystem.downloadAsync).toHaveBeenCalledTimes(1);
+    expect(FileSystem.downloadAsync.mock.calls[0][0]).toMatch(/\/gemara-labels-[\d-]+\/gemara-labels\.zip$/);
+    expect(labelPassage(HE, 'Megillah 2a:8', ALL)).toContain('glStep_a');
+    // (the app opened again, without the internet)
+    _resetGemaraLabels();
+    labelPassage(HE, 'Megillah 2a:8', ALL);
+    await flush();
+    expect(FileSystem.downloadAsync).toHaveBeenCalledTimes(1);
+    expect(labelPassage(HE, 'Megillah 2a:8', ALL)).toContain('glStep_a');
+  });
+
+  test('no internet: the text as it is, not asked again at every passage; the switch asks again', async () => {
+    FileSystem.downloadAsync = jest.fn(async () => ({ status: 404 }));
+    labelPassage(HE, 'Megillah 2a:8', ALL);
+    // (tried a few times, a little apart: downloadPool.js withRetry)
+    for (let i = 0; i < 400 && !labelsMissing('Megillah'); i++) { await new Promise(r => setTimeout(r, 20)); }
+    const asked = FileSystem.downloadAsync.mock.calls.length;
+    expect(labelsMissing('Megillah')).toBe(true);
+    expect(labelPassage(HE, 'Megillah 2a:8', ALL)).toBe(HE);
+    await flush();
+    expect(FileSystem.downloadAsync).toHaveBeenCalledTimes(asked);
+    let menu;
+    act(() => { setGemaraLabel('steps', true); });
+    labelPassage(HE, 'Megillah 2a:8', ALL);
+    for (let i = 0; i < 400 && !labelsMissing('Megillah'); i++) { await new Promise(r => setTimeout(r, 20)); }
+    act(() => { menu = renderer.create(<GemaraLabelsMenu title="Megillah" theme={getTheme('white')} themeStr="white" interfaceLanguage="english" />); });
+    expect(JSON.stringify(menu.toJSON())).toContain('Connect to the internet');
+    act(() => menu.unmount());
+    FileSystem.downloadAsync = jest.fn(async () => ({ status: 200 }));
+    setGemaraLabel('steps', false);
+    labelPassage(HE, 'Megillah 2a:8', ALL);
+    await flush();
+    expect(labelsMissing('Megillah')).toBe(false);
+    expect(labelPassage(HE, 'Megillah 2a:8', ALL)).toContain('glStep_a');
+  }, 15000);
+});
+
+/** With the files here, as after the first time */
+const withFiles = async () => {
+  FileSystem.downloadAsync = jest.fn(async () => ({ status: 200 }));
+  labelPassage(HE, 'Megillah 2a:8', ALL);
+  await flush();
+};
 const passage = words => ({ words, print: fingerprint(words) });
 
 describe('a passage', () => {
@@ -52,10 +126,11 @@ describe('a passage', () => {
 
 describe('the files', () => {
   test('all 37 masechtos, each passage readable, its places inside it', () => {
-    expect(Object.keys(MASECHTOS)).toHaveLength(37);
+    expect(fs.readdirSync(FILES).map(f => f.slice(0, -4)).filter(f => f !== 'sages').sort()).toEqual([...MASECHTOS].sort());
+    expect(MASECHTOS.size).toBe(37);
     const bad = [];
-    for (const [title, read] of Object.entries(MASECHTOS)) {
-      read().split('\n').forEach((amud, a) => amud.split(';').forEach((p, s) => {
+    for (const title of MASECHTOS) {
+      file(title).split('\n').forEach((amud, a) => amud.split(';').forEach((p, s) => {
         if (p && !/^[0-9a-zA-Z]{3}(,[0-9a-zA-Z]{3})*:([sqaktpzSQAKTP]-?\d+)*\/([mbegzMBEG]-?\d+)*\/(\??\d+\.\d+\.\d+(,|(?=\||$)))*(\|[0-9a-zA-Z]{3}.*)?$/.test(p)) { bad.push(`${title} ${a} ${s}: ${p.slice(0, 80)}`); }
       }));
     }
@@ -71,7 +146,8 @@ describe('the files', () => {
     expect(placeOf('Rashi on Megillah 2a:5:1')).toBeNull();
   });
 
-  test('a passage of Megillah as the app has it (William Davidson, with nikud)', () => {
+  test('a passage of Megillah as the app has it (William Davidson, with nikud)', async () => {
+    await withFiles();
     const he = 'אָמַר רַב שֶׁמֶן בַּר אַבָּא אָמַר רַבִּי יוֹחָנָן: אָמַר קְרָא: ״לְקַיֵּים אֵת יְמֵי הַפּוּרִים הָאֵלֶּה בִּזְמַנֵּיהֶם״, זְמַנִּים הַרְבֵּה תִּקְּנוּ לָהֶם.';
     const got = labelPassage(he, 'Megillah 2a:8', ALL);
     expect(got).toContain('<span class="glStep_a">');
@@ -85,6 +161,7 @@ describe('the files', () => {
 });
 
 describe('the Aa menu', () => {
+  beforeAll(withFiles);
   const menu = title => {
     let tree;
     act(() => { tree = renderer.create(<GemaraLabelsMenu title={title} theme={getTheme('white')} themeStr="white" interfaceLanguage="english" />); });
@@ -118,7 +195,8 @@ describe('the Aa menu', () => {
   test('not on another sefer', () => { expect(menu('Genesis').toJSON()).toBeNull(); });
 
   test('who a sage is', () => {
-    const lines = require('../extras/gemaraLabels/sages').split('\n');
+    const [version, ...lines] = file('sages').split('\n');
+    expect(version).toMatch(/^[\d.]+$/);
     const say = row => describeSage(lines.indexOf(row));
     expect(say('רבי יוחנן|A2|e')).toBe('רבי יוחנן\nAmora, generation 2, Eretz Yisrael');
     const by = g => describeSage(lines.findIndex(l => l.split('|')[1] === g)).split('\n')[1];

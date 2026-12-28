@@ -14,13 +14,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
 import { releaseTag, loadReleaseTags } from '../releaseTags';
-import { safeUnzip } from '../storage';
-import { withRetry } from '../downloadPool';
-import { MASECHTOS } from '../extras/gemaraLabels';
+import { downloadReleaseZip } from '../releaseFiles';
+import { MASECHTOS } from './gemaraLabels';
 
 const FILES_KEY = 'rashiInsideFiles.v1';      // {file name: the release it came from}
 export const INSIDE_DIR = `${FileSystem.documentDirectory}library/_rashi_inside`;
-const RELEASES = 'https://github.com/soferbooks/soferbooks-library-data/releases/download';
 const KEEP = 3;                               // masechtos kept in memory
 
 // (the titles are kept in history, tabs and saved places: not to be changed)
@@ -38,7 +36,7 @@ export const INSIDE_VERSIONS = [
 ];
 
 /** The masechtos that have it: the Bavli's, but for Tamid (its commentary is the Mefaresh) */
-export const canHaveRashiInside = title => Object.prototype.hasOwnProperty.call(MASECHTOS, title || '') && title !== 'Tamid';
+export const canHaveRashiInside = title => MASECHTOS.has(title) && title !== 'Tamid';
 /** 'vilna' or 'corrected' for one of these versions of `title`, else null */
 export const insideIdOf = (title, versionTitle) => {
   const v = versionTitle && canHaveRashiInside(title) && INSIDE_VERSIONS.find(x => x.versionTitle === versionTitle);
@@ -74,17 +72,7 @@ const releasesOf = async () => {
 };
 
 async function download(name, release) {
-  const zip = `${FileSystem.cacheDirectory}${name}.zip`;
-  await FileSystem.makeDirectoryAsync(INSIDE_DIR, { intermediates: true }).catch(() => {});
-  try {
-    await withRetry(async () => {
-      const got = await FileSystem.downloadAsync(`${RELEASES}/${encodeURIComponent(release)}/${encodeURIComponent(name)}.zip`, zip);
-      if (got.status !== 200) { throw new Error(`${name}: ${got.status}`); }
-    });
-    await safeUnzip(zip, INSIDE_DIR);
-  } finally {
-    FileSystem.deleteAsync(zip, { idempotent: true }).catch(() => {});
-  }
+  await downloadReleaseZip(release, name, INSIDE_DIR);
   await AsyncStorage.setItem(FILES_KEY, JSON.stringify({ ...await releasesOf(), [name]: release })).catch(() => {});
 }
 

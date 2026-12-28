@@ -299,6 +299,7 @@
     "reader.gemara_labels_era_z": "זוגות",
     "reader.gemara_labels_eretz_yisrael": "ארץ ישראל",
     "reader.gemara_labels_fainter": "גוון חלש: פחות ודאי.",
+    "reader.gemara_labels_missing": "הסימונים יורדים פעם אחת. התחברו לאינטרנט והפעילו אותם שוב.",
     "reader.gemara_labels_note": "נוצר במחשב.",
     "reader.gemara_labels_or": "{first} או {second}",
     "reader.gemara_labels_sages": "חכמים",

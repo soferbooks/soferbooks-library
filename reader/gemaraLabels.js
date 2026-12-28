@@ -6,15 +6,23 @@
  *
  * The labels are Sofer's open ones (github.com/soferbooks/sofer-texts, gemara-labels; CC BY-SA 4.0),
  * made small and lined up beforehand with each edition the app shows by tools/gemara-labels/build.js:
- * a string for each masechta (extras/gemaraLabels), read here. A passage whose words are not the ones
+ * a file for each masechta (downloaded once: gemaraLabelsPrefs.js), read here. A passage whose words are not the ones
  * the labels were lined up with (its fingerprint differs) is drawn without them: never on wrong words.
  *
- * The string: an amud on a line (the first is 1a), its passages between ";", a passage's editions between
+ * The file: an amud on a line (the first is 1a), its passages between ";", a passage's editions between
  * "|": fingerprints ("," between them) ":" steps "/" sources "/" sages.
  *   steps, sources: a letter and the word it starts at ("q0a5"); a capital: the program was not sure;
  *     "-" between them: it goes on from the passage before ("m-0")
  *   sages: first word "." how many "." number in the sages' list, "," between them; "?" before one not sure
  */
+
+/** The masechtos of the Bavli: those that have labels */
+export const MASECHTOS = new Set([
+  'Arakhin', 'Avodah Zarah', 'Bava Batra', 'Bava Kamma', 'Bava Metzia', 'Beitzah', 'Bekhorot', 'Berakhot', 'Chagigah',
+  'Chullin', 'Eruvin', 'Gittin', 'Horayot', 'Keritot', 'Ketubot', 'Kiddushin', 'Makkot', 'Megillah', 'Meilah',
+  'Menachot', 'Moed Katan', 'Nazir', 'Nedarim', 'Niddah', 'Pesachim', 'Rosh Hashanah', 'Sanhedrin', 'Shabbat',
+  'Shevuot', 'Sotah', 'Sukkah', 'Taanit', 'Tamid', 'Temurah', 'Yevamot', 'Yoma', 'Zevachim',
+]);
 
 export const STEPS = { s: 'statement', q: 'question', a: 'answer', k: 'kushya', t: 'terutz', p: 'proof' };
 export const SOURCES = { m: 'mishnah', b: 'beraisa', e: 'memra', g: 'gemara' };

@@ -41,6 +41,7 @@ platform :android do
       build_type: "Release",
       properties: {
         # No qaApplicationId — falls back to "org.sefaria.sefaria" (production)
+        "reactNativeArchitectures"                => "armeabi-v7a,arm64-v8a,x86_64",
         "android.injected.signing.store.file"     => "./upload-kstore.keystore",
         "android.injected.signing.store.password" => storepass,
         "android.injected.signing.key.alias"      => "upload-kstore",

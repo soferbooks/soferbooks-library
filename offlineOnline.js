@@ -4,7 +4,7 @@
  */
 
 import {editionsOf} from './soferEditions';
-import {insideIdOf, insideVersionObjects, insideVersions, withRashiInside} from './reader/rashiInside';
+import {insideFile, insideIdOf, insideVersionObjects, insideVersions, withRashiInside} from './reader/rashiInside';
 import {ERRORS} from "./errors";
 import {
     loadTextIndexOffline,
@@ -70,6 +70,7 @@ export const loadText = function(ref, context, versions, fallbackOnDefaultVersio
     const inside = insideIdOf(title, versions?.he);
     if (inside) {
         const {he, ...others} = versions;  // eslint-disable-line no-unused-vars
+        insideFile(title, inside);         // (its file read meanwhile, not after the section)
         return loadTextPreferred(ref, context, Object.keys(others).length ? others : null, fallbackOnDefaultVersions, failSilently)
             .then(data => withRashiInside(ref, title, inside, data))
             .then(data => {

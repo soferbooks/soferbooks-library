@@ -11,7 +11,7 @@ import styles from '../Styles';
 import { useGlobalState } from '../Hooks';
 import { STEPS } from './gemaraLabels';
 import { sageColor, stepColor } from './gemaraLabelsColors';
-import { hasGemaraLabels, sageOf, setGemaraLabel, useGemaraLabels } from './gemaraLabelsPrefs';
+import { hasGemaraLabels, labelsMissing, sageOf, setGemaraLabel, useGemaraLabels } from './gemaraLabelsPrefs';
 
 const stepName = step => ({
   statement: strings.reader.gemara_labels_step_statement,
@@ -115,6 +115,7 @@ export const GemaraLabelsMenu = ({ title, theme, themeStr, interfaceLanguage }) 
           </TouchableOpacity>
         ))}
       </View>
+      {(on.steps || on.sages || on.sources) && labelsMissing(title) ? note(strings.reader.gemara_labels_missing) : null}
       {on.steps ? (
         <View style={row}>
           {Object.entries(STEPS).map(([code, name]) => chip(code, stepName(name), { backgroundColor: stepColor(code, themeStr) }))}
