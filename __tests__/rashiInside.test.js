@@ -4,7 +4,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import * as storage from '../storage';
 import { rememberReleaseTags, _resetReleaseTags } from '../releaseTags';
 import { fingerprint, pieces, readPassage, withLabels, wordsOf } from '../reader/gemaraLabels';
-import { canHaveRashiInside, INSIDE_DIR, INSIDE_VERSIONS, insideFont, insideIdOf, insideVersions, isRashiInside, withRashiInside,
+import { canHaveRashiInside, INSIDE_DIR, INSIDE_VERSIONS, insideIdOf, insideVersions, isRashiInside, withRashiInside,
   _resetRashiInside, insideOnScreen, namedNow } from '../reader/rashiInside';
 import { editionNotesFor, readingEditions } from '../reader/editionNotes';
 import Sefaria from '../sefaria';
@@ -89,11 +89,6 @@ test('the Gemara labels: on the Gemara\'s own words, never on Rashi\'s', () => {
   const labels = readPassage(`${fingerprint(wordsOf(DRAWN))}:q0//`, wordsOf(DRAWN));
   expect(withLabels(DRAWN, labels, { steps: true }, () => '')).toBe('<span class="rashiInside"><span class="glStep_q">קורין </span>'
     + '<span class="rashiWords">את <b>שמע</b></span><span class="glStep_q"> בערבין</span></span>');
-});
-
-test('the Gemara in Vilna Sofer, unless the reader chose a font', () => {
-  expect(insideFont('FrankSofer')).toBe('VilnaSofer');
-  expect(insideFont('Hadassah')).toBe('Hadassah');
 });
 
 test('no "this section is not in Rashi Inline" over one that is, when a line of it was loaded for a panel meanwhile (Sanhedrin 91a)', async () => {

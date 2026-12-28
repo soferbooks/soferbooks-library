@@ -150,8 +150,7 @@ export async function withRashiInside(ref, title, id, data) {
   return { ...data, result };
 }
 
-/** The font of the Gemara around it: Vilna Sofer, as the owner approved it, unless the reader chose another for the Hebrew */
-export const insideFont = hebrewFont => (!hebrewFont || hebrewFont === 'FrankSofer' ? 'VilnaSofer' : hebrewFont);
+// (the Gemara around Rashi is in the font the reader has for the Hebrew, as every text: owner, 2026-12-28)
 export const RASHI_FONT = 'MekorotRashi';
 export const RASHI_SIZE = 0.84;               // (of the Gemara's letters: the look the owner approved)
 

@@ -30,7 +30,7 @@ import { editionNotesFor, editionNoteText, sectionsAreChapters } from './edition
 import { itemsForSource } from './inlineCommentaryPrefs';
 import { markPassage, needsGlosses, noteOffset, useGlossVersion } from './noteMarks';
 import { hasGemaraLabels, labelPassage, useGemaraLabels } from './gemaraLabelsPrefs';
-import { insideFont, isRashiInside, RASHI_FONT, RASHI_SIZE } from './rashiInside';
+import { isRashiInside, RASHI_FONT, RASHI_SIZE } from './rashiInside';
 import { labelCss, labelVars } from './gemaraLabelsColors';
 import { describeSage } from './gemaraLabelsView';
 import { loadCommentTexts, commentRuns } from './InlineCommentary';
@@ -512,7 +512,6 @@ const MAC_READER_SHELL_HTML = `<!DOCTYPE html>
     unicode-bidi: isolate;
   }
 ${labelCss}
-  .rashiInside { font-family: var(--inside-font); }
   .rashiWords { font-family: '${RASHI_FONT}'; font-size: ${RASHI_SIZE}em; }
   sup.noteNumber { font-weight: bold; color: var(--link); cursor: pointer; padding: 0 2px; vertical-align: super; line-height: 0; }
   .bi-sidebyside .he-wrap { flex: 4.5 1 0%; padding-right: 10px; }
@@ -1044,7 +1043,6 @@ const MacTextColumn = React.forwardRef((props, ref) => {
     ...labelVars(themeStr),
     '--font-size': `${fontSize}px`,
     '--he-font': `'${activeHebFont}'`,
-    '--inside-font': `'${insideFont(activeHebFont)}'`,
     '--he-scale': heScale,
     '--comm-font': `'${activeCommFont}'`,
     '--comm-font-size': `${commFontPx}px`,
