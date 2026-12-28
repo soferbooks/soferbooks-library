@@ -1352,11 +1352,11 @@ Sefaria.util = {
     return document.children.map((c, i) => _wrap(c, i)).join("");
   },
   hackyFixForCantillationAtStart: function(text) {
-    // cantillation at start of string can get cut off for some reason (possibly an issue with React Native, possibly the Hebrew font we're using)
-    // hacky fix is to add a leading space
-    const reg = new RegExp('^.{0,3}[\u05a0\u05a9]');
-    if (reg.test(text)) {
-      return " " + text;
+    // A telisha gedola on the first letter stands a little out over the line's edge, where it is cut off: by 0.07 to 0.13 of
+    // the letters' size in our fonts. Two thin spaces (0.1) make room for it. Sefaria's own fix, a whole space, before a telisha
+    // ketana too (which never stands out), was seen as a gap before the verse (Mordy, 2026-12-28: Yechezkel 33:5-6, 9).
+    if (/^(?:<[^>]*>)*[\u05d0-\u05ea][\u0591-\u05bd\u05bf\u05c1-\u05c5\u05c7-\u05c9\ufe00]*\u05a0/.test(text)) {
+      return '\u2009\u2009' + text;
     }
     return text;
   },

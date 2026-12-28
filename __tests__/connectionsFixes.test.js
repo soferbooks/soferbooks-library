@@ -1623,3 +1623,17 @@ describe('App icon long-press shortcuts (latest tabs + Settings pinned tabs)', (
     act(() => { inst.unmount(); });
   });
 });
+
+test('a verse that begins with a telisha: no gap before it, only room for a telisha gedola on its first letter', () => {
+  const Sefaria = require('../sefaria').default;
+  const shown = he => Sefaria.util.getDisplayableHTML(he, 'hebrew', false, false);
+  const ROOM = '\u2009\u2009';
+  expect(shown('אֵת֩ קֹ֨ול הַשֹּׁופָ֤ר')).toBe('<div class="hebrew">אֵת֩ קֹ֨ול הַשֹּׁופָ֤ר</div>');       // (Ezekiel 33:5)
+  expect(shown('וְ֠הַצֹּפֶ֠ה כִּֽי')).toBe(`<div class="hebrew">${ROOM}וְ֠הַצֹּפֶ֠ה כִּֽי</div>`);          // (33:6)
+  expect(shown('<b>וְ֠אַתָּה</b>')).toBe(`<div class="hebrew">${ROOM}<b>וְ֠אַתָּה</b></div>`);
+  expect(shown('הַצֹּפֶ֠ה')).toBe('<div class="hebrew">הַצֹּפֶ֠ה</div>');
+  // (kept by the HTML renderer, which takes ordinary spaces off the beginning of a line)
+  const { TRenderEngine } = require('@native-html/transient-render-engine');
+  const text = node => (node.data || '') + (node.children || []).map(text).join('');
+  expect(text(new TRenderEngine().buildTTree(shown('וְ֠הַצֹּפֶ֠ה')))).toBe(`${ROOM}וְ֠הַצֹּפֶ֠ה`);
+});
