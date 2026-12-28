@@ -94,8 +94,9 @@ export const GemaraLabelsMenu = ({ title, theme, themeStr, interfaceLanguage }) 
       <Text style={[lang, { fontSize: 13 }, theme.text, textStyle]}>{text}</Text>
     </View>
   );
-  const eras = [[strings.reader.gemara_labels_era_z, ['Z1']], [strings.reader.gemara_labels_era_t, ['T1', 'T2', 'T3', 'T4', 'T5']],
-    [strings.reader.gemara_labels_era_a, ['A1', 'A2', 'A3', 'A4', 'A5', 'A6', 'A7', 'A8']]];
+  // (the five times, each with one generation of it, for its colour)
+  const eras = [[strings.reader.gemara_labels_era_z, 'Z1'], [strings.reader.gemara_labels_era_t, 'T1'], [strings.reader.gemara_labels_between, 'A0'],
+    [`${strings.reader.gemara_labels_era_a} 1\u20133`, 'A1'], [`${strings.reader.gemara_labels_era_a} 4\u20138`, 'A4']];
   return (
     <View style={{ marginTop: 4, marginBottom: 8 }} testID="gemaraLabelsMenu">
       <Text style={[lang, { textAlign: 'center' }, theme.secondaryText]}>{strings.reader.gemara_labels_title}</Text>
@@ -125,11 +126,8 @@ export const GemaraLabelsMenu = ({ title, theme, themeStr, interfaceLanguage }) 
       {on.sages ? note(strings.reader.gemara_labels_sages_note) : null}
       {on.sages ? (
         <View style={row}>
-          {eras.map(([name, codes]) => (
-            <Text key={name} style={[lang, { fontSize: 13, marginHorizontal: 6 }, theme.text]}>
-              {`${name} `}
-              {codes.map(c => <Text key={c} style={{ color: sageColor(c, themeStr), fontWeight: 'bold' }}>{codes.length > 1 ? `${c[1]} ` : '●'}</Text>)}
-            </Text>
+          {eras.map(([name, code]) => (
+            <Text key={code} style={[lang, { fontSize: 13, marginHorizontal: 6, fontWeight: 'bold', color: sageColor(code, themeStr) }]}>{name}</Text>
           ))}
         </View>
       ) : null}

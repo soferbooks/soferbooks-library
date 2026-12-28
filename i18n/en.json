@@ -303,7 +303,7 @@
     "reader.gemara_labels_note": "Computer generated.",
     "reader.gemara_labels_or": "{first} or {second}",
     "reader.gemara_labels_sages": "Sages",
-    "reader.gemara_labels_sages_note": "A sage's name is coloured by his generation. Tap it to see who he is.",
+    "reader.gemara_labels_sages_note": "A sage's name is coloured by his time. Tap it to see who he is.",
     "reader.gemara_labels_sources": "Mishnah / beraisa / memra",
     "reader.gemara_labels_step_answer": "Answer",
     "reader.gemara_labels_step_kushya": "Kushya",
