@@ -24,6 +24,19 @@ import {
 import { freeBytes, sizeOf, MARGIN_BYTES } from './storage';
 import { useOnline, downloadNeedsConnection } from './connectivity';
 import { askForNotification } from './downloadNotification';
+import { Icon } from './Misc';
+
+/** A box to tick and its name. The box is a picture of the app's: Samsung draws the letter ☐ as a ballot box with a
+ *  paper in it, like a cupcake (Mordy's tablet, 2026-12-28) */
+export const TickLine = ({ checked, disabled, text, textStyle }) => {
+  const { interfaceLanguage } = useContext(GlobalStateContext);
+  return (
+    <View style={{ flexDirection: interfaceLanguage === 'hebrew' ? 'row-reverse' : 'row', alignItems: 'center' }}>
+      <View style={{ opacity: disabled ? 0.5 : 1, marginHorizontal: 2 }}><Icon name={checked ? 'checkbox-checked' : 'checkbox-unchecked'} length={17} /></View>
+      <Text style={[textStyle, { flexShrink: 1, marginHorizontal: 5 }]}>{text}</Text>
+    </View>
+  );
+};
 
 const sefariaBytes = () => {
   const p = PackagesState && PackagesState[FULL_LIBRARY];
@@ -230,9 +243,10 @@ export const FullLibraryPanel = ({ langStyle, onDownloadSefaria }) => {
             style={local.part}
             testID={`full-library-part-${id}`}
           >
-            <Text style={[langStyle, disabled ? theme.secondaryText : theme.text]}>
-              {complete[id] ? '✓ ' : (checked ? '☑ ' : '☐ ')}{partName(id, strings, isHebrew)}
-            </Text>
+            {complete[id]
+              ? <Text style={[langStyle, theme.secondaryText]}>{'✓ '}{partName(id, strings, isHebrew)}</Text>
+              : <TickLine checked={checked} disabled={disabled} text={partName(id, strings, isHebrew)}
+                  textStyle={[langStyle, disabled ? theme.secondaryText : theme.text]} />}
             <Text style={[langStyle, theme.secondaryText, local.detail]}>{rowDetail(id)}</Text>
           </TouchableOpacity>
         );

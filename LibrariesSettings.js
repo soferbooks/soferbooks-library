@@ -21,7 +21,7 @@ import * as queue from './extrasQueue';
 import { SOURCES } from './sources';
 import { PackagesState, Tracker, sefariaLibraryStatus } from './DownloadControl';
 import { FULL_LIBRARY, SEFARIA, formatSize, partName, estimate } from './fullLibrary';
-import { QueueStatus } from './FullLibraryPanel';
+import { QueueStatus, TickLine } from './FullLibraryPanel';
 import { freeBytes, sizeOf } from './storage';
 import { useOnline, downloadNeedsConnection } from './connectivity';
 import { askForNotification } from './downloadNotification';
@@ -51,7 +51,7 @@ const Radio = ({ selected, text, detail, onPress, langStyle, theme, testID, disa
 const Check = ({ checked, text, detail, onPress, langStyle, theme, testID, disabled }) => (
   <TouchableOpacity accessibilityRole="checkbox" accessibilityState={{ checked, disabled }} disabled={disabled}
     onPress={onPress} style={local.check} testID={testID}>
-    <Text style={[langStyle, disabled ? theme.secondaryText : theme.text]}>{checked ? '☑ ' : '☐ '}{text}</Text>
+    <TickLine checked={checked} disabled={disabled} text={text} textStyle={[langStyle, disabled ? theme.secondaryText : theme.text]} />
     {detail ? <Text style={[langStyle, theme.secondaryText, local.detail]}>{detail}</Text> : null}
   </TouchableOpacity>
 );
