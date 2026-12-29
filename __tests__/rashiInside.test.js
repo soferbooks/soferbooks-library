@@ -36,9 +36,7 @@ test('36 masechtos: the Bavli\'s but Tamid, no commentary and no other sefer', (
   expect(insideIdOf('Genesis', VILNA)).toBeNull();
 });
 
-test('listed only once a release is named', async () => {
-  expect(await insideVersions('Berakhot')).toEqual([]);
-  await rememberReleaseTags(RELEASE);
+test('listed for the masechtos that have it', async () => {
   expect((await insideVersions('Berakhot')).map(v => v.versionTitle)).toEqual([VILNA, CORRECTED]);
   expect(await insideVersions('Tamid')).toEqual([]);
 });

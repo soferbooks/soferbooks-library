@@ -8,8 +8,7 @@
  * section is loaded as always and its Hebrew taken from the masechta's file, whose passages are the same ones; an amud
  * the file has not (tools/rashi-inside/build.py leaves out one that does not fit) stays as it was, and the reader says
  * so as for every version. A masechta's file (about 300 KB) is downloaded when first opened and kept, from a release of
- * its own, "rashi-inside-<date>", named by the nightly manifest (releaseTags.js). Until one is named, and with no file
- * here, the versions are not listed.
+ * its own, "rashi-inside-<date>" (INSIDE_TAG, or a newer one named by the nightly manifest: releaseTags.js).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as FileSystem from 'expo-file-system/legacy';
@@ -49,7 +48,8 @@ export const namedNow = versions => {
   return v ? { ...versions, he: v.versionTitle } : versions;
 };
 
-const tag = () => releaseTag('rashi-inside', null);
+export const INSIDE_TAG = 'rashi-inside-2026-12-28';       // (the release the app starts with; the nightly manifest may name a newer)
+const tag = () => releaseTag('rashi-inside', INSIDE_TAG);
 const fileName = (title, id) => `${title.replace(/ /g, '_')}.${id}`;
 const pathOf = name => `${INSIDE_DIR}/${name}.json`;
 
@@ -58,10 +58,7 @@ export const insideVersionObjects = () => INSIDE_VERSIONS.map(({ id, was, ...v }
 
 /** These versions, to list with the masechta's others ([] when there are none for it) */
 export async function insideVersions(title) {
-  if (!canHaveRashiInside(title)) { return []; }
-  await loadReleaseTags();
-  const here = tag() || (await FileSystem.getInfoAsync(INSIDE_DIR)).exists;   // (files here with no release named: SuperSofer)
-  return here ? insideVersionObjects() : [];
+  return canHaveRashiInside(title) ? insideVersionObjects() : [];
 }
 
 const readFile = async name => {
