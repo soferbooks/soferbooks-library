@@ -82,7 +82,7 @@ const read = name => FileSystem.readAsStringAsync(`${LABELS_DIR}/${name}.txt`).t
 const makeReady = async () => {
   await loadReleaseTags();
   const release = releaseTag('gemara-labels', LABELS_TAG);
-  // (sages.txt is the last in the zip: with it, all are here. Files with no release noted were put here: SuperSofer)
+  // (sages.txt is the last in the zip: with it, all are here. Files with no release noted were put here by hand)
   const { exists } = await FileSystem.getInfoAsync(`${LABELS_DIR}/sages.txt`);
   const from = await AsyncStorage.getItem(RELEASE_KEY).catch(() => null);
   if (!exists || (from && from !== release)) {
