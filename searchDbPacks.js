@@ -12,7 +12,7 @@ import {safeUnzip, workDir, cleanWork, hasRoom, LOW_SPACE_BYTES} from './storage
 import {releaseTag} from './releaseTags';
 import {HOSTED_DIR, hostedShelves, removeHostedShelf, shelfTitles} from './searchDb';
 
-export const SEARCH_DB_TAG = 'search-db-2026-12-23';
+export const SEARCH_DB_TAG = 'search-db-2026-12-28';
 export const SEARCH_DB_KEY = 'soferbooksSearchDb';     // {tag, shards: {id: sha256}, library: [every shelf's id]}
 const FORMATS = [1, 2];          // (2: a sefer's name once, 2026-12-24. Versions of the app before it read only 1)
 const COMPLETE = 'COMPLETE LIBRARY';

@@ -1,8 +1,7 @@
-- My Learning: a Torah tracker - what you learned and what is left, goals, reminders, review, chazara rounds, and the siyum after one time through or after four; spreadsheets in and out.
-- Author pages: each author's life in short and his books in the library; authors in search.
-- Chok LeYisrael: last week and next week with the arrows by the title, and today in one tap.
-- Onkelos with the words it adds to the pasuk in bold.
-- Note numbers in the text while a commentary printed with them is open.
-- A long comment opens in full when its "Tap to read more" is tapped.
-- New texts and editions now arrive without an app update.
-- Fixes: Shuvu Lachem LeOhaleichem downloads again; going back to a Chok day; gaps after {פ}.
+- Rashi Inline (beta): the Gemara with Rashi woven into it, as another version of 36 masechtos. Tap a passage, then About this Text.
+- Gemara labels in the Aa menu: the steps of the Gemara in colour, and each sage by his time. Computer generated.
+- Chok LeYisrael: the haftarah of each custom, and double parshiyos.
+- Shnayim Mikra: each pasuk twice and Onkelos once from the first opening, with the aliyos on top.
+- Offline search is faster and takes less room.
+- Report an error from a commentary shown under the text too.
+- Fixes: a gap before pesukim that begin with a telisha; the name under a masechta's title is that of the edition you are reading.

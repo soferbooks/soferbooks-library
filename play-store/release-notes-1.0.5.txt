@@ -1,0 +1,7 @@
+• Rashi Inline (beta): the Gemara with Rashi woven into it. Tap a passage, About this Text.
+• Gemara labels in the Aa menu: the steps, and each sage by his time.
+• Chok LeYisrael: the haftarah of each custom; double parshiyos.
+• Shnayim Mikra: each pasuk twice and Onkelos once, with the aliyos on top.
+• Faster, smaller offline search.
+• Report an error from a commentary too.
+• Fixes: a gap before some pesukim; the edition's name under the title.
