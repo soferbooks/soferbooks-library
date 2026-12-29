@@ -34,12 +34,17 @@ async function readJSON(path) {
   return JSON.parse(await FileSystem.readAsStringAsync(path));
 }
 
+// The versions a reader can choose from are the "primary" ones (AboutBox.js), and what is not a "source" counts as a
+// translation: the release says neither for our Hebrew editions, so ours of Shekalim and the bold Targumim were in no
+// list and could not be chosen (owner, 2026-12-29: "why isn't our yerushalmi available").
+const asListed = v => (v.language === 'he' ? {...v, isSource: true, isPrimary: true} : v);
+
 /** The book's Sofer editions ([] when none, or none downloaded). */
 export function editionsOf(title) {
   if (!title) { return Promise.resolve([]); }
   if (!cache.has(title)) {
     cache.set(title, readJSON(pathIn(title, `${title}_versions.json`))
-      .then(doc => (doc && Array.isArray(doc.versions) ? doc.versions.filter(v => v && v.versionTitle && v.language) : []))
+      .then(doc => (doc && Array.isArray(doc.versions) ? doc.versions.filter(v => v && v.versionTitle && v.language).map(asListed) : []))
       .catch(() => []));
   }
   return cache.get(title);

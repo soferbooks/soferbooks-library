@@ -85,6 +85,8 @@ describe('read offline beside Sefaria\'s book', () => {
     const v = index.versions.find(x => x.versionTitle === BOLD);
     expect(v).toMatchObject({calCredit: true, soferEdition: true, license: 'Public Domain'});
     expect(v.files).toBeUndefined();
+    // (in the reader's list of versions, and not counted a translation - AboutBox.js; its file says isPrimary: false)
+    expect(v).toMatchObject({isPrimary: true, isSource: true});
     expect(index.versions[0].versionTitle).toBe(METSUDAH);
   });
 
