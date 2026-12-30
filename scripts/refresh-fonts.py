@@ -5,8 +5,10 @@ Owner, 2026-12-17: "Fonts: always the latest, with no special command" - every b
 Android build (android/app/build.gradle, "refreshSoferFonts"); __tests__/fontsCurrent.test.js fails while a copy here
 is behind, so stale fonts are never committed (the iPhone build, on GitHub, uses the committed copies).
 
-The app's copies are not plain copies: the app's own steps are run on each, as before -
-tools/fonts/addShvaNaSequences.py (shva na and dagesh chazak on older phones), then tools/fonts/centreDagesh.py.
+The app's copies are not plain copies: tools/fonts/addShvaNaSequences.py (shva na and dagesh chazak on older phones) is
+run on each. It moves no mark: where a dagesh stands is the font's own affair. (Until 2026-12-30 a second step,
+centreDagesh.py of 2026-11-22, put the dagesh of Frank Sofer and Hadassah where the app thought best, and so undid
+Antigravity's in every update; owner: "the app is supposed to redo the font every update, it hasnt in the last one".)
 A copy is replaced only when the result differs from it.
 
     python scripts/refresh-fonts.py            bring them up to date (android and ios)
@@ -32,15 +34,12 @@ FONTS = {f"{name}{suffix}.ttf": f"{name}{src}.ttf"
 
 
 def derived(source: Path, work: Path, name: str) -> bytes:
-    """The font as the app ships it: SoferShared's, with the app's own steps run on it."""
+    """The font as the app ships it: SoferShared's, with the app's own step run on it."""
     sys.path.insert(0, str(HERE / "tools" / "fonts"))
     import addShvaNaSequences
-    import centreDagesh
     out = work / name
     shutil.copyfile(source, out)
     addShvaNaSequences.patch(out)
-    if name.startswith(centreDagesh.FONTS):
-        centreDagesh.patch(out)
     # (saving stamps the time: the source's own kept, so the same font is the same file each time)
     from fontTools.ttLib import TTFont
     font = TTFont(out, recalcTimestamp=False)
